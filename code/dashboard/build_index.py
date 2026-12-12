@@ -172,8 +172,14 @@ def build(root: Path) -> Path | None:
         if r["earlier"] or not r["run_page"]:
             continue
         d = root / r["path"]
+        reqs = read_csv(d / "requests_log.csv"); counts = {}
+        for row in reqs[1:]:
+            c_ = counts.setdefault(row[2], {"sent": 0, "yes": 0, "partly": 0, "no": 0}); c_["sent"] += 1
+            if row[7] in c_:
+                c_[row[7]] += 1
+        cap = 6000                                                                # very long logs: the page keeps the first rows, the counts use all of them
         rd = {"run": r, "kpis": KPIS, "caseText": CASE_TEXT.get(r["case"], ""), "trailers": read_json(d / "trailers.json") or [],
-              "decisions": read_csv(d / "decisions_log.csv"), "requests": read_csv(d / "requests_log.csv"), "checks": read_csv(d / "checks.csv"),
+              "decisions": read_csv(d / "decisions_log.csv"), "requests": reqs[:cap + 1], "reqCounts": counts, "reqTotal": max(0, len(reqs) - 1), "checks": read_csv(d / "checks.csv"),
               "settings": read_json(d / "settings_used.json") or {}, "depth": len(Path(r["path"]).parts)}
         (d / "run.html").write_text(page(f"{r['case']} · {r['label']}", body, rd, js), encoding="utf-8")
     print("results pages:", root / "index.html", f"({len(runs)} runs)")

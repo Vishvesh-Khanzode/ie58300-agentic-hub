@@ -24,6 +24,8 @@ python run_all.py --pages                               # only rebuild the pages
 
 Each run writes `outputs/<preset>/<case>/`. Open **`outputs/index.html`** for the results (double-click; no server, no internet).
 
+**Hub replay dashboards.** The animated replay of each main run (`hub_dashboard.html`, 6 to 25 MB each) is not in the repository, to keep it light. It ships as `hub_replay_dashboards.zip`, which can also be attached to a GitHub release. Unzip it at the top of the repository and each file lands in its run folder. Alternatively, re-make any of them by running that case.
+
 **Cases** (`--case`): `BASE` (nothing goes wrong), `C1`/`C2` (inbound delays, normal/routine), `BC1` (random inbound and outbound bay closures), `D1`/`D2`/`D3` (demand spike, mild/routine/severe), `R1`/`R2`/`R3` (road closures, one/routine/daily).
 
 **Presets** (`--preset`, defined in `code/settings.py`):
@@ -138,3 +140,15 @@ code/              the model, the agents, the cases, the pages + README
 outputs/           every run, the results pages, the paper tables + README
 docs/              design links, a note for teammates, the team's earlier notes + README
 ```
+
+## Putting it on GitHub
+
+The folder is already a git repository. The code is committed, and the final code version is tagged `v1.0-final`. The outputs are not committed yet. To publish:
+
+```
+git add -A && git commit -m "outputs of the final runs"
+git remote add origin <your GitHub repository URL>
+git push -u origin main --tags
+```
+
+Then attach `hub_replay_dashboards.zip` to a release. No file in the repository is larger than 50 MB.

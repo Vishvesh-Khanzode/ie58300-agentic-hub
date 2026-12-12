@@ -34,8 +34,11 @@ def write_comm_page(root: Path, groups: list, template: str | None = None) -> Pa
     sys.path.insert(0, str(HERE.parent))
     from agents.ids import AGENTS, DEC, MSG, REQ
     idx = {}
-    for f in sorted(root.glob("agentic/*/agents.json")):
-        d = json.loads(f.read_text(encoding="utf-8"))
+    files = {f.parent.name: f for f in sorted(root.glob("agentic/*/agents.js"))}
+    files.update({f.parent.name: f for f in sorted(root.glob("agentic/*/agents.json"))})
+    for _, f in sorted(files.items()):
+        txt = f.read_text(encoding="utf-8")
+        d = json.loads(txt if f.suffix == ".json" else txt[txt.index("]=") + 2:].rstrip().rstrip(";"))   # agents.js: window.AGENTS["C2"]={...};
         c = f.parent.name
         idx[c] = {"text": d.get("text", ""), "summary": {k: d["summary"][k] for k in ("links", "requests_table", "decisions_table", "messages", "n_items")},
                   "rounds": d.get("rounds", []), "kpi": {"conv": _brief(root / "conventional" / c / "kpi.json"), "ag": _brief(f.parent / "kpi.json")},

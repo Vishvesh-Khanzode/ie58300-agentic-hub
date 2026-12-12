@@ -29,11 +29,12 @@ document.getElementById("files").innerHTML = "Files in this folder: " + ["kpi.js
 
 // ---------------- requests
 const RQ = (D.requests || []).slice(1).map(r => ({t: +r[0], time: r[1], code: r[2], from: r[3], to: r[4], subj: r[5], ask: r[6], ans: r[7], why: r[8], nums: r[9]}));
-const sum = {}; RQ.forEach(r => { const s = sum[r.code] = sum[r.code] || {sent: 0, yes: 0, partly: 0, no: 0}; s.sent++; if (s[r.ans] !== undefined) s[r.ans]++; });
+const sum = D.reqCounts || {}; if (!D.reqCounts) RQ.forEach(r => { const s = sum[r.code] = sum[r.code] || {sent: 0, yes: 0, partly: 0, no: 0}; s.sent++; if (s[r.ans] !== undefined) s[r.ans]++; });
+const CUT = (D.reqTotal || 0) > RQ.length;
 let reqFilter = "";
 function network() {
   const wrap = document.getElementById("netWrap");
-  if (!RQ.length) { wrap.innerHTML = "<p class='small'>No requests in this run" + (live ? "." : " (the conventional workflow has no agents).") + "</p>"; document.getElementById("reqSum").innerHTML = ""; return; }
+  if (!RQ.length && !Object.keys(sum).length) { wrap.innerHTML = "<p class='small'>No requests in this run" + (live ? "." : " (the conventional workflow has no agents).") + "</p>"; document.getElementById("reqSum").innerHTML = ""; return; }
   const W = 900, H = 370, pos = {Inbound: [160, 70], Sorting: [620, 70], Load: [160, 302], Dispatch: [620, 302]};
   // a fixed drawing: each kind of request has its own arrow and label place, so nothing overlaps
   const GEO = {SIR1: [[562, 70, 218, 70], [390, 52, "middle"]], SDR3: [[605, 92, 605, 280], [595, 178, "end"]], DSR4: [[635, 280, 635, 92], [645, 178, "start"]],
@@ -63,6 +64,7 @@ function reqList() {
   let h = "<thead><tr><th class='l'>Time</th><th class='l'>Request</th><th class='l'>About</th><th class='l'>Asks</th><th class='l'>Answer</th><th class='l'>Why</th><th class='l'>Numbers</th></tr></thead><tbody>";
   rows.slice(0, 1500).forEach(r => h += `<tr><td class="l">${esc(r.time)}</td><td class="l">${esc((REQ[r.code] || [r.code])[0])}</td><td class="l">${esc(r.subj)}</td><td class="l sub">${esc(r.ask)}</td><td class="l"><b>${esc(r.ans)}</b></td><td class="l sub">${esc(r.why)}</td><td class="l sub">${esc(r.nums)}</td></tr>`);
   if (rows.length > 1500) h += `<tr><td class="l" colspan="7"><span class="small">first 1,500 of ${fmt(rows.length)}; the full list is in requests_log.csv</span></td></tr>`;
+  if (CUT) h += `<tr><td class="l" colspan="7"><span class="small">This page holds the first ${fmt(RQ.length)} of ${fmt(D.reqTotal)} requests (the counts above use all of them); the full list is in <a href="requests_log.csv">requests_log.csv</a>.</span></td></tr>`;
   document.getElementById("reqList").innerHTML = h + "</tbody>";
 }
 document.getElementById("reqAns").onchange = reqList; document.getElementById("reqFind").oninput = reqList;
