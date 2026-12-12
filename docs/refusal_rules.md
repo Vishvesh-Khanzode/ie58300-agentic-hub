@@ -30,6 +30,17 @@ Then the trailer leaves exactly when it would have left, and the parcel rides it
 
 *KPIs.* M (no parcel is put at risk of missing), L (no departure delay), and fewer parcels on backup trips.
 
+*What it does in the ten cases.* DSR4 is the only one of the three rules that changes the runs. Over the week Sorting kept 1,335 to 4,138 late parcels on their own trailer per case, instead of sending them to a backup trip (C2: 52 requests; 3,631 kept, 350 sent, 205 with no backup). The run `agentic__no-refusals` shows what that changes, compared with the agentic run (with rules → without):
+
+| Case | Parcels on backup trips | Missed (M) | Trailers after P (L) | Minutes past P (L) | Door-floor overflow (O) |
+|---|---|---|---|---|---|
+| C1 | 1,457 → 2,150 | 0 → 0 | 7 → 6 | 81 → 74 | 7,188 → 7,078 |
+| C2 | 4,211 → 5,595 | 24 → 27 | 20 → 18 | 263 → 223 | 13,182 → 13,301 |
+| BC1 | 3,320 → 3,802 | 1,611 → 1,611 | 8 → 8 | 170 → 170 | 7,099 → 7,169 |
+| D2 | 19,351 → 20,036 | 26,657 → 26,641 | 159 → 158 | 8,140 → 8,135 | 77,406 → 77,426 |
+
+The rule does what it promises for the parcels it keeps: 480 to 1,380 fewer parcels on backup trips per week, and in C2 three fewer missed parcels. It does not delay the trailer it keeps a parcel for. It does change timing elsewhere: a kept parcel occupies that trailer's loader, and that can move a later D1 hand-over by a few minutes. In C1 and C2 this leaves one or two more trailers after P (for example, in C2 T81-D01 was not handed over by D1 at d1 17:41, 4 minutes before P; it left at d1 17:47, 2 minutes after P). Measured on the team's KPIs alone, the effect is small and mixed. The switch `DSR4_refuse` turns it off.
+
 ## SLR8 · Load refuses a new trip when the parcel's fallback is no worse
 
 *Request.* A parcel cannot make its trailer and no backup trip of its freight group can take it, so Sorting asks Load for any other trip that stops at its station.

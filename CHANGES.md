@@ -15,6 +15,7 @@ The repository now has **two models**: the **Conventional baseline** and the **A
    - `outputs/hub_dashboard.html`: labelled as a playback of a finished run; five tiles, one per KPI; legend texts describe the two current models.
    - The KPI page and the agent communication page are retired: their content is on the results and run pages.
 7. **Repository tidied for the professor's instructions**: top-level README with setup, commands and settings to rerun both models for every case; a README in each folder; `run_all.py` runs the 20 main runs and the 24 one-off runs; obsolete helper scripts removed; `check_dashboards.py` checks that the playback and the run pages show what the model computed.
+8. **The playback uses the model's exact loading times for both models.** Before, the page rebuilt the baseline's loading itself with one loader per stop. Under Dispatch's rule 6 that over-counted the parcels loaded on one D3 trailer. `compare_runs.py` gained `--ignore workflow`, so the baseline can be compared with run B. All checks and their results: `docs/checks.md`.
 
 ## Version 1.0: the live agentic build
 

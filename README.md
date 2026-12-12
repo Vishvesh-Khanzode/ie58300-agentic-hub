@@ -113,11 +113,28 @@ Measured on a cloud machine with two cores, two runs at a time; a laptop is simi
 
 The pages and the tables are written by the same script (`code/dashboard/build_index.py`), so they cannot disagree.
 
-<!--RESULTS-->
+## Results in short
+
+Conventional baseline / **Agentic**, one week per case. The full table, with every KPI, is on the results home page and in `outputs/tables/`.
+
+| Case | Missed parcels | More than a day late | Trailers leaving after P | Yard hold per truck (min) | Door-floor overflow |
+|---|---|---|---|---|---|
+| BASE | 0 / **0** | 0 / **0** | 4 / **3** | 3.3 / **4.4** | 336,676 / **4,452** |
+| C1 | 155 / **0** | 0 / **0** | 8 / **7** | 3.3 / **4.4** | 322,383 / **7,188** |
+| C2 | 1,005 / **24** | 0 / **0** | 79 / **20** | 3.1 / **4.3** | 281,181 / **13,182** |
+| BC1 | 3,308 / **1,611** | 0 / **0** | 9 / **8** | 3.5 / **4.5** | 338,132 / **7,099** |
+| D1 | 0 / **0** | 0 / **0** | 3 / **2** | 3.9 / **4.9** | 351,675 / **5,148** |
+| D2 | 61,096 / **26,657** | 16,197 / **13,749** | 151 / **159** | 74.8 / **74.5** | 362,830 / **77,406** |
+| D3 | 53,120 / **22,754** | 5,739 / **4,917** | 276 / **225** | 91.9 / **91.5** | 268,973 / **28,700** |
+| R1 | 0 / **0** | 0 / **0** | 4 / **3** | 3.3 / **4.4** | 336,676 / **4,452** |
+| R2 | 412 / **412** | 0 / **0** | 4 / **3** | 3.3 / **4.4** | 337,240 / **4,899** |
+| R3 | 1,252 / **1,252** | 0 / **0** | 4 / **3** | 3.3 / **4.4** | 338,109 / **5,450** |
+
 
 ## Checks
 
-- Every run prints its checks and writes them to `checks.csv`; the home page shows how many passed (`docs/checks.md` lists them).
+- Every run prints its checks and writes them to `checks.csv`; the home page shows how many passed. `docs/checks.md` lists every check and what it found.
+- The Conventional baseline is the former run B: `python code/planning_tools/compare_runs.py <team build>/outputs/earlier_runs/same-rules/C2 outputs/conventional/C2 --ignore workflow`.
 - No look-ahead: `python code/planning_tools/test_no_lookahead.py --repeat` runs agentic C2 as it is and with one inbound truck 90 minutes late, checks that every decision and request before that truck's planned arrival is the same in both runs, and that the same command gives identical results twice (about 3 minutes).
 - The pages show what the model computed: `python code/planning_tools/check_dashboards.py` (needs `pip install playwright` and `playwright install chromium`).
 - No absolute paths: the code finds `data/` and `outputs/` from its own location (`code/paths.py`).
