@@ -12,7 +12,7 @@ All ten conventional runs were compared with the frozen version's outputs. `kpi.
 
 Command: `python code/planning_tools/compare_runs.py <frozen>/outputs/C2 outputs/conventional/C2`
 
-**A flaw the frozen version already had.** In conventional D2 and D3, the staging passes reach the limit of 12 passes without settling. That run's check list shows the check "The staging passes settled" as failed. The frozen version shows the same, because the outputs are identical. The agentic runs of D2 and D3 settle (in 2 and 4 passes).
+**A flaw the frozen version already had.** In conventional D2 and D3, the staging passes reach the limit of 12 passes without settling. That run's check list shows the check "The staging passes settled" as failed. The frozen version shows the same, because the outputs are identical. The agentic runs of D2 and D3 settle (in 2 and 4 passes). The one-off run "agentic without the requests" on D2 does not settle either. With the requests off, missed parcels follow the conventional rule.
 
 ## No look-ahead, and the same command gives the same result
 
@@ -47,6 +47,14 @@ These checks are printed at the end of every agentic run, written to `checks.csv
 - Every check the conventional run also has: parcels in = parcels out, capacity, loop limit, staging-box rules, and the rest.
 
 Every agentic run passes all its checks. The run list on the results page shows the counts.
+
+**One flaw in a team check, not in the build.** The inbound workbook (`bay_assignment.xlsx`) has its own check list. One of its checks rebuilds each truck's parcel count from:
+
+- its unloading time,
+- minus the paused minutes,
+- plus the extra speed of a helper crew.
+
+In the test runs this check failed once, in D2 with early docking switched off, a run where the loop pauses unloading very often. The total check "Parcels unloaded over all bays = parcels on all trailers" passed in that run, so no parcel was lost or added. The per-truck time accounting of this check, in the team's inbound code from the frozen version, does not cover that situation exactly. That code was not changed.
 
 ## Test trailers from the formula document (C2)
 

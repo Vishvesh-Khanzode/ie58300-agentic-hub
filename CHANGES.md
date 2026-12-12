@@ -39,4 +39,6 @@ The frozen "agentic" workflow played the week once, then replayed it up to three
 - A hold could be shortened to a cut-off already in the past. A cut-off now never moves back past the current time.
 - A full trailer left one minute before its last parcel was loaded.
 - Sorting's backup check now also checks that the door worker can put the parcel on the floor before the cut-off.
+- With D5 switched off, the missed-parcel check now applies the conventional rule's check.
+- A helper's door is now kept closed to D1 until the helper has walked back.
 - Two small look-ahead paths were closed. Staged parcels booked for a trailer are not counted before they reach the box. The 40% dock trigger counts against the planned parcels.

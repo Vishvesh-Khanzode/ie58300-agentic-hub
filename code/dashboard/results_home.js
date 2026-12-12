@@ -87,7 +87,7 @@ function partCharts() {
     const sign = kw[3] === "lower" ? 1 : (kw[3] === "higher" ? -1 : 1);
     const valid = rows.filter(x => x.v !== null);
     const best = valid.slice().sort((p, q) => sign * q.v - sign * p.v)[0];
-    const title = best && sign * best.v > 0 ? `${c}: ${lowFirst(best.txt)} does the most for ${lowFirst(kw[1])}` : `${c}: no single part changes ${lowFirst(kw[1])} on its own`;
+    const title = best && sign * best.v > 0 ? `${c}: ${lowFirst(best.txt)} ${/^(Requests|Shared reports)/.test(best.txt) ? "do" : "does"} the most for ${lowFirst(kw[1])}` : `${c}: no single part changes ${lowFirst(kw[1])} on its own`;
     const card = document.createElement("div"); card.className = "card";
     card.innerHTML = `<h3>${title}</h3><p class="note">Full agentic: ${fmt(g.kpi[key])} · bar = change when the part is switched off</p>`;
     const W = 340, rowH = 30, H = rows.length * rowH + 26, L = 172, PR = 56;

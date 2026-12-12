@@ -63,7 +63,12 @@ Weights (overflow 4 parcel-minutes, helper factor 1.8, walk 3 min, move-on 5 min
 
 Measured on a cloud machine with two cores, two runs at a time. A laptop is similar.
 
-RUN_TIMES_PLACEHOLDER
+| What | Time |
+|---|---|
+| One case (BASE, C1, C2, BC1, D1, R1 to R3), either workflow | about 0.6 to 1.5 min |
+| D2 or D3, either workflow | about 3.2 to 7.2 min, about 1 GB of memory |
+| `python run_all.py --heavy-parallel` (43 runs, two at a time) | 47 min (measured); about an hour without `--heavy-parallel` |
+| `python run_all.py --pages` | a few seconds |
 
 ## Where the paper's numbers come from
 
@@ -80,7 +85,38 @@ The pages and the tables are written by the same script (`code/dashboard/build_i
 
 ## Results in short
 
-RESULTS_PLACEHOLDER
+Missed parcels over the week (parcels left behind by their trailer, all journeys), and two costs. The full table is on the results home page and in `outputs/tables/`.
+
+| Case | Conventional | Agentic | Late parcel-minutes at stations, conventional / agentic | Trailers leaving after P, conventional / agentic |
+|---|---|---|---|---|
+| BASE | 0 | 0 | 113,632 / 39,416 | 4 / 3 |
+| C1 | 838 | 0 | 1,308,206 / 43,261 | 8 / 6 |
+| C2 | 8,110 | 27 | 9,242,105 / 58,596 | 90 / 18 |
+| BC1 | 3,456 | 1,611 | 3,392,457 / 549,852 | 10 / 8 |
+| D1 | 0 | 0 | 295,190 / 50,376 | 3 / 2 |
+| D2 | 128,725 | 26,641 | 134,295,180 / 78,077,184 | 185 / 158 |
+| D3 | 111,246 | 22,738 | 37,233,893 / 26,120,316 | 289 / 225 |
+| R1 | 0 | 0 | 113,632 / 39,416 | 4 / 3 |
+| R2 | 412 | 412 | 674,718 / 195,340 | 4 / 3 |
+| R3 | 1,252 | 1,252 | 1,730,647 / 388,862 | 4 / 3 |
+
+Earlier results for reference (not live): old run B (own rules, no talking) and the replay with hindsight are in `outputs/tables/earlier_results_old_run_B_and_replay.csv`.
+
+**What to note when reading these numbers:**
+
+- **Effect of each part (missed parcels added when the part is switched off):**
+  - C2: holding (D3) +305, the requests +254, shared reports +268.
+  - D2: holding +29,802, the requests +75,732, shared reports +29,493.
+  - BC1: early docking (D1) +860, the requests +1,254.
+  - Loader help (D4) changes little: only +498 in D2, because the loader now moves on by itself (D6).
+  - Early docking cuts the door-floor overflow by about 95% in every case.
+- **Costs that got worse:**
+  - Inbound yard wait rises by about 1 minute per truck in every case except D2 and D3, because a helper crew walks back to its own bay before the next truck can start.
+  - In D3, more parcels are more than a day late with agentic (4,917 against 2,673), even though far fewer parcels are missed.
+  - In the demand spikes, trailers spend more minutes past P (D2: +91%, D3: +23%): holding past the limit trades minutes for parcels. Fewer trailers leave late, though.
+- **Chains of holds appear in the demand spikes.** In D2, 52 of the 95 trailers held past their limit were followed at the same door by another held trailer; in D3, 49 of 113.
+- **Road closures (R2, R3) are not changed by the agents.** Those parcels are cut from their trip by the closed road, which Dispatch cannot undo.
+- **Staging passes.** The conventional D2 and D3 runs reach the limit of 12 staging passes without settling. The frozen version does the same, since its results are identical. See `docs/checks.md`.
 
 ## Reproducibility
 
