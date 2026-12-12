@@ -342,11 +342,21 @@ def simulate_sorting(hc: SortingConfig, P: dict, win: pd.DataFrame, stage=None, 
         lst = bay_dock[b]; q = dptr[b]
         while q < len(lst) and dock_l[lst[q]] <= t:
             kk = lst[q]
+            if LIVE:                                         # LIVE_BUILD: one trailer per door: the trailer before must have left (+ changeover)
+                pk_ = prv_k[kk]
+                if pk_ >= 0 and not gone[pk_]:
+                    break
+                if pk_ >= 0 and dock_l[kk] < dep[pk_] + CO_D - 1e-9:
+                    dock_l[kk] = dep[pk_] + CO_D
+                    if dock_l[kk] > t:
+                        break
             cur_k[b] = kk
             osl[kk] = 0; topen[kk * MS] = dock_l[kk]
             m = stg[kk * MS]; floor[b] -= m; stg[kk * MS] = 0
             release(kk, m, dock_l[kk])
             cascade(kk, b, dock_l[kk])
+            if LIVE:
+                live_dock(kk)
             q += 1
         dptr[b] = q
         lst = bay_lim[b]; q = lptr[b]
@@ -364,17 +374,27 @@ def simulate_sorting(hc: SortingConfig, P: dict, win: pd.DataFrame, stage=None, 
         lptr[b] = q
         if D6:                                               # SOCKET 6 (D6, ignore LIFO and move ahead): the loader stands idle because its stage waits for late parcels
             kk = cur_k[b]
-            if kk >= 0 and t < lim_l[kk]:
+            if kk >= 0 and t < lim_l[kk] and not (LIVE and (gone[kk] or not dkd[kk])):
                 o = osl[kk]
                 if 0 <= o < nst_l[kk] - 1 and arr[kk * MS + o] < tot[kk * MS + o] and stg[kk * MS + o + 1] > 0 and rl[kk] > 0:
-                    q2 = bq[kk] - rl[kk] * (t - bq_t[kk])
-                    if q2 <= 1e-9 and t - (bq_t[kk] + bq[kk] / rl[kk]) >= REL_IDLE:
+                    if LIVE:                                 # LIVE_BUILD: D6 reads the one loader of the play (idle 5 min, its station still waiting)
+                        ld_adv(kk, t)
+                        idle_ok = idle0[kk] is not None and ldt[kk] <= t + 1e-9 and t - idle0[kk] >= REL_IDLE - 1e-9
+                    else:
+                        q2 = bq[kk] - rl[kk] * (t - bq_t[kk])
+                        idle_ok = q2 <= 1e-9 and t - (bq_t[kk] + bq[kk] / rl[kk]) >= REL_IDLE
+                    if idle_ok:
                         o2 = o + 1; m = stg[kk * MS + o2]
                         floor[b] -= m; stg[kk * MS + o2] = 0
                         relsd[kk * MS + o] = True
                         release(kk, m, t); topen[kk * MS + o2] = t; osl[kk] = o2
                         cnt_ag["d6"] += 1
                         ev.append(("D6", t, kk, o, tot[kk * MS + o] - arr[kk * MS + o], m))
+                        if LIVE:
+                            lg_dec(t, "Dispatch", "D6", ids_o[kk], f"move on to station {o + 2} of {nst_l[kk]}",
+                                   f"loader idle {t - idle0[kk]:.1f} min; station {o + 1} waits for {tot[kk * MS + o] - arr[kk * MS + o]} parcels; {m} parcels of station {o + 2} on the floor")
+                            if DSR4:
+                                d6_req[(kk, o)] = lg_req(t, "DSR4", "Dispatch", "Sorting", ids_o[kk], f"send the {tot[kk * MS + o] - arr[kk * MS + o]} late parcels of station {o + 1} to a backup trip")
                         cascade(kk, b, t)
 
     def proj_ok(k, s, tb, b):
@@ -383,6 +403,23 @@ def simulate_sorting(hc: SortingConfig, P: dict, win: pd.DataFrame, stage=None, 
             return False
         if r_ld <= 0:
             return True
+        if LIVE:                                             # LIVE_BUILD: the loader of the play: parcels of its station and the stations before it still to load
+            if gone[k]:
+                return False
+            t0 = tb - d_out_bay[b] / v_arm
+            ld_adv(k, t0)
+            tf = ((tb if tb > fw[b] else fw[b]) + 1.0 / r_fl) if r_fl > 0 else tb
+            if tf > lim_l[k] + 1e-9:
+                return False                                 # the door worker could not put it on the floor before the cut-off
+            base = k * MS; ahead = 0
+            for s2 in range(s):
+                ahead += tot[base + s2] - loaded[base + s2]
+            ahead += arr[base + s] - loaded[base + s] + 1
+            start = ldt[k] if dkd[k] else dock_l[k]
+            start = start if start > t0 else t0
+            fin = start + ahead / ld_rate(k, t0)
+            fin2 = tf + 1.0 / ld_rate(k, t0)
+            return (fin if fin > fin2 else fin2) <= U_l[k] + 1e-9
         if r_fl > 0:
             q = fq[b] - r_fl * (tb - fq_t[b])
             tf = tb + ((q if q > 0 else 0.0) + 1.0) / r_fl
@@ -482,6 +519,534 @@ def simulate_sorting(hc: SortingConfig, P: dict, win: pd.DataFrame, stage=None, 
         cnt += 1
         heapq.heappush(heap, (te + path_l[p] / v_loop, cnt, p))
 
+
+    # ==== LIVE_BUILD ======================================================================================================================================
+    # The agentic preset (settings.py, engine "live"): the outbound doors run inside this same play. Door table (dock, limit U, cut-off, state) that D1 and D3
+    # change for future times only; one door worker and one loader per door, parcel by parcel; a trailer leaves when the clock reaches the moment Dispatch
+    # chose from the reports; D1, D3, D4, D6 decide here and write the live log. Nothing below runs in the conventional workflow (pol None) or the replay.
+    LIVE = bool(AG and pol.get("live"))
+    if LIVE:
+        from agents import live_math as LM
+        assert dyn and pol.get("prio") is not None, "the live play needs the inbound bays inside the loop (Prio order)"
+        SW = pol["switches"]; WT = pol["weights"]; REP = bool(SW["reports"])
+        CO_D = 10.0; CAPT = int(dsp.TRAILER_CAPACITY); FLE = bool(SW["full_leaves_early"]); CLOSE = float(hc.close_min)
+        HFAC = float(WT["help_factor"]); WALK_D = float(WT["walk_min"]); HMIN = float(WT["help_min"]); W_OV = float(WT["overflow_weight"])
+        D4_EVERY = float(WT["d4_check_min"]); D3_WIN = float(WT["d3_window_min"]); D3_SEARCH = float(WT["d3_search_min"]); D3_REC = float(WT["d3_recompute_min"])
+        RIDE = float(WT["ride_min"]); SHARE = float(WT["dock_trigger_share"])
+        ON_D1F = bool(SW["D1_free_door"]); ON_D1H = bool(SW["D1_handover"]); ON_D3 = bool(SW["D3_hold"] and use_alt); ON_D4 = bool(SW["D4_help"])
+        ON_D4R = bool(SW["D4_reports"]); ON_SDR3 = bool(SW["SDR3"]); ON_DSR4 = bool(SW["DSR4"]); ON_D5 = bool(SW["D5_same_day"])
+        IDLE_P = REL_IDLE if D6 else INF
+        clo = {}
+        for cb_, ca_, ce_ in (pol.get("out_closures") or []):
+            clo.setdefault(int(cb_), []).append((float(ca_), float(ce_)))
+        for v_ in clo.values():
+            v_.sort()
+
+        def open_out(b, x):
+            for a_, e_ in clo.get(b, ()):
+                if a_ <= x < e_:
+                    x = e_
+            return x
+        ids_o = [str(x) for x in (pol.get("truck_ids") if pol.get("truck_ids") is not None else range(ntr))]
+        P_l = win["P_min"].tolist(); dock0 = list(dock_l); U0 = list(U_l); Uk = list(U_l)
+        prv_k = [-1] * ntr; nxt_k = [-1] * ntr
+        for b_ in range(NOB):
+            seq_ = bay_dock[b_]
+            for x_, y_ in zip(seq_[:-1], seq_[1:]):
+                nxt_k[x_] = y_; prv_k[y_] = x_
+        dkd = [False] * ntr; gone = [False] * ntr; dep = [float("nan")] * ntr; why_dep = [""] * ntr; ngone = [0]
+        fw = [0.0] * NOB; tfl = [float("nan")] * N
+        incq = [deque() for _ in range(ntr)]; rdy = [[] for _ in range(ntr)]
+        ldt = [INF] * ntr; idle0 = [None] * ntr; loaded = [0] * (ntr * MS); nload = [0] * ntr; comp = [INF] * N; sst = [float("nan")] * N
+        hwin = [[] for _ in range(ntr)]; dhelp = {}                         # helper windows of each trailer [start, end, door]; door -> trailer it helps
+        uver = [0] * ntr; narr = [0] * ntr
+        sdr3 = [None] * ntr; d1ans = [""] * ntr; want_dock = [False] * ntr; d3_req = [-1] * ntr; d3_last = [-INF] * ntr; d3_ans = [None] * ntr
+        d4_next = [INF] * ntr; d4_saidno = [False] * ntr; d3_pushed = [False] * ntr; held_by = [-1] * ntr
+        sigb = [[] for _ in range(ntr)]                                         # due time - drive time of every parcel loaded (D3, the lateness term)
+        dlog = []; rlog = []; d6_req = {}; strag_n = {}                         # the live log
+        trl = P["trailer"].tolist()
+        N0 = int(pol.get("n_real_parcels", N))
+        box_t = pol.get("box_t")                                                # when each staged parcel went into the box (Load knows it from then on)
+        if box_t is not None and len(box_t) != N - N0:
+            box_t = None
+        infl = [set() for _ in range(ntr)]                                      # reports: parcels on the arm or the loop, or booked out of the box
+        rem = [dict() for _ in range(ntr)]                                      # reports: (inbound truck, stage) -> [parcels not yet unloaded, one of them]
+        for p_ in range(N):
+            if cut_l[p_]:
+                continue
+            k_ = k_l[p_]
+            if trl[p_] < nR:
+                key_ = (trl[p_], st_l[p_]); r_ = rem[k_].get(key_)
+                if r_ is None:
+                    rem[k_][key_] = [1, p_]
+                else:
+                    r_[0] += 1
+            else:
+                infl[k_].add(p_)
+        if use_alt:
+            trip_inst = {tr_: (list(l_), ks_) for tr_, (l_, ks_) in trip_inst.items()}      # this pass's copy: D3 moves cut-offs in it
+        nplan = [0] * ntr                                                       # Dispatch's own manifest: the planned parcels of each trailer
+        for p_ in range(N0):
+            if not cut_l[p_]:
+                nplan[k_l[p_]] += 1
+        ist = [0] * nR; ibay = [-1] * nR
+        sched = [float(x) for x in inb["sched"]]; late_in = [float(x) for x in inb["late"]]
+        AX = pol.get("altinfo") or (alt if alt is not None else None)
+        if AX is not None:
+            off_x = np.asarray(AX["off"], dtype=float); due_x = AX["due"]; tab_x = np.asarray(AX["tab"]); grp_x = P["grp"].tolist(); typ_x = P["type"].tolist()
+            fb_d = []; fb_v = []                                                # fallback trips per destination: plan dock, arrival at the stop (P + drive)
+            for ty_ in range(tab_x.shape[1]):
+                ks_ = np.flatnonzero(tab_x[:, ty_] >= 0); o_ = np.argsort(np.asarray(dock0)[ks_], kind="stable"); ks_ = ks_[o_]
+                fb_d.append(np.asarray(dock0)[ks_]); fb_v.append(np.asarray(P_l)[ks_] + off_x[ks_, ty_])
+            trip_of = {}
+            if use_alt:
+                for trip_, (lims_, ks_) in trip_inst.items():
+                    for j_, kk_ in enumerate(ks_):
+                        trip_of[int(kk_)] = (trip_, j_)
+        else:
+            ON_D3 = False
+
+        def fallback(ty, tau):
+            """F: when a parcel missed at tau reaches its stop on its fallback trip (D5's rule: the first trip to that stop docking after the miss;
+            D5 off: the same shift's trip the next day)."""
+            x = tau if ON_D5 else tau + 1440.0 - 480.0
+            d_ = fb_d[ty]; j_ = int(np.searchsorted(d_, x, side="right"))
+            return float(fb_v[ty][j_]) if j_ < len(d_) else tau + 2880.0
+
+        def lg_dec(t, agent, code, subj, choice, nums=""):
+            dlog.append((round(float(t), 3), agent, code, subj, choice, nums))
+
+        def lg_req(t, code, src, dst, subj, ask, ans="", why="", nums=""):
+            rlog.append([round(float(t), 3), code, src, dst, subj, ask, ans, why, nums])
+            return len(rlog) - 1
+
+        def lg_ans(rid, t, ans, why, nums=""):
+            r_ = rlog[rid]; r_[6] = ans; r_[7] = why; r_[8] = nums; r_.append(round(float(t), 3))
+
+        # ---- the yard forecast (Inbound's report, formula 2): trucks in the yard in Prio order, then trucks still to come, each to the bay that frees first
+        fc_t = [-1.0]; fc_s = {}
+        order_s = sorted(range(nR), key=lambda i_: (sched[i_], i_)); ps_ = [0]; pa_ = [0]; overdue = set(); lat_ = [0.0, 0]
+        order_a = sorted(range(nR), key=lambda i_: (float(inb['arr'][i_]), i_))
+
+        def yard_fc(t):
+            if fc_t[0] == t:
+                return fc_s
+            fc_t[0] = t; fc_s.clear()
+            while pa_[0] < nR and arrR[order_a[pa_[0]]] <= t + 1e-9:
+                i_ = order_a[pa_[0]]
+                if late_in[i_] > 1e-6:
+                    lat_[0] += late_in[i_]; lat_[1] += 1
+                pa_[0] += 1
+            mlate = lat_[0] / lat_[1] if lat_[1] else float(WT["overdue_default_min"])
+            fr = []
+            for b in range(nb):
+                if busy[b] >= 0:
+                    i_ = busy[b]; f_ = t + (loadR[i_] - k_em[b]) / max(rate[b], 1e-9) + CO
+                else:
+                    f_ = open_at(b, max(t, free_at[b], home_at[b]))
+                fr.append(f_)
+            for _, i_ in sorted(yard):
+                b = min(range(nb), key=fr.__getitem__); s0 = fr[b]; fc_s[i_] = s0; fr[b] = s0 + loadR[i_] / Uu + CO
+            while ps_[0] < nR and sched[order_s[ps_[0]]] <= t:
+                i_ = order_s[ps_[0]]
+                if arrR[i_] > t + 1e-9:
+                    overdue.add(i_)
+                ps_[0] += 1
+            fut = []
+            for i_ in list(overdue):
+                if arrR[i_] <= t + 1e-9:
+                    overdue.discard(i_)
+                else:
+                    fut.append((t + mlate, i_))
+            q_ = ps_[0]
+            while q_ < nR and sched[order_s[q_]] <= t + 720.0:
+                i_ = order_s[q_]
+                if arrR[i_] > t + 1e-9:
+                    fut.append((sched[i_], i_))
+                q_ += 1
+            fut.sort()
+            for e_, i_ in fut:
+                b = min(range(nb), key=fr.__getitem__); s0 = max(e_, fr[b]); fc_s[i_] = s0; fr[b] = s0 + loadR[i_] / Uu + CO
+            return fc_s
+
+        def truck_start(i, t, fc):
+            if ist[i] == 2:
+                bb = ibay[i]
+                return t, loadR[i] - k_em[bb], rate[bb]
+            return fc.get(i, max(t, sched[i] if arrR[i] > t else t)), loadR[i], Uu
+
+        def belt_items(k, t, horizon):
+            """Parcels of trailer k reported as coming (not yet at its door): when each reaches the belt end of the door, its stage, its id.
+            On the loop: Sorting's ride time. In an inbound truck: spread over the rest of the unload (formula 2). In the box: Load's booking."""
+            db = d_out_bay[bay_l[k]] / v_arm
+            B = []; Sb = []; Pb = []
+            for p_ in infl[k]:
+                if p_ >= N0 and (box_t is None or box_t[p_ - N0] > t):
+                    continue
+                x_ = t_a_l[p_] + path_l[p_] / v_loop + db
+                if x_ < t + 0.5:
+                    x_ = t + 0.5
+                if x_ <= horizon:
+                    B.append(x_); Sb.append(st_l[p_]); Pb.append(p_)
+            if rem[k]:
+                fc = None
+                for (i_, s_), (c_, p0_) in rem[k].items():
+                    if ist[i_] != 2 and fc is None:
+                        fc = yard_fc(t)
+                    s0, nj, u_ = truck_start(i_, t, fc)
+                    if s0 > horizon:
+                        continue
+                    span = nj / max(u_, 1e-9)
+                    for q_ in range(c_):
+                        B.append(s0 + (q_ + 0.5) / c_ * span + RIDE); Sb.append(s_); Pb.append(p0_)
+            return B, Sb, Pb
+
+        def reports(k, t, horizon=INF, rep=True):
+            """Parcels of trailer k not loaded yet: (floor times a, stages s, parcel ids, how many are on the floor or on the door belt).
+            On the floor and on the door belt: exact. With reports: the parcels coming (belt_items), then the door worker (formula 3), which
+            also serves the parcels coming for the next trailer at the same door (they share the worker)."""
+            A = []; Sg = []; Pp = []
+            for s_, tf_, p_ in rdy[k]:
+                A.append(tf_); Sg.append(s_); Pp.append(p_)
+            for tf_, s_, p_ in incq[k]:
+                A.append(tf_); Sg.append(s_); Pp.append(p_)
+            nf = len(A)
+            if rep:
+                B, Sb, Pb = belt_items(k, t, horizon)
+                if B:
+                    kn = nxt_k[k]
+                    if kn >= 0 and not gone[kn] and not dkd[kn] and not dkd[k]:
+                        kn = -1                                                 # k is not docked yet: k is the next trailer itself
+                    Bo = []
+                    other = kn if (kn >= 0 and not gone[kn] and kn != k) else (prv_k[k] if prv_k[k] >= 0 and not gone[prv_k[k]] else -1)
+                    if other >= 0:
+                        Bo = belt_items(other, t, max(B) if B else horizon)[0]
+                    allb = B + Bo
+                    af = LM.door_worker(allb, fw[bay_l[k]], r_fl)
+                    A.extend(af[:len(B)].tolist()); Sg.extend(Sb); Pp.extend(Pb)
+            return np.array(A, dtype=float), np.array(Sg, dtype=int), np.array(Pp, dtype=int), nf
+
+        def coming(k, t, lim_):
+            """Earliest and latest time a report shows a parcel for k reaching its door (or None)."""
+            db = d_out_bay[bay_l[k]] / v_arm; lo = INF; hi = -INF
+            for p_ in infl[k]:
+                if p_ >= N0 and (box_t is None or box_t[p_ - N0] > t):
+                    continue
+                x_ = t_a_l[p_] + path_l[p_] / v_loop + db
+                x_ = x_ if x_ > t + 0.5 else t + 0.5
+                lo = x_ if x_ < lo else lo; hi = x_ if x_ > hi else hi
+            if rem[k]:
+                fc = None
+                for (i_, s_), (c_, p0_) in rem[k].items():
+                    if ist[i_] != 2 and fc is None:
+                        fc = yard_fc(t)
+                    s0, nj, u_ = truck_start(i_, t, fc)
+                    a0 = s0 + RIDE; a1 = s0 + nj / max(u_, 1e-9) + RIDE
+                    lo = a0 if a0 < lo else lo; hi = a1 if a1 > hi else hi
+            return lo, hi
+
+        def n_coming(k, t):
+            n_ = sum(c_ for c_, _ in rem[k].values())
+            for p_ in infl[k]:
+                if p_ < N0 or (box_t is not None and box_t[p_ - N0] <= t):
+                    n_ += 1
+            return n_
+
+        # ---- one loader per door (the only loader of the agentic run)
+        def ld_rate(k, t):
+            for a_, e_, h_ in hwin[k]:
+                if a_ <= t < e_:
+                    return r_ld * HFAC
+            return r_ld
+
+        def ld_adv(k, T):
+            """Loader of trailer k up to time T: last station first, floor-arrival order inside a station; a station waiting for parcels blocks
+            the later ones (until D6 passes it, or the cut-off); parcels that reach the floor after the cut-off are never loaded."""
+            t = ldt[k]
+            if t >= T or gone[k]:
+                return
+            inc = incq[k]; rd = rdy[k]; base = k * MS
+            while True:
+                while inc and inc[0][0] <= t + 1e-12:
+                    tf_, s_, p_ = inc.popleft(); heapq.heappush(rd, (s_, tf_, p_))
+                while rd and rd[0][1] > lim_l[k] + 1e-9:
+                    heapq.heappop(rd)                                           # reached the floor after the cut-off: missed the bay
+                if rd:
+                    s_ = rd[0][0]; blk = False
+                    if t < lim_l[k] - 1e-12:
+                        for s2 in range(s_):
+                            if tot[base + s2] - loaded[base + s2] > 0 and not relsd[base + s2]:
+                                blk = True; break
+                    if not blk:
+                        s_, tf_, p_ = heapq.heappop(rd)
+                        sst[p_] = t; t = t + 1.0 / ld_rate(k, t)
+                        comp[p_] = t; loaded[base + s_] += 1; nload[k] += 1; idle0[k] = None
+                        if AX is not None:
+                            sigb[k].append(due_x[grp_x[p_]] - off_x[k, typ_x[p_]])
+                        if t > T:
+                            break
+                        continue
+                nt = inc[0][0] if inc else INF
+                if rd and lim_l[k] > t and lim_l[k] < nt:
+                    nt = lim_l[k]
+                if idle0[k] is None:
+                    idle0[k] = t
+                if nt > T:
+                    t = T; break
+                t = nt
+            ldt[k] = t
+
+        def push_U(k):
+            uver[k] += 1
+            heapq.heappush(dq, (Uk[k], 0, 1, k, uver[k]))
+
+        def live_dock(k):
+            dkd[k] = True; ldt[k] = dock_l[k]; idle0[k] = dock_l[k]; d4_next[k] = dock_l[k]
+            push_U(k)
+            if isinstance(sdr3[k], int) and len(rlog[sdr3[k]]) <= 9:
+                lg_ans(sdr3[k], dock_l[k], "no", "its dock time came before Dispatch could move it"); d1ans[k] = "no"
+
+        def end_help(k, h, t):
+            for w_ in hwin[k]:
+                if w_[2] == h and w_[1] > t:
+                    w_[1] = max(w_[0], t)
+            if dhelp.get(h) == k:
+                del dhelp[h]
+
+        def leave(k, t, why):
+            ld_adv(k, t)
+            gone[k] = True; dep[k] = t; why_dep[k] = why; ngone[0] += 1
+            U_l[k] = min(U_l[k], t); lim_l[k] = min(lim_l[k], t)              # Sorting: the trailer has gone, later parcels go elsewhere
+            for h_ in [h_ for h_, kk_ in dhelp.items() if kk_ == k]:
+                end_help(k, h_, t)
+            left = len(rdy[k]) + len(incq[k])
+            lg_dec(t, "Dispatch", "leave", ids_o[k], why, f"loaded {nload[k]}; on the floor not loaded {left}; P {P_l[k]:.1f}; U {Uk[k]:.1f}")
+            kn = nxt_k[k]
+            if kn >= 0 and not dkd[kn] and not gone[kn]:
+                if use_alt and assigned[kn] > t:
+                    assigned[kn] = t
+                nd = dock_l[kn]
+                if d3_pushed[k]:
+                    nd = max(dock0[kn], t + CO_D)
+                if want_dock[kn] and t + CO_D < nd:
+                    nd = t + CO_D
+                    lg_dec(t, "Dispatch", "D1", ids_o[kn], "dock when the trailer before leaves", f"dock {nd:.1f}, {dock0[kn] - nd:.0f} min before plan")
+                nd = open_out(bay_l[kn], max(nd, t + CO_D))
+                dock_l[kn] = nd
+
+        def is_ready(k, t):
+            if rdy[k] or incq[k] or ldt[k] > t + 1e-9:
+                return False
+            if not REP:
+                return nload[k] >= nplan[k]                                     # no reports: wait for the planned parcels (or the limit)
+            lo, hi = coming(k, t, lim_l[k])
+            return not (lo <= lim_l[k] + 1e-9)
+
+        # ---- D4: loader help
+        def help_now(k, t):
+            for w_ in hwin[k]:
+                if w_[1] > t and w_[1] > w_[0]:
+                    return w_[0], w_[1]
+            return None, INF
+
+        def project(k, t, a, s, help_=True):
+            hf, ht = help_now(k, t) if help_ else (None, INF)
+            return LM.finish(max(t, ldt[k]), a, s, r_ld, hf, HFAC, IDLE_P, relsd[k * MS:(k + 1) * MS], ht)
+
+        def d4_check(k, t):
+            nn = len(rdy[k]) + len(incq[k]) + (n_coming(k, t) if ON_D4R else 0)
+            if nn == 0:
+                return
+            if max(t, ldt[k]) + nn / r_ld <= Uk[k] - 20.0 and not hwin[k]:
+                return                                                          # quick bound: even all of them could be loaded in time
+            a, s, pp, nf = reports(k, t, lim_l[k], rep=ON_D4R)
+            keep = a <= lim_l[k] + 1e-9
+            a = a[keep]; s = s[keep]
+            if not len(a):
+                return
+            hf, ht = help_now(k, t)
+            if hf is not None:                                       # help running: stop it when the risk has cleared
+                if LM.lost_after(Uk[k], project(k, t, a, s, help_=False)) == 0:
+                    for h_ in [h_ for h_, kk_ in dhelp.items() if kk_ == k]:
+                        end_help(k, h_, t)
+                    lg_dec(t, "Dispatch", "D4", ids_o[k], "help ends: risk cleared", "")
+                return
+            S0 = LM.lost_after(Uk[k], project(k, t, a, s, help_=False))
+            if S0 <= 0:
+                return
+            arm = bay_l[k] // BPO; best = None
+            for h in range(arm * BPO, (arm + 1) * BPO):
+                if h == bay_l[k] or h in dhelp:
+                    continue
+                ck = cur_k[h]
+                if ck >= 0 and not gone[ck]:
+                    continue                                                    # a trailer at that door: its loader is busy
+                nx = nxt_k[ck] if ck >= 0 else (bay_dock[h][0] if bay_dock[h] else -1)
+                e_h = (dock_l[nx] - WALK_D) if nx >= 0 else INF
+                end = min(Uk[k], e_h)
+                if end - (t + WALK_D) >= HMIN and (best is None or e_h > best[1]):
+                    best = (h, e_h, end)
+            if best is None:
+                if not d4_saidno[k]:
+                    d4_saidno[k] = True
+                    lg_dec(t, "Dispatch", "D4", ids_o[k], "no helper free", f"{S0} parcels at risk at U; no empty door on arm {arm + 1} with a window of {HMIN:.0f} min")
+                return
+            h, e_h, end = best
+            ld_adv(k, t)
+            hwin[k].append([t + WALK_D, end, h]); dhelp[h] = k
+            S1 = LM.lost_after(Uk[k], project(k, t, a, s))
+            lg_dec(t, "Dispatch", "D4", ids_o[k], f"loader of door {h + 1} helps",
+                   f"at risk {S0}; with help {S1}; window {t + WALK_D:.1f}-{end:.1f} ({end - t - WALK_D:.0f} min at {HFAC:g} x {r_ld:g}/min)")
+
+        # ---- D3: hold past U (Load asks with LDR7 hold; formula 7)
+        def next_info(k, t):
+            kn = nxt_k[k]
+            if kn < 0 or dkd[kn] or gone[kn]:
+                return None
+            an, sn, pn, nfn = reports(kn, t, Uk[kn])
+            keep = an <= Uk[kn] - CLOSE + 1e-9
+            if not keep.any():
+                return {"d0": dock_l[kn], "A0": float(floor[bay_l[kn]]), "a": an[nfn:], "floor_cap": float(F), "U": Uk[kn], "c": np.zeros(0), "o": np.zeros(0), "F": np.zeros(0), "r": r_ld}
+            ak = an[keep]; sk = sn[keep]; pk_ = pn[keep]
+            cn = LM.finish(max(t, dock_l[kn]), ak, sk, r_ld, None, HFAC, IDLE_P, None)
+            ty_ = np.asarray([typ_x[p_] for p_ in pk_], dtype=int)
+            on = off_x[kn, ty_]; Fn = np.asarray([fallback(int(x_), Uk[kn]) for x_ in ty_])
+            return {"d0": dock_l[kn], "A0": float(floor[bay_l[kn]]), "a": an[nfn:], "floor_cap": float(F), "U": Uk[kn], "c": cn, "o": on, "F": Fn, "r": r_ld}
+
+        def set_limit(k, new, t):
+            Uk[k] = new; U_l[k] = new; lim_l[k] = new - CLOSE; push_U(k)
+            if use_alt and k in trip_of:
+                tr_, j_ = trip_of[k]; trip_inst[tr_][0][j_] = new - CLOSE
+            kn = nxt_k[k]
+            if kn >= 0 and not dkd[kn] and not gone[kn]:
+                nd = open_out(bay_l[kn], max(dock0[kn], new + CO_D))
+                if abs(nd - dock_l[kn]) > 1e-9:
+                    dock_l[kn] = nd; d3_pushed[k] = nd > dock0[kn] + 1e-9
+                if use_alt:
+                    assigned[kn] = max(new, min(assigned[kn], new))
+
+        def d3_check(k, t):
+            if t >= lim_l[k] - 1e-9 or t < U0[k] - D3_WIN or t - d3_last[k] < D3_REC - 1e-9:
+                return
+            d3_last[k] = t
+            lo, hi = coming(k, t, lim_l[k])
+            late_parcel = hi > U0[k] - CLOSE + 1e-9
+            if not late_parcel and d3_req[k] < 0:
+                nn = len(rdy[k]) + len(incq[k]) + n_coming(k, t)
+                if max(t, ldt[k]) + nn / ld_rate(k, t) <= U0[k] - 5.0:
+                    return                                                      # nothing late and the loader can finish: Load does not ask
+            tau0 = max(t, U0[k])
+            a, s, pp, nf = reports(k, t, tau0 + D3_SEARCH)
+            keep = a <= tau0 + D3_SEARCH - CLOSE
+            a = a[keep]; s = s[keep]; pp = pp[keep]
+            if not len(a):
+                return
+            c = project(k, t, a, s)
+            need = bool(np.any(a > U0[k] - CLOSE + 1e-9) or np.any(~(c <= U0[k] + 1e-9)))
+            if not need and d3_req[k] < 0:
+                return
+            fin = float(np.nanmax(c)) if np.isfinite(c).any() else tau0
+            if d3_req[k] < 0:
+                nlate = int(np.sum(a > U0[k] - CLOSE + 1e-9) + np.sum((a <= U0[k] - CLOSE + 1e-9) & ~(c <= U0[k] + 1e-9)))
+                d3_req[k] = lg_req(t, "LDR7_hold", "Load", "Dispatch", ids_o[k], f"hold until {fin:.1f}: {nlate} parcels would miss at U {U0[k]:.1f}")
+            ty_ = np.asarray([typ_x[p_] for p_ in pp], dtype=int)
+            o = off_x[k, ty_]; Dd = np.asarray([due_x[grp_x[p_]] for p_ in pp], dtype=float)
+            Fv = np.asarray([fallback(int(x_), tau0) for x_ in ty_])
+            kn = next_info(k, t)
+            r = LM.d3_value(tau0, a, c, o, Fv, Dd, sigb[k], CLOSE, kn, W_OV, D3_SEARCH)
+            new = r["tau"] if r["V"] > 0 and r["tau"] > U0[k] else U0[k]
+            if new < Uk[k] and new < t + CLOSE:
+                new = min(Uk[k], t + CLOSE)                                     # a cut-off is never moved into the past: parcels already sent stay caught
+            nums = f"best V {r['V']:.0f} parcel-min = G {r['G']:.0f} - lateness {r['Lam']:.0f} - next trailer {r['K']:.0f}; caught {r['caught']}; candidates {r['n_cand']}"
+            ans = "no" if new <= U0[k] + 1e-9 else ("yes" if new >= fin - 1e-6 else "partly")
+            if d3_ans[k] is None:
+                lg_ans(d3_req[k], t, ans, f"wait {max(0.0, new - U0[k]):.1f} min past U", nums); d3_ans[k] = ans
+            if abs(new - Uk[k]) > 0.5 or (new <= U0[k] + 1e-9 and Uk[k] > U0[k] + 1e-9):
+                lg_dec(t, "Dispatch", "D3", ids_o[k], (f"hold to {new:.1f} (+{new - U0[k]:.1f} min past U)" if new > U0[k] + 1e-9 else "no hold"), nums)
+                set_limit(k, new, t)
+
+        # ---- D1: dock early (Sorting asks with SDR3)
+        def d1_check(b, t):
+            ck = cur_k[b]
+            kn = nxt_k[ck] if ck >= 0 else (bay_dock[b][0] if bay_dock[b] else -1)
+            if kn < 0 or dkd[kn] or gone[kn] or sdr3[kn] is None or t >= dock_l[kn] - 1e-9:
+                return
+            pk = prv_k[kn]
+
+            def answer(a_, why, nums=""):
+                if d1ans[kn] != a_:
+                    if isinstance(sdr3[kn], int) and len(rlog[sdr3[kn]]) <= 9:
+                        lg_ans(sdr3[kn], t, a_, why, nums)
+                    else:
+                        lg_dec(t, "Dispatch", "D1", ids_o[kn], f"{a_}: {why}", nums)
+                    d1ans[kn] = a_
+            if pk < 0 or gone[pk]:
+                if not ON_D1F:
+                    answer("no", "dock at the planned time (free-door rule off)"); return
+                if b in dhelp:
+                    answer("no for now", "the door's loader is helping another door"); return
+                nd = open_out(b, max(t, (dep[pk] + CO_D) if pk >= 0 else t))
+                if nd < dock_l[kn] - 5.0:
+                    answer("yes", "door free: dock now", f"dock {nd:.1f}, {dock0[kn] - nd:.0f} min before plan")
+                    dock_l[kn] = nd
+                return
+            if not dkd[pk]:
+                return
+            ld_adv(pk, t)
+            if ON_D1H and not rdy[pk] and not incq[pk] and ldt[pk] <= t + 1e-9:
+                q_in = sum(c_ for c_, _ in rem[pk].values())
+                q_so = sum(1 for p_ in infl[pk] if p_ < N0)
+                q_lo = sum(1 for p_ in infl[pk] if p_ >= N0 and box_t is not None and box_t[p_ - N0] <= t)
+                if q_in == 0 and q_so == 0 and q_lo == 0:
+                    nd = open_out(b, t + CO_D)
+                    if nd < dock_l[kn] - 5.0:
+                        leave(pk, t, "released by D1 (hand-over)")
+                        dock_l[kn] = nd
+                        answer("yes", f"{ids_o[pk]} complete; Inbound, Sorting and Load confirm nothing more coming: released, dock 10 min later",
+                               f"dock {nd:.1f}, {dock0[kn] - nd:.0f} min before plan; {ids_o[pk]} left {P_l[pk] - t:.0f} min before its P")
+                        return
+            if ON_D1F:
+                if not want_dock[kn]:
+                    want_dock[kn] = True
+                answer("partly", f"dock the moment {ids_o[pk]} leaves")
+            else:
+                answer("no", "dock at the planned time (free-door rule off)")
+
+        # ---- the door clock: a tick every minute, plus the exact limit U of every docked trailer
+        dq = [(0.0, 1, 0, -1, 0)]
+
+        def door_b(b, t):
+            advance(b, t)
+            k = cur_k[b]
+            if k >= 0 and dkd[k] and not gone[k]:
+                ld_adv(k, t)
+                if FLE and nload[k] >= CAPT:
+                    leave(k, min(max(t, ldt[k]), Uk[k]), "full")                # it leaves when the last parcel is in
+                elif t >= P_l[k] - 1e-9 and is_ready(k, t):
+                    leave(k, t, "ready (reports)" if REP else "ready (own manifest)")
+                else:
+                    if ON_D4 and t >= d4_next[k] - 1e-9:
+                        d4_next[k] = t + D4_EVERY; d4_check(k, t)
+                    if ON_D3:
+                        d3_check(k, t)
+            if ON_SDR3:
+                d1_check(b, t)
+
+        def door_step():
+            t, _, kind, k, v = heapq.heappop(dq)
+            if kind == 1:
+                if v == uver[k] and dkd[k] and not gone[k]:
+                    leave(k, t, "hold ends at the new limit" if Uk[k] > U0[k] + 1e-9 else "limit U")
+                return
+            for h_ in [h_ for h_, kk_ in dhelp.items() if all(w_[1] <= t for w_ in hwin[kk_] if w_[2] == h_)]:
+                del dhelp[h_]
+            for b in range(NOB):
+                door_b(b, t)
+            if ngone[0] < ntr:
+                heapq.heappush(dq, (t + 1.0, 1, 0, -1, 0))
+    else:
+        dq = []
+    # ==== end LIVE_BUILD setup ==============================================================================================================================
 
     # ---- the inbound bays (only when inb is given) ------------------------------------------------------------------------------------------------------
     bayheap = []; bcnt = [0]
@@ -705,6 +1270,8 @@ def simulate_sorting(hc: SortingConfig, P: dict, win: pd.DataFrame, stage=None, 
                         s0 = home_at[b]
                     busy[b] = i; k_em[b] = 0; st_i[i] = s0; sel_i[i] = t; bay_i[i] = b; assigned_b[b] += loadR[i]; hq[0] += 1
                     rate[b] = Uu; actp[b] = float(clocks[b // bpa].act(s0))
+                    if LIVE:
+                        ist[i] = 2; ibay[i] = b
                     sched_emit(b)
                 crew_check(t)
 
@@ -724,11 +1291,20 @@ def simulate_sorting(hc: SortingConfig, P: dict, win: pd.DataFrame, stage=None, 
                 arm = b // bpa
                 actp[b] = yscd[b]
                 emit_l[p] = t; ta_ = t + din_bay[b] / v_arm
+                if LIVE and not cut_l[p]:                       # LIVE_BUILD: the parcel leaves the truck: Inbound's report moves it onto the loop
+                    kq_ = k_l[p]; key_ = (i, st_l[p]); r_ = rem[kq_].get(key_)
+                    if r_ is not None:
+                        r_[0] -= 1
+                        if r_[0] <= 0:
+                            del rem[kq_][key_]
+                    infl[kq_].add(p)
                 t_a_l[p] = ta_; in_l[p] = arm; din_l[p] = din_bay[b]; path_l[p] = path[arm][oa_l[p]]
                 heapq.heappush(arrq, (ta_, p))
                 k_em[b] = k + 1
                 if k + 1 >= loadR[i]:
                     en_i[i] = t; busy[b] = -1; free_at[b] = t + CO
+                    if LIVE:
+                        ist[i] = 3
                     h = helped_by[b]
                     if h >= 0:
                         helped_by[b] = -1; helping[h] = -1; home_at[h] = t + WALK
@@ -740,9 +1316,12 @@ def simulate_sorting(hc: SortingConfig, P: dict, win: pd.DataFrame, stage=None, 
                 else:
                     sched_emit(b)
         try_start(0.0)
-    while arrq or heap or bayheap or (dyn and hq[0] < nR):
+    while arrq or heap or bayheap or (dyn and hq[0] < nR) or dq:
         ta = arrq[0][0] if arrq else INF
         tb_ = bayheap[0][0] if bayheap else INF
+        if dq and dq[0][0] <= ta and dq[0][0] <= tb_ and (not heap or dq[0][0] <= heap[0][0]):
+            door_step()                                      # LIVE_BUILD: the door clock (minute ticks, limits U)
+            continue
         if tb_ <= ta and (not heap or tb_ <= heap[0][0]):
             bay_step()
         elif heap and heap[0][0] <= ta:
@@ -760,6 +1339,8 @@ def simulate_sorting(hc: SortingConfig, P: dict, win: pd.DataFrame, stage=None, 
                         if got == "wait":
                             got = None
                         ev.append(("STRAG", t, k, s, got[0] if got is not None else -1))
+                        if LIVE:
+                            sn_ = strag_n.setdefault((k, s), [0, 0]); sn_[0 if got is not None else 1] += 1
                     if got == "wait" and rot[p] < ALAPS:
                         rot[p] += 1; passes[p] += 1                             # ride the loop until the alternate bay is assigned
                         cnt += 1
@@ -767,6 +1348,9 @@ def simulate_sorting(hc: SortingConfig, P: dict, win: pd.DataFrame, stage=None, 
                         continue
                     if got is not None and got != "wait":
                         kk, b2, s2, hop = got
+                        if LIVE:                                               # LIVE_BUILD: both loaders up to now, then the reports follow the parcel
+                            ld_adv(k, t); ld_adv(kk, t)
+                            infl[k].discard(p); infl[kk].add(p)
                         tot[k * MS + s] -= 1; commit[k] -= 1
                         if osl[k] >= 0 and osl[k] < nst_l[k] and arr[k * MS + osl[k]] == tot[k * MS + osl[k]]:
                             cascade(k, b, t)                                   # the primary's stage is complete without this parcel
@@ -817,6 +1401,16 @@ def simulate_sorting(hc: SortingConfig, P: dict, win: pd.DataFrame, stage=None, 
                 flag[p] = fl
                 texit[p] = t
                 tbay[p] = t + dout_l[p] / v_arm
+                if LIVE:                                     # LIVE_BUILD: the door worker puts it on the floor; the loader of its trailer will load it
+                    tf_ = tbay[p]
+                    if r_fl > 0:
+                        tf_ = (tf_ if tf_ > fw[b] else fw[b]) + 1.0 / r_fl; fw[b] = tf_
+                    tfl[p] = tf_
+                    infl[k].discard(p)
+                    if not cut_l[p]:
+                        incq[k].append((tf_, s, p)); narr[k] += 1
+                        if ON_SDR3 and sdr3[k] is None and not dkd[k] and narr[k] >= SHARE * commit[k]:
+                            sdr3[k] = lg_req(t, "SDR3", "Sorting", "Dispatch", ids_o[k], f"{narr[k]} of {commit[k]} parcels sorted: dock early (planned {dock0[k]:.1f})")
                 occ -= 1
                 if capblock[0] and occ < RESUME:
                     capblock[0] = False; ev.append(("SIM1", t, occ))
@@ -884,6 +1478,20 @@ def simulate_sorting(hc: SortingConfig, P: dict, win: pd.DataFrame, stage=None, 
         if dyn and pol.get("prio") is not None:
             res["inb"]["selected"] = np.array(sel_i)
     res["t_floor"] = floor_times(hc, res["t_bay"], res["ob"])
+    if LIVE:                                                 # LIVE_BUILD: what the doors did in the play
+        for k in range(ntr):
+            if not gone[k]:
+                raise RuntimeError(f"live play ended with trailer {ids_o[k]} still at its door")
+        for (kk, o), rid in d6_req.items():
+            na_, nk_ = strag_n.get((kk, o), [0, 0])
+            lg_ans(rid, rlog[rid][0], "yes" if na_ and not nk_ else ("partly" if na_ else ("no" if nk_ else "yes")),
+                   (f"{na_} sent to a backup trip" + (f", {nk_} had none (loaded out of order)" if nk_ else "")) if (na_ or nk_) else "no late parcel reached the junction before the cut-off")
+        Ufin = np.array(Uk); depa = np.array(dep)
+        res["t_floor"] = np.array(tfl, dtype=float)
+        res["live"] = {"comp": np.array(comp, dtype=float), "start_load": np.array(sst, dtype=float), "dep": depa, "U": Ufin, "U0": np.array(U0),
+                       "dock": np.array(dock_l, dtype=float), "dock0": np.array(dock0), "lim_eff": np.minimum(Ufin - CLOSE, depa), "why": list(why_dep),
+                       "help": [(k, w_[0], w_[1], w_[2]) for k in range(ntr) for w_ in hwin[k] if w_[1] > w_[0]],
+                       "dlog": dlog, "rlog": rlog, "nload": np.array(nload)}
     return res
 
 
@@ -907,6 +1515,17 @@ def load_times(hc: SortingConfig, P: dict, S: dict, win: pd.DataFrame, pol=None)
     """When every parcel is loaded. One loader per outbound bay loads stage after stage at hc.load_rate parcels/min (0 = instant);
     a stage starts when it is open and the previous stage is fully loaded. Parcels after the cut-off (U - close) are never loaded.
     pol given (agentic workflow): sockets 6 and 7, see load_times_agentic."""
+    if "live" in S:                                          # LIVE_BUILD: the loader ran inside the play
+        lv = S["live"]; k = P["out_truck"]; tb = S["t_floor"]; dock = lv["dock"]
+        ok = tb <= lv["lim_eff"][k]
+        if "cut" in P:
+            ok = ok & ~np.asarray(P["cut"], dtype=bool)
+        comp = np.where(ok, lv["comp"], np.nan)
+        comp = np.where(ok & ~np.isfinite(comp), np.inf, comp)            # at the door in time but never loaded (the trailer left first)
+        ss = lv["start_load"]
+        seq_wait = np.where(ok & np.isfinite(ss), np.maximum(0.0, ss - np.maximum(tb, dock[k])), 0.0)
+        start = np.full((len(win), S["MS"]), np.nan)
+        return {"comp": comp, "start": start, "ok": ok, "seq_wait": seq_wait}
     if pol is not None and pol.get("agentic_load"):
         return load_times_agentic(hc, P, S, win, pol)
     k = P["out_truck"]; tb = S["t_floor"]; st = S["stage"]; MS = S["MS"]; ntr = len(win)
@@ -1024,12 +1643,15 @@ def lifo_order_ok(P: dict, S: dict, L: dict) -> bool:
 def truck_outcomes(hc: SortingConfig, P: dict, S: dict, win: pd.DataFrame, trk: pd.DataFrame, L: dict):
     k = P["out_truck"]; ntr = len(win); ix = range(ntr)
     Pm = win["P_min"].to_numpy(dtype=float); Um = win["U_min"].to_numpy(dtype=float)
+    lv = S.get("live")                                        # LIVE_BUILD: departures and limits from the play
+    if lv is not None:
+        Um = lv["U"].astype(float)
     tb, comp = S["t_floor"], L["comp"]
     tf = floor_times(hc, S["t_free"], S["ob"])                # the same trip with no sorting delay, through the same bay-floor worker
-    lim = Um[k] - hc.close_min
+    lim = Um[k] - hc.close_min if lv is None else lv["lim_eff"][k]
     ok = tb <= lim
     okf = tf <= lim
-    notdone = ok & (comp > Um[k] + 1e-9)                     # at the bay in time, but the loader did not finish by U
+    notdone = ok & (comp > Um[k] + 1e-9) if lv is None else ok & ~(comp <= lv["dep"][k] + 1e-9)   # at the bay in time, but the loader did not finish by U
     cutp = np.asarray(P["cut"], dtype=bool) if "cut" in P else None          # ROAD CLOSED: the parcel's stop is cut from its trailer
     if cutp is not None:
         notdone = notdone & ~cutp
@@ -1039,7 +1661,7 @@ def truck_outcomes(hc: SortingConfig, P: dict, S: dict, win: pd.DataFrame, trk: 
     g = pd.DataFrame({"k": k, "tb": tb}).groupby("k")
     n = g.size().reindex(ix, fill_value=0).to_numpy()
     last = pd.Series(np.where(ok if cutp is None else ok & ~cutp, tb, np.nan)).groupby(k).max().reindex(ix).to_numpy()
-    last_load = pd.Series(comp).groupby(k).max().reindex(ix).to_numpy()
+    last_load = pd.Series(comp if lv is None else np.where(np.isfinite(comp), comp, np.nan)).groupby(k).max().reindex(ix).to_numpy()
     lastf = pd.Series(np.where(okf if cutp is None else okf & ~cutp, tf, np.nan)).groupby(k).max().reindex(ix).to_numpy()
     missed = pd.Series(left).groupby(k).sum().reindex(ix, fill_value=0).to_numpy()
     missed_bay = pd.Series(~ok).groupby(k).sum().reindex(ix, fill_value=0).to_numpy()
@@ -1054,6 +1676,8 @@ def truck_outcomes(hc: SortingConfig, P: dict, S: dict, win: pd.DataFrame, trk: 
     departf = dsp.depart_times(Pm, Um, readyf, fullf)
     dockm = win["dock_min"].to_numpy(dtype=float)
     depart = np.maximum(depart, np.minimum(dockm, Um)); departf = np.maximum(departf, np.minimum(dockm, Um))      # a trailer cannot leave before it has docked (only matters when its bay was closed)
+    if lv is not None:                                        # LIVE_BUILD: the trailer left when the play says it left
+        depart = lv["dep"].astype(float); dockm = lv["dock"].astype(float)
     sw = L["seq_wait"]
     waited = pd.Series(sw > 1e-9).groupby(k).sum().reindex(ix, fill_value=0).to_numpy()
     wmean = pd.Series(np.where(sw > 1e-9, sw, np.nan)).groupby(k).mean().reindex(ix).fillna(0).to_numpy()
@@ -1062,7 +1686,7 @@ def truck_outcomes(hc: SortingConfig, P: dict, S: dict, win: pd.DataFrame, trk: 
     out = pd.DataFrame({
         "truck_id": win["truck_id"], "route": win["route"], "load_order": order_txt, "bay": win["bay"], "arm": (win["bay"] - 1) // hc.bays_per_out_arm + 1,   # HUB_140K_SORT (was // 3)
         "planned_load": win["planned_load"], "parcels_sorted_to_trailer": n,
-        "dock_min": win["dock_min"], "P_min": Pm, "needed_by_min": win["needed_by_min"], "U_min": Um,
+        "dock_min": win["dock_min"] if lv is None else dockm, "P_min": Pm, "needed_by_min": win["needed_by_min"], "U_min": Um,
         "last_parcel_at_bay_min": np.round(last_any, 2),
         "slack_to_needed_by_min": np.round(win["needed_by_min"].to_numpy() - last_any, 2),
         "last_parcel_loaded_min": np.round(last_load, 2),
@@ -1123,6 +1747,9 @@ def missed_mask(hc: SortingConfig, P: dict, S: dict, win: pd.DataFrame, L: dict)
     lim = Um[k] - hc.close_min
     ok = S["t_floor"] <= lim
     notdone = ok & (L["comp"] > Um[k] + 1e-9)
+    if "live" in S:                                           # LIVE_BUILD: left behind = not loaded before its trailer left
+        ok = S["t_floor"] <= S["live"]["lim_eff"][k]
+        notdone = ok & ~(L["comp"] <= S["live"]["dep"][k] + 1e-9)
     if "cut" in P:                                             # ROAD CLOSED: a parcel whose stop is cut from its trailer is left behind
         return ~ok | notdone | np.asarray(P["cut"], dtype=bool)
     return ~ok | notdone

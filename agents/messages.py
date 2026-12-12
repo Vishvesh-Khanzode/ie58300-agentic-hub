@@ -148,6 +148,8 @@ def build(pol, d: dict):
             asks.append(("LIR6", arr[i], f"its trip needs parcels by {hm(tight)} (slack {slack:.0f} min)"))
         if i in risk_by_i:                                                            # Dispatch: it feeds a trailer whose parcels miss the bay
             asks.append(("DIR5", arr[i] if waited else st_i[i], f"it feeds {ids_o[risk_by_i[i]]}; {int(nmiss_i[i])} of its parcels would miss that bay"))
+        if getattr(pol, "live", False):                                               # LIVE_BUILD: DIR5 / LIR6 are dropped (the yard order is the fixed Prio rule)
+            asks = []
         for code, t_ask, why in asks:
             rid = bus.request(t_ask, code, ids_i[i], f"start {ids_i[i]} sooner: {why}")
             arr_i = t_ask
@@ -215,7 +217,7 @@ def build(pol, d: dict):
         if lb:
             mtyp = np.bincount(np.asarray(P["type"])[(k_fin == k) & ((np.asarray(S["t_floor"]) > lim[k]) | (np.asarray(L["comp"]) > U[k] + 1e-9))], minlength=len(types))
             M(dep[k], "DLM6", ids_o[k], f"{ids_o[k]} left at {hm(dep[k])} without {lb} parcels (" + ", ".join(f"{types[j]} {int(x)}" for j, x in enumerate(mtyp) if x) + ")")
-        if bool(outs["full_trailer"].iloc[k]) and dep[k] < Pm[k] - 1e-6:
+        if bool(outs["full_trailer"].iloc[k]) and dep[k] < Pm[k] - 1e-6 and not getattr(pol, "live", False):
             bus.decision(dep[k], "D3", ids_o[k], f"{ids_o[k]} is full ({dsp.TRAILER_CAPACITY:,}): leaves {Pm[k] - dep[k]:.0f} min before P")
 
     # ------------------------------------------------------------- plan requests in force (from the rounds)
@@ -250,6 +252,8 @@ def build(pol, d: dict):
             for (k, bx), r in g.iterrows():
                 bus.decision(r["min"], "S4", ids_o[k], f"box {'W' if bx == 0 else 'E'} lets {int(r['size'])} parcels onto the loop for {ids_o[k]}")
     # stage releases (D6) and the stragglers (DSR4)
+    if getattr(pol, "live", False):                                                   # LIVE_BUILD: they are in the live log (below)
+        ev = [e for e in ev if e[0] not in ("D6", "STRAG")]
     strag = {}
     for e in ev:
         if e[0] == "STRAG":
@@ -290,6 +294,16 @@ def build(pol, d: dict):
         except Exception:
             pass
 
+    if getattr(pol, "live", False):                                                   # LIVE_BUILD: requests, answers and decisions as the play wrote them
+        lv = S["live"]
+        for t, code, src, dst, subj, ask, ans, why, nums, *ta in lv["rlog"]:
+            c = "LDR7" if code.startswith("LDR7") else code
+            rid = bus.request(t, c, subj, ask)
+            if ans:
+                bus.answer(ta[0] if ta else t, c, rid, ans != "no", subj, (f"{ans}: " if ans == "partly" else "") + why + (f" ({nums})" if nums else ""))
+        for t, agent, code, subj, choice, nums in lv["dlog"]:
+            if code in DEC:
+                bus.decision(t, code, subj, choice + (f" ({nums})" if nums else ""))
     summary = summarise(pol, bus, d)
     return bus, summary
 
@@ -326,7 +340,8 @@ def summarise(pol, bus: Bus, d: dict) -> dict:
            "I3": f"{len(pol.crew_in)} crew help periods, {sum(b - a for a, b, _, _ in pol.crew_in):,.0f} min at 1.8 × U",
            "S1": f"{int((np.asarray(S['moves']) > 0).sum()):,} parcels to alternates; {ag.get('dsr4_alt', 0)} were stragglers (DSR4)",
            "S2": "recirculate up to 2 laps when the floor is full (unchanged rule)",
-           "S3": f"soft cap {pol.best['pol']['crews']['soft']} of {hc.loop_capacity}: SIR1 sent {sum(1 for x in items if x[1] == 'SIR1' and x[2] == 'R')} times",
+           "S3": (f"soft cap {pol.best['pol']['crews']['soft']} of {hc.loop_capacity}: SIR1 sent {sum(1 for x in items if x[1] == 'SIR1' and x[2] == 'R')} times"
+                  if pol.best["pol"].get("crews") else "off (no helper crews)"),
            "S4": f"{decc['S4']} box releases onto the loop for docked trailers",
            "L1": f"{ag.get('slr8', 0)} parcels given a trip outside their freight group (SLR8)",
            "L2": "inactive: routes and trips are fixed for the week (dispatch.py: out of scope)",
@@ -351,6 +366,9 @@ def dashboard_layer(pol, d: dict, items: list, summary: dict) -> dict:
     ci = {c: i for i, c in enumerate(codes)}
     S, L, win = d["S"], d["L"], d["win"]
     loader = [[round(a, 2), round(e, 2), int(h) - 1, int(b) - 1, int(k)] for a, e, k, h, b in pol.best["st"]["rec"].get("D4", [])]
+    if getattr(pol, "live", False):                                                   # LIVE_BUILD: the helper windows of the play
+        bay0 = win["bay"].to_numpy(dtype=int) - 1
+        loader = [[round(a, 2), round(e, 2), int(h), int(bay0[k]), int(k)] for k, a, e, h in S["live"]["help"]]
     swaps = [str(win["truck_id"].iloc[int(r[1])]) for r in pol.best["st"]["rec"].get("IDR2", []) if r[2]]
     return {"codes": codes, "agents": AGENTS, "swaps": swaps,
             "meta": {c: list(v) for c, v in {**MSG, **REQ}.items()}, "dec": {c: list(v) for c, v in DEC.items()},

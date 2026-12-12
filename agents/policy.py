@@ -30,7 +30,9 @@ from agents.bus import Bus
 
 
 class AgenticPolicy:
-    def __init__(self, case: str = "BASE", rounds: int = 3, quiet: bool = False):
+    def __init__(self, case: str = "BASE", rounds: int = 3, quiet: bool = False, settings: dict | None = None):
+        self.settings = settings                                                     # LIVE_BUILD: settings.py (preset + switches); None = the earlier replay version
+        self.live = settings is not None
         self.case = case
         self.max_rounds = rounds
         self.quiet = quiet
@@ -51,7 +53,7 @@ class AgenticPolicy:
         P = {k: (v.copy() if isinstance(v, np.ndarray) else v) for k, v in ctx["P"].items()}
         tab_eff = ctx["tab"] if ctx["tab_open"] is None else ctx["tab_open"]
         alt = ctx["alt_tables"](hc, ctx["cfg"], P, win, ctx["log"], ctx["asg"], tab_eff, ctx["cand_fg"], ctx["off_trip"], ctx["g2fg"])
-        pol = self._pol(st)
+        pol = self._pol_live(st, alt) if self.live else self._pol(st)
         if not self.quiet:
             print(f"  AGENTS round {len(self.rounds)}: {label}")
         Pc, S, L, outs, stg, runs, A, npass, conv = ctx["staging_passes"](hc, P, win, ctx["trk"], ctx["tab"], ctx["nst"], alt, ctx["n_in"],
@@ -68,8 +70,44 @@ class AgenticPolicy:
             print(f"    cost {cost:,.0f} = missed {int(missed):,} + {dsp.LAMBDA:g} x late {late_min:,.0f} min + overflow {int(over):,}")
         return r
 
+    # ------------------------------------------------------------------ LIVE_BUILD: one live play (no replay rounds)
+    def _pol_live(self, st: dict, alt) -> dict:
+        hc = self.ctx["hc"]; sw = self.settings["switches"]; w = self.settings["weights"]
+        cap = int(hc.loop_capacity)
+        crews = None
+        if sw["I3_crews"]:                                                             # SIR1 off: the loop never asks the helper crews to go back
+            crews = dict(IA.CREW, soft=int(round(IA.SOFT_SHARE * cap)) if sw["SIR1"] else 10 ** 9, resume=int(round(IA.RESUME_SHARE * cap)) if sw["SIR1"] else 0)
+        win = st["win"]
+        return {"prio": self.keys, "crews": crews, "stage_release": bool(sw["D6_move_on"]), "release_idle_min": float(w["move_on_idle_min"]),
+                "slr8": bool(sw["SLR8"]), "dsr4": bool(sw["DSR4"]), "agentic_load": True, "help_factor": float(w["help_factor"]), "help_win": {}, "r_ld_k": None,
+                "assign_missed": DA.make_assign_missed(st.setdefault("d5_rows", []), hc) if sw["D5_same_day"] else None, "d5_booked": bool(sw["D5_same_day"]),
+                "ev": [], "live": True, "switches": sw, "weights": w, "out_closures": self.closures, "truck_ids": win["truck_id"].astype(str).tolist(), "altinfo": alt}
+
+    def run_live(self, ctx: dict):
+        self.ctx = ctx
+        self.closures = getattr(ctx["bcfg"], "out_closures", []) or []
+        self.keys, self.keys_tbl = IA.baseline_keys(ctx["inb"], ctx["log"])
+        sw = self.settings["switches"]
+        win0 = ctx["win"].copy()
+        win0["U_plan_min"] = win0["U_min"]
+        cap = win0["L_min"].to_numpy(dtype=float)
+        if sw["U_no_cap"]:                                                             # U = min(L, next dock - 10): no P + 30 cap
+            win0["U_min"] = DA.u_limit(win0, cap)
+        st0 = {"win": win0, "cap": cap, "help_win": {}, "r_ld_k": None, "rec": {}}
+        best = self._run(ctx, st0, "one live play: reports, requests and decisions as they happen (no replay)")
+        best["accepted"] = True
+        self.best = best
+        Pc, S, L, outs, stg, runs, A, npass, conv = best["res"]
+        lv = S["live"]
+        winL = win0.copy()
+        winL["dock_sched_min"] = lv["dock0"]                                            # the scheduled docks (the plan, after any bay closure): the box works to these
+        winL["U_min"] = lv["U"]; winL["dock_min"] = lv["dock"]                        # the door table as the play left it
+        return Pc, S, L, outs, stg, runs, A, npass, conv, winL, best["alt"]
+
     # ------------------------------------------------------------------ the rounds
     def run_rounds(self, ctx: dict):
+        if self.live:
+            return self.run_live(ctx)
         hc = ctx["hc"]; win0 = ctx["win"].copy()
         self.ctx = ctx
         self.closures = getattr(ctx["bcfg"], "out_closures", []) or []
@@ -131,7 +169,53 @@ class AgenticPolicy:
         self.prio_bad = bad
         return ok
 
+    def live_checks(self, win, outs, P, S, L) -> list:
+        """LIVE_BUILD: the checks of the final design (one trailer per door, late only with a reason, helpers from empty doors, loading order, every request answered)."""
+        from sorting import out_of_order
+        lv = S["live"]; out = []
+        dock = lv["dock"]; dep = lv["dep"]; Pm = win["P_min"].to_numpy(dtype=float); U0 = lv["U0"]; Uf = lv["U"]
+        seq = DA.door_sequences(win.assign(dock_min=lv["dock0"]))
+        ok1 = all(dock[n] >= dep[a] + DA.CHANGEOVER - 1e-6 for ix in seq.values() for a, n in zip(ix[:-1], ix[1:]))
+        out.append(["One trailer per door: every trailer docks at least 10 min after the trailer before it at its door has left", ok1])
+        dl = pd.DataFrame(lv["dlog"], columns=["t", "agent", "code", "subject", "choice", "numbers"])
+        ids = win["truck_id"].astype(str).to_numpy()
+        held = set(dl.loc[(dl["code"] == "D3") & dl["choice"].str.startswith("hold"), "subject"])
+        late = dep > U0 + 1e-6
+        ok2 = all(ids[k] in held for k in np.flatnonzero(late))
+        early = dep < Pm - 1e-6
+        why = np.asarray(lv["why"])
+        ok3 = all(why[k] in ("full", "released by D1 (hand-over)") for k in np.flatnonzero(early))
+        out.append([f"Late only with a reason: {int(late.sum())} trailers left after their limit U, each with a D3 hold in the log", ok2])
+        out.append([f"Early only if full or handed over by D1: {int(early.sum())} trailers left before P", ok3])
+        ok4 = bool((dep <= Uf + 1e-6).all())
+        out.append(["No trailer leaves after its limit in force (U, or the limit D3 set)", ok4])
+        bay = win["bay"].to_numpy(dtype=int) - 1
+        okh = True
+        for k, a, e, h in lv["help"]:
+            if h // DA.DPA != bay[k] // DA.DPA or h == bay[k]:
+                okh = False
+            for k2 in seq.get(h + 1, []):
+                if dock[k2] < e + DA.WALK - 1e-6 and dep[k2] > a - DA.WALK + 1e-6:
+                    okh = False
+        out.append([f"Helpers only from an empty door of the same arm, back 3 min before its next dock ({len(lv['help'])} help windows)", okh])
+        bad = out_of_order(P, S, L)
+        rel = S["ag"]["relsd"] if "ag" in S else None
+        ok6 = True
+        if len(bad):
+            ok6 = rel is not None and bool(rel[P["out_truck"][bad], S["stage"][bad]].all())
+        self.n_out_of_order = int(len(bad))
+        out.append(["Loading order: last stop first on every trailer; the only exceptions are stations D6 passed, %d parcels" % len(bad), ok6])
+        rl = lv["rlog"]
+        ok7 = all(len(r) >= 10 and r[6] in ("yes", "partly", "no") for r in rl)
+        out.append([f"Every request answered once with yes, partly or no ({len(rl)} requests in the play)", ok7])
+        bpa = int(self.ctx["bcfg"].bays_per_arm)
+        ok_in = all(fb // bpa == tb_ // bpa for _, _, fb, tb_ in self.crew_in)
+        out.append(["I3: crews help only on their own arm", ok_in])
+        return out
+
     def agent_checks(self, win, outs, P, S, L) -> list:
+        if self.live:
+            return self.live_checks(win, outs, P, S, L)
         from sorting import out_of_order
         out = []
         dock = win["dock_min"].to_numpy(dtype=float); dep = outs["depart_min"].to_numpy(dtype=float); Pm = win["P_min"].to_numpy(dtype=float)
@@ -171,6 +255,8 @@ class AgenticPolicy:
         """agents.json (for the agent communication page) + the payload for the hub dashboard's agent layer."""
         bus, summary = MS.build(self, d)
         self.bus = bus; self.summary = summary
+        if self.live:                                                                 # LIVE_BUILD: the live log, as the play wrote it
+            self.write_live_logs(out, d)
         items = bus.sorted()
         data = {"case": self.case, "text": (d.get("scenario") or {}).get("text", ""), "summary": summary, "items": items,
                 "rounds": [{"label": r["label"], "cost": round(r["cost"], 1), "missed": r["missed"], "late": r["late"], "late_min": r["late_min"],
@@ -178,6 +264,30 @@ class AgenticPolicy:
         (Path(out) / "agents.json").write_text(json.dumps(data, separators=(",", ":")), encoding="utf-8")
         (Path(out) / "agents.js").write_text("window.AGENTS=window.AGENTS||{};window.AGENTS[" + json.dumps(self.case) + "]=" + json.dumps(data, separators=(",", ":")) + ";\n", encoding="utf-8")
         return MS.dashboard_layer(self, d, items, summary)
+
+    def write_live_logs(self, out: Path, d: dict):
+        lv = d["S"]["live"]; win = d["win"]
+        dl = pd.DataFrame(lv["dlog"], columns=["time_min", "agent", "decision", "subject", "choice", "numbers"])
+        dl.insert(1, "time", dl["time_min"].map(DA._clk))
+        rows = [r[:9] + [r[9] if len(r) > 9 else np.nan] for r in lv["rlog"]]
+        rq = pd.DataFrame(rows, columns=["time_min", "request", "from", "to", "subject", "asks", "answer", "reason", "numbers", "answered_min"])
+        ids = win["truck_id"].astype(str).to_numpy()
+        types = list(d["cfg"].types)
+        extra = []                                                                    # D5 bookings of missed parcels (between the passes, at the time of the miss)
+        for t, k0, kk, n, ty in self.best["st"].get("d5_rows", []):
+            extra.append([t, "LDR7_take", "Load", "Dispatch", ids[k0], f"take {n} missed {types[ty]} parcels", "yes", f"on {ids[kk]}", f"{n} parcels", t])
+        stg = d.get("stg")
+        if stg is not None and (stg["target"] < 0).any():
+            nt = stg["target"] < 0
+            g = pd.DataFrame({"t": stg["t_miss"][nt], "k": stg["k0"][nt], "ty": stg["typ"][nt]}).groupby(["t", "k", "ty"]).size()
+            for (t, k, ty), n in g.items():
+                extra.append([t, "LDR7_take", "Load", "Dispatch", ids[k], f"take {n} missed {types[ty]} parcels", "no", "no trip with room stops there before the end of the run", f"{n} parcels", t])
+        if extra:
+            rq = pd.concat([rq, pd.DataFrame(extra, columns=rq.columns)], ignore_index=True).sort_values("time_min", kind="stable")
+        rq.insert(1, "time", rq["time_min"].map(DA._clk))
+        dl.to_csv(Path(out) / "decisions_log.csv", index=False)
+        rq.to_csv(Path(out) / "requests_log.csv", index=False)
+        self.live_tables = (dl, rq)
 
     def add_excel(self, xlsx: Path):
         """Sheets Agent_Log, Agent_Requests, Agent_Rounds in hub_results.xlsx."""

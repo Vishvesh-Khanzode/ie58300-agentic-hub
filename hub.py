@@ -277,7 +277,10 @@ def run_checks(hc, P, S, outs, win, L, sg=None, agentic=False, rules=None):
     if "k_plan" in P:
         mv = S["moves"] > 0
         ok.append(("Every re-routed parcel went to a trip " + ("of its own freight group, or one Load gave it (SLR8), " if agentic else "of its own freight group ") + "that serves its destination", bool(S["stage"][mv].min(initial=0) >= 0)))
-    if dispatch.FULL_LEAVES_EARLY:
+    live = "live" in S                                                               # LIVE_BUILD: departures come from the play (their checks are in agents/policy.py)
+    if live:
+        ok.append(("Every trailer leaves by its limit in force (U, or the new limit of a D3 hold)", bool((outs["depart_min"] <= outs["U_min"] + 0.006).all())))   # depart_min is rounded to 0.01
+    elif dispatch.FULL_LEAVES_EARLY:
         ok.append(("Every trailer leaves between P and U (a full trailer may leave before P: " + ("D3, the owner's decision)" if agentic else ("rule 3 of run B)" if 3 in rules else "--early-full)")), bool((((outs["depart_min"] >= outs["P_min"] - 1e-6) | outs["full_trailer"]) & (outs["depart_min"] <= outs["U_min"] + 1e-6)).all())))
     elif 2 in rules:                                                                 # SAME_RULES_B: run B with rule 2 has no 30-min cap (checked in same_rules.checks)
         ok.append(("Every trailer leaves at or after P and never after U, full trailers too (U from rule 2 of run B)", bool(((outs["depart_min"] >= outs["P_min"] - 1e-6) & (outs["depart_min"] <= outs["U_min"] + 1e-6)).all())))
@@ -285,14 +288,15 @@ def run_checks(hc, P, S, outs, win, L, sg=None, agentic=False, rules=None):
         ok.append(("Every trailer leaves at or after P and never after U, full trailers too (U <= P + 30)", bool(((outs["depart_min"] >= outs["P_min"] - 1e-6) & (outs["depart_min"] <= outs["U_min"] + 1e-6) & (outs["U_min"] <= outs["P_min"] + dispatch.HOLD_MAX + 1e-6)).all())))
     fewer = outs["parcels_left_behind"] > outs["parcels_left_behind_if_no_sorting_delay"]      # a trailer that drops more parcels may leave sooner: not a fault
     tol = 1e-6 if hc.floor_rate <= 0 else 5.0           # with a shared floor worker, sorting can reorder who is served first, so a trailer may finish a few minutes sooner
-    ok.append(("Sorting never makes a trailer leave earlier than without it (unless it leaves more parcels behind" + ("" if hc.floor_rate <= 0 else "; 5 min allowed for the shared floor worker") + ")", bool(((outs["held_caused_by_sorting_min"] >= -tol) | fewer).all())))
+    if not live:
+        ok.append(("Sorting never makes a trailer leave earlier than without it (unless it leaves more parcels behind" + ("" if hc.floor_rate <= 0 else "; 5 min allowed for the shared floor worker") + ")", bool(((outs["held_caused_by_sorting_min"] >= -tol) | fewer).all())))
     n_stg = int(sg["n_staged_journeys"]) if sg else 0
     ok.append(("Parcels in = parcels out (parcels staged and sent again are not counted twice)", N - n_stg == int(outs["planned_load"].sum())))
     m = L["ok"]
     ok.append(("No parcel is loaded before it is at the bay", bool((L["comp"][m] >= S["t_floor"][m] - 1e-9).all())))
     ok.append(("No parcel is on the bay floor before it reaches the bay", bool((S["t_floor"] >= S["t_bay"] - 1e-9).all())))
     if sg and sg.get("on") and "missed" in sg:
-        stg = sg["stg"]; dockv = win["dock_min"].to_numpy(dtype=float)
+        stg = sg["stg"]; dockv = win["dock_sched_min"].to_numpy(dtype=float) if "dock_sched_min" in win else win["dock_min"].to_numpy(dtype=float)   # LIVE_BUILD: the box works to the scheduled docks
         pl = stg["placed"]
         ok.append(("The staging passes settled (the same parcels staged on the same trips twice in a row)", bool(sg["converged"])))
         ok.append(("Every missed parcel is placed, or counted as not placed (box full / no trip)", sg["missed"] == sg["placed"] + sg["no_box"] + sg["no_trip"]))
@@ -512,7 +516,8 @@ def stage_step(hc, Pc, S, L, outs, win, tab, n_in, base_load, pol=None):
     real_load = np.bincount(np.asarray(Pc["out_truck"])[first & ~mm], minlength=len(win))
     phase = np.zeros(len(mi), dtype=int)
     if pol is not None and pol.get("assign_missed"):
-        target, sh, dy, earliest_ag = pol["assign_missed"](typ, k0, t_miss, tab, win, real_load, hc.stage_room, Pc["grp"][mi] if "grp" in Pc else None)
+        room_from = base_load if pol.get("d5_booked") else real_load          # LIVE_BUILD: D5 books from what is booked (the plan), not from the end of the run
+        target, sh, dy, earliest_ag = pol["assign_missed"](typ, k0, t_miss, tab, win, room_from, hc.stage_room, Pc["grp"][mi] if "grp" in Pc else None)
         phase[target >= 0] = 3                                                 # D5 (agentic): same day allowed
     else:
         info = {}
@@ -531,6 +536,8 @@ def stage_step(hc, Pc, S, L, outs, win, tab, n_in, base_load, pol=None):
         t_rel[has] = tr; placed[has] = pl; box[has] = bx; over[has] = ov
     earliest = (dy + 1) * 1440 + np.array([dispatch.SHIFT_START[int(x)] for x in sh], dtype=float) if earliest_ag is None else earliest_ag
     stop_ok = np.where(has, np.asarray(tab)[k0 * 0 + np.where(has, target, 0), typ] >= 0, False)
+    if pol is not None and pol.get("assign_missed") and pol.get("d5_booked"):
+        real_load = np.asarray(base_load)                                       # LIVE_BUILD: the room D5 counted on (the bookings)
     return {"pref_box": pref, "mi": mi, "k0": k0, "typ": typ, "t_miss": t_miss, "target": target, "shift": sh, "day": dy, "box": box, "t_rel": t_rel, "placed": placed, "over": over,
             "earliest": earliest, "stop_ok": stop_ok, "phase": phase, "real_load": real_load}
 
@@ -548,6 +555,8 @@ def staging_passes(hc, P0, win, trk, tab, nst, alt, n_in, base_load, max_pass=12
             raise ValueError("a parcel's destination is not a stop of the route of its outbound trailer")
         if pol is not None:
             pol["ev"] = []                                                       # the agents read the events of this pass only
+            if pol.get("live"):                                                  # LIVE_BUILD: real parcels first, then the staged ones (with the time each went into the box)
+                pol["n_real_parcels"] = len(P0["emit"]); pol["box_t"] = pol.get("box_t_next")
         S = simulate_sorting(hc, Pc, win, stage if hc.lifo else None, nst if hc.lifo else None, alt=alt if hc.alt_routes else None, inb=inb, pol=pol)
         Pc["emit"] = S["emit"]; Pc["in_arm"] = S["in_arm"]; Pc["d_in"] = S["d_in"]                  # when the bays released the parcels (they may have paused)
         Pc["out_truck"] = S["k"]
@@ -562,18 +571,29 @@ def staging_passes(hc, P0, win, trk, tab, nst, alt, n_in, base_load, max_pass=12
         if sig == sig_prev:
             converged = True
             break
+        if pol is not None and pol.get("live"):                                  # LIVE_BUILD: the live decisions answer the box parcels, which answer the misses:
+            seen_sig = pol.setdefault("_seen_sig", {})                           # a repeat of an older pass means a cycle, so further passes change nothing
+            if sig in seen_sig:
+                pol["stage_cycle"] = (seen_sig[sig], it, int(len(stg["mi"])))
+                print(f"    the passes repeat (pass {it} = pass {seen_sig[sig]}): a cycle of {it - seen_sig[sig]} passes; the last pass is kept")
+                break
+            seen_sig[sig] = it
         sig_prev = sig
         if pl.any():
             A, runs, src = staged_parcels(hc, stg["t_rel"][pl], stg["box"][pl], stg["target"][pl], stg["typ"][pl], Pc["grp"][stg["mi"][pl]], n_in,
                                           orig=Pc["orig_P"][stg["mi"][pl]] if "orig_P" in Pc else None)
+            if pol is not None and pol.get("live"):
+                pol["box_t_next"] = stg["t_miss"][pl][src]
         else:
             A, runs = None, None
+            if pol is not None and pol.get("live"):
+                pol["box_t_next"] = None
     if not converged:                                                         # HUB_140K_AG: Pc ran with A_used / runs_used; the A / runs just made are for a next pass that never ran
         return Pc, S, L, outs, stg, runs_used, A_used, it, converged
     return Pc, S, L, outs, stg, runs, A, it, converged
 
 
-def run_hub(cfg, bcfg, log, plan_path, out: Path, seed=1, hc=None, template=None, scenario=None, trucks=None, reassign=True, policy=None, same_rules=None):
+def run_hub(cfg, bcfg, log, plan_path, out: Path, seed=1, hc=None, template=None, scenario=None, trucks=None, reassign=True, policy=None, same_rules=None, settings=None):
     """log = the inbound bay log from bay_model.simulate_bays. Writes hub_results.xlsx and hub_dashboard.html into `out`."""
     hc = hc or SortingConfig()
     out = Path(out); out.mkdir(parents=True, exist_ok=True)
@@ -649,6 +669,8 @@ def run_hub(cfg, bcfg, log, plan_path, out: Path, seed=1, hc=None, template=None
     inb = {"n": n_in, "arr": log["arrival_min"].to_numpy(dtype=float), "load": log["parcels_on_truck"].to_numpy(dtype=int), "bcfg": bcfg,
            "key": ([(np.floor(x / 5.0), y, z, w) for x, y, z, w in zip(log["prio_score_min"], log["load_stage"], log["arrival_min"], log["truck_id"])]   # PRIO_HOOK
                    if "prio_score_min" in log else None)}      # the inbound bays run inside the sorting loop (agentic: the Inbound agent's I1 keys replace this order)
+    _late = log["late_min"].fillna(0.0).to_numpy(dtype=float) if "late_min" in log else np.zeros(n_in)                  # LIVE_BUILD: Inbound's timetable (what it knows before a truck arrives)
+    inb["late"] = _late; inb["sched"] = inb["arr"] - _late
     base_load = np.bincount(P["out_truck"], minlength=len(win))                         # what the plan puts on every trailer: the room Dispatch counts on
     if policy is None and same_rules is not None:                                       # SAME_RULES_B: run B = conventional + Dispatch's rules (same_rules.py), no messages
         import same_rules as SR
@@ -762,6 +784,8 @@ def run_hub(cfg, bcfg, log, plan_path, out: Path, seed=1, hc=None, template=None
     if same_rules is not None:
         kpi["rules"] = [int(r) for r in same_rules]
     kpi_page.write_kpi_json(out, kpi)                                              # the six KPIs of this run (the KPI page reads it)
+    from dashboard import kpi_extra                                                # LIVE_BUILD: the three added measures (both workflows), kpi_extra.json
+    kpi_extra.write(out, kpi_extra.compute(P, S, L, outs, win, alt, missed_mask(hc, P, S, win, L), S.get("live"), settings))
     agents_payload = None
     if policy is not None:                                                              # what the agents said to each other and what they decided
         agents_payload = policy.write_outputs(out, dict(P=P, S=S, L=L, outs=outs, win=win, log=log, stg=stg, stginfo=stginfo, cfg=cfg, hc=hc, bcfg=bcfg, n_in=n_in, scenario=scenario, trk_routes=trk["route_stops"].tolist()))
@@ -781,7 +805,7 @@ def run_hub(cfg, bcfg, log, plan_path, out: Path, seed=1, hc=None, template=None
     print("Writing the hub dashboard ...")
     payload = hub_page.dashboard_payload(cfg, bcfg, hc, log_ext, P, S, win, trk, asg, outs, L, stginfo=stginfo, n_real=len(log), agents=agents_payload)
     sc_ = getattr(bcfg, "scenario", None) or {}
-    pdir = (out.parent.parent / sc_.get("case", out.name)) if (policy is not None and sc_.get("links")) else out     # one page per case, both workflows
+    pdir = out                                                                          # LIVE_BUILD: one hub page per run, in its own folder
     pdir.mkdir(parents=True, exist_ok=True)
     page = pdir / "hub_dashboard.html"
     ok = hub_page.write_hub_dashboard(page, payload, template, workflow="ag" if policy is not None else "conv")
@@ -847,8 +871,20 @@ def main(argv=None):
     ap.add_argument("--inbound-only", action="store_true", help="inbound bays only: trailers from the inbound model, no sorting / outbound part")
     ap.add_argument("--workflow", default="conventional", choices=["conventional", "agentic", "same-rules"], help="conventional = today's rules (the final baseline); agentic = the four agents (agents/) decide at the model's sockets; same-rules = run B: conventional + Dispatch's rules of the agentic run, no messages (same_rules.py). Output: outputs/<case>/, outputs/agentic/<case>/ or outputs/same_rules/<case>/")
     ap.add_argument("--b-rules", default=None, help="run B only: which of Dispatch's rules 1, 2, 3, 6 it uses (default 1236 = all four; e.g. 126 = full trailers wait for P; none = test). See same_rules.py")   # SAME_RULES_B
-    ap.add_argument("--rounds", type=int, default=3, help="agentic: plan rounds after the live-decision round (0 = live decisions only)")
+    ap.add_argument("--rounds", type=int, default=None, help="earlier agentic version only (preset agentic-replay): replay rounds after the live round (default 3; 0 = live round only)")
+    ap.add_argument("--preset", default=None, help="conventional | agentic | own-rules (settings.py); also agentic-replay and same-rules (earlier versions) and the one-off run names (agentic__no-hold ...)")   # LIVE_BUILD
+    ap.add_argument("--switch", action="append", default=[], help="turn one part on or off, e.g. --switch D3_hold=off (repeatable; see settings.py)")   # LIVE_BUILD
+    ap.add_argument("--settings", default=None, help="a settings file (JSON: preset, switches, weights, name)")   # LIVE_BUILD
+    ap.add_argument("--name", default=None, help="output folder name under outputs/ (default: the preset, plus the switches changed)")   # LIVE_BUILD
     a, _ = ap.parse_known_args(argv)
+    import settings as SET                                                          # LIVE_BUILD: presets and switches
+    if a.preset is None and a.settings is None:                                     # the old --workflow flag is an alias
+        a.preset = {"conventional": "conventional", "same-rules": "same-rules"}.get(a.workflow, "agentic-replay" if a.rounds is not None else "agentic")
+    ST = SET.resolve(a.preset or "conventional", a.switch, a.settings, a.name)
+    a.workflow = {"conventional": "conventional", "same-rules": "same-rules"}.get(ST["engine"], "agentic")
+    LIVE = ST["engine"] == "live"
+    if a.rounds is None:
+        a.rounds = 3
     AG = a.workflow == "agentic"
     SAME = a.workflow == "same-rules"                                               # SAME_RULES_B: run B
     if SAME:
@@ -856,7 +892,7 @@ def main(argv=None):
         b_rules = SR.parse(a.b_rules)
     else:
         b_rules = None
-    dispatch.FULL_LEAVES_EARLY = bool(a.early_full) or AG or bool(SAME and 3 in b_rules)   # SAME_RULES_B: run B rule 3    # default: every trailer leaves at or after P (professor); --early-full: version-2 rule; agentic D3: a FULL trailer leaves when loaded (owner's decision)
+    dispatch.FULL_LEAVES_EARLY = bool(a.early_full) or (AG and (not LIVE or ST["switches"]["full_leaves_early"])) or bool(SAME and 3 in b_rules)   # SAME_RULES_B: run B rule 3    # default: every trailer leaves at or after P (professor); --early-full: version-2 rule; agentic D3: a FULL trailer leaves when loaded (owner's decision)
 
     if a.replan:
         replan(a)
@@ -894,8 +930,10 @@ def main(argv=None):
     elif bcfg.rule == "prio":
         raise SystemExit("--inbound-rule prio needs the truck plan (inputs/truck_plan.xlsx)")
     base_out = HERE / ("outputs_fcfs" if a.inbound_rule == "fcfs" else "outputs")
-    out = Path(a.out).resolve() if a.out else ((base_out / "agentic" / a.case) if AG else (base_out / SR.folder(b_rules) / a.case) if SAME else (base_out / a.case)).resolve()   # HUB_140K_AG: agentic runs in <outputs>/agentic/<case>/; SAME_RULES_B: run B in <outputs>/same_rules/<case>/
+    out = Path(a.out).resolve() if a.out else ((base_out / SR.folder(b_rules) / a.case) if SAME else (base_out / ST["folder"] / a.case)).resolve()   # LIVE_BUILD: outputs/<preset>/<case>/   # HUB_140K_AG: agentic runs in <outputs>/agentic/<case>/; SAME_RULES_B: run B in <outputs>/same_rules/<case>/
     out.mkdir(parents=True, exist_ok=True)
+    SET.write_used(ST, out)                                                         # LIVE_BUILD: the settings this run used
+    print("SETTINGS  " + SET.describe(ST) + (("  (off because a switch they need is off: " + ", ".join(ST["forced_off"]) + ")") if ST["forced_off"] else ""))
 
     if hub_mode:
         print(f"Inbound file: {Path(xin).resolve()}\nTruck plan:   {Path(xplan).resolve()}")
@@ -944,17 +982,17 @@ def main(argv=None):
             policy = None
             if AG:
                 from agents.policy import AgenticPolicy
-                policy = AgenticPolicy(case=a.case, rounds=a.rounds)
+                policy = AgenticPolicy(case=a.case, rounds=a.rounds, settings=ST if LIVE else None)
             res = run_hub(cfg, bcfg, log, Path(xplan), out, hc=hc, seed=a.seed if a.seed is not None else 1,
                           scenario={"case": a.case, "text": scenarios.describe(a.case), "rows": scenarios.summary_rows(a.case, sc_table)}, trucks=trucks,
-                          reassign=not a.no_reassign, policy=policy, same_rules=b_rules)
+                          reassign=not a.no_reassign, policy=policy, same_rules=b_rules, settings=ST)
             log = res["log"]
             if AG:                                                      # agentic: the inbound outputs show the Prio order and the crew help of the run
                 log, tables = inbound.run_inbound_bays(cfg, bcfg, trucks, out, log=log)
             elif bcfg.pauses:                                           # unloading was paused somewhere: the inbound outputs must show the final unloading
                 log, tables = inbound.run_inbound_bays(cfg, bcfg, trucks, out)
             hub_page_path = res["page"]
-            root = (out.parent.parent if (AG or SAME) else out.parent) if not a.out else out     # SAME_RULES_B: run B lives one level deeper, like agentic
+            root = out.parent.parent if not a.out else out                     # LIVE_BUILD: every run lives in outputs/<preset>/<case>/
             kpi_page_path = kpi_page.write_kpi_page(root, scenarios.catalog(), links=not a.out)      # one KPI page for all the cases run so far (both workflows)
             try:
                 from dashboard import agent_page
