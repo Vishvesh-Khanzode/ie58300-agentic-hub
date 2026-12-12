@@ -98,7 +98,7 @@ def scan(root: Path) -> list:
         runs.append({"folder": folder, "case": k.get("case", d.name), "label": label, "path": rel, "earlier": earlier,
                      "kpi": kpis_of(k, x), "extra": x or {}, "info": info, "switches_off": info.get("switches_off", []),
                      "changed": info.get("changed", []), "weights": (st.get("weights") or {}),
-                     "hub": (d / "hub_dashboard.html").exists() or (not earlier and folder in ("conventional", "agentic")),   # main runs: also in hub_replay_dashboards.zip
+                     "hub": (d / "hub_dashboard.html").exists() or (not earlier and folder in ("conventional", "agentic")),   # main runs keep their replay page
                      "run_page": (d / "trailers.js").exists() or (d / "trailers.json").exists()})
     return runs
 

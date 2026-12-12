@@ -9,3 +9,6 @@ outputs/logs/
 outputs_fcfs/
 .venv/
 venv/
+
+# the hub replay pages are 6-25 MB each: kept in the run folders for viewing, not put in git (attach them to a release instead)
+outputs/*/*/hub_dashboard.html

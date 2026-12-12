@@ -24,7 +24,7 @@ python run_all.py --pages                               # only rebuild the pages
 
 Each run writes `outputs/<preset>/<case>/`. Open **`outputs/index.html`** for the results (double-click; no server, no internet).
 
-**Hub replay dashboards.** The animated replay of each main run (`hub_dashboard.html`, 6 to 25 MB each) is not in the repository, to keep it light. It ships as `hub_replay_dashboards.zip`, which can also be attached to a GitHub release. Unzip it at the top of the repository and each file lands in its run folder. Alternatively, re-make any of them by running that case.
+**Hub replay dashboards.** The animated replay of each main run (`hub_dashboard.html`, 6 to 25 MB each) is in its run folder and opens from the run list on `outputs/index.html`. These files are too large for a light git repository, so `.gitignore` leaves them out of git. To publish them, attach them to a GitHub release; anyone else can re-make one by running its case.
 
 **Cases** (`--case`): `BASE` (nothing goes wrong), `C1`/`C2` (inbound delays, normal/routine), `BC1` (random inbound and outbound bay closures), `D1`/`D2`/`D3` (demand spike, mild/routine/severe), `R1`/`R2`/`R3` (road closures, one/routine/daily).
 
@@ -151,4 +151,4 @@ git remote add origin <your GitHub repository URL>
 git push -u origin main --tags
 ```
 
-Then attach `hub_replay_dashboards.zip` to a release. No file in the repository is larger than 50 MB.
+`.gitignore` leaves out the hub replay pages, so no file pushed is larger than 50 MB. To publish the replay pages, zip `outputs/*/*/hub_dashboard.html` and attach the zip to a release.

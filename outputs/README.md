@@ -29,7 +29,7 @@ The side runs (one-off, sanity, sensitivity) keep their numbers, logs, checks an
 | File | What it holds |
 |---|---|
 | `run.html` | The run page: headline numbers, the request network, decisions, one trailer from dock to departure, checks and settings |
-| `hub_dashboard.html` | The hub replay dashboard (inbound bays, loop, doors, trailers; agentic runs also show the agents). Main runs only, shipped separately in `hub_replay_dashboards.zip` (unzip at the top of the repository) |
+| `hub_dashboard.html` | The hub replay dashboard (inbound bays, loop, doors, trailers; agentic runs also show the agents). Main runs only (conventional and agentic). Kept here for viewing; git ignores them because of their size |
 | `kpi.json` | The team's six KPIs (K1 to K6), per day; definitions unchanged from the frozen version |
 | `kpi_extra.json` | The added measures: late parcel-minutes at stations, door-floor overflow, decision and request counts |
 | `hub_results.xlsx` | Every table of the run: trailers, parcels, floors, staging, checks; agentic runs add the agent log sheets |

@@ -25,7 +25,7 @@ const tiles = [["Missed parcels", run.kpi.missed, "left behind by their trailer"
 if (live) tiles.push(["Held past the limit U", dd.held_past_U, fmt(dd.minutes_held_past_U) + " min · " + fmt(dd.parcels_caught_by_holding) + " parcels caught"], ["Loader help windows", dd.help_windows, fmt(dd.help_minutes) + " minutes"],
   ["Docked early", dd.early_docks, fmt(dd.handovers) + " hand-overs"]);
 document.getElementById("tiles").innerHTML = tiles.map(t => `<div class="tile"><div class="k">${t[0]}</div><div class="v">${fmt(t[1])}</div><div class="c small">${t[2]}</div></div>`).join("");
-document.getElementById("files").innerHTML = "Files in this folder: " + (D.files || []).map(f => `<a href="${f}">${f}</a>`).join(" · ") + (run.hub ? ` · <a href="hub_dashboard.html">hub replay dashboard</a> <span class="small">(if missing: unzip hub_replay_dashboards.zip at the top of the repository)</span>` : "");
+document.getElementById("files").innerHTML = "Files in this folder: " + (D.files || []).map(f => `<a href="${f}">${f}</a>`).join(" · ") + (run.hub ? ` · <a href="hub_dashboard.html">hub replay dashboard</a> <span class="small">(if missing: run this case again to re-make it)</span>` : "");
 
 // ---------------- requests
 const RQ = (D.requests || []).slice(1).map(r => ({t: +r[0], time: r[1], code: r[2], from: r[3], to: r[4], subj: r[5], ask: r[6], ans: r[7], why: r[8], nums: r[9]}));
