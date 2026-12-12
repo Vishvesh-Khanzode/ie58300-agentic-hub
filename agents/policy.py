@@ -276,6 +276,26 @@ class AgenticPolicy:
         extra = []                                                                    # D5 bookings of missed parcels (between the passes, at the time of the miss)
         for t, k0, kk, n, ty in self.best["st"].get("d5_rows", []):
             extra.append([t, "LDR7_take", "Load", "Dispatch", ids[k0], f"take {n} missed {types[ty]} parcels", "yes", f"on {ids[kk]}", f"{n} parcels", t])
+        for e in self.best["pol"].get("ev", []):                                      # SIR1 (Sorting -> Inbound) and SLR8 (Sorting -> Load), as the play recorded them
+            if e[0] == "SIR1":
+                _, t, occ, nh = e
+                extra.append([t, "SIR1", "Sorting", "Inbound", "loop", f"loop at {occ} parcels: slow or pause unloading", "yes" if nh else "no",
+                              (f"{nh} helper crew{'s' if nh > 1 else ''} back to {'their' if nh > 1 else 'its'} own bay" if nh else "no helper crew active, nothing to slow; the arm-buffer pause still applies"), f"loop {occ}", t])
+        sl = {}
+        for e in self.best["pol"].get("ev", []):
+            if e[0] == "SLR8":
+                _, t, k, ty, kk = e
+                r = sl.setdefault((k, ty), {"t": t, "ok": {}, "no": 0})
+                if kk >= 0:
+                    r["ok"][kk] = r["ok"].get(kk, 0) + 1
+                else:
+                    r["no"] += 1
+        for (k, ty), r in sl.items():
+            n = sum(r["ok"].values())
+            ans = "yes" if n and not r["no"] else ("partly" if n else "no")
+            extra.append([r["t"], "SLR8", "Sorting", "Load", ids[k], f"{types[ty]} parcels of {ids[k]}: no backup in their freight group", ans,
+                          (f"{n} parcels to " + ", ".join(ids[x] for x in list(r["ok"])[:3]) if n else "no other trip stops there on time with room") + (f"; {r['no']} found none" if n and r["no"] else ""),
+                          f"{n + r['no']} parcels", r["t"]])
         stg = d.get("stg")
         if stg is not None and (stg["target"] < 0).any():
             nt = stg["target"] < 0

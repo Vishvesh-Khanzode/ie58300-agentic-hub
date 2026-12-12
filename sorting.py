@@ -984,7 +984,7 @@ def simulate_sorting(hc: SortingConfig, P: dict, win: pd.DataFrame, stage=None, 
                 if not ON_D1F:
                     answer("no", "dock at the planned time (free-door rule off)"); return
                 if b in dhelp:
-                    answer("no for now", "the door's loader is helping another door"); return
+                    answer("no", "not now: the door's loader is helping another door (asked again when it is back)"); return
                 nd = open_out(b, max(t, (dep[pk] + CO_D) if pk >= 0 else t))
                 if nd < dock_l[kn] - 5.0:
                     answer("yes", "door free: dock now", f"dock {nd:.1f}, {dock0[kn] - nd:.0f} min before plan")
@@ -1038,7 +1038,7 @@ def simulate_sorting(hc: SortingConfig, P: dict, win: pd.DataFrame, stage=None, 
                 if v == uver[k] and dkd[k] and not gone[k]:
                     leave(k, t, "hold ends at the new limit" if Uk[k] > U0[k] + 1e-9 else "limit U")
                 return
-            for h_ in [h_ for h_, kk_ in dhelp.items() if all(w_[1] <= t for w_ in hwin[kk_] if w_[2] == h_)]:
+            for h_ in [h_ for h_, kk_ in dhelp.items() if all(w_[1] + WALK_D <= t for w_ in hwin[kk_] if w_[2] == h_)]:
                 del dhelp[h_]
             for b in range(NOB):
                 door_b(b, t)

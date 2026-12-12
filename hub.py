@@ -22,6 +22,7 @@ from __future__ import annotations
 import argparse
 import shutil
 import sys
+import time
 import traceback
 from pathlib import Path
 
@@ -786,6 +787,9 @@ def run_hub(cfg, bcfg, log, plan_path, out: Path, seed=1, hc=None, template=None
     kpi_page.write_kpi_json(out, kpi)                                              # the six KPIs of this run (the KPI page reads it)
     from dashboard import kpi_extra                                                # LIVE_BUILD: the three added measures (both workflows), kpi_extra.json
     kpi_extra.write(out, kpi_extra.compute(P, S, L, outs, win, alt, missed_mask(hc, P, S, win, L), S.get("live"), settings))
+    from dashboard import run_files                                                # LIVE_BUILD: run_info.json, checks.csv, trailers.json for the dashboard
+    run_files.write(out, (scenario or {}).get("case", "BASE"), settings or {}, (settings or {}).get("seeds"), (settings or {}).get("t_start", time.time()),
+                    P, S, L, outs, win, checks, n_in)
     agents_payload = None
     if policy is not None:                                                              # what the agents said to each other and what they decided
         agents_payload = policy.write_outputs(out, dict(P=P, S=S, L=L, outs=outs, win=win, log=log, stg=stg, stginfo=stginfo, cfg=cfg, hc=hc, bcfg=bcfg, n_in=n_in, scenario=scenario, trk_routes=trk["route_stops"].tolist()))
@@ -875,6 +879,7 @@ def main(argv=None):
     ap.add_argument("--preset", default=None, help="conventional | agentic | own-rules (settings.py); also agentic-replay and same-rules (earlier versions) and the one-off run names (agentic__no-hold ...)")   # LIVE_BUILD
     ap.add_argument("--switch", action="append", default=[], help="turn one part on or off, e.g. --switch D3_hold=off (repeatable; see settings.py)")   # LIVE_BUILD
     ap.add_argument("--settings", default=None, help="a settings file (JSON: preset, switches, weights, name)")   # LIVE_BUILD
+    ap.add_argument("--test-late", default=None, help="test only (no look-ahead check): TRUCK_ID:MIN makes one inbound truck arrive MIN minutes later than in the case")   # LIVE_BUILD
     ap.add_argument("--name", default=None, help="output folder name under outputs/ (default: the preset, plus the switches changed)")   # LIVE_BUILD
     a, _ = ap.parse_known_args(argv)
     import settings as SET                                                          # LIVE_BUILD: presets and switches
@@ -932,6 +937,8 @@ def main(argv=None):
     base_out = HERE / ("outputs_fcfs" if a.inbound_rule == "fcfs" else "outputs")
     out = Path(a.out).resolve() if a.out else ((base_out / SR.folder(b_rules) / a.case) if SAME else (base_out / ST["folder"] / a.case)).resolve()   # LIVE_BUILD: outputs/<preset>/<case>/   # HUB_140K_AG: agentic runs in <outputs>/agentic/<case>/; SAME_RULES_B: run B in <outputs>/same_rules/<case>/
     out.mkdir(parents=True, exist_ok=True)
+    ST["seeds"] = {"parcel_order": a.seed if a.seed is not None else 1, "delay": a.delay_seed, "closure": a.closure_seed, "demand": a.demand_seed, "road": a.road_seed}
+    ST["t_start"] = time.time()
     SET.write_used(ST, out)                                                         # LIVE_BUILD: the settings this run used
     print("SETTINGS  " + SET.describe(ST) + (("  (off because a switch they need is off: " + ", ".join(ST["forced_off"]) + ")") if ST["forced_off"] else ""))
 
@@ -950,6 +957,17 @@ def main(argv=None):
         periods, trucks = inbound.run_model(cfg)
     seed = {"demand": a.demand_seed, "closure": a.closure_seed, "road": a.road_seed}.get(scenarios.kind(a.case), a.delay_seed)
     trucks, sc_table, _cl = scenarios.apply_case(a.case, cfg, bcfg, trucks, seed)
+    if a.test_late:                                                                 # LIVE_BUILD: the no-look-ahead test moves one truck later
+        tid, mn = a.test_late.split(":"); mn = float(mn); m_ = trucks["truck_id"].astype(str) == tid
+        if not m_.any():
+            raise SystemExit(f"--test-late: no inbound truck {tid}")
+        if "late_min" not in trucks:
+            trucks["late_min"] = 0.0
+        trucks.loc[m_, "arrival_min_in_shift"] += mn; trucks.loc[m_, "late_min"] += mn
+        if "arrival_min" in trucks:
+            trucks.loc[m_, "arrival_min"] += mn
+            trucks = trucks.sort_values(["arrival_min", "truck_id"], kind="stable").reset_index(drop=True)
+        print(f"TEST  inbound truck {tid} arrives {mn:g} min later than in case {a.case}")
     bcfg.scenario = {"case": a.case, "groups": scenarios.catalog(), "text": scenarios.describe(a.case), "links": not a.out,      # the hub page of a case lives in outputs/<case>/ (both workflows)
                     "kpiPage": "../kpi_dashboard.html" if not a.out else "kpi_dashboard.html",   # the dashboards show the scenario buttons and a link to the KPI page
                     "workflow": a.workflow, "commPage": "../agent_communication.html" if not a.out else "agent_communication.html"}

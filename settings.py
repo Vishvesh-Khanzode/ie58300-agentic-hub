@@ -61,6 +61,8 @@ WEIGHTS = {
 PRESETS = {
     "conventional": {"engine": "conventional", "text": "Conventional: today's rules at every point, departures from the plan's ready times (unchanged code path)"},
     "agentic":      {"engine": "live", "text": "Agentic: one live play, every report, request and decision on", "switches": {}},
+    "sanity":       {"engine": "live", "text": "Sanity run: the live engine with every decision and request off (reports on): only the departures differ from conventional",
+                     "switches": {k: (k == "reports") for k in SWITCHES}},
     "own-rules":    {"engine": "live", "text": "Own rules, no talking: each agent uses only its own information (reports and requests off)",
                      "switches": {"reports": False, "SIR1": False, "SDR3": False, "DSR4": False, "LDR7_hold": False, "LDR7_take": False, "SLR8": False}},
     # earlier versions, kept so the numbers reported before can be re-made (not the final agentic workflow)
@@ -101,6 +103,11 @@ def resolve(preset: str = "conventional", switches: list[str] | None = None, set
         if "=" not in s:
             raise SystemExit(f"--switch needs name=on|off, got {s!r}")
         k, v = s.split("=", 1)
+        if k == "ALL":                                                           # --switch ALL=off: every switch (then turn single ones back on)
+            for kk in SWITCHES:
+                sw[kk] = v.strip().lower() in ("on", "1", "true", "yes")
+            changed.append(f"ALL-{v.strip().lower()}")
+            continue
         if k not in SWITCHES:
             raise SystemExit(f"unknown switch {k!r}; choose from {', '.join(SWITCHES)}")
         sw[k] = v.strip().lower() in ("on", "1", "true", "yes")

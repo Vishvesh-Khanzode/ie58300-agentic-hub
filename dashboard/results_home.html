@@ -1,0 +1,61 @@
+<header class="top">
+  <h1>Parcel hub: conventional vs agentic</h1>
+  <p>One week of a 140,000-parcel-a-day hub under ten cases. <b>Conventional</b>: today's rules, each function on its own. <b>Agentic</b>: the four agents (Inbound, Sorting, Load, Dispatch) share reports, send requests and decide live, in one play of the week with no look-ahead.</p>
+  <p class="small" id="meta"></p>
+</header>
+<nav class="tabs" id="tabs">
+  <a href="#headline" class="on">Is agentic better?</a>
+  <a href="#parts">Which part made the difference?</a>
+  <a href="#trade">What did it cost?</a>
+  <a href="#runs">Every run</a>
+  <a href="#compare">Compare two runs</a>
+  <a href="#defs">What the numbers mean</a>
+</nav>
+<main>
+<section id="headline">
+  <h2>Is agentic better than conventional, case by case?</h2>
+  <p class="lead">Each cell compares the agentic run with the conventional run of the same case. Green with ▼ means agentic is better, red with ▲ means it is worse. Hover a cell for both numbers. Click a column name to see that measure in full below.</p>
+  <div class="scroll"><table class="t" id="glance"></table></div>
+  <div class="legend"><span><i style="background:var(--good-bg);border:1px solid var(--good-ink)"></i>agentic better</span><span><i style="background:var(--bad-bg);border:1px solid var(--bad-ink)"></i>agentic worse</span><span><i style="background:var(--same-bg);border:1px solid var(--line)"></i>no change</span><span>— not run</span></div>
+  <h2 style="margin-top:20px" id="detailTitle">Missed parcels in full</h2>
+  <p class="lead" id="detailLead"></p>
+  <div class="row ctl"><label for="kpiSel">Measure</label><select id="kpiSel"></select></div>
+  <div class="scroll"><table class="t" id="detail"></table></div>
+  <p class="small">The last two columns are <b>earlier results</b>, shown for reference only. <i>Own rules, no talking (old run B)</i> used the conventional engine, which picks departures with perfect foresight. <i>Agentic with replay (hindsight)</i> replayed the week three times with hindsight, so it is an upper bound, not a live result.</p>
+</section>
+
+<section id="parts">
+  <h2>Which part made the difference?</h2>
+  <p class="lead">Each chart takes the full agentic run of one case and switches off one part at a time. A bar to the right means the measure got worse without that part, so that part was helping. The number is the change against full agentic.</p>
+  <div class="row ctl"><label for="partKpi">Measure</label><select id="partKpi"></select></div>
+  <div class="grid" id="partGrid"></div>
+</section>
+
+<section id="trade">
+  <h2>What did it cost?</h2>
+  <p class="lead">Holding a trailer catches late parcels but makes the trailer and its stations later. Each chart puts one case's runs on two measures: missed parcels across, and the chosen cost measure up. Lower-left is better on both.</p>
+  <div class="row ctl"><label for="tradeKpi">Cost measure</label><select id="tradeKpi"></select></div>
+  <div class="grid" id="tradeGrid"></div>
+</section>
+
+<section id="runs">
+  <h2>Every run</h2>
+  <p class="lead">Every run in the outputs folder: case, settings, checks, run time, and how its missed parcels compare with the estimate made before the build. Open a run's page for its request network, decisions, single trailers and checks.</p>
+  <div class="row ctl"><label for="runCase">Case</label><select id="runCase"></select></div>
+  <div class="scroll"><table class="t" id="runList"></table></div>
+</section>
+
+<section id="compare">
+  <h2>Compare two runs</h2>
+  <p class="lead">Pick any two runs. The table shows the settings that differ and every measure side by side.</p>
+  <div class="row ctl"><label>Run 1</label><select id="cmpA"></select><label>Run 2</label><select id="cmpB"></select></div>
+  <div class="scroll"><table class="t" id="cmpTable"></table></div>
+</section>
+
+<section id="defs">
+  <h2>What the numbers mean</h2>
+  <dl class="defs" id="defList"></dl>
+  <p class="small" style="margin-top:12px">Every number on this page is read from the run folders (<span class="mono">kpi.json</span>, <span class="mono">kpi_extra.json</span>) by <span class="mono">code/dashboard/build_index.py</span>, which also writes the paper's tables to <span class="mono">outputs/tables/</span>. The page and the paper cannot disagree.</p>
+</section>
+</main>
+<div class="tip" id="tip"></div>
