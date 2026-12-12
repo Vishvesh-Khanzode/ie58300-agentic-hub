@@ -2,8 +2,8 @@
 ids.py  -  the names the agents use: functions, decisions, messages and requests
 =================================================================================
 Messages  <From><To>M<n>  (numbered per sender): information one agent sends to another; no answer is expected.
-Requests  <From><To>R<n>  (numbered across all agents): an ask for a decision the receiver owns; the receiver ACCEPTS or DECLINES it.
-Decisions I1..I3, S1..S4, L1..L4, D1..D6: what each agent decides on its own.
+Requests  <From><To>R<n>  (numbered across all agents): an ask for a decision the receiver owns; the receiver answers yes, partly or no.
+Decisions I1, I3, S1..S4, L1..L4, D1, D3..D6: what each agent decides (the numbers of the original list are kept).
 I = Inbound, S = Sorting, L = Load Planning, D = Dispatch.
 """
 AGENTS = {"I": "Inbound", "S": "Sorting", "L": "Load", "D": "Dispatch"}
@@ -43,18 +43,14 @@ MSG = {
     "DLM8": ("D", "L", "Truck buffer: spare space on each trailer"),
 }
 REQ = {
-    "SIR1": ("S", "I", "Slow or pause unloading: loop capacity full"),
-    "IDR2": ("I", "D", "Move trailer to a door on the arm where most of its parcels come in"),
+    "SIR1": ("S", "I", "Slow or pause unloading: the loop is at its soft cap"),
     "SDR3": ("S", "D", "Dock trailer early: 40% of its parcels are sorted"),
-    "DSR4": ("D", "S", "Send the stragglers holding up a load stage to an alternate"),
-    "DIR5": ("D", "I", "Start inbound trailer sooner: it feeds an at-risk trailer"),
-    "LIR6": ("L", "I", "Start inbound trailer sooner: its trip is near cut-off"),
+    "DSR4": ("D", "S", "Send the late parcels of a station the loader passed to a backup trip"),
     "LDR7": ("L", "D", "Hold trailer k, or take n missed parcels"),
     "SLR8": ("S", "L", "No feasible alternate left: assign a new trip"),
 }
 DEC = {
-    "I1": ("I", "Truck release order (Prio: the baseline rule, same as conventional)"),
-    "I2": ("I", "Hold in yard (inactive: Prio is the baseline rule)"),
+    "I1": ("I", "Truck release order (Prio, the same rule in both workflows)"),
     "I3": ("I", "Unloading speed (crew help)"),
     "S1": ("S", "Primary / alternate trip"),
     "S2": ("S", "Recirculate when floor full"),
@@ -64,11 +60,10 @@ DEC = {
     "L2": ("L", "Change route (stops in trip)"),
     "L3": ("L", "Missed-parcel pick-up order"),
     "L4": ("L", "Planning buffer"),
-    "D1": ("D", "Pull / delay dock time"),
-    "D2": ("D", "Arm-bay assignment"),
-    "D3": ("D", "Hold trailer"),
+    "D1": ("D", "Dock early"),
+    "D3": ("D", "Hold past the limit"),
     "D4": ("D", "Loading speed (loader help)"),
-    "D5": ("D", "When to take missed parcels"),
-    "D6": ("D", "Ignore LIFO and move ahead"),
+    "D5": ("D", "Trip for missed parcels"),
+    "D6": ("D", "Loader moves on to the next station"),
 }
-assert len(MSG) == 32 and len(REQ) == 8 and len(DEC) == 17
+assert len(MSG) == 32 and len(REQ) == 5 and len(DEC) == 15

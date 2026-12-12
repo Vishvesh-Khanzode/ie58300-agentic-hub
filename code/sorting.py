@@ -296,7 +296,7 @@ def simulate_sorting(hc: SortingConfig, P: dict, win: pd.DataFrame, stage=None, 
     ev = pol.setdefault("ev", []) if AG else None
     D6 = bool(AG and pol.get("stage_release")); REL_IDLE = float(pol.get("release_idle_min", 5.0)) if AG else 0.0
     DSR4 = bool(D6 and pol.get("dsr4", True))               # SAME_RULES_B: the loader moving on (D6) asks Sorting to send the late parcels to another trip (DSR4).
-                                                            # Default True = as before. Run B (hub.py --workflow same-rules) sets False: the loader moves on, nobody is asked
+                                                            # Default True. The Conventional baseline (same_rules.py) sets False: the loader moves on, nobody is asked
     relsd = [False] * (ntr * MS)                             # stage passed by a stage release (D6): its late parcels are stragglers (DSR4)
     cur_k = [-1] * NOB                                       # trailer docked last at each outbound bay (HUB_140K_SORT, was 6)
     cnt_ag = {"dsr4_alt": 0, "dsr4_kept": 0, "slr8": 0, "d6": 0}

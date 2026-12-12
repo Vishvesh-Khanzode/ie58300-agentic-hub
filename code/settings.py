@@ -1,8 +1,8 @@
 """
 settings.py  -  presets, switches and weights of the hub model
 ==============================================================
-A PRESET is a named set of switches. A SWITCH turns one part of the agentic workflow on or off; off always means
-"use the conventional rule for that part". The conventional preset runs the unchanged conventional code path.
+There are two models (presets): the Conventional baseline and the Agentic workflow. A SWITCH turns one part of the agentic workflow
+on or off; off always means "use the conventional rule for that part". The switches do not apply to the conventional preset.
 
     python hub.py --case C2 --preset conventional
     python hub.py --case C2 --preset agentic
@@ -59,15 +59,10 @@ WEIGHTS = {
 }
 
 PRESETS = {
-    "conventional": {"engine": "conventional", "text": "Conventional: today's rules at every point, departures from the plan's ready times (unchanged code path)"},
+    "conventional": {"engine": "conventional", "rules": (1, 2, 3, 6),
+                     "text": "Conventional baseline: each function decides on its own, no messages between them; Dispatch uses its four own rules "
+                             "(same-day trips for missed parcels, limit U without the P + 30 cap, a full trailer leaves when full, the loader moves on)"},
     "agentic":      {"engine": "live", "text": "Agentic: one live play, every report, request and decision on", "switches": {}},
-    "sanity":       {"engine": "live", "text": "Sanity run: the live engine with every decision and request off (reports on): only the departures differ from conventional",
-                     "switches": {k: (k == "reports") for k in SWITCHES}},
-    "own-rules":    {"engine": "live", "text": "Own rules, no talking: each agent uses only its own information (reports and requests off)",
-                     "switches": {"reports": False, "SIR1": False, "SDR3": False, "DSR4": False, "LDR7_hold": False, "LDR7_take": False, "SLR8": False}},
-    # earlier versions, kept so the numbers reported before can be re-made (not the final agentic workflow)
-    "agentic-replay": {"engine": "replay", "text": "Earlier agentic version: live round + 3 replay rounds with hindsight (an upper bound, not live)"},
-    "same-rules":     {"engine": "same-rules", "text": "Earlier run B: conventional engine + Dispatch's own rules, no messages"},
 }
 
 # one-off runs: the agentic preset with one part off (run_all.py runs them on C1, C2, BC1, D2)
@@ -121,7 +116,9 @@ def resolve(preset: str = "conventional", switches: list[str] | None = None, set
     folder = name or fs.get("name") or (preset + ("__" + "_".join(changed) if changed else ""))
     if any(abs(w[k] - WEIGHTS[k]) > 1e-12 for k in WEIGHTS) and not (name or fs.get("name")):
         folder += "__" + "_".join(f"{k}-{w[k]:g}" for k in WEIGHTS if abs(w[k] - WEIGHTS[k]) > 1e-12)
-    return {"preset": preset, "engine": pr["engine"], "text": pr["text"], "switches": sw, "weights": w, "folder": folder,
+    if pr["engine"] == "conventional" and (changed or fs.get("switches")):
+        raise SystemExit("--switch applies to the agentic workflow only: the conventional baseline has no switches")
+    return {"preset": preset, "engine": pr["engine"], "rules": list(pr.get("rules", ())), "text": pr["text"], "switches": sw, "weights": w, "folder": folder,
             "forced_off": sorted(set(forced)), "changed": changed}
 
 
@@ -134,5 +131,9 @@ def describe(st: dict) -> str:
 
 def write_used(st: dict, out: Path):
     d = dict(st)
-    d["switch_meaning_when_off"] = {k: SWITCHES[k][3] for k in SWITCHES}
+    if st["engine"] == "live":
+        d["switch_meaning_when_off"] = {k: SWITCHES[k][3] for k in SWITCHES}
+    else:                                                        # the conventional baseline has rules, not switches
+        for k in ("switches", "forced_off", "changed", "weights"):
+            d.pop(k, None)
     (Path(out) / "settings_used.json").write_text(json.dumps(d, indent=2), encoding="utf-8")
