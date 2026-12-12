@@ -112,11 +112,11 @@ def write_kpi_page(root: Path, groups: list, links: bool = True, template: str |
     root = Path(root)
     cases, agentic, same = {}, {}, {}
     if links:
-        for f in sorted(root.glob("*/kpi.json")):
+        for f in sorted(root.glob("conventional/*/kpi.json")):                    # LIVE_BUILD: outputs/<preset>/<case>/
             cases[f.parent.name] = json.loads(f.read_text(encoding="utf-8"))
         for f in sorted(root.glob("agentic/*/kpi.json")):                          # the agentic workflow of the same cases (hub.py --workflow agentic)
             agentic[f.parent.name] = json.loads(f.read_text(encoding="utf-8"))
-        for f in sorted(root.glob("same_rules/*/kpi.json")):                       # SAME_RULES_B: run B, conventional + Dispatch's rules (hub.py --workflow same-rules)
+        for f in sorted(root.glob("same_rules/*/kpi.json")) + sorted(root.glob("earlier_runs/same-rules/*/kpi.json")):   # SAME_RULES_B: run B (old, conventional + Dispatch's rules)
             same[f.parent.name] = json.loads(f.read_text(encoding="utf-8"))
     elif (root / "kpi.json").exists():
         k = json.loads((root / "kpi.json").read_text(encoding="utf-8"))

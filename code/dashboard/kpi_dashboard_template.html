@@ -305,8 +305,9 @@ td .dl { display: block; font-size: 11px; }
   function links() {
     const c = st.c, p = D.links ? c + '/' : '';
     let h = '';
-    if ((st.wf === 'conv' || st.wf === 'cmp') && D.cases[c]) h += '<a href="' + p + 'hub_dashboard.html">Hub dashboard · conventional ↗</a>';
-    if ((st.wf === 'ag' || isCmp()) && AGC[c]) h += '<a href="' + p + 'hub_dashboard.html#agentic">Hub dashboard · agentic ↗</a>';
+    if ((st.wf === 'conv' || st.wf === 'cmp') && D.cases[c]) h += '<a href="' + (D.links ? 'conventional/' : '') + p + 'hub_dashboard.html">Hub dashboard · conventional ↗</a>';
+    if ((st.wf === 'ag' || isCmp()) && AGC[c]) h += '<a href="' + (D.links ? 'agentic/' : '') + p + 'hub_dashboard.html">Hub dashboard · agentic ↗</a>';
+    if (D.links) h += '<a href="index.html">All results ↗</a>';
     if (D.comm && D.links) h += '<a href="agent_communication.html#' + c + '">Agent communication ↗</a>';
     $('links').innerHTML = h;
     $('subtitle').textContent = 'Six KPIs per case · ' + WFN[st.wf] + (st.wf === 'cmp' ? ' (agentic vs conventional)' : st.wf === 'cmpB' ? ' (agentic vs B)' : '') + ' · ' + (st.c === BASE ? 'No scenario' : nameOf(st.c)) + ' (' + st.c + ') · ' +

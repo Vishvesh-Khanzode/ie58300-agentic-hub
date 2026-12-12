@@ -412,8 +412,9 @@ def simulate_sorting(hc: SortingConfig, P: dict, win: pd.DataFrame, stage=None, 
             if tf > lim_l[k] + 1e-9:
                 return False                                 # the door worker could not put it on the floor before the cut-off
             base = k * MS; ahead = 0
+            see_box(t0)
             for s2 in range(s):
-                ahead += tot[base + s2] - loaded[base + s2]
+                ahead += tot[base + s2] - unseen[base + s2] - loaded[base + s2]
             ahead += arr[base + s] - loaded[base + s] + 1
             start = ldt[k] if dkd[k] else dock_l[k]
             start = start if start > t0 else t0
@@ -585,6 +586,16 @@ def simulate_sorting(hc: SortingConfig, P: dict, win: pd.DataFrame, stage=None, 
                 infl[k_].add(p_)
         if use_alt:
             trip_inst = {tr_: (list(l_), ks_) for tr_, (l_, ks_) in trip_inst.items()}      # this pass's copy: D3 moves cut-offs in it
+        unseen = [0] * (ntr * MS); box_q = []                                   # staged parcels booked for a trailer but not yet in the box (missed later): nobody knows them yet
+        if box_t is not None:
+            for p_ in range(N0, N):
+                if not cut_l[p_] and box_t[p_ - N0] > 0:
+                    unseen[k_l[p_] * MS + st_l[p_]] += 1; box_q.append((float(box_t[p_ - N0]), p_))
+            box_q.sort(reverse=True)
+
+        def see_box(t):
+            while box_q and box_q[-1][0] <= t:
+                _, p_ = box_q.pop(); unseen[k_l[p_] * MS + st_l[p_]] -= 1
         nplan = [0] * ntr                                                       # Dispatch's own manifest: the planned parcels of each trailer
         for p_ in range(N0):
             if not cut_l[p_]:
@@ -612,6 +623,10 @@ def simulate_sorting(hc: SortingConfig, P: dict, win: pd.DataFrame, stage=None, 
             x = tau if ON_D5 else tau + 1440.0 - 480.0
             d_ = fb_d[ty]; j_ = int(np.searchsorted(d_, x, side="right"))
             return float(fb_v[ty][j_]) if j_ < len(d_) else tau + 2880.0
+
+        def ckt(m):
+            m = float(m); d_ = int(m // 1440) + 1; r_ = m - (d_ - 1) * 1440 + 360
+            return "d%d %02d:%02d" % (d_, int(r_ // 60) % 24, int(r_ % 60))
 
         def lg_dec(t, agent, code, subj, choice, nums=""):
             dlog.append((round(float(t), 3), agent, code, subj, choice, nums))
@@ -774,8 +789,9 @@ def simulate_sorting(hc: SortingConfig, P: dict, win: pd.DataFrame, stage=None, 
                 if rd:
                     s_ = rd[0][0]; blk = False
                     if t < lim_l[k] - 1e-12:
+                        see_box(t)
                         for s2 in range(s_):
-                            if tot[base + s2] - loaded[base + s2] > 0 and not relsd[base + s2]:
+                            if tot[base + s2] - unseen[base + s2] - loaded[base + s2] > 0 and not relsd[base + s2]:
                                 blk = True; break
                     if not blk:
                         s_, tf_, p_ = heapq.heappop(rd)
@@ -820,7 +836,7 @@ def simulate_sorting(hc: SortingConfig, P: dict, win: pd.DataFrame, stage=None, 
             for h_ in [h_ for h_, kk_ in dhelp.items() if kk_ == k]:
                 end_help(k, h_, t)
             left = len(rdy[k]) + len(incq[k])
-            lg_dec(t, "Dispatch", "leave", ids_o[k], why, f"loaded {nload[k]}; on the floor not loaded {left}; P {P_l[k]:.1f}; U {Uk[k]:.1f}")
+            lg_dec(t, "Dispatch", "leave", ids_o[k], why, f"loaded {nload[k]}; on the floor not loaded {left}; P {ckt(P_l[k])}; U {ckt(Uk[k])}")
             kn = nxt_k[k]
             if kn >= 0 and not dkd[kn] and not gone[kn]:
                 if use_alt and assigned[kn] > t:
@@ -830,7 +846,7 @@ def simulate_sorting(hc: SortingConfig, P: dict, win: pd.DataFrame, stage=None, 
                     nd = max(dock0[kn], t + CO_D)
                 if want_dock[kn] and t + CO_D < nd:
                     nd = t + CO_D
-                    lg_dec(t, "Dispatch", "D1", ids_o[kn], "dock when the trailer before leaves", f"dock {nd:.1f}, {dock0[kn] - nd:.0f} min before plan")
+                    lg_dec(t, "Dispatch", "D1", ids_o[kn], "dock when the trailer before leaves", f"dock {ckt(nd)}, {dock0[kn] - nd:.0f} min before plan")
                 nd = open_out(bay_l[kn], max(nd, t + CO_D))
                 dock_l[kn] = nd
 
@@ -896,7 +912,7 @@ def simulate_sorting(hc: SortingConfig, P: dict, win: pd.DataFrame, stage=None, 
             hwin[k].append([t + WALK_D, end, h]); dhelp[h] = k
             S1 = LM.lost_after(Uk[k], project(k, t, a, s))
             lg_dec(t, "Dispatch", "D4", ids_o[k], f"loader of door {h + 1} helps",
-                   f"at risk {S0}; with help {S1}; window {t + WALK_D:.1f}-{end:.1f} ({end - t - WALK_D:.0f} min at {HFAC:g} x {r_ld:g}/min)")
+                   f"at risk {S0}; with help {S1}; window {ckt(t + WALK_D)}-{ckt(end)[3:]} ({end - t - WALK_D:.0f} min at {HFAC:g} x {r_ld:g}/min)")
 
         # ---- D3: hold past U (Load asks with LDR7 hold; formula 7)
         def next_info(k, t):
@@ -948,7 +964,7 @@ def simulate_sorting(hc: SortingConfig, P: dict, win: pd.DataFrame, stage=None, 
             fin = float(np.nanmax(c)) if np.isfinite(c).any() else tau0
             if d3_req[k] < 0:
                 nlate = int(np.sum(a > U0[k] - CLOSE + 1e-9) + np.sum((a <= U0[k] - CLOSE + 1e-9) & ~(c <= U0[k] + 1e-9)))
-                d3_req[k] = lg_req(t, "LDR7_hold", "Load", "Dispatch", ids_o[k], f"hold until {fin:.1f}: {nlate} parcels would miss at U {U0[k]:.1f}")
+                d3_req[k] = lg_req(t, "LDR7_hold", "Load", "Dispatch", ids_o[k], f"hold until {ckt(fin)}: {nlate} parcels would miss at U {ckt(U0[k])}")
             ty_ = np.asarray([typ_x[p_] for p_ in pp], dtype=int)
             o = off_x[k, ty_]; Dd = np.asarray([due_x[grp_x[p_]] for p_ in pp], dtype=float)
             Fv = np.asarray([fallback(int(x_), tau0) for x_ in ty_])
@@ -962,7 +978,7 @@ def simulate_sorting(hc: SortingConfig, P: dict, win: pd.DataFrame, stage=None, 
             if d3_ans[k] is None:
                 lg_ans(d3_req[k], t, ans, f"wait {max(0.0, new - U0[k]):.1f} min past U", nums); d3_ans[k] = ans
             if abs(new - Uk[k]) > 0.5 or (new <= U0[k] + 1e-9 and Uk[k] > U0[k] + 1e-9):
-                lg_dec(t, "Dispatch", "D3", ids_o[k], (f"hold to {new:.1f} (+{new - U0[k]:.1f} min past U)" if new > U0[k] + 1e-9 else "no hold"), nums)
+                lg_dec(t, "Dispatch", "D3", ids_o[k], (f"hold to {ckt(new)} (+{new - U0[k]:.1f} min past U)" if new > U0[k] + 1e-9 else "no hold"), nums)
                 set_limit(k, new, t)
 
         # ---- D1: dock early (Sorting asks with SDR3)
@@ -987,7 +1003,7 @@ def simulate_sorting(hc: SortingConfig, P: dict, win: pd.DataFrame, stage=None, 
                     answer("no", "not now: the door's loader is helping another door (asked again when it is back)"); return
                 nd = open_out(b, max(t, (dep[pk] + CO_D) if pk >= 0 else t))
                 if nd < dock_l[kn] - 5.0:
-                    answer("yes", "door free: dock now", f"dock {nd:.1f}, {dock0[kn] - nd:.0f} min before plan")
+                    answer("yes", "door free: dock now", f"dock {ckt(nd)}, {dock0[kn] - nd:.0f} min before plan")
                     dock_l[kn] = nd
                 return
             if not dkd[pk]:
@@ -1003,7 +1019,7 @@ def simulate_sorting(hc: SortingConfig, P: dict, win: pd.DataFrame, stage=None, 
                         leave(pk, t, "released by D1 (hand-over)")
                         dock_l[kn] = nd
                         answer("yes", f"{ids_o[pk]} complete; Inbound, Sorting and Load confirm nothing more coming: released, dock 10 min later",
-                               f"dock {nd:.1f}, {dock0[kn] - nd:.0f} min before plan; {ids_o[pk]} left {P_l[pk] - t:.0f} min before its P")
+                               f"dock {ckt(nd)}, {dock0[kn] - nd:.0f} min before plan; {ids_o[pk]} left {P_l[pk] - t:.0f} min before its P")
                         return
             if ON_D1F:
                 if not want_dock[kn]:
@@ -1409,8 +1425,8 @@ def simulate_sorting(hc: SortingConfig, P: dict, win: pd.DataFrame, stage=None, 
                     infl[k].discard(p)
                     if not cut_l[p]:
                         incq[k].append((tf_, s, p)); narr[k] += 1
-                        if ON_SDR3 and sdr3[k] is None and not dkd[k] and narr[k] >= SHARE * commit[k]:
-                            sdr3[k] = lg_req(t, "SDR3", "Sorting", "Dispatch", ids_o[k], f"{narr[k]} of {commit[k]} parcels sorted: dock early (planned {dock0[k]:.1f})")
+                        if ON_SDR3 and sdr3[k] is None and not dkd[k] and narr[k] >= SHARE * nplan[k]:
+                            sdr3[k] = lg_req(t, "SDR3", "Sorting", "Dispatch", ids_o[k], f"{narr[k]} parcels sorted, {nplan[k]} planned: dock early (planned dock {ckt(dock0[k])})")
                 occ -= 1
                 if capblock[0] and occ < RESUME:
                     capblock[0] = False; ev.append(("SIM1", t, occ))

@@ -199,7 +199,7 @@ details.howto summary { font: 600 12px var(--font); text-transform: uppercase; l
   }
   function links() {
     const c = st.c, x = D.cases[c];
-    $('links').innerHTML = '<a href="kpi_dashboard.html#' + c + '-cmp">KPI page · agentic vs conventional ↗</a><a href="' + c + '/hub_dashboard.html#agentic">Hub dashboard · agent network on ↗</a>' + (x.hub ? '<a href="' + c + '/hub_dashboard.html">off ↗</a>' : '');
+    $('links').innerHTML = '<a href="kpi_dashboard.html#' + c + '-cmp">KPI page · agentic vs conventional ↗</a><a href="agentic/' + c + '/hub_dashboard.html">Hub dashboard · agentic ↗</a>' + (x.hub ? '<a href="conventional/' + c + '/hub_dashboard.html">conventional ↗</a>' : '') + '<a href="agentic/' + c + '/run.html">Run page: requests, decisions, trailers ↗</a><a href="index.html">All results ↗</a>';
     $('subtitle').textContent = nameOf(c) + ' (' + c + ') · ' + fmt(x.summary.n_items) + ' items: ' + fmt(Object.values(x.summary.messages).reduce((a, b) => a + b, 0)) + ' messages, ' +
       fmt(x.summary.requests_table.reduce((a, r) => a + r.sent, 0)) + ' requests, ' + fmt(x.summary.decisions_table.reduce((a, r) => a + r.taken, 0)) + ' decisions';
   }
@@ -364,7 +364,7 @@ details.howto summary { font: 600 12px var(--font); text-transform: uppercase; l
     scen(); links(); eff(); net(); req(); dec(); rounds(); dict();
     $('log').innerHTML = '<div class="empty">Loading the log …</div>'; $('act').innerHTML = '';
     load(st.c, (data) => {
-      if (!data) { rows = []; $('log').innerHTML = '<div class="empty">The log of ' + esc(st.c) + ' was not found next to this page (agentic/' + esc(st.c) + '/agents.js). Run <b>python hub.py --case ' + esc(st.c) + ' --workflow agentic</b>.</div>'; $('filters').innerHTML = ''; $('pager').innerHTML = ''; return; }
+      if (!data) { rows = []; $('log').innerHTML = '<div class="empty">The log of ' + esc(st.c) + ' was not found next to this page (agentic/' + esc(st.c) + '/agents.js). Run <b>python code/hub.py --case ' + esc(st.c) + ' --preset agentic</b>.</div>'; $('filters').innerHTML = ''; $('pager').innerHTML = ''; return; }
       prep(data); filters(); log(); activity();
     });
   }

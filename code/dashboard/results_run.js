@@ -34,18 +34,18 @@ let reqFilter = "";
 function network() {
   const wrap = document.getElementById("netWrap");
   if (!RQ.length) { wrap.innerHTML = "<p class='small'>No requests in this run" + (live ? "." : " (the conventional workflow has no agents).") + "</p>"; document.getElementById("reqSum").innerHTML = ""; return; }
-  const W = 760, H = 330, pos = {Inbound: [110, 70], Sorting: [650, 70], Load: [110, 265], Dispatch: [650, 265]};
-  let s = `<svg viewBox="0 0 ${W} ${H}" width="100%" style="max-width:860px" role="img" aria-label="Requests between the four agents"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="var(--text-secondary)"/></marker></defs>`;
+  const W = 900, H = 370, pos = {Inbound: [160, 70], Sorting: [620, 70], Load: [160, 302], Dispatch: [620, 302]};
+  // a fixed drawing: each kind of request has its own arrow and label place, so nothing overlaps
+  const GEO = {SIR1: [[562, 70, 218, 70], [390, 52, "middle"]], SDR3: [[605, 92, 605, 280], [595, 178, "end"]], DSR4: [[635, 280, 635, 92], [645, 178, "start"]],
+               SLR8: [[570, 92, 212, 280], [300, 196, "end"]], LDR7_hold: [[218, 290, 562, 290], [390, 270, "middle"]], LDR7_take: [[218, 316, 562, 316], [390, 336, "middle"]]};
+  let s = `<svg viewBox="0 0 ${W} ${H}" width="100%" style="max-width:980px" role="img" aria-label="Requests between the four agents"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="var(--text-secondary)"/></marker></defs>`;
   const codes = Object.keys(REQ).filter(c => sum[c]);
-  const pairCount = {};
-  codes.forEach((c, j) => {
-    const [txt, f, t] = REQ[c]; const a = pos[f], b = pos[t]; const key = [f, t].sort().join("-"); const n = pairCount[key] = (pairCount[key] || 0) + 1;
-    const dx = b[0] - a[0], dy = b[1] - a[1], L = Math.hypot(dx, dy), ux = dx / L, uy = dy / L; const off = (n - 1) * 34 - 10 + (f < t ? 0 : 20);
-    const px = -uy * off, py = ux * off; const x1 = a[0] + ux * 62 + px, y1 = a[1] + uy * 30 + py, x2 = b[0] - ux * 62 + px, y2 = b[1] - uy * 30 + py;
-    const sm = sum[c]; const w = 1.5 + 4 * Math.min(1, Math.log10(1 + sm.sent) / 3.5);
-    s += `<g class="arrow" data-c="${c}" style="cursor:pointer"><line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="transparent" stroke-width="16"/><line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="var(--series-1)" stroke-width="${w}" marker-end="url(#ah)"/>`;
-    const mx = (x1 + x2) / 2, my = (y1 + y2) / 2;
-    s += `<text x="${mx}" y="${my - 6}" text-anchor="middle" style="fill:var(--text-primary);font-weight:600">${txt}</text><text x="${mx}" y="${my + 9}" text-anchor="middle">${fmt(sm.sent)} sent · ${fmt(sm.yes)} yes · ${fmt(sm.partly)} partly · ${fmt(sm.no)} no</text></g>`;
+  Object.keys(REQ).forEach(c => {
+    const [txt] = REQ[c]; const [[x1, y1, x2, y2], [lx, ly, anc]] = GEO[c]; const sm = sum[c];
+    if (!sm) { s += `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="var(--line)" stroke-width="1.5" stroke-dasharray="4 4"/><text x="${lx}" y="${ly + 7}" text-anchor="${anc}">${txt}: none</text>`; return; }
+    const w = 1.5 + 4 * Math.min(1, Math.log10(1 + sm.sent) / 3.5);
+    s += `<g class="arrow" data-c="${c}" style="cursor:pointer"><line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="transparent" stroke-width="16"/><line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="var(--series-1)" stroke-width="${w}" marker-end="url(#ah)"/>` +
+         `<text x="${lx}" y="${ly}" text-anchor="${anc}" style="fill:var(--text-primary);font-weight:600">${txt}</text><text x="${lx}" y="${ly + 14}" text-anchor="${anc}">${fmt(sm.sent)} sent · ${fmt(sm.yes)} yes · ${fmt(sm.partly)} partly · ${fmt(sm.no)} no</text></g>`;
   });
   Object.entries(pos).forEach(([n, p]) => { s += `<rect x="${p[0] - 58}" y="${p[1] - 22}" width="116" height="44" rx="10" fill="var(--surface-0)" stroke="var(--line)"/><text x="${p[0]}" y="${p[1] + 5}" text-anchor="middle" style="fill:var(--text-primary);font-size:14px;font-weight:650">${n}</text>`; });
   wrap.innerHTML = s + "</svg>";
@@ -74,7 +74,7 @@ function decisions() {
   let h = "<thead><tr><th class='l'>Decision</th><th>Log lines</th><th>Trailers</th></tr></thead><tbody>";
   Object.keys(c).forEach(k => { const tr = new Set(DL.filter(d => d.code === k).map(d => d.subj)).size; h += `<tr><td class="l">${DEC[k] || k}</td><td>${fmt(c[k])}</td><td>${fmt(tr)}</td></tr>`; });
   if (!Object.keys(c).length) h += `<tr><td class="l" colspan="3"><span class="small">${live ? "none" : "the conventional workflow has no agent decisions"}</span></td></tr>`;
-  document.getElementById("decSum").innerHTML = h + "</tbody><tfoot><tr><td class='l small' colspan='3'>A hold (D3) is re-valued every minute while new reports arrive, so one trailer can have many lines.</td></tr></tfoot>";
+  document.getElementById("decSum").innerHTML = h + "</tbody><tfoot><tr><td class='l small' colspan='3' style='white-space:normal'>A hold (D3) is re-valued every minute while new reports arrive, so one trailer can have many lines.</td></tr></tfoot>";
   const w = {}; (D.trailers || []).forEach(t => w[t.why] = (w[t.why] || 0) + 1);
   let g = "<thead><tr><th class='l'>Reason</th><th>Trailers</th></tr></thead><tbody>";
   Object.entries(w).sort((a, b) => b[1] - a[1]).forEach(([k, v]) => g += `<tr><td class="l">${esc(k)}</td><td>${fmt(v)}</td></tr>`);
@@ -98,7 +98,7 @@ function trailer(j) {
     `held ${fmt(t.dep - t.P, 1)} min against P${t.U > t.U0 + 1e-6 ? ` · limit moved by a hold from ${clk(t.U0)} to ${clk(t.U)}` : ""}${t.dock < t.dock0 - 1e-6 ? ` · docked ${fmt(t.dock0 - t.dock)} min early` : ""}`;
   const n = t.arr.length, t0 = t.t0; const ca = [], cl = []; let a = 0, l = 0;
   for (let q = 0; q < n; q++) { a += t.arr[q]; l += t.load[q] || 0; ca.push(a); cl.push(l); }
-  const W = 900, H = 300, Lp = 54, Rp = 16, T = 26, B = 40; const tmin = t0, tmax = t0 + n; const ymax = Math.max(10, a) * 1.08;
+  const W = 900, H = 320, Lp = 54, Rp = 16, T = 52, B = 40; const tmin = t0, tmax = t0 + n; const ymax = Math.max(10, a) * 1.08;
   const X = v => Lp + (W - Lp - Rp) * (v - tmin) / (tmax - tmin), Y = v => H - B - (H - B - T) * v / ymax;
   let s = `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="Parcels of ${t.id} at the door and loaded">`;
   for (let f = 0; f <= 4; f++) { const yv = ymax / 1.08 * f / 4; s += `<line class="gridl" x1="${Lp}" x2="${W - Rp}" y1="${Y(yv)}" y2="${Y(yv)}"/><text x="${Lp - 6}" y="${Y(yv) + 4}" text-anchor="end">${fmt(yv, 0)}</text>`; }
@@ -107,13 +107,14 @@ function trailer(j) {
   const marks = [["planned dock", t.dock0], ["dock", t.dock], ["P", t.P], ["cut-off", t.U - 15], ["U", t.U], ["left", t.dep]];
   if (t.U > t.U0 + 1e-6) marks.push(["U before hold", t.U0]);
   const used = [];
-  marks.forEach(([lbl, v]) => { if (v < tmin || v > tmax) return; const xx = X(v); let row = 0; while (used.some(u => u[1] === row && Math.abs(u[0] - xx) < 64)) row++; used.push([xx, row]);
-    s += `<line x1="${xx}" x2="${xx}" y1="${T - 4}" y2="${H - B}" stroke="var(--text-faint)" stroke-dasharray="${lbl === "left" ? "0" : "3 3"}"/><text x="${xx + 3}" y="${T - 10 + row * 12 - 4}" style="fill:var(--text-primary)">${lbl}</text>`; });
+  marks.sort((p, q) => p[1] - q[1]).forEach(([lbl, v]) => { if (v < tmin || v > tmax) return; const xx = X(v); const wd = lbl.length * 6.6 + 8; let row = 0;
+    while (used.some(u => u[2] === row && xx < u[1] && xx + wd > u[0])) row++; used.push([xx, xx + wd, row]);
+    const right = xx + wd > W - Rp; const tx = right ? xx - 3 : xx + 3;
+    s += `<line x1="${xx}" x2="${xx}" y1="${T - 2 - row * 13}" y2="${H - B}" stroke="var(--text-faint)" stroke-dasharray="${lbl === "left" ? "0" : "3 3"}"/><text x="${tx}" y="${T - 6 - row * 13}" text-anchor="${right ? "end" : "start"}" style="fill:var(--text-primary)">${lbl}</text>`; });
   const path = arr => arr.map((v, q) => `${q ? "L" : "M"}${X(t0 + q + 1).toFixed(1)},${Y(v).toFixed(1)}`).join("");
   s += `<path d="${path(ca)}" fill="none" stroke="var(--series-1)" stroke-width="2"/><path d="${path(cl)}" fill="none" stroke="var(--series-2)" stroke-width="2"/>`;
-  s += `<text x="${X(tmax) - 4}" y="${Y(ca[n - 1]) - 6}" text-anchor="end" style="fill:var(--text-primary)">at the door floor ${fmt(ca[n - 1])}</text><text x="${X(tmax) - 4}" y="${Y(cl[n - 1]) + 14}" text-anchor="end" style="fill:var(--text-primary)">loaded ${fmt(cl[n - 1])}</text>`;
   s += `<rect x="${Lp}" y="${T}" width="${W - Lp - Rp}" height="${H - B - T}" fill="transparent" id="trHit"/></svg>`;
-  s += `<div class="legend"><span><i style="background:var(--series-1)"></i>parcels at the door floor (cumulative)</span><span><i style="background:var(--series-2)"></i>parcels loaded (cumulative)</span></div>`;
+  s += `<div class="legend"><span><i style="background:var(--series-1)"></i>parcels at the door floor (cumulative): ${fmt(ca[n - 1])}</span><span><i style="background:var(--series-2)"></i>parcels loaded (cumulative): ${fmt(cl[n - 1])}</span><span>dashed lines: plan and limits · solid line: departure</span></div>`;
   const box = document.getElementById("trChart"); box.innerHTML = s;
   const hit = document.getElementById("trHit");
   hit.addEventListener("mousemove", e => { const r = hit.getBoundingClientRect(); const v = tmin + (e.clientX - r.left) / r.width * (tmax - tmin); const q = Math.max(0, Math.min(n - 1, Math.floor(v - t0)));

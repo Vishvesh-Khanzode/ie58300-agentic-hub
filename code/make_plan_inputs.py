@@ -27,7 +27,8 @@ import load_planning as lp
 import dispatch
 
 DAY = 1440
-INP = HERE / "inputs"
+from paths import DATA
+INP = DATA
 
 
 def dclock(m):

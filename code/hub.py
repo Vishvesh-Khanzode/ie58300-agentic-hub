@@ -34,6 +34,7 @@ from openpyxl.utils import get_column_letter
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 
+from paths import DATA, ROOT
 import inbound
 import scenarios
 import load_planning
@@ -491,7 +492,7 @@ def find_input(name: str, arg=None):
     """A file of inputs/: the one given with an option, else inputs/ next to this file, else the current folder."""
     if arg:
         return Path(arg)
-    for f in (HERE / "inputs" / name, Path.cwd() / name, Path.cwd() / "inputs" / name):
+    for f in (DATA / name, HERE / "inputs" / name, Path.cwd() / name, Path.cwd() / "inputs" / name):
         if f.exists():
             return f
     return None
@@ -826,7 +827,7 @@ def run_hub(cfg, bcfg, log, plan_path, out: Path, seed=1, hc=None, template=None
 
 def replan(a):
     """Re-make inputs/truck_plan.xlsx from the inbound file: due times -> trip plan (about 13 min) -> doors and dispatch windows."""
-    inputs = HERE / "inputs"; inputs.mkdir(exist_ok=True)
+    inputs = DATA; inputs.mkdir(exist_ok=True)
     xin = find_input("inbound_assignment.xlsx", a.inbound_xlsx)
     if xin is None:
         raise SystemExit("--replan needs inputs/inbound_assignment.xlsx (or --inbound-xlsx).")
@@ -934,7 +935,7 @@ def main(argv=None):
         bcfg.plan_path = str(Path(xplan).resolve())                                # PRIO_HOOK: the Prio rule reads the plan
     elif bcfg.rule == "prio":
         raise SystemExit("--inbound-rule prio needs the truck plan (inputs/truck_plan.xlsx)")
-    base_out = HERE / ("outputs_fcfs" if a.inbound_rule == "fcfs" else "outputs")
+    base_out = ROOT / ("outputs_fcfs" if a.inbound_rule == "fcfs" else "outputs")      # LIVE_BUILD: outputs/ at the top of the repository
     out = Path(a.out).resolve() if a.out else ((base_out / SR.folder(b_rules) / a.case) if SAME else (base_out / ST["folder"] / a.case)).resolve()   # LIVE_BUILD: outputs/<preset>/<case>/   # HUB_140K_AG: agentic runs in <outputs>/agentic/<case>/; SAME_RULES_B: run B in <outputs>/same_rules/<case>/
     out.mkdir(parents=True, exist_ok=True)
     ST["seeds"] = {"parcel_order": a.seed if a.seed is not None else 1, "delay": a.delay_seed, "closure": a.closure_seed, "demand": a.demand_seed, "road": a.road_seed}
@@ -969,8 +970,8 @@ def main(argv=None):
             trucks = trucks.sort_values(["arrival_min", "truck_id"], kind="stable").reset_index(drop=True)
         print(f"TEST  inbound truck {tid} arrives {mn:g} min later than in case {a.case}")
     bcfg.scenario = {"case": a.case, "groups": scenarios.catalog(), "text": scenarios.describe(a.case), "links": not a.out,      # the hub page of a case lives in outputs/<case>/ (both workflows)
-                    "kpiPage": "../kpi_dashboard.html" if not a.out else "kpi_dashboard.html",   # the dashboards show the scenario buttons and a link to the KPI page
-                    "workflow": a.workflow, "commPage": "../agent_communication.html" if not a.out else "agent_communication.html"}
+                    "kpiPage": "../../kpi_dashboard.html" if not a.out else "kpi_dashboard.html",   # the dashboards show the scenario buttons and a link to the KPI page
+                    "workflow": a.workflow, "commPage": "../../agent_communication.html" if not a.out else "agent_communication.html"}
     if scenarios.is_demand(a.case):                                       # the dashboards mark the inbound trailers whose mix differs from the plan
         bcfg.scenario["mix"] = scenarios._demand.mix_text(sc_table["changes"])
     scenarios.write_tables(a.case, sc_table, out)
@@ -1018,6 +1019,9 @@ def main(argv=None):
                 agent_page = None
             if agent_page is not None:
                 agent_page.write_comm_page(root, scenarios.catalog())                               # the agent communication page (agentic cases run so far)
+            if not a.out:                                                                            # LIVE_BUILD: the results pages (outputs/index.html, run.html of every run)
+                from dashboard import build_index
+                build_index.build(root)
         except Exception as exc:
             traceback.print_exc()
             why = [f"The sorting/outbound part stopped with an error: {exc}"]

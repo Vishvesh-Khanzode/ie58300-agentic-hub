@@ -18,6 +18,7 @@ Needs: numpy, pandas, openpyxl, matplotlib, scipy, highspy (the last two only to
 """
 from __future__ import annotations
 
+from paths import DATA
 import argparse
 import itertools
 import math
@@ -576,7 +577,7 @@ def main_due_times(argv=None):
     print("=" * 78)
     print(f"DUE TIME MODEL  |  {cfg.n_days} days, seed {cfg.seed}  |  output: {out}")
     print("=" * 78)
-    xlsx = Path(a.inbound_xlsx) if a.inbound_xlsx else next(iter(sorted((HERE / "inputs").glob("inbound_assignment.xlsx"))), None)
+    xlsx = Path(a.inbound_xlsx) if a.inbound_xlsx else next(iter(sorted(DATA.glob("inbound_assignment.xlsx"))), None)
     if xlsx is not None and xlsx.exists():
         print(f"Reading the trailers from {xlsx.name} ...")
         trucks = load_trucks_from_xlsx(cfg, xlsx, a.days)

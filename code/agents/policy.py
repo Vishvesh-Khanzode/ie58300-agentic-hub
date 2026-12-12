@@ -285,12 +285,12 @@ class AgenticPolicy:
         for e in self.best["pol"].get("ev", []):
             if e[0] == "SLR8":
                 _, t, k, ty, kk = e
-                r = sl.setdefault((k, ty), {"t": t, "ok": {}, "no": 0})
+                r = sl.setdefault((k, ty, int(t)), {"t": t, "ok": {}, "no": 0})          # one row per trailer, destination and minute
                 if kk >= 0:
                     r["ok"][kk] = r["ok"].get(kk, 0) + 1
                 else:
                     r["no"] += 1
-        for (k, ty), r in sl.items():
+        for (k, ty, _m), r in sl.items():
             n = sum(r["ok"].values())
             ans = "yes" if n and not r["no"] else ("partly" if n else "no")
             extra.append([r["t"], "SLR8", "Sorting", "Load", ids[k], f"{types[ty]} parcels of {ids[k]}: no backup in their freight group", ans,

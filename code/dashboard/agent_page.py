@@ -38,8 +38,8 @@ def write_comm_page(root: Path, groups: list, template: str | None = None) -> Pa
         d = json.loads(f.read_text(encoding="utf-8"))
         c = f.parent.name
         idx[c] = {"text": d.get("text", ""), "summary": {k: d["summary"][k] for k in ("links", "requests_table", "decisions_table", "messages", "n_items")},
-                  "rounds": d.get("rounds", []), "kpi": {"conv": _brief(root / c / "kpi.json"), "ag": _brief(f.parent / "kpi.json")},
-                  "hub": (root / c / "hub_dashboard.html").exists()}
+                  "rounds": d.get("rounds", []), "kpi": {"conv": _brief(root / "conventional" / c / "kpi.json"), "ag": _brief(f.parent / "kpi.json")},
+                  "hub": (root / "conventional" / c / "hub_dashboard.html").exists()}
     if not idx:
         return None
     html = template if template is not None else (HERE / "agent_comm_template.html").read_text(encoding="utf-8")

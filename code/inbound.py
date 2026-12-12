@@ -17,6 +17,7 @@ Needs: numpy, pandas, matplotlib, openpyxl.
 """
 from __future__ import annotations
 
+from paths import DATA
 import argparse
 import sys
 import math
@@ -602,7 +603,7 @@ def main_arrivals(argv=None):
     ap.add_argument("--days", type=int, default=None)
     ap.add_argument("--seed", type=int, default=None)
     ap.add_argument("--capacity", type=int, default=None, help="K, parcels per trailer")
-    ap.add_argument("--out", default="inputs", help="output folder")
+    ap.add_argument("--out", default=str(DATA), help="output folder")
     ap.add_argument("--report-day", type=int, default=1)
     ap.add_argument("--report-shift", type=int, default=1)
     # parse_known_args ignores extra arguments that notebooks / IDEs add (for example "-f kernel.json")
@@ -1106,7 +1107,7 @@ def find_inbound(plan_path: Path, arg=None):
     """inbound_assignment.xlsx: the file given with --inbound-xlsx, else inputs/ next to this file, else the current folder.
     It must line up with the truck plan (same parcels per inbound trailer and destination). Returns (path or None, notes)."""
     from load_planning import read_assignments
-    cands = [Path(arg)] if arg else [f for f in (HERE / "inputs" / "inbound_assignment.xlsx", Path.cwd() / "inbound_assignment.xlsx",
+    cands = [Path(arg)] if arg else [f for f in (DATA / "inbound_assignment.xlsx", HERE / "inputs" / "inbound_assignment.xlsx", Path.cwd() / "inbound_assignment.xlsx",
                                                    Path.cwd() / "inputs" / "inbound_assignment.xlsx") if f.exists()]
     asg = read_assignments(plan_path)[["group_id", "destination", "parcels"]]
     notes = []

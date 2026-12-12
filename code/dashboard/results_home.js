@@ -34,7 +34,7 @@ function glance() {
     h += `<tr class="grp"><td colspan="${K.length + 1}">${gname}</td></tr>`;
     present.forEach(c => {
       const a = get("conventional", c), g = get("agentic", c);
-      h += `<tr><td class="l"><b>${c}</b> <span class="small">${DATA.caseText[c] || ""}</span></td>`;
+      h += `<tr><td class="l" style="white-space:normal;min-width:170px;max-width:230px"><b>${c}</b> <span class="small">${DATA.caseText[c] || ""}</span></td>`;
       K.forEach(k => {
         const va = a ? a.kpi[k[0]] : null, vg = g ? g.kpi[k[0]] : null;
         const [cls, arr, txt] = judge(k[0], va, vg);
@@ -145,7 +145,8 @@ function tradeCharts() {
 // ---------------- run list
 function runList() {
   const c = document.getElementById("runCase").value;
-  const rows = R.filter(r => c === "all" || r.case === c).sort((p, q) => CASES.indexOf(p.case) - CASES.indexOf(q.case) || p.folder.localeCompare(q.folder));
+  const rank = r => r.earlier ? 3 : (r.folder === "conventional" ? 0 : (r.folder === "agentic" ? 1 : 2));
+  const rows = R.filter(r => c === "all" || r.case === c).sort((p, q) => CASES.indexOf(p.case) - CASES.indexOf(q.case) || rank(p) - rank(q) || p.folder.localeCompare(q.folder));
   let h = "<thead><tr><th class='l'>Case</th><th class='l'>Run</th><th class='l'>Parts switched off</th><th>Checks</th><th>Run time</th><th>Missed</th><th class='l'>Against the estimate</th><th class='l'>Open</th></tr></thead><tbody>";
   rows.forEach(r => {
     const i = r.info || {}; const ck = i.checks_total ? `<span class="${i.checks_passed === i.checks_total ? "ok" : "fail"}">${i.checks_passed} / ${i.checks_total}</span>` : "<span class='na'>—</span>";
