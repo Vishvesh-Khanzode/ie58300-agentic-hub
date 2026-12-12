@@ -148,7 +148,7 @@ details.howto summary { font: 600 12px var(--font); text-transform: uppercase; l
 (() => {
   const D = /*__DATA__*/null;
   const $ = (id) => document.getElementById(id);
-  if (!D || !Object.keys(D.cases).length) { $('app').innerHTML = '<div class="panel empty">No agentic case has been run yet. Run <b>python hub.py --workflow agentic</b>.</div>'; return; }
+  if (!D || !Object.keys(D.cases).length) { $('app').innerHTML = '<div class="panel empty">No agentic case has been run yet. Run <b>python code/hub.py --preset agentic</b>.</div>'; return; }
   const AG = ['I', 'S', 'L', 'D'], AN = D.agents, BASE = D.base;
   const esc = (x) => String(x).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
   const fmt = (x, d = 0) => (Math.round(x * Math.pow(10, d)) / Math.pow(10, d)).toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d });
@@ -282,7 +282,7 @@ details.howto summary { font: 600 12px var(--font); text-transform: uppercase; l
   // ---- plan rounds --------------------------------------------------------------------------------------------------------------------------
   function rounds() {
     const R = D.cases[st.c].rounds;
-    $('rsub').textContent = 'Round 0 runs the live decisions; each later round adds plan decisions made from the previous round’s forecast. A round is kept only if it saves at least 60 cost units (cost = missed + 2 × late minutes + overflow). The kept round with the lowest cost is the result.';
+    $('rsub').textContent = (D.cases[st.c] && (D.cases[st.c].rounds || []).length === 1) ? 'The final build plays the week once, live: every decision is taken at its minute from what the agents can see then. There are no replay rounds (the earlier version replayed the week with hindsight).' : 'Round 0 runs the live decisions; each later round adds plan decisions made from the previous round’s forecast. A round is kept only if it saves at least 60 cost units (cost = missed + 2 × late minutes + overflow). The kept round with the lowest cost is the result.';
     let best = -1, bc = Infinity; R.forEach((r, i) => { if (r.kept && r.cost < bc) { bc = r.cost; best = i; } });
     let h = '<table><tr><th>#</th><th>What the agents tried</th><th class="r">Cost</th><th class="r">Missed</th><th class="r">Late min</th><th class="r">Overflow</th><th>Kept?</th></tr>';
     R.forEach((r, i) => { h += '<tr' + (i === best ? ' style="font-weight:600"' : '') + '><td class="num">' + i + '</td><td>' + esc(r.label) + '</td><td class="r num">' + fmt(r.cost) + '</td><td class="r num">' + fmt(r.missed) + '</td><td class="r num">' + fmt(r.late_min) + '</td><td class="r num">' + fmt(r.overflow) +

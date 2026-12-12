@@ -20,7 +20,7 @@ All the model code. Run it from the top of the repository, for example `python c
 | `agents/` | The agentic workflow: `policy.py` (runs the live play and writes the logs), `live_math.py` (the formulas: door worker, loader projection, hold value), `dispatch_agent.py` (Dispatch's constants, D5 booking, the U limit), `inbound_agent.py` (Prio keys, crew help), `messages.py` (the 32 messages and the log for the agent pages), `bus.py`, `ids.py` (codes and names of messages, requests, decisions). |
 | `scenarios/` | The ten cases: inbound delay (C1, C2), bay closure (BC1), demand variation (D1 to D3), road closure (R1 to R3). |
 | `dashboard/` | Every page: `build_index.py` (results home page, run pages, paper tables), `hub_page.py` (hub replay dashboard per run), `kpi_page.py` (KPI page), `agent_page.py` (agent communication page), `kpi_extra.py` (the three added measures), `run_files.py` (run information, checks, trailer data). |
-| `planning_tools/` | Helper scripts used while building the plan and the cases (not needed for the results). |
+| `planning_tools/` | Helper scripts: `test_no_lookahead.py` (the no-look-ahead and same-result test), `compare_runs.py` (are two run folders identical?), and the scripts used while building the plan and the cases. |
 | `VERSION` | The code version printed on every page. |
 
 ## How the workflows map to the code

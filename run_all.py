@@ -58,6 +58,7 @@ def main(argv=None):
     ap.add_argument("--jobs", type=int, default=2)
     ap.add_argument("--skip-existing", action="store_true")
     ap.add_argument("--pages", action="store_true", help="only rebuild the results pages")
+    ap.add_argument("--heavy-parallel", action="store_true", help="let D2 and D3 runs overlap (needs about 3 GB of free memory)")
     a = ap.parse_args(argv)
     out = ROOT / "outputs"; logs = out / "logs"; logs.mkdir(parents=True, exist_ok=True)
     if not a.pages:
@@ -74,7 +75,7 @@ def main(argv=None):
                         failed.append(f"{r[1]}/{r[2]}")
                     print(f"  [{done}] {'done' if ok else 'FAILED'}: {r[1]}/{r[2]} ({(time.time() - r[3]) / 60:.1f} min; log {r[4].name})")
             while todo and len(running) < max(1, a.jobs):
-                heavy_running = any(r[2] in HEAVY for r in running)
+                heavy_running = any(r[2] in HEAVY for r in running) and not a.heavy_parallel
                 pick = next((j for j in todo if not (j[1] in HEAVY and heavy_running)), None)
                 if pick is None:
                     break

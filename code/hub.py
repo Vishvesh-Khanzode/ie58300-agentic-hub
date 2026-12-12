@@ -262,7 +262,7 @@ def road_checks(road, P, L, win, cutk, plan_path):
             ["Road closed: the roads and their weights in the scenario are the plan's (Trips sheet)", _rc.road_weights(trips) == _rc.ROADS]]
 
 
-def run_checks(hc, P, S, outs, win, L, sg=None, agentic=False, rules=None):
+def run_checks(hc, P, S, outs, win, L, sg=None, agentic=False, rules=None, d5_same_day=None):
     """rules: run B (same_rules.py) - the Dispatch rules it uses; the checks of those rules follow the agentic run's versions. SAME_RULES_B"""
     rules = tuple(rules or ())
     ok = []
@@ -306,7 +306,7 @@ def run_checks(hc, P, S, outs, win, L, sg=None, agentic=False, rules=None):
                    (max(sg["peak_box"]) <= hc.stage_box_cap) if not hc.stage_overflow else (max(sg["peak_box"]) - hc.stage_box_cap <= sg["overflow"])))
         ok.append(("A staged parcel leaves its box only after the trailer Dispatch gave it has docked", bool((stg["t_rel"][pl] >= dockv[stg["target"][pl]] - 1e-9).all())))
         Pm = win["P_min"].to_numpy(dtype=float)
-        if agentic or 1 in rules:                                                    # D5: same day allowed; the trip docks after the parcel is in the box (SAME_RULES_B: also run B rule 1)
+        if (agentic if d5_same_day is None else d5_same_day) or 1 in rules:          # D5: same day allowed; the trip docks after the parcel is in the box (SAME_RULES_B: also run B rule 1; LIVE_BUILD: D5 switch)
             ok.append(("D5: staged parcels go only to trips that stop at their destination and dock after the parcel is in the staging box (same day allowed)",
                        bool((stg["stop_ok"][pl]).all() and (dockv[stg["target"][pl]] >= stg["t_miss"][pl] - 1e-9).all())))
         else:
@@ -721,7 +721,8 @@ def run_hub(cfg, bcfg, log, plan_path, out: Path, seed=1, hc=None, template=None
     pieces = piece_table(hc, P, S, win, asg, log_ext, list(cfg.types))
     stginfo = staging_info(hc, P, S, L, win, outs, stg, alt, n_in, is_stg, npass, conv)
     summ = summarise(hc, P, S, outs, pieces, win, asg, L, stginfo, scenario=scenario, log=log, bcfg=bcfg, cfg=cfg, arrival=arrival, road=road, alt=alt, n_in=n_in)
-    checks = run_checks(hc, P, S, outs, win, L, stginfo, agentic=policy is not None, rules=same_rules)
+    checks = run_checks(hc, P, S, outs, win, L, stginfo, agentic=policy is not None, rules=same_rules,
+                        d5_same_day=(None if (policy is None or not getattr(policy, "live", False)) else bool(policy.settings["switches"]["D5_same_day"])))   # LIVE_BUILD: D5 off = the conventional rule and its check
     _oc = getattr(bcfg, "out_closures", []) or []
     _bay0 = win["bay"].to_numpy(dtype=int) - 1; _dk = win["dock_min"].to_numpy(dtype=float); _nd = win["no_dock"].to_numpy(dtype=bool)
     _in_closed = [k for k in range(len(win)) if not _nd[k] and any(b == _bay0[k] and a <= _dk[k] < e - 1e-9 for b, a, e in _oc)]

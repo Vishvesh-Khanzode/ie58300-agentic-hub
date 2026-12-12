@@ -87,6 +87,7 @@ RESULTS_PLACEHOLDER
 - Same command, same result. Every random draw (the cases, the order of parcels inside a truck) uses a fixed seed (`--delay-seed`, `--closure-seed`, `--demand-seed`, `--road-seed`, all 583; `--seed 1` for the order of parcels in a truck). Each run writes its seeds to `settings_used.json`.
 - The conventional workflow reproduces the team's frozen version exactly (`kpi.json` byte for byte, every sheet of `hub_results.xlsx`), checked on all ten cases.
 - Every run prints its checks and writes them to `checks.csv`; the home page shows how many passed.
+- No look-ahead: `python code/planning_tools/test_no_lookahead.py --repeat` runs C2 as it is and with one inbound truck 90 minutes late, and checks that every decision and request before the truck's planned arrival is the same in both runs. It also runs the same command twice and checks the results are identical (about 3 minutes).
 - No absolute paths: the code finds `data/` and `outputs/` from its own location (`code/paths.py`).
 
 ## Repository
