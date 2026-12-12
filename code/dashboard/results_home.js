@@ -9,6 +9,8 @@ function showTip(e, html) { tip.innerHTML = html; tip.style.display = "block"; c
 function hideTip() { tip.style.display = "none"; }
 function hoverable(el, html) { el.addEventListener("mousemove", e => showTip(e, html)); el.addEventListener("mouseleave", hideTip); }
 const rel = (r) => r.path + "/";
+const lowFirst = s => s.charAt(0).toLowerCase() + s.slice(1);
+const compact = v => { const a = Math.abs(v); return a >= 1e6 ? (v / 1e6).toFixed(a >= 1e7 ? 0 : 1) + "M" : a >= 1e4 ? Math.round(v / 1e3) + "k" : fmt(v, 0); };
 
 document.getElementById("meta").textContent = `Pages built ${DATA.generated} from ${R.length} runs · code version ${DATA.versions.join(", ") || "unknown"}`;
 document.querySelectorAll("#tabs a").forEach(a => a.addEventListener("click", () => { document.querySelectorAll("#tabs a").forEach(b => b.classList.remove("on")); a.classList.add("on"); }));
@@ -85,10 +87,10 @@ function partCharts() {
     const sign = kw[3] === "lower" ? 1 : (kw[3] === "higher" ? -1 : 1);
     const valid = rows.filter(x => x.v !== null);
     const best = valid.slice().sort((p, q) => sign * q.v - sign * p.v)[0];
-    const title = best && sign * best.v > 0 ? `In ${c}, ${best.txt.toLowerCase()} matters most for ${kw[1].toLowerCase()}` : `In ${c}, no single part changes ${kw[1].toLowerCase()} on its own`;
+    const title = best && sign * best.v > 0 ? `${c}: ${lowFirst(best.txt)} does the most for ${lowFirst(kw[1])}` : `${c}: no single part changes ${lowFirst(kw[1])} on its own`;
     const card = document.createElement("div"); card.className = "card";
     card.innerHTML = `<h3>${title}</h3><p class="note">Full agentic: ${fmt(g.kpi[key])} · bar = change when the part is switched off</p>`;
-    const W = 320, rowH = 30, H = rows.length * rowH + 26, L = 150, PR = 52;
+    const W = 340, rowH = 30, H = rows.length * rowH + 26, L = 172, PR = 56;
     const m = Math.max(1, ...valid.map(x => Math.abs(x.v)));
     const x0 = L + (W - L - PR) / 2, sc = (W - L - PR) / 2 / m;
     let s = `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="${title}"><line class="gridl" x1="${x0}" x2="${x0}" y1="4" y2="${H - 18}"/>`;
@@ -119,20 +121,21 @@ function tradeCharts() {
     let title = `${c}: ${kw[1].toLowerCase()} against missed parcels`;
     if (a && g) { const dm = g.kpi.missed - a.kpi.missed, dk = g.kpi[key] - a.kpi[key]; title = `${c}: agentic ${dm < 0 ? "misses fewer parcels" : (dm > 0 ? "misses more parcels" : "misses as many parcels")} and ${dk > 0 ? "costs more" : (dk < 0 ? "costs less" : "costs the same")} on ${kw[1].toLowerCase()}`; }
     const card = document.createElement("div"); card.className = "card";
-    card.innerHTML = `<h3>${title}</h3><p class="note">Across: missed parcels (log scale). Up: ${kw[1].toLowerCase()}.</p>`;
+    card.innerHTML = `<h3>${title}</h3><p class="note">Across: missed parcels (log scale). Up: ${lowFirst(kw[1])}. Grey: the one-off and check runs (hover for names).</p>`;
     const W = 330, H = 220, Lp = 54, B = 34, T = 10, Rp = 12;
     const xs = pts.map(p => slog(p.kpi.missed)), ys = pts.map(p => p.kpi[key]);
     const xmax = Math.max(1, ...xs) * 1.08, ymax = Math.max(1, ...ys) * 1.12;
     const X = v => Lp + (W - Lp - Rp) * v / xmax, Y = v => H - B - (H - B - T) * v / ymax;
     let s = `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="${title}">`;
-    [0, 0.25, 0.5, 0.75, 1].forEach(f => { const yv = ymax * f / 1.12; s += `<line class="gridl" x1="${Lp}" x2="${W - Rp}" y1="${Y(yv)}" y2="${Y(yv)}"/><text x="${Lp - 6}" y="${Y(yv) + 4}" text-anchor="end">${fmt(yv, 0)}</text>`; });
+    [0, 0.25, 0.5, 0.75, 1].forEach(f => { const yv = ymax * f / 1.12; s += `<line class="gridl" x1="${Lp}" x2="${W - Rp}" y1="${Y(yv)}" y2="${Y(yv)}"/><text x="${Lp - 6}" y="${Y(yv) + 4}" text-anchor="end">${compact(yv)}</text>`; });
     [0, 1, 2, 3, 4, 5].filter(e => e <= xmax).forEach(e => { const lbl = e === 0 ? "0" : (10 ** e >= 1000 ? (10 ** e / 1000) + "k" : 10 ** e); s += `<line class="gridl" x1="${X(e)}" x2="${X(e)}" y1="${T}" y2="${H - B}"/><text x="${X(e)}" y="${H - B + 14}" text-anchor="middle">${lbl}</text>`; });
     s += `<text x="${(Lp + W) / 2}" y="${H - 4}" text-anchor="middle">missed parcels</text>`;
-    pts.forEach((p, i) => {
-      const col = p.folder === "conventional" ? "var(--series-1)" : (p.folder === "agentic" ? "var(--series-2)" : "var(--text-faint)");
-      const r = p.folder === "conventional" || p.folder === "agentic" ? 6 : 4.5;
-      s += `<circle data-i="${i}" cx="${X(xs[i])}" cy="${Y(ys[i])}" r="${r}" fill="${col}" stroke="var(--surface-1)" stroke-width="2"/>`;
-      if (p.folder === "conventional" || p.folder === "agentic") s += `<text x="${X(xs[i]) + 8}" y="${Y(ys[i]) - 6}" style="fill:var(--text-primary)">${p.label}</text>`;
+    const main = p => p.folder === "conventional" || p.folder === "agentic";
+    pts.map((p, i) => i).sort((a, b) => main(pts[a]) - main(pts[b])).forEach(i => {      // the two main runs are drawn last, on top
+      const p = pts[i]; const col = p.folder === "conventional" ? "var(--series-1)" : (p.folder === "agentic" ? "var(--series-2)" : "var(--text-faint)");
+      const r = main(p) ? 6 : 4.5; const cx = X(xs[i]), cy = Y(ys[i]);
+      s += `<circle data-i="${i}" cx="${cx}" cy="${cy}" r="${r}" fill="${col}" stroke="var(--surface-1)" stroke-width="2"/>`;
+      if (main(p)) { const right = cx > W - 110; s += `<text x="${right ? cx - 9 : cx + 9}" y="${cy - 7}" text-anchor="${right ? "end" : "start"}" style="fill:var(--text-primary)">${p.label}</text>`; }
     });
     s += "</svg>";
     card.insertAdjacentHTML("beforeend", s);

@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+~$*.xlsx
+~$*.docx
+.DS_Store
+Thumbs.db
+.ipynb_checkpoints/
+outputs/logs/
+outputs_fcfs/
+.venv/
+venv/

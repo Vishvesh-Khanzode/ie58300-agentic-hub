@@ -34,7 +34,7 @@ LABELS = {"conventional": "Conventional", "agentic": "Agentic",
           "sanity": "Sanity check: agentic engine, every part off",
           "earlier__same-rules": "Own rules, no talking (old run B)", "earlier__agentic-replay": "Agentic with replay (hindsight)"}
 PART_TEXT = {"agentic__no-hold": "Holding past the limit (D3)", "agentic__no-help": "Loader help (D4)", "agentic__no-early-dock": "Early docking (D1)",
-             "agentic__no-requests": "The requests between agents", "agentic__no-reports": "Shared reports"}
+             "agentic__no-requests": "Requests between agents", "agentic__no-reports": "Shared reports"}
 EXPECTED = {"BASE": (0, 0), "C1": (0, 10), "C2": (100, 200), "BC1": (2300, 2400)}   # pre-build estimate of missed parcels, agentic (pre-build checks)
 
 KPIS = [  # key, words, definition, which way is better

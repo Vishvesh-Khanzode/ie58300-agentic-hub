@@ -826,8 +826,7 @@ def simulate_sorting(hc: SortingConfig, P: dict, win: pd.DataFrame, stage=None, 
             for w_ in hwin[k]:
                 if w_[2] == h and w_[1] > t:
                     w_[1] = max(w_[0], t)
-            if dhelp.get(h) == k:
-                del dhelp[h]
+            # the door stays marked until its loader has walked back (door_step clears it 3 min after the window ends)
 
         def leave(k, t, why):
             ld_adv(k, t)
