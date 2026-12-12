@@ -160,7 +160,7 @@ function runList() {
     const off = r.earlier ? "<span class='old'>earlier version</span>" : (r.folder === "conventional" ? "<span class='small'>conventional rules</span>" : (r.switches_off.length ? r.switches_off.join(", ") : "none"));
     const links = [];
     if (r.run_page) links.push(`<a href="${rel(r)}run.html">run page</a>`);
-    if (r.hub) links.push(`<a href="${rel(r)}hub_dashboard.html">hub replay</a>`);
+    if (r.hub) links.push(`<a href="${rel(r)}hub_dashboard.html" title="in hub_replay_dashboards.zip: unzip it at the top of the repository">hub replay</a>`);
     links.push(`<a href="${rel(r)}">folder</a>`);
     const fail = (i.checks_failed || []).length ? ` title="Failed: ${(i.checks_failed || []).join(" | ").replace(/"/g, "'")}"` : "";
     h += `<tr><td class="l"><b>${r.case}</b></td><td class="l">${r.label}</td><td class="l sub">${off}</td><td${fail}>${ck}</td><td>${i.seconds ? fmt(i.seconds / 60, 1) + " min" : "—"}</td><td>${fmt(r.kpi.missed)}</td><td class="l">${est}</td><td class="l">${links.join(" · ")}</td></tr>`;

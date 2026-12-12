@@ -98,7 +98,8 @@ def scan(root: Path) -> list:
         runs.append({"folder": folder, "case": k.get("case", d.name), "label": label, "path": rel, "earlier": earlier,
                      "kpi": kpis_of(k, x), "extra": x or {}, "info": info, "switches_off": info.get("switches_off", []),
                      "changed": info.get("changed", []), "weights": (st.get("weights") or {}),
-                     "hub": (d / "hub_dashboard.html").exists(), "run_page": (d / "trailers.js").exists() or (d / "trailers.json").exists()})
+                     "hub": (d / "hub_dashboard.html").exists() or (not earlier and folder in ("conventional", "agentic")),   # main runs: also in hub_replay_dashboards.zip
+                     "run_page": (d / "trailers.js").exists() or (d / "trailers.json").exists()})
     return runs
 
 
@@ -180,6 +181,7 @@ def build(root: Path) -> Path | None:
         cap = 6000                                                                # very long logs: the page keeps the first rows, the counts use all of them
         rd = {"run": r, "kpis": KPIS, "caseText": CASE_TEXT.get(r["case"], ""), "trailers": [] if (d / "trailers.js").exists() else (read_json(d / "trailers.json") or []),
               "decisions": read_csv(d / "decisions_log.csv"), "requests": reqs[:cap + 1], "reqCounts": counts, "reqTotal": max(0, len(reqs) - 1), "checks": read_csv(d / "checks.csv"),
+              "files": [f for f in ("kpi.json", "kpi_extra.json", "hub_results.xlsx", "decisions_log.csv", "requests_log.csv", "settings_used.json", "checks.csv", "bay_assignment.xlsx") if (d / f).exists()],
               "settings": read_json(d / "settings_used.json") or {}, "depth": len(Path(r["path"]).parts)}
         (d / "run.html").write_text(page(f"{r['case']} · {r['label']}", body, rd, js, pre='<script src="trailers.js"></script>\n'), encoding="utf-8")
     print("results pages:", root / "index.html", f"({len(runs)} runs)")
