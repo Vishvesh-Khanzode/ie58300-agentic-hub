@@ -46,7 +46,7 @@ These checks are printed at the end of every agentic run, written to `checks.csv
 - The yard order follows the Prio rule.
 - Every check the conventional run also has: parcels in = parcels out, capacity, loop limit, staging-box rules, and the rest.
 
-Every agentic run passes all its checks. The run list on the results page shows the counts.
+Every run with the agentic workflow passes all its checks but one: the one-off run without the requests on D2 does not settle its staging passes (see above). The run list on the results page shows the counts for every run.
 
 **One flaw in a team check, not in the build.** The inbound workbook (`bay_assignment.xlsx`) has its own check list. One of its checks rebuilds each truck's parcel count from:
 
