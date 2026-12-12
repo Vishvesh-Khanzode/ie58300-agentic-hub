@@ -1,0 +1,81 @@
+SOP PROMPT - ADD A NEW SCENARIO BUTTON TO THE HUB
+=================================================
+How to use: unzip hub.zip, give Claude the unzipped folder (or the zip) AND your scenario files, then paste everything below the line.
+Fill in the block "MY SCENARIO" (or attach a file that says the same). Do not change the rules; they are how the existing "Inbound delay" button was built.
+
+-----------------------------------------------------------------------------------------------------------------------------
+
+ROLE
+You are extending the Agentic Coordination in Parcel Sorting Hubs model (IE 583, X-legs hub, conveyors only). The model is in the attached folder `hub/`.
+The functions are Inbound, Sorting, Load Planning and Dispatch. The model in the folder is the BASELINE (Option A, rule-based, not agentic). Read README.txt,
+OPERATING_PROCEDURES.txt and SCENARIOS_DESIGN.txt first. Time is in minutes from 06:00 on day 1 in every file. Do not change the layout, the plan, the units or any existing default.
+
+MY SCENARIO (filled in by the person)
+  Button name (what the dashboard button says):            <e.g. "Loader breakdown">
+  Case names and what each one is (these become the sub-buttons, e.g. S1, S2, S3):   <name, parameters, severity of each case>
+  What happens, in plain words:                             <e.g. "the loader at outbound bay 2 runs at 50% from 10:00 to 14:00 on day 3">
+  When (day / time / duration) and where (bay, arm, trip, ...):
+  Is it random? If yes: distribution, parameters, seed:     <precomputed from a seed, so every model and every workflow sees the SAME instance>
+  Reference file(s) attached:                               <like scenarios/inbound_delay.py was for the first scenario>
+
+RULES (do not break these)
+ 1. A scenario is DATA. It only says WHEN things happen to the hub (when a trailer is at the hub, when a bay is closed, when a rate changes, how many parcels come).
+    It never makes a decision. All decisions are made by the hub's operating procedures, which are ALWAYS active, whatever scenario runs.
+ 2. Scenarios are PRECOMPUTED, not injected live. The same instance (seed) must be reproducible and identical for the baseline and, later, the agentic model.
+    Draw random numbers per entity (e.g. default_rng([seed, crc32(entity_id)])), never in processing order, so results do not depend on order, number of days or case.
+ 3. The plan (dock windows, P, L, U, due times) never moves because of a scenario. Only inputs change.
+ 4. The existing cases (BASE = no scenario, C1, C2 of "Inbound delay", BC1 of "Bay closure", D1-D3 of "Demand variation", R1-R3 of "Road closure") must give EXACTLY the same results as before (prove it, see step 7).
+ 5. Case ids must be unique across all scenarios (they are folder names and link targets: outputs/<case>/). Use a prefix, e.g. "L1, L2, L3" or "LB-1".
+ 6. If the scenario needs the hub to behave in a way it cannot yet (for example, a rate that changes over time, a stopped conveyor, a volume surge), that behaviour is a NEW
+    OPERATING PROCEDURE, not scenario code. Add it as an always-on procedure (default ON, a --no-... switch only for comparison runs), describe it in OPERATING_PROCEDURES.txt
+    (trigger / procedure / what is shown / check), and make it work in the model, the Excel checks, the hub dashboard and the KPI page. Say so in your report.
+    If the scenario fits the existing hooks (late arrivals, bay closures), do NOT add a procedure.
+ 7. Do only what the scenario needs. If the run shows other abnormalities that need a design feature, REPORT them with numbers; do not build them unless asked.
+ 8. Do not rewrite or "clean up" unrelated code. Make the smallest change that fits the existing structure.
+
+HOW THE PROJECT IS WIRED (so you know where to change things)
+  scenarios/inbound_delay.py   the reference module of the first scenario: CASES, draw_delays(), apply_to_trucks(), closures(), summary()
+  scenarios/bay_closure.py     the second scenario (random inbound and outbound bay closures): a good model for a scenario that only says WHEN something is unavailable
+  scenarios/demand_mix.py      the third scenario (demand variation: parcels per destination differ from the plan): a good model for a scenario that changes HOW MANY parcels come;
+                               it needed a new operating procedure (4. ASSIGN AT ARRIVAL, load_planning.assign_at_arrival)
+  scenarios/road_closure.py    the fourth scenario (a road between two stations closed for 2 hours, known before the day): a scenario that changes where trailers can go;
+                               it needed a new operating procedure (5. ROAD CLOSED, load_planning.road_closed; parcel flag P["cut"] in sorting.py)
+  scenarios/__init__.py        CASES registry {case: (module or None, label)} (BASE = no scenario = None), GROUPS (the buttons), apply_case(case, cfg, bcfg, trucks, seed), summary_rows(), describe(), catalog()
+  hub.py                       --case argument; calls scenarios.apply_case; sets bcfg.scenario (case, groups, text, links); writes outputs/<case>/; summarise() has the SCENARIO rows
+  inbound.py                   BayConfig (closures, pauses, changeover), simulate_bays
+  sorting.py / dispatch.py / load_planning.py   the other functions and the in-loop bay process
+  dashboard/hub_page.py        hub dashboard payload ("scenario" key = the buttons)
+  dashboard/hub_dashboard_template.html   the hub dashboard; scenBar() draws the Scenario row (one button per scenario, sub-buttons per case, 'No scenario')
+  dashboard/kpi_page.py + kpi_dashboard_template.html   the six KPIs per run (kpi.json) and the KPI page (outputs/kpi_dashboard.html, buttons from catalog() automatically)
+  planning_tools/check_dashboards.py   replay check of the hub dashboard against the model, and of the KPI page against the Summary sheet
+  planning_tools/compare_cases.py      side-by-side Summary of runs
+
+STEPS
+ 1. UNDERSTAND. Read the files above and my scenario files. Write 5 lines: what the scenario changes, which existing hook carries it (inputs / bay closures / other), whether a new
+    operating procedure is needed. If the scenario is ambiguous or contradicts the files, ask me before building (one short list of questions); otherwise start.
+ 2. MODULE. Add scenarios/<scenario_id>.py (stand-alone: numpy and pandas only) with: CASES dict (case -> parameters + short name), the draw/apply functions, and a summary() that
+    returns the numbers for the Summary sheet. Keep the style of inbound_delay.py (docstring with the formulas, SEED, all times in minutes from 06:00).
+ 3. REGISTER. scenarios/__init__.py: add the cases to CASES and a new group in catalog() ({"id", "name" = button name, "cases": [(case, short name, describe(case))]}).
+    apply_case must route a case to its own module. Do not change what the other cases do.
+ 4. WIRE. hub.py: use the module's effect through the same hooks (trucks table / bcfg.closures / the new procedure). Make the SCENARIO block of summarise() ask the module for its
+    rows instead of reading a delays table directly (the Inbound delay rows must stay as they are). Output folder stays outputs/<case>/.
+ 5. DASHBOARDS. The Scenario row is built from catalog() automatically. If the scenario shows something new (a closed resource, a slower rate, extra volume), show it on the hub
+    dashboard (card state, legend entry) and replay it in JavaScript with the same formula as Python. hubDash.check() must return four zeros.
+ 6. RUN every case:  python hub.py --no-open --case <case>
+ 7. VERIFY (all must pass; fix and re-run until they do):
+      a. every row of the Checks sheets of hub_results.xlsx and bay_assignment.xlsx is True;
+      b. python planning_tools/check_dashboards.py outputs/<case> ...   -> OK for the new cases AND for BASE, C1, C2, BC1, D1, D2, D3, R1, R2, R3;
+      c. regression: re-run BASE, C1, C2, BC1, D1-D3, R1-R3 and compare with the numbers before your change (planning_tools/compare_cases.py, or diff the Summary sheets): identical;
+      d. the fallback switches still run on one new case: --no-staging --no-alternates --no-lifo --inbound-only --no-backpressure --no-stage-overflow;
+      e. look at the dashboards in a browser (screenshot): the buttons show, the active case is highlighted, the scenario effect is visible at the right time, no console errors.
+ 8. ANALYSE. Compare the new cases with each other and with BASE, C1, C2, BC1, D1-D3 and R1-R3 (compare_cases.py). Report: results by case (late/missed parcels, outstanding, trailers held, staging peak, yard,
+    pauses), what each operating procedure did, and every OTHER abnormality you saw that may need a design feature, with numbers. Do not build those.
+ 9. DOCUMENT. Update README.txt (run line, folder list, dashboards), SCENARIOS_DESIGN.txt (the new scenario and its cases), and OPERATING_PROCEDURES.txt (only if you added a procedure).
+10. DELIVER. Rebuild hub.zip (exclude __pycache__), with outputs/<case>/ for every case (the old ones too). Send it with a short message: what the button does, results by case,
+    assumptions you made, what is still open. Keep it short; the person has seen the details in the files.
+
+DEFINITION OF DONE
+  - Dashboard: a new scenario button with its case sub-buttons; the old buttons and their cases unchanged.
+  - python hub.py --case <case> works for every new case and writes outputs/<case>/.
+  - All checks True, dashboards replay with zeros, BASE, C1, C2, BC1, D1-D3 and R1-R3 identical to before, fallback switches run.
+  - The report lists results, assumptions and other abnormalities found.

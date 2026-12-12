@@ -1,0 +1,7 @@
+numpy
+pandas
+openpyxl
+matplotlib
+# only to re-plan (hub.py --replan):
+scipy
+highspy

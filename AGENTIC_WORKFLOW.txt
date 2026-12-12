@@ -1,0 +1,161 @@
+AGENTIC WORKFLOW AT 140k (2026-12-08) - read this first
+=========================================================
+The agent layer of the 39k model is attached to hub master final (140k) as it was: the same four agents, sockets, plan rounds,
+Agent network ON/OFF switch on every case page, agent communication page and KPI compare view. Changed lines are marked HUB_140K_AG.
+    python hub.py --case C2                       conventional (baseline: Prio + today's rules)   -> outputs/C2/
+    python hub.py --case C2 --workflow agentic    the agents decide                              -> outputs/agentic/C2/ (its page forwards to outputs/C2/ with the switch ON)
+    About 1 min per conventional case and 3-4 min per agentic case (8 min for D2 and D3). Run D2 and D3 one at a time (memory).
+What changed for 140k:
+  - PRIO IS THE BASELINE RULE. The agentic run uses the baseline's yard order unchanged (inbound_prio.py key, as in the conventional run;
+    FCFS with --inbound-rule fcfs). I1 is no longer an agent decision; the agents' own Prio key (inbound_agent.prio_keys) is kept for reference only.
+  - Doors per outbound arm 3 -> 11 (dispatch.ARM): D2 door swaps, D4 loader help on every door of the same arm, the D4 / I3 checks.
+  - Inbound bays per arm 2 -> 5: I3 crew help goes to the busy, unhelped bay of its own arm with the most parcels left (was the one other bay).
+  - Loop soft cap (S3 / SIR1) 90% and resume 80% of the loop: 540 / 480 of 600 (was 180 / 160 of 200).
+  - Message texts: 22 doors, the arm buffer of the run (184), arm of a door from dispatch.ARM.
+  - Yard admission tolerance 1e-12 -> 1e-9 (a trailer arriving as a bay frees was missed by the ranking: 2 of 1,668 in BASE).
+  - KPI 5: outstanding = missed parcels not yet loaded on a later trailer, at the end of each day (new line on chart 5) and of the run.
+  - 2026-12-09 MISSED-PARCEL RULE (both workflows count REAL room: 1,140 minus the parcels a trip really carries, not its planned load). Conventional: the team
+    rule, OPERATING_PROCEDURES 3a (next-day same-shift trip first, else any possible trip); agentic: D5 (earliest same-day trip docking after the miss).
+    New metric: parcels sent beyond the next day (new trip on plan day >= missed day + 2). --stage-rate N sets the box release (default 10/min per box).
+  - 2026-12-09 (afternoon): loop capacity 500 (pitch 0.6 m, 250/min) and boxes 12/min in BOTH workflows; D3 factor 1.3 - 1.5. Agentic D5 fix 2: a trip only if
+    the box can release the parcel >= 10 min before the trip's cut-off. KPI 5 = missed outstanding + parcels more than a day late (24 h after the first trip's P).
+Results (Prio baseline vs agentic, 7 days): see the doc "Sorting at 140k: Changes". Every check passes except one in agentic C2:
+  one trailer leaves 5.9 min earlier than its no-sorting-delay counterfactual (the check allows 5 min for the shared floor worker).
+The text below is the 39k description; its numbers are 39k numbers.
+
+AGENTIC WORKFLOW - four agents wrapped around the unchanged hub model
+=====================================================================
+
+WHAT IT IS
+    The model (hub.py, inbound.py, sorting.py, load_planning.py, dispatch.py) is not rewritten for the agents. It has SOCKETS: places where a rule is
+    asked instead of applied. With no agents (pol = None) every socket keeps today's rule, so the conventional workflow is exactly the final baseline:
+    all ten cases give the same kpi.json and the same hub dashboard data as hub_final_baseline (checked file by file).
+    In the agentic workflow the four agents in agents/ answer at the sockets. Same plan, same cases, same random draws (seed 583).
+
+RUN
+    python hub.py --case C2                       conventional (today's rules)            -> outputs/C2/
+    python hub.py --case C2 --workflow agentic    the four agents decide                  -> outputs/agentic/C2/
+    python hub.py --case C2 --workflow agentic --rounds 0     live decisions only (no plan rounds)
+    python agents/prio_check.py                   I1 Prio alone against FCFS, all ten cases -> outputs/agentic/prio_check.csv
+    python agents/results.py                      the six KPIs of both workflows, all cases  -> outputs/agentic/results.csv
+    About 12 s per conventional case and 35 s per agentic case (four rounds).
+
+PAGES (open from the outputs folder)
+    outputs/kpi_dashboard.html          Agent network switch: OFF (conventional) | ON (agentic) | Compare. Compare = bars for the agentic run, black marker for the
+                                        conventional run of the SAME case; tiles and the all-cases table show conventional -> agentic and the change
+                                        (green = lower = better). "How to read this page" at the bottom.
+    outputs/<case>/hub_dashboard.html   The replay of the case, ONE page for both workflows. The "Agent network" switch (top bar, next to Play) turns
+                                        the agents on and off: OFF = conventional run, ON = agentic run of the same case, at the same clock time.
+                                        Opening the page with #agentic (or outputs/agentic/<case>/hub_dashboard.html, which forwards there) starts with
+                                        the switch ON. Both workflows show the crew layer (one dot per crew at every bay, a green dot when a second crew
+                                        helps) and "Legend and how to read this page" at the bottom. With the switch ON: the Agents panel (top right):
+                                        the four agents, an arrow lights up when its sender sent something in the last 30 minutes, the running totals,
+                                        and the latest requests and decisions up to the clock (filter: requests and decisions / all / messages).
+                                        Outbound cards say when a trailer docked early (SDR3 -> D1), had its door moved (IDR2 -> D2) or got loader help
+                                        (D4); inbound cards show crew help (I3); the yard lists trailers in the order they will start (Prio).
+                                        The switch is greyed out until both workflows have been run for the case.
+    outputs/agent_communication.html    One agentic case at a time: KPIs conventional -> agentic, who talks to whom (network with counts; click an
+                                        arrow to filter), every request with sent / accepted / declined and the decision that answers it, the decisions
+                                        of each agent and what they did, the plan rounds, activity over time, the full log (filter by agent, kind, ID,
+                                        day, text; requests shown with their answer) and a dictionary of all 32 messages.
+    hub_results.xlsx (agentic)          extra sheets Agent_Log, Agent_Requests, Agent_Decisions, Agent_Rounds.
+    bay_assignment.xlsx (agentic)       the bay log of the run (Prio order, crew help minutes, Prio keys of every trailer).
+
+FILES
+    agents/ids.py              the names: 4 agents, 32 messages, 8 requests, 17 decisions (the team's IDs)
+    agents/inbound_agent.py    I1 Prio keys and order check, I3 crew help settings, the agentic bay log
+    agents/dispatch_agent.py   D1 early docks, D2 door swaps, D3 hold limit and hold rule, D4 loader help, D5 missed-parcel trips (with L3 pick order)
+    agents/policy.py           the rounds, the socket settings, the checks, the outputs
+    agents/messages.py         the message / request / decision log of the final run, and the summary
+    agents/bus.py              the log records (request numbers pair a request with its answer)
+    agents/prio_check.py       Prio alone vs FCFS          agents/results.py   the comparison table
+    dashboard/agent_page.py + agent_comm_template.html     the agent communication page
+    Sockets in the model: sorting.simulate_sorting(pol=...) 1 yard order, 2 unloading speed, 3 loop soft cap, 4 alternate trip (+ DSR4 stragglers, SLR8),
+    6 stage release, 7 loader speed; sorting.load_times(pol=...) the agentic loader; hub.stage_step(pol=...) 10 missed-parcel trips; hub.run_hub(policy=...).
+
+THE DECISIONS AS BUILT
+    LIVE (taken in the run when they are needed; no margin)
+    I1  Prio - BINDING RULE. Every time an inbound bay frees up, all trailers in the yard are re-ranked:
+          1 parcel-weighted average needed-by time (U - 15 of the outbound trailer each parcel is assigned to; the plan's U), earliest first, 5-min bands
+          2 tie: parcel-weighted load stage (last stop first)   3 tie: actual arrival time, then trailer id
+          Bay: the free bay with the fewest parcels so far; the 10-min changeover applies.
+    I2  Hold in yard: INACTIVE. Holding a free bay for a trailer that has not arrived contradicts Prio.
+    I3  Crew help: a crew whose bay is empty (and nobody waits in the yard) walks 3 min to the other bay of its arm; that trailer unloads at 1.8 x U.
+        Crews never leave their arm and are never added. Loop at 180 of 200 (soft cap, S3): Sorting sends SIR1, every helper goes home; SIM1 when back below 160.
+    S1  Alternate trip at the junction (unchanged rule), plus DSR4: stragglers of a stage Dispatch released go to an alternate if one can take them,
+        plus SLR8: no feasible alternate in the freight group -> Load gives any trip that stops there, on time, with room (L1).
+    S2  Recirculate up to 2 laps when the floor is full (unchanged).     S4  Staging box releases when the target trailer has docked (unchanged).
+    D5 + L3  A missed parcel goes on the earliest trip that stops at its destination, docks after the parcel is in the box and has room (planned load +
+        staged <= 1,140, the L4 buffer): the same day if possible (conventional: same shift next day). Load picks earliest-missed first (LSM6).
+    D6  The loader has stood idle 5 min because its stage waits for late parcels: Dispatch opens the next stage (LIFO broken for the stragglers) and asks
+        Sorting (DSR4) to move the stragglers to an alternate.
+    PLAN (between rounds, from the previous round's forecast; a round is kept only if it saves >= 60 cost units = dispatch.CHANGE_MARGIN,
+          cost = missed parcels + 2 x late minutes + overflow parcels, LAMBDA = 2)
+    D1  SDR3: once 40% of a trailer's parcels are sorted, Dispatch docks it as soon as its door is free (the trailer before it gone, never before that
+        one's P, + 10 min), never inside a bay closure.
+    D2  IDR2: >= 65% of a trailer's parcels come in on the far side of the loop -> swap doors with a trailer on the other arm (same window +- 60 min)
+        if no hold limit gets shorter.
+    D3  Hold limit U = min(L, next dock at the door - 10) (the +30 cap is variable). A trailer with room waits for P; a FULL trailer leaves when loaded,
+        even before P. Hold rule at the freeze (LDR7): hold h in 0, 5, ... up to U - P maximising parcels gained - 2 x h (dispatch.py Hold_Rule).
+    D4  Loader help: a loader whose door is empty walks 3 min to a door of its own arm whose trailer is at risk: 1.8 x 12 parcels/min in the last hour
+        before U. Help windows stay once granted.
+    Rounds: 0 live decisions -> 1 + D2, D1, D4 -> 2 + D3 hold rule -> 3 D1, D4 refreshed. The kept round with the lowest cost is the result.
+    L2 (change route) is not active: routes and trips are fixed for the week (dispatch.py: out of scope).
+
+MESSAGES AND REQUESTS
+    Scheduled: every 2-h period (ISM1, ILM4, IDM7, LSM5, IDM5, IDM8, SDM5, SIM1, DIM2, DLM7), shift (DIM1), day (LDM7, LDM8, LDM9, LSM3).
+    Per trailer: LIM1, IDM9 (inbound); DSM4, DLM8, LSM4, SLM3, DSM5 (outbound); DSM9 and DLM6 when parcels miss.
+    Events: ILM3 / IDM6 at the ETA notice (scheduled arrival - 60), ISM2 crew changes, SDM4 floor at 90%, DSM3 floor full, SIM2 arm-buffer pauses, LIM2 road closures.
+    Requests (8): SIR1 (Sorting -> Inbound), IDR2 (Inbound -> Dispatch), SDR3 (Sorting -> Dispatch), DSR4 (Dispatch -> Sorting), DIR5 (Dispatch -> Inbound),
+    LIR6 (Load -> Inbound), LDR7 (Load -> Dispatch: hold, or take n missed parcels), SLR8 (Sorting -> Load). Every request is answered (accepted / declined).
+    DIR5 and LIR6 cannot change the yard order (Prio is binding): Inbound accepts when the trailer is already first in the Prio order or a crew helps it.
+    The log is built from the final run. Plan requests (SDR3, IDR2, LDR7 hold) come from the forecast round that set the decision in force.
+
+CHECKS (hub_results.xlsx, sheet Checks; all pass in all ten cases, both workflows)
+    The conventional checks, with agentic variants where a decision changes the rule:
+    I1 Prio order (every trailer leaving the yard had the lowest key of those waiting), D1 dock after the door is free, D3 hold limit and full-before-P,
+    LIFO except stages released by D6, I3 / D4 crews only on their own arm and only while their own bay is empty, D5 trips dock after the parcel is in the box,
+    inbound: parcels = U x unloading time + the extra speed of a second crew.
+    Changed in both workflows: the trailer-capacity check no longer counts parcels of a stop a closed road cuts (they are never loaded); conventional
+    results are unchanged.
+
+RESULTS (whole run, conventional -> agentic)
+    case   K1 late trailers   K2 mean hold min   K3 paused   K4 rerouted        K5 missed          K6 overflow total   result round
+    BASE   6 -> 3             7.52 -> 7.10       0 -> 0      13,472 -> 7,694    143 -> 1           0 -> 0              1
+    C1     15 -> 3            7.43 -> 6.77       0 -> 0      14,970 -> 17,640   395 -> 0           0 -> 0              2
+    C2     52 -> 29           8.39 -> 7.47       0 -> 0      19,169 -> 9,473    5,445 -> 987       3,211 -> 10         1
+    BC1    12 -> 8            9.39 -> 7.99       0 -> 0      14,968 -> 8,299    1,798 -> 1,178     679 -> 0            1
+    D1     8 -> 4             7.52 -> 7.21       0 -> 0      13,261 -> 7,855    185 -> 25          0 -> 0              1
+    D2     8 -> 2             7.52 -> 6.99       0 -> 0      13,320 -> 6,645    374 -> 56          0 -> 0              1
+    D3     7 -> 3             7.52 -> 7.08       0 -> 0      13,004 -> 7,237    274 -> 90          0 -> 0              1
+    R1     6 -> 3             7.52 -> 7.10       0 -> 0      13,822 -> 7,872    474 -> 332         0 -> 0              1
+    R2     6 -> 3             7.52 -> 7.10       0 -> 0      14,853 -> 9,246    1,845 -> 1,703     571 -> 572          1
+    R3     6 -> 3             7.52 -> 7.10       0 -> 0      16,770 -> 11,027   3,568 -> 3,426     1,826 -> 953        1
+    Road-closure cases: K5 includes the parcels of a stop a closed road cuts (R1 331, R2 1,702, R3 3,425 in both workflows); L2 (change route) is not active, so the
+    agents cannot reach them. Longest yard wait (K2) rises in C1 (74 -> 88 min) and C2 (72 -> 81 min): Prio lets urgent trailers overtake.
+    Result round: 1 = live decisions + D2, D1, D4 (all cases but C1); 2 in C1 = live decisions + D3 hold rule (round 1 saved 59 < 60 cost units and was not kept).
+    The D3 hold-rule round and the refresh round were not kept elsewhere (they saved less than 60 cost units).
+
+PRIO ALONE (agents/prio_check.py: the conventional hub with only the yard order changed)
+    case   FCFS missed -> Prio missed   (missed the bay)    late trailers     mean / longest yard wait     Prio order check
+    BASE      143 -> 143                  (0 -> 0)         6 -> 6            7.52 / 72 -> 7.40 / 75         pass
+    C1        395 -> 402                  (74 -> 53)         15 -> 13           7.43 / 74 -> 7.34 / 91         pass
+    C2      5,445 -> 4,561                (272 -> 84)         52 -> 48           8.39 / 72 -> 8.32 / 82         pass
+    BC1     1,798 -> 1,788                (0 -> 0)         12 -> 12           9.39 / 79 -> 9.28 / 79         pass
+    D1        185 -> 185                  (0 -> 0)         8 -> 8            7.52 / 72 -> 7.41 / 75         pass
+    D2        374 -> 342                  (0 -> 0)         8 -> 8            7.52 / 72 -> 7.43 / 73         pass
+    D3        274 -> 270                  (0 -> 0)         7 -> 7            7.52 / 72 -> 7.43 / 72         pass
+    R1        474 -> 474                  (0 -> 0)         6 -> 6            7.52 / 72 -> 7.40 / 75         pass
+    R2      1,845 -> 1,845                (0 -> 0)         6 -> 6            7.52 / 72 -> 7.40 / 75         pass
+    R3      3,568 -> 3,568                (0 -> 0)         6 -> 6            7.52 / 72 -> 7.40 / 75         pass
+    Prio is never worse than FCFS on missed parcels except C1 (+7: fewer parcels miss the bay, 74 -> 53, but more are not loaded by U).
+
+ASSUMPTIONS AND OPEN ITEMS
+    ASSUMED: two crews unload / load at 1.8 x; a walk takes 3 min; loop soft cap 180, resume 160; SDR3 docks only when it gains >= 5 min; D6 after 5 min idle;
+             D4 windows >= 10 min, in the last hour before U.
+    Owner's decisions that differ from other sources (flagged):
+      - D3: a FULL trailer leaves before P. The professor's rule is that every trailer leaves at or after P.
+      - D3: the +30 hold cap is variable (U up to min(L, next dock - 10)). HUB-2 (fair hold cap) not adopted.
+      - I2 is off: it would break Prio (binding rule).
+    From the review PDF, not adopted (recommendations): IN-3 (ten Inbound KPIs; the six KPIs stay), IN-5 / IN-6 (merge M3 + M6): ILM3 and IDM6 stay two messages.
+    Prio was written from the binding-rule text (the "hub v final - prio" code was not attached). C2 gives 4,561 missed (your run: 4,567).

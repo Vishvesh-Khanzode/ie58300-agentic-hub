@@ -1,0 +1,67 @@
+FINAL CONVENTIONAL BASELINE
+===========================
+Master project: hub_road_closures_alternates (road closures R1-R3, alternates for every freight group, all ten cases, dashboards, KPI page).
+Timing source:  Slack_new (hub time sized from measured hub runs). Its changes were carried over line by line (marked SLACK_NEW in the code);
+                Slack_new itself was built on an older hub (cases C1-C3 only), so nothing else was taken from it. Its analysis: SLACK_CHANGES_reference.md.
+
+1. WHAT CHANGED
+   load_planning.py  DueConfig.yard_wait_min 25 -> 40; DueConfig.extra_laps 1 -> 2 (conveyors and loop 4.1 -> 5.4 min);
+                     DueConfig.load_close_min 15 -> 45; PlanConfig.close 15 -> 45. Planned hub time 105 -> 155 min (150.4 rounded up to 5).
+                     Texts and checks that said "15" now follow PlanConfig.close.
+   dispatch.py       planned ready at the doors = arrival + hub time - close (was a hard-coded arrival + 90; now arrival + 110);
+                     needed-by = P - PlanConfig.close (was P - 15; now P - 45);
+                     NEW: every trailer leaves at or after P, full trailers too (professor). depart_times = min(max(P, ready), U).
+                     The version-2 rule (a full trailer leaves as soon as it is loaded) is kept as a comparison switch: hub.py --early-full.
+   hub.py            switch --early-full; check "every trailer leaves at or after P and never after U, U <= P + 30"; summary row
+                     "trailers that left before P"; needed-by label follows the plan value.
+   sorting.py        comments only (the execution cut-off stays U - 15).
+   dashboard         the legend says whether a full trailer waits for P.
+   scenarios/road_closure.py   road weights = trips per road of the NEW plan (the scenario draws a road by how many trips drive it).
+                     Closure days and hours are unchanged (same seed); some roads differ:
+                       R1  day 3 C-D 23:00-01:00                                      (was E-F)
+                       R2  day 2 B-C 07-09, E-F 23-01; day 3 C-D 23-01, C-D 20-22; day 6 C-D 17-19, E-F 19-21
+                       R3  14 closures on days 1-7 (see the R3 dashboard legend)
+   planning_tools/verify.py    reads the planned close from the plan's Decisions sheet (it assumed 15); passes on the old and the new plan.
+
+2. WHAT WAS RE-MADE (python hub.py --replan, merged code)
+   inputs/due_times.xlsx   due times with hub time 155
+   inputs/truck_plan.xlsx  trip schedule: design "mean / 1000" chosen again, 43 trips a day, 18 three-stop and 25 two-stop trips (new trips and times);
+                           alternates with the expanded rule: 135 of 135 freight groups have at least one (40 have two;
+                           64 on time, 84 on time for the end of the hour, 27 late); dispatch windows (dock P - 120, last parcel P - 45, U <= P + 30).
+   All plan checks, dispatch checks and the independent verifier pass.
+
+3. TIMING RULES, VERIFIED IN THE CODE AND THE OUTPUTS
+   Plan:       last parcel at the door by P - 45 for every trip (Dispatch_Windows: P - last_parcel = 45 for all 43 trips).
+   Execution:  Sorting sends parcels to a trailer until U - 15 (SortingConfig.close_min = 15).
+   Dispatch:   U = min(L, P + 30, next dock at the door - 10): hold room 5 to 30 min; the largest hold in any run is 30.0 min.
+   Departure:  0 trailers leave before P in all ten cases (BASE with --early-full: 69 leave early). The rule changes only the departure
+               time, not loading or missed parcels: BASE and BASE --early-full have the same misses, re-routes and staging.
+
+4. CUSTOMER DUE TIMES
+   Every due time moved exactly +50 min (1,985 inbound groups, 275,057 parcels; min = mean = max = 50.0 min).
+   Promised lead time, arrival to due: 5.25-5.77 h (mean 5.49) -> 6.08-6.60 h (mean 6.32).
+   Groups due the next calendar day: 20.1% -> 23.5%.
+
+5. RESULTS, ALL TEN CASES (master baseline -> final baseline)
+   case   missed (to staging)   outstanding at end   box overflow   trailers held past P   parcels to overflow floor
+   BASE      1,019 ->   143          0 ->   0             74 ->     0          78 ->  6          26,259 -> 85,809
+   C1        6,131 ->   395        659 ->   0          4,126 ->     0         108 -> 15          25,948 -> 79,593
+   C2       22,578 -> 5,445      3,523 -> 548         18,546 -> 3,211        159 -> 52          27,130 -> 71,722
+   BC1       5,072 -> 1,798        357 ->   0          3,142 ->   679        101 -> 12          28,891 -> 84,634
+   D1        1,095 ->   185          0 ->   0             74 ->     0          77 ->  8          26,512 -> 86,136
+   D2        1,375 ->   374          0 ->   0            282 ->     0          74 ->  8          27,868 -> 86,275
+   D3        1,677 ->   274         16 ->   0            580 ->     0          81 ->  7          29,430 -> 86,173
+   R1        1,019 ->   474          0 ->   0             74 ->     0          78 ->  6          26,259 -> 86,182
+   R2        2,196 -> 1,845          0 ->   0            888 ->   571          78 ->  6          26,636 -> 86,858
+   R3        3,513 -> 3,568         31 -> 142          2,095 -> 1,826          77 ->  6          27,210 -> 87,589
+   Outbound trailers in the week: 303 -> 302 (new plan). All hub checks (21-26 per case) and all dashboard checks pass.
+
+   Road cases: the new plan's routes put more parcels on the closed roads (R2 1,177 -> 2,532 parcels on cut stops, R3 2,975 -> 4,372),
+   and more of them now find an alternate (R2 0 -> 830, R3 564 -> 947). So R1-R3 misses are compared against the new BASE (143), not the old one.
+
+6. COSTS TO STATE
+   - The promise to customers is 50 min longer: part of the gain comes from planning later, not from a faster hub.
+   - About 3x more parcels go to the overflow floor (parcels reach the bay well before the trailer docks at P - 120). Peak floor per bay
+     rises a little (BASE: 1,008-1,200 -> 1,200-1,370, against a nominal 600); mostly the floor limit is hit far more often.
+     Docking earlier is the Dispatch lever; sizing the floor is the Sorting lever.
+   - The optimiser has a time limit, so a re-plan alone moves results (Slack_new's control: C0 1,241 -> 1,956 misses with the old settings).

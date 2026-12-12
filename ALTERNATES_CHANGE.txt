@@ -1,0 +1,67 @@
+NOTE: the numbers below were measured on the version-2 plan (hub time 105). The final baseline re-made the plan with hub time 155:
+there 135 of 135 freight groups have an alternate (40 with two; 64 on time, 84 on time for the end of the hour, 27 late). See FINAL_BASELINE.txt.
+
+ALTERNATES CHANGE - every freight group has at least one alternate
+===================================================================
+
+WHAT CHANGED
+  Only the alternates list of the baseline plan (inputs/truck_plan.xlsx, sheet Alternates, made before the week).
+  No new solve. The trips, the Plan sheet, the doors and the dispatch windows (dock, P, L, U) are exactly as before.
+  The live code (Sorting, Dispatch, assign at arrival) runs as before; it reads the new list.
+
+  Groups with at least one alternate:  version 2: 40 of 136   ->   now: 136 of 136 (33 with two)
+  Alternates in the list:              55 on time  |  93 on time for the end of the hour  |  21 late (only for groups with nothing on time)
+
+WHY THE VERSION-2 LIST WAS SHORT
+  An alternate had to (a) leave after the group's last planned trip and (b) arrive by the due time of the FIRST parcel of the hour.
+  Parcels later in the hour are due up to 60 min later, so (b) was stricter than needed.
+  Relaxed: (a) dropped (an earlier trip helps when the planned trip is full or its trailer is not docked yet);
+           (b) trips arriving by the due of the LAST parcel of the hour are added, marked "on time, end of hour".
+  Not relaxed: the route rules (one direction round the hub, timing). Relaxing them adds routes the optimiser would not use.
+
+SAFETY
+  Sorting uses an alternate only if it reaches the stop by that inbound group's own due time (unchanged code), so an
+  "end of hour" alternate is used only by the parcels it suits, and a "late" one never.
+  Assign at arrival (and the plan replay) use the list in order, then roll; late parcels are counted as late as before.
+
+FILES CHANGED
+  load_planning.py  alternates(): new rule (PlanConfig.alt_rule = "fill"; "old" = version 2); new columns alt1_type, alt2_type
+                    after alternates_found; new command "python load_planning.py alternates"; plan checks for the list;
+                    assign_at_arrival(): keeps alternates that leave before the planned trip (only for a "fill" list).
+  dispatch.py       Cutoffs / Inbound_Priority: "last chance" counts only alternates on time for the whole hour (as before).
+  inputs/truck_plan.xlsx  sheets Alternates, Replay_Daily, Replay_Groups, Checks, Decisions, Summary, README, Sort_Instructions.
+  Checked: --alt-rule old rebuilds the version-2 truck_plan.xlsx sheet for sheet, and with it every case gives the
+  version-2 results exactly (hub_results.xlsx, kpi.json).
+
+PLAN REPLAY (the real week through the plan, no disruptions)
+                          version 2    new
+  on planned trip           255,791   255,892
+  on an alternate             8,517    19,035
+  rolled to another trip     10,749       130
+  late parcels                1,522       992
+
+HUB RESULTS, ALL CASES (version 2 -> new)
+  case   missed (to staging)   still outstanding at end   box overflow   re-routed by Sorting
+  BASE     1,241 ->  1,019            0 ->   0                65 ->    74       7,074 -> 10,881
+  C1       6,530 ->  6,131          754 -> 659             4,336 -> 4,126      11,662 -> 15,578
+  C2      23,033 -> 22,578        3,512 -> 3,523          18,982 -> 18,546     26,071 -> 29,828
+  BC1      5,642 ->  5,072          270 -> 357             3,533 -> 3,142      11,304 -> 14,970
+  D1       1,330 ->  1,095            0 ->   0                78 ->    74       7,370 -> 11,426
+  D2       1,486 ->  1,375            0 ->   0               193 ->   282       6,301 -> 10,626
+  D3       1,582 ->  1,677            0 ->  16               464 ->   580       6,068 -> 11,055
+  R1       1,241 ->  1,019            0 ->   0                65 ->    74       7,074 -> 10,881
+  R2       2,418 ->  2,196            0 ->   0               978 ->   888       8,251 -> 12,126
+  R3       3,975 ->  3,513          280 ->  31             2,244 -> 2,095       9,237 -> 13,217
+
+  Parcels late as assigned at arrival (D cases): D1 1,203 -> 770, D2 2,081 -> 1,680, D3 2,284 -> 2,025.
+  Road closures: parcels of a cut stop moved to an alternate that avoids the road: R3 252 -> 564 (of 2,975); R2 0 -> 0
+  (its closures are at night and the next trips to those stations have no room in time).
+  Outbound trailers 303 in every case (unchanged). All hub checks and dashboard checks pass (10 cases).
+
+READING
+  Missed parcels fall in 9 of 10 cases. The gain comes from trips that leave BEFORE the planned trip: Sorting sends a parcel
+  there while its planned trailer is not docked yet (overflow-floor parcels fall by 2,400 to 3,100 in every case).
+  Tested separately: without the earlier trips, or without the end-of-hour trips, missed parcels stay at the version-2 level
+  (BASE 1,241 both); both together give the gain.
+  Cost: more re-routing. In the severe mix case D3, and for outstanding parcels in BC1, the extra re-routed parcels fill
+  other trailers and bays, and the result is worse (D3 missed +95, outstanding +16; BC1 outstanding +87).

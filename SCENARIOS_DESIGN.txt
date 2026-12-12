@@ -1,0 +1,42 @@
+SCENARIOS - agreed design (updated: PRECOMPUTED scenarios; the earlier "live injection" idea is dropped)
+===========================================================================================
+1. Scenarios are PRECOMPUTED by the team (scenarios/inbound_delay.py is the reference file for the first one: cases C1 and C2 are offered; its C0 'no events' and C3 'bay closed' cases are not used (C3 is replaced by the Bay closure scenario)). Run with: python hub.py --case C1
+2. A case only changes the inputs: arrival times (late trailers, drawn per trailer from a seed, default 583, so every model sees the same instance) and bay closures.
+   The plan (dock windows, P, L, U) never moves.
+3. The hub's operating procedures (OPERATING_PROCEDURES.txt) are active in every case; a scenario does not switch them on.
+4. scenarios/__init__.py: CASES registry, apply_case(case, cfg, bcfg, trucks, seed) -> trucks with actual arrivals, delays table, closures. One file per scenario family.
+5. The hub dashboard and the KPI page show one button per scenario (Inbound delay: C1, C2; Bay closure: BC1; Demand variation: D1-D3; Road closure: R1-R3) with one sub-button per case, plus a "No scenario" button; each case is its own run in outputs/<case>/.
+   No button selected = case BASE (the default of hub.py): the baseline hub with no late trailer, no closed bay and the parcels as the plan has them; it is the reference for every comparison.
+5b. run_hub(..., scenario) writes to outputs/<case>/ and runs the same self-checks on every case.
+6. The same instance is applied to the baseline (Option A) and later to the agentic model, so the comparison is fair.
+
+SCENARIO 2 - BAY CLOSURE (scenarios/bay_closure.py, case BC1)
+  Over the 8 days an inbound bay is closed 12% of the time and an outbound bay 9%; one inbound and one outbound closure at a time, never together; every bay is equally
+  likely to be the one closed (4 inbound, 6 outbound). Assumptions made: ~4 h average closure (2-6 h range), lengths scaled so the shares are exact, start times uniform over the
+  8 days, one draw per seed (default 583; --closure-seed). Day 8 has little traffic left, so closure time on day 8 has little effect.
+
+SCENARIO 3 - DEMAND VARIATION (button "Demand variation", cases D1-D3; module scenarios/demand_mix.py, seed 583, one draw per 2-hour period).
+   The destination mix of the inbound parcels differs from the plan. Every trailer keeps its load, arrival time, day, shift and period, so every period's and day's total
+   stays the same; only the parcels per destination on the trailers change. Run with: python hub.py --case D1
+       case  chance a 2-h period is hit   parcels moved in a hit period (drawn evenly)
+       D1    20%                          100-200   (about a station's normal swing per period, 122-197)
+       D2    35%                          200-400   (about one trip's spare room, 285 on average)
+       D3    50%                          300-600   (more than one trip's spare room)
+   In a hit period: 1 or 2 stations gain and 1 or 2 lose (each drawn evenly); which ones: random among the stations with parcels in that period, never on both sides;
+   with two stations the first gets a share drawn evenly in 20%-80%, the second the rest; a losing station gives at most half its parcels in the period.
+   The parcels a loser gives up are taken from the trailers in proportion to what they carry of it and become gainer parcels on the same trailer.
+   All cases use the same numbers per period: a period hit in D1 is also hit in D2 and D3, with the same stations and splits. D0 (no change) is the reference, not a button.
+   The hub needs a new always-on operating procedure for it: 4. ASSIGN AT ARRIVAL (OPERATING_PROCEDURES.txt). Its tables: outputs/<case>/demand_periods.csv, demand_trailers.csv.
+
+SCENARIO 4 - ROAD CLOSURE (button "Road closure", cases R1-R3; module scenarios/road_closure.py, seed 583; --road-seed)
+   A road between two delivery stations is closed for 2 hours (both directions), known before the day. Roads that can close: the roads between stations that the plan's
+   trips drive, weighted by how many of the 43 trips drive them (final baseline plan: C-D 13, E-F 13, B-C 10, A-B 6, B-D 6, D-E 5, A-D 4, A-E 3, A-F 1), so busy roads close more often.
+       case  days with closures                      closures per closed day   length
+       R1    1 day, drawn from days 1-6              1                         2 h
+       R2    3 days, drawn from days 1-6             2                         2 h
+       R3    every day (1-7)                         2                         2 h
+   Per closure: the road (by weight) and the start hour (evenly, 06:00 to 05:00) are drawn from its own seed (day, slot); the days are nested (R1's day is one of R2's days,
+   R2's days are among R3's), and the closures of a day are the same in every case that has that day. R1 and R2 avoid day 7 (its parcels would go to day 8, the end of the run).
+   The hub needs a new always-on operating procedure for it: 5. ROAD CLOSED (OPERATING_PROCEDURES.txt). Its table: outputs/<case>/road_closures.csv.
+
+Open: scenarios 5+ (to be sent by the user); whether a seed per week is enough (one draw = one week).

@@ -1,0 +1,86 @@
+HUB OPERATING PROCEDURES ("disaster management") - always on, in every run, whatever the scenario
+==================================================================================================
+These are part of the baseline hub, not of a scenario. A scenario only changes the inputs (late trailers, a closed bay, the parcels per destination, ...); the procedures below decide what the hub does about it.
+More procedures will be added here as further scenarios are run. Each has a switch only for comparison runs; the default is ON.
+
+1. BAY UNAVAILABLE  ->  TRUCK YARD   (inbound and outbound bays)
+   Trigger:   a bay is closed: inbound bays BayConfig.closures, outbound bays BayConfig.out_closures (bay, from, to). The Bay closure scenario draws them.
+   INBOUND:   a trailer already unloading finishes; no trailer STARTS at a closed bay inside its window. Trailers wait in the truck yard (first come, first served) and take
+              the bay where they can start first (ties: fewest parcels so far, lowest number). The 10-minute changeover applies after every trailer as usual.
+   OUTBOUND:  a trailer already docked keeps loading. A trailer whose dock time falls in the closure waits in the truck yard and docks when the bay reopens (dispatch.apply_bay_closures);
+              its plan values (P, L, U, due times) do not move, so it has less time to load. If the bay reopens after the cut-off (U - 15 min) the trailer loads nothing: its parcels are
+              missed, go to the staging boxes, and the trailer leaves at U. The baseline does NOT move the trailer to another free bay (that would be a new design feature).
+   Yard:      unlimited in the model; peaks and waits are reported (Summary: INBOUND YARD, OUTBOUND YARD).
+   Shown:     Truck_Bay_Log (inbound), Outbound_Trucks (dock_planned, yard_wait_for_bay_min, could_not_dock_in_time), Inputs rows for both closures; the hub dashboard
+              (bay card "Closed", red door, truck yard box with waiting inbound and outbound trailers).
+   Checks:    no inbound trailer starts unloading at a closed bay; no outbound trailer docks at a closed bay; no outbound trailer docks before its planned dock.
+
+2. CONVEYOR (LOOP) CAPACITY REACHED  ->  PAUSE THE UNLOADING
+   Trigger:   the loop holds 200 parcels, so parcels queue at the arm junction; when the queue of an arm reaches what the arm conveyor holds (arm_buffer = longest inbound bay distance /
+              parcel pitch = 38 parcels) the arm is "backed up".
+   Procedure: all bays of that arm stop unloading until the queue drops below the buffer again; the trailers stay at their bays (their unloading end moves later, the next trailer at that bay
+              starts later). The bays are simulated INSIDE the sorting loop, because the loop decides when they stop and the bays decide what reaches the loop.
+   Shown:     Summary "LOOP FULL" (times / minutes / trailers affected), Truck_Bay_Log paused_min, dashboards ("Paused - loop full").
+   Check:     the bay model with the pauses gives the same starts, ends and bays as the bays that ran inside the loop; the dashboards replay the same pauses (check = 0).
+   Note:      in C1, C2, BC1 and D1-D3 the loop never fills (peak 126-168 of 200), so this procedure does not trigger. It is proven with --loop-capacity 100 / 60 / 40 (test only).
+
+3. MISSED-PARCEL AREA (STAGING BOXES) FULL  ->  LET IT OVERFLOW
+   Trigger:   a parcel is left behind and both staging boxes (200 each) are full.
+   Procedure: the parcel goes into the box beside its arm anyway (the box goes above 200). Nothing is dropped and no backup truck is needed. Release to the loop stays at 10/min per box.
+   Shown:     Summary "OVERFLOW: both boxes were full ..."; most parcels in each box at once; dashboard box text "+N overflow".
+   Check:     every missed parcel is in a box or counted as "not placed: no trip with room before the end of the run" (never silently lost).
+   Comparison: --no-stage-overflow restores the hard 200 limit (backup truck).
+
+3a. MISSED PARCEL  ->  STAGING BOX, THEN THE NEXT-DAY SAME-SHIFT TRIP, ELSE ANY POSSIBLE TRIP   (team rule, written into the code 2026-12-09, HUB_140K_AG)
+   Trigger:   a trailer leaves without some of its parcels (they reached the bay after U - 15, or were not loaded by U, or their stop was cut by a closed road).
+   Procedure: the parcels go to the staging box beside the trailer's arm. Dispatch / Load Planning give each one a new trip:
+              1) PRIORITY: the best trip in the SAME SHIFT on the NEXT plan day: the earliest trip (by P) of that shift that stops at its destination and has room;
+              2) if that shift has no trip with room: ANY POSSIBLE TRIP: the earliest trip (by P) that stops there, has room and has its cut-off (U - 15) at least 30 min
+                 after the miss (the same day, a later shift, a later day).
+              ROOM = 1,140 (95% of 1,200) minus the parcels the trip REALLY carries in the run (its own parcels loaded; staged parcels not counted). It was the PLANNED load:
+              a trip planned full looked full even when its parcels were stuck in the yard and it left nearly empty (D3: 155 trailers a day leaving with ~100 parcels each).
+              The box puts the parcel back on the loop at 12/min per box (team 2026-12-09; was 10) once its new trailer has docked. Agentic: Dispatch D5 picks the earliest
+              same-day trip that docks after the miss, with the same real room, and only a trip the box can REACH (fix 2): the parcel's estimated release from the box
+              (one every 1/12 min per box, after the trip has docked) must be at least 10 min before the trip's cut-off (U - 15); otherwise the next trip.
+   Shown:     KPI 5 (team 2026-12-09) = MISSED OUTSTANDING (not yet loaded on a later trailer; end of each day and of the run) and MORE THAN A DAY LATE (parcels that
+              left on a later trailer more than 24 h after the planned departure P of their first trip, once per parcel). Summary rows of both; Daily_Summary columns
+              missed_outstanding_end_of_day and parcels_more_than_a_day_late; "of the placed: step 1 / step 2 / agentic D5".
+   Check:     every staged parcel's trip stops at its destination and is in the next-day shift (step 1) or has its cut-off >= miss + 30 min (step 2); the parcels a trailer
+              actually loads never exceed 1,200.
+   Note:      Hub settings (team 2026-12-09): loop capacity 500 (300 m, one parcel per 0.6 m, 250/min), boxes 12/min each. D3 spike factor 1.3 - 1.5 (was 2.2 - 2.6).
+
+4. PARCELS DIFFER FROM THE PLAN (DEMAND VARIATION)  ->  ASSIGN AT ARRIVAL
+   Trigger:   the parcels per inbound trailer and destination differ from what the truck plan carries (the D cases change the destination mix; C cases never trigger it).
+   Procedure: the plan's own execution rules (sheet Execution_Rules, the same steps as replay_week) are run on the actual counts, group by group in the order the parcels reach
+              the outbound doors: the group's planned trip(s) in departure order while they have room (1,200), then alternate 1, then alternate 2, then roll to the next trip of any
+              route that serves the destination and has room; a trip takes parcels until 45 min before it leaves (plan: P - 45). The plan does not move: same trips, days, doors, P, L, U;
+              groups the plan has keep the plan's due time; a destination new on a trailer gets the plan's formula (ready at the hub + direct drive time + 180 min slack).
+              Sorting, Dispatch and staging then work as always on the new assignment. Code: load_planning.assign_at_arrival(); hub.run_hub calls it when the counts differ.
+   Shown:     Summary block "ASSIGN AT ARRIVAL" (parcels on planned trip / alternate / rolled, parcels on another trailer than the plan gave them, parcels whose trip reaches their stop
+              after the due time, trailers above / below their planned load); hub dashboard: outbound bay card "Assigned at arrival: plan N -> now M parcels", legend line;
+              inbound trailers with a changed mix are marked "mix A +21 · B -21" on the hub dashboard.
+   Check:     run on the PLANNED counts the rules give exactly the plan's own assignment (Replay_Groups); every parcel is on exactly one outbound trailer; every trailer stops at the
+              destination of its parcels; groups the plan has keep the plan's due time; no trailer is given more than 1,200 parcels.
+   Comparison: --no-reassign keeps the plan's trailers and proportions with no room check (a new destination goes to the first trip of its destination); trailers can exceed 1,200,
+              so the last check is expected to fail in that run.
+
+5. A ROAD BETWEEN TWO STATIONS IS CLOSED (known before the day)  ->  CUT THE STOPS BEHIND IT; ALTERNATE TRIP, ELSE THE STAGING BOX
+   Trigger:   a road between two delivery stations is closed for a time window (the Road closure scenario, cases R1-R3: bcfg.road_closures = [(a, b, from, to)]; both directions).
+   Procedure: (load_planning.road_cuts / road_closed; hub.run_hub calls it before the parcels are built)
+              1. A trailer leaves at its planned departure P and starts the road a -> b at P + its arrival at a (Routes sheet) + 15 min at a. If that moment is inside a closure
+                 of {a, b}, the trailer is HIT: b and every later stop are CUT from it. It still leaves at P from its bay and serves the stops before the road.
+              2. The parcels the plan gives a hit trailer for a cut stop (group by group, in the order they are ready at the doors) go to the other trips of their freight
+                 group (planned 1, planned 2, alternate 1, alternate 2; Sort_Instructions), earliest departure first: the first trailer of the trip that still takes parcels when
+                 they are ready, is not hit for that stop, reaches it by the group's due time and has room (1,200).
+              3. What no alternate takes stays with the hit trailer: Sorting sends it to that trailer's bay as usual, it waits on the floor and is NOT loaded; when the
+                 trailer leaves it is a missed parcel and goes to the staging box. Dispatch gives it a trip by procedure 3a (the next-day same-shift trip first, else any possible trip) that stops there,
+                 is not hit and has room (the missed-parcel rule). Sorting never re-routes a parcel, and Dispatch never stages one, to a trailer for a stop that is cut from it.
+              The plan does not move (trips, days, doors, P, L, U, due times). There is no detour and no waiting for the road to open (that is for the agentic version).
+   Shown:     Summary block "ROAD CLOSED" (trailers hit, cut stops, parcels for them, moved to an alternate, left for the staging box, time in the box, hours after the due time)
+              and the row "left at the bay: a closed road cuts their stop from the trailer"; Outbound_Trucks column left_behind_stop_cut_by_road; road_closures.csv;
+              hub dashboard: legend line with the closures, "road E-F closed until hh:mm" on the clock line, trailer card "Road E-F closed: stop F cut ..." (the replay never loads
+              those parcels); KPI page: KPI 5 shows them as "stop cut by a closed road".
+   Check:     no parcel is loaded on a trailer for a stop a closed road cuts from it; no re-routed or staged parcel is sent there; every parcel for a cut stop went to an alternate
+              (which reaches it by the due time) or was left for the staging box; the roads and weights of the scenario are the plan's (Trips sheet).
+
+Not procedures (shown, not handled): plan and dock windows are NOT rebuilt for late trailers (a late trailer carried into a later period still uses its planned slot); the yard has no capacity.

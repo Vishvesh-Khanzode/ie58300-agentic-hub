@@ -1,0 +1,45 @@
+FINAL CONVENTIONAL BASELINE (this version) - see FINAL_BASELINE.txt
+   Hub time 105 -> 155 min (yard wait 40, conveyors 5.4, load and close 45; from Slack_new). Plan: last parcel by P - 45.
+   Execution: cut-off U - 15. Dispatch: hold at most 30 min; every trailer leaves at or after P, full trailers too.
+   Due times, truck plan, alternates and dispatch windows re-made; every customer due time is 50 min later.
+   Missed parcels: BASE 1,019 -> 143, C1 6,131 -> 395, C2 22,578 -> 5,445 (all ten cases in FINAL_BASELINE.txt).
+
+The earlier notes below describe the previous version (hub time 105).
+
+WHAT'S NEW IN THIS VERSION (compared with hub_inbound_delay_bay_closure_demand_vari_KPI)
+=========================================================================================
+
+Two additions. Everything else (inbound delay C1/C2, bay closure BC1, demand variation D1-D3, KPI page) runs as before.
+
+1. ROAD CLOSURE CASES R1, R2, R3  (new buttons, like C, BC and D)
+   A road between two stations is closed for 2 hours, known in advance. The plan does not change.
+   A trailer that would drive the closed road skips the stops behind it. Those parcels go to another trip
+   that avoids the road and is still on time; if none has room, they go to the staging box (next day, same shift).
+       R1: 1 day with 1 closure      R2: 3 days with 2 closures      R3: every day, 2 closures
+   Run:   python hub.py --case R1     (--road-seed N draws other closures)
+   Files: scenarios/road_closure.py (new), load_planning.py (road_cuts, road_closed), sorting.py, hub.py,
+          dashboards, KPI page, docs (procedure 5 in OPERATING_PROCEDURES.txt, scenario 4 in SCENARIOS_DESIGN.txt).
+
+2. ALTERNATE TRIPS FOR EVERY FREIGHT GROUP  (baseline plan, made before the week)
+   Before: only 40 of 136 freight groups (destination x ready hour) had a backup trip.
+   Now:    all 136 have at least one. No new trucks and no new solve: the backups are trips that already exist.
+   The trips, doors and departure times (P, L, U) are the same as before.
+   Sorting uses a backup only if it still arrives on time for that parcel (unchanged code).
+   Files: load_planning.py (alternates rule), dispatch.py (one line), inputs/truck_plan.xlsx (new alternates).
+   Details and all results: ALTERNATES_CHANGE.txt.
+
+EFFECT ON THE RESULTS (missed parcels = parcels sent to the staging box)
+   case    before    now
+   BASE     1,241   1,019
+   C1       6,530   6,131
+   C2      23,033  22,578
+   BC1      5,642   5,072
+   D1       1,330   1,095
+   D2       1,486   1,375
+   D3       1,582   1,677   (worse: more re-routing fills other trailers in the severe case)
+   R1       1,241   1,019
+   R2       2,418   2,196
+   R3       3,975   3,513
+   ("before" for R1-R3 = road closures with the old backups.)
+
+All checks pass in all 10 cases (hub checks, plan checks, dashboard checks).
