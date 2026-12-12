@@ -6,3 +6,5 @@ matplotlib==3.11.2
 # only to re-make the truck plan (python code/hub.py --replan); not needed for any result in outputs/:
 # scipy==1.18.1
 # highspy
+# only for code/planning_tools/check_dashboards.py (checks the pages in a headless browser):
+# playwright   (then: playwright install chromium)

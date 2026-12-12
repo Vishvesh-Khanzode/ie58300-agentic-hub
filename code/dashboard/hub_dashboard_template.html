@@ -1,4 +1,4 @@
-<title>Hub Monitor</title>
+<title>Hub playback</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap">
@@ -74,6 +74,9 @@ label.f { display: flex; flex-direction: column; gap: 2px; font-size: 11px; colo
 
 /* KPI strip */
 .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
+.pbanner { font-size: 13px; color: var(--ink2); padding: 8px 14px; border-left: 4px solid var(--accent); }
+.pbanner .live { color: var(--good); }
+.kl { display: inline-block; min-width: 16px; padding: 0 4px; margin-right: 4px; border-radius: 4px; background: var(--accent-soft); color: var(--accent); font-weight: 700; letter-spacing: 0; text-align: center; }
 .kpi { padding: 11px 14px; display: flex; flex-direction: column; gap: 2px; min-width: 0; }
 .kpi .k { font-size: 11px; text-transform: uppercase; letter-spacing: .07em; color: var(--ink3); }
 .kpi .v { font: 600 24px/1.15 var(--mono); font-variant-numeric: tabular-nums; white-space: nowrap; }
@@ -437,8 +440,9 @@ function boot(WF, keep) {
     }
     for (let j = nOk; j < b - a; j++) CMP[a + j] = Infinity;
   }
-  if (AGX && AGX.cmpX) {                                                                // AGENTIC: D6 (stage release) and D4 (loader help) change when parcels are loaded: exact times from the model
-    const c = f32(AGX.cmpX), seg = Array.from({ length: NO * MS }, () => []);
+  const CMPX = (AGX && AGX.cmpX) || D.cmpX || null;
+  if (CMPX) {                                                                           // exact loading times from the model: Dispatch's rule 6 (baseline) and D6 / D4 (agentic) change when parcels are loaded
+    const c = f32(CMPX), seg = Array.from({ length: NO * MS }, () => []);
     for (let x = 0; x < N; x++) { const pc = W[x] & 16383; if (CUTP[pc] || c[x] < -0.5) continue; const kt = PK[pc]; seg[kt * MS + PST[pc]].push(ODOCK[kt] + c[x]); }
     OOK.fill(0);
     for (let k = 0; k < NO; k++) for (let s = 0; s < MS; s++) {
@@ -528,10 +532,10 @@ function boot(WF, keep) {
   // =============================================================================================
   app.innerHTML = `
   <div class="panel bar">
-    <div class="clock"><div class="ttl">Hub monitor · ${WF === 'ag' ? '<span style="color:var(--good)">agentic workflow</span>' : 'conventional workflow'}</div><div class="big" id="clk">Day 1 · 06:00</div><div class="small" id="clksub"></div></div>
+    <div class="clock"><div class="ttl">Playback · ${WF === 'ag' ? '<span style="color:var(--good)">Agentic</span>' : 'Conventional baseline'}</div><div class="big" id="clk">Day 1 · 06:00</div><div class="small" id="clksub"></div></div>
     <div class="scrub"><input type="range" id="scrub" min="0" max="${HZ}" step="1" value="0" aria-label="Simulation time"><div class="ticks"><span>Day 1 06:00</span><span id="endlab"></span></div></div>
     <div class="ctrls">
-      <button id="agsw" class="agsw" type="button" role="switch" aria-checked="${WF === 'ag'}"${HAS(CASE, 'conv') && HAS(CASE, 'ag') ? '' : ' disabled'} title="${HAS(CASE, 'conv') && HAS(CASE, 'ag') ? (WF === 'ag' ? 'Switch the agent network off: the same case with today\u2019s rules (conventional)' : 'Switch the agent network on: the same case with the four agents deciding (agentic)') : 'Only one workflow has been run for this case: run python code/hub.py --case ' + ((D.scenario || {}).case || '') + (WF === 'ag' ? ' --preset conventional' : ' --preset agentic')}"><span class="lbl">Agent network</span><span class="trk" aria-hidden="true"><span class="knb"></span></span><span class="st">${WF === 'ag' ? 'ON' : 'OFF'}</span></button>
+      <button id="agsw" class="agsw" type="button" role="switch" aria-checked="${WF === 'ag'}"${HAS(CASE, 'conv') && HAS(CASE, 'ag') ? '' : ' disabled'} title="${HAS(CASE, 'conv') && HAS(CASE, 'ag') ? (WF === 'ag' ? 'Switch the agent network off: the same case in the Conventional baseline' : 'Switch the agent network on: the same case with the four agents deciding (agentic)') : 'Only one workflow has been run for this case: run python code/hub.py --case ' + ((D.scenario || {}).case || '') + (WF === 'ag' ? ' --preset conventional' : ' --preset agentic')}"><span class="lbl">Agent network</span><span class="trk" aria-hidden="true"><span class="knb"></span></span><span class="st">${WF === 'ag' ? 'ON' : 'OFF'}</span></button>
       <button id="play" class="primary" type="button">Pause</button>
       <label class="f">Speed<select id="speed" aria-label="Playback speed"><option value="10">10×</option><option value="30">30× (½ min per s)</option><option value="60" selected>60× (1 min per s)</option><option value="120">120×</option><option value="300">300×</option><option value="1200">1200× (20 min per s)</option><option value="3600">3600× (1 h per s)</option><option value="14400">14400× (4 h per s)</option></select></label>
       <label class="f">Jump to day<select id="day" aria-label="Jump to day"></select></label>
@@ -539,16 +543,14 @@ function boot(WF, keep) {
       <button id="restart" type="button">Restart</button>
     </div>
   </div>
+  <div class="panel pbanner"><b>Playback of a finished run.</b> Nothing is decided while you watch: the page replays what the run recorded, minute by minute.
+    ${WF === 'ag' ? '<b class="live">Agentic: every decision and request shown was taken live during the run</b>, at its clock time, from what the agents knew at that minute (no look-ahead, no replay of the week).' : '<b>Conventional baseline: fixed rules</b>, each function on its own, no messages between them.'}</div>
   <div class="kpis">
     <div class="panel kpi"><div class="k">On the sorting loop</div><div class="v" id="k_loop">0</div><div class="u" id="k_loopu"></div></div>
-    <div class="panel kpi"><div class="k">Sorted so far</div><div class="v" id="k_sort">0</div><div class="u">parcels at their outbound bay</div></div>
-    <div class="panel kpi" id="kc_delay"><div class="k">Sorting delay</div><div class="v" id="k_delay">0.00 <small>min</small></div><div class="u" id="k_delayu"></div></div>
-    <div class="panel kpi"><div class="k">Trailers at bays</div><div class="v" id="k_bays">0 <small>/ ${N_OB}</small></div><div class="u" id="k_baysu">loading or waiting</div></div>
-    <div class="panel kpi" id="kc_late"><div class="k">Late trailers</div><div class="v" id="k_late">0</div><div class="u" id="k_lateu">left after planned departure</div></div>
-    <div class="panel kpi" id="kc_left"><div class="k">Missed, outstanding</div><div class="v" id="k_left">0</div><div class="u" id="k_leftu">${SON ? 'missed parcels not yet loaded on a later trailer' : 'parcels missed their trailer · they need a backup truck'}</div></div>
-    ${SON ? '<div class="panel kpi" id="kc_stg"><div class="k">In staging boxes</div><div class="v" id="k_stg">0</div><div class="u" id="k_stgu"></div></div>' : ''}
-    ${D.totals.altRoutes ? '<div class="panel kpi" id="kc_rr"><div class="k">Re-routed</div><div class="v" id="k_rr">' + fmt(D.totals.rerouted) + '</div><div class="u">parcels sent to an alternate trip · whole run · ' + fmt(D.totals.reroutedWaited) + ' rode the loop until its bay was assigned</div></div>' : ''}
-    ${LIFO ? '<div class="panel kpi" id="kc_hold"><div class="k">Waiting for load order</div><div class="v" id="k_hold">0</div><div class="u" id="k_holdu"></div></div>' : ''}
+    <div class="panel kpi" id="kc_late"><div class="k"><span class="kl">L</span> Late departures</div><div class="v" id="k_late">0</div><div class="u" id="k_lateu">left after planned departure</div></div>
+    <div class="panel kpi" id="kc_yard"><div class="k"><span class="kl">H</span> Yard hold</div><div class="v" id="k_yard">0</div><div class="u" id="k_yardu">mean minutes an inbound truck waited</div></div>
+    <div class="panel kpi" id="kc_left"><div class="k"><span class="kl">M</span> Missed, outstanding</div><div class="v" id="k_left">0</div><div class="u" id="k_leftu">${SON ? 'missed parcels not yet loaded on a later trailer' : 'parcels missed'}</div></div>
+    ${SON ? '<div class="panel kpi" id="kc_stg"><div class="k"><span class="kl">O</span> In staging boxes</div><div class="v" id="k_stg">0</div><div class="u" id="k_stgu"></div></div>' : ''}
   </div>
   <div class="main">
     <div class="left">
@@ -584,8 +586,7 @@ function boot(WF, keep) {
       return '<' + tag + ' class="chip' + (on ? ' on' : '') + '" title="' + esc(c[2]) + (RUN(c[0]) ? '' : ' (not run yet)') + '"' + (tag === 'a' ? ' href="' + href(c[0]) + '"' : '') + '>' + c[0] + ' · ' + c[1] + '</' + tag + '>';
     }).join('') + '</span>';
     const agOn = WF === 'ag';
-    if (sc.commPage && HAS(sc.case, 'ag')) h += '<a href="' + sc.commPage + '#' + sc.case + '">Agent communication ↗</a>';
-    h += '<span class="sd">' + sc.text + (baseOn ? '. Precomputed: pick a scenario button to open its own run.' : '. Precomputed: pick a case to open its own run (No scenario = baseline).') + (agOn ? ' <b>Agent network ON</b>: the four agents decide live (Agents panel on the right, details at the bottom).' : HAS(sc.case, 'ag') ? ' Agent network OFF: today’s rules. Use the <b>Agent network</b> switch at the top to see the same case with the agents.' : '') + '</span>';
+    h += '<span class="sd">' + sc.text + '. Every case is a finished run: pick a case to play it back.' + (agOn ? ' <b>Agent network ON</b>: the Agentic run, whose decisions were taken live during the run (Agents panel on the right).' : HAS(sc.case, 'ag') ? ' Agent network OFF: the Conventional baseline. Use the <b>Agent network</b> switch at the top to see the same case with the agents.' : '') + '</span>';
     p.innerHTML = h; app.insertBefore(p, app.children[1]);
   }
   scenBar('hub_dashboard.html');
@@ -599,8 +600,7 @@ function boot(WF, keep) {
     (RCL.length ? '<span><i style="background:var(--bad);height:3px;vertical-align:3px"></i>road closure: ' + RCL.length + ' closure' + (RCL.length > 1 ? 's' : '') + ' of 2 h (' + RCL.map((c) => 'day ' + dayOf(c[1]) + ' ' + c[0] + ' ' + hhmm(c[1])).join(', ') + '); ' + Object.keys(RCUT).length + ' trailers hit</span>' : '') +
     (NMIX ? '<span><i style="background:transparent;border:2px dashed var(--warn)"></i>demand variation: ' + NMIX + ' inbound trailers new or with changed parcels, ' + NPL + ' outbound trailers loaded differently from the plan (assign at arrival)</span>' : '') + (Object.keys(PAUSES).length ? '<span><i style="background:var(--warn);opacity:.5"></i>unloading paused (loop full)</span>' : '') +
     (SON ? '<span class="sub">staging border = shift missed in</span><span><i style="background:transparent;border:2px solid var(--sh1)"></i>1</span><span><i style="background:transparent;border:2px solid var(--sh2)"></i>2</span><span><i style="background:transparent;border:2px solid var(--sh3)"></i>3</span>' : '') +
-    '<span><svg class="csw" viewBox="0 0 22 10" aria-hidden="true"><circle cx="5" cy="5" r="3.6" fill="var(--ink2)"/><circle cx="15" cy="5" r="3.6" fill="var(--good)"/></svg>crew at a bay · second crew helping</span>' +
-    (D.scenario && D.scenario.kpiPage ? '<a href="' + D.scenario.kpiPage + '#' + (D.scenario.case || '') + (AGX ? '-cmp' : '-conv') + '">KPI page ↗</a>' : '');
+    '<span><svg class="csw" viewBox="0 0 22 10" aria-hidden="true"><circle cx="5" cy="5" r="3.6" fill="var(--ink2)"/><circle cx="15" cy="5" r="3.6" fill="var(--good)"/></svg>crew at a bay · second crew helping</span>';
   $('endlab').textContent = 'Day ' + dayOf(HZ) + ' ' + hhmm(HZ);
   $('day').innerHTML = Array.from({ length: D.nDays }, (_, d) => '<option value="' + d + '">Day ' + (d + 1) + '</option>').join('');
   // LEGEND AND HOW TO READ: one definition per item (the agentic items only on an agentic run)
@@ -609,18 +609,17 @@ function boot(WF, keep) {
     H.push(['Parcels', TY.map((c, i) => sw('var(--t' + i + ')') + c).join(' ') + ' — colour = destination. A dot with a red ring is riding an extra lap of the loop. The drawing is schematic, not to scale.']);
     H.push(['Inbound bays', 'Parcels leave each inbound trailer at <b>U = ' + U + ' parcels/min</b> per bay. ' + sw('var(--good)') + 'door unloading ' + sw('var(--warn)') + 'changeover (' + CO + ' min after a trailer leaves) or unloading paused (loop full)' + (CLOSURES.length || OCL.length ? ' ' + sw('var(--bad)') + 'bay closed' : '') + '.']);
     H.push(['Truck yard', 'Inbound trailers that have arrived and wait for a bay, in the order they will start: ' + '<b>Prio</b>, the baseline rule in both workflows (Agent network ON or OFF): re-ranked every time a bay frees up by the needed-by score of the trailer’s parcels from the plan (U − 15 of their planned outbound trailers, 5-min bands), then the load stage (last stop first), then arrival time and trailer id; the bay is the free bay with the fewest parcels so far. (Runs with --inbound-rule fcfs: first come, first served.)' + ' Red slot = a trailer that arrived late.']);
-    H.push(['Crews', '<svg class="csw" viewBox="0 0 22 10" aria-hidden="true"><circle cx="5" cy="5" r="3.6" fill="var(--ink2)"/><circle cx="15" cy="5" r="3.6" fill="var(--good)"/></svg> One unloading crew per inbound bay and one loader per outbound bay (dark dot beside the door). ' + (AGX ? 'A crew whose bay is empty may walk (3 min) to another bay <b>of its own arm</b> and help: a green dot, 1.8 × the speed (I3 inbound, D4 outbound). Crews are never added and never leave their arm.' : 'In the conventional workflow every crew stays at its own bay.')]);
+    H.push(['Crews', '<svg class="csw" viewBox="0 0 22 10" aria-hidden="true"><circle cx="5" cy="5" r="3.6" fill="var(--ink2)"/><circle cx="15" cy="5" r="3.6" fill="var(--good)"/></svg> One unloading crew per inbound bay and one loader per outbound bay (dark dot beside the door). ' + (AGX ? 'A crew whose bay is empty may walk (3 min) to another bay <b>of its own arm</b> and help: a green dot, 1.8 × the speed (I3 inbound, D4 outbound). Crews are never added and never leave their arm.' : 'In the Conventional baseline every crew stays at its own bay.')]);
     H.push(['Sorting loop', LEN + ' m at ' + D.loop.speed + ' m/s (fixed), room for ' + D.loop.capacity + ' parcels. Parcels ride the inbound arm (' + D.armSpeed + ' m/s) to the loop, leave it at the diverter of their outbound arm and ride that arm to their bay. If the bay floor is full (' + D.floorCap + ' parcels) a parcel rides another lap.' + (Object.keys(PAUSES).length ? ' When the inbound arm backs up (' + (D.armBuffer || 38) + ' parcels at its junction), unloading on that arm pauses.' : '')]);
     H.push(['Outbound bays', 'One worker takes parcels off the arm onto the floor at ' + (FRATE ? FRATE + ' parcels/min' : 'instant speed') + ' (the grey bar beside the trailer is the floor, coloured by destination); one loader moves them into the trailer at ' + (RATE ? RATE + ' parcels/min' : 'instant speed') + '. A parcel counts as at the bay once it is on the floor.' +
-      (LIFO ? ' <b>Load order (LIFO)</b>: last stop first (route A › B › C: C, then B, then A); a later stop waits on the floor until the earlier one is loaded. The trailer fills from the far end, one colour per stop.' + (AGX ? ' <b>D6</b>: when the loader has stood idle 5 min because its stop waits for late parcels, Dispatch opens the next stop and asks Sorting (DSR4) to send the stragglers to an alternate.' : '') : ' Parcels are loaded as they arrive (LIFO switched off).')]);
-    H.push(['Departure', 'A trailer leaves at <b>max(P, last parcel + ' + CLOSE + ' min, loader finished)</b> and never after its hold limit U. ' + (D.earlyFull ? 'A <b>full</b> trailer (1,200 parcels) leaves as soon as it is loaded, even before P' + (AGX ? ' (D3, the owner’s decision; the professor’s rule has every trailer wait for P)' : '') + '. ' : 'A full trailer also waits for P. ') +
-      (AGX ? 'Agentic hold limit: <b>U = min(L, next dock at the door − 10)</b> (the +30-min cap is variable).' : 'U = min(L, P + 30, next dock − 10).') + ' <b>Late</b> = it leaves after P. <b>Left behind</b> = parcels that reach the bay after U − ' + CLOSE + ' min, or are not loaded by U. Due slack = L − departure.']);
-    if (SON) H.push(['Staging boxes', 'Two boxes of ' + SCAP + ' parcels, west and east of the loop. A parcel left behind goes into the box beside its arm when its trailer leaves. ' + (AGX ? '<b>D5 / L3</b>: Load asks Dispatch (LDR7) for the earliest trip that stops at its destination, docks after the parcel is in the box and has room — the same day if possible.' : 'Dispatch gives it the earliest trip that stops at its destination, leaves on or after the start of the same shift on the next day and has room.') + ' A box puts parcels back on the loop at ' + SRATE + ' parcels/min once that trailer has docked; cell border = shift missed in ' + sw('var(--sh1)') + '1 ' + sw('var(--sh2)') + '2 ' + sw('var(--sh3)') + '3; above ' + SCAP + ' = overflow (red).']);
+      (LIFO ? ' <b>Load order (LIFO)</b>: last stop first (route A › B › C: C, then B, then A); a later stop waits on the floor until the earlier one is loaded. The trailer fills from the far end, one colour per stop. <b>D6</b>: when the loader has stood idle 5 min because its stop waits for late parcels, it starts the next stop' + (AGX ? ' and Dispatch asks Sorting (DSR4) to send the late parcels to a backup trip; Sorting keeps those that reach their own trailer in time at no cost to it.' : ' (Dispatch’s rule 6); the late parcels are loaded when they arrive.') : ' Parcels are loaded as they arrive (LIFO switched off).')]);
+    H.push(['Departure', (AGX ? 'A trailer leaves at the first moment after P when its floor is empty, its loader is idle and no report shows a parcel still coming before its cut-off; it never leaves after its limit U unless D3 holds it. A full trailer (1,200 parcels) leaves as soon as it is full, and D1 may release a complete trailer early to free its door. ' : 'A trailer leaves when it is ready (its last parcel loaded; the conventional rule, which takes that moment from the run) and never after its limit U. A full trailer (1,200 parcels) leaves as soon as it is full (Dispatch’s rule 3). ') +
+      'Limit <b>U = min(L, next dock at the door − 10)</b>, no P + 30 cap (' + (AGX ? 'switch U_no_cap' : 'Dispatch’s rule 2') + '). <b>Late</b> = it leaves after P. <b>Left behind</b> = parcels that reach the bay after U − ' + CLOSE + ' min, or are not loaded by U. Due slack = L − departure.']);
+    if (SON) H.push(['Staging boxes', 'Two boxes of ' + SCAP + ' parcels, west and east of the loop. A parcel left behind goes into the box beside its arm when its trailer leaves. ' + (AGX ? '<b>D5</b>: Load asks Dispatch (LDR7 take n) and Dispatch books the earliest same-day trip that stops at its destination, has room (counted from what is booked at that moment) and that the box can still feed 10 min before its cut-off.' : 'Dispatch’s rule 1: the earliest same-day trip that stops at its destination, has room and that the box can still feed 10 min before its cut-off.') + ' A box puts parcels back on the loop at ' + SRATE + ' parcels/min once that trailer has docked; cell border = shift missed in ' + sw('var(--sh1)') + '1 ' + sw('var(--sh2)') + '2 ' + sw('var(--sh3)') + '3; above ' + SCAP + ' = overflow (red).']);
     if (AGX) {
-      H.push(['Agentic workflow', 'The same hub, case and random draws as the conventional run; four agents (Inbound, Sorting, Load, Dispatch) decide at the model’s sockets. Live decisions are taken in the run (I1, I3, S1, D5, D6); plan decisions come from the previous round’s forecast (D1 early docks, D2 door swaps, D3 holds, D4 loader help) and a round is kept only if it saves at least 60 cost units.']);
-      H.push(['Early docks (D1)', 'Sorting asks (SDR3) when 40% of a trailer’s parcels are sorted; Dispatch docks it as soon as its door is free (the trailer before it gone, never before that one’s P, + 10 min). The card says how many minutes early.']);
-      H.push(['Door swaps (D2)', 'Inbound asks (IDR2) when ≥ 65% of a trailer’s parcels come in on the far side of the loop; Dispatch swaps doors with a trailer on the other arm if no hold limit gets shorter.']);
-      H.push(['Agents panel', 'Top right. The four agents (' + ['I', 'S', 'L', 'D'].map((a) => sw('var(--a' + a + ')') + AGX.agents[a]).join(' ') + '): an arrow lights up when its sender sent something in the last 30 minutes (thicker = more). Below, the latest items up to the clock: <span class="aid I">ISM1</span> message, <span class="aid R S">SDR3</span> request with its answer (✓ accepted, ✕ declined), <span class="aid dec D">D6</span> decision. IDs: &lt;From&gt;&lt;To&gt;M&lt;n&gt; message, &lt;From&gt;&lt;To&gt;R&lt;n&gt; request (I Inbound, S Sorting, L Load, D Dispatch). The full log is on the agent communication page.']);
+      H.push(['Agentic workflow', 'The same hub, case and random draws as the Conventional baseline. The four agents decide inside one live play of the week: every decision and request is taken at its clock time, from the reports available at that minute. Inbound: crew help (I3), answers SIR1. Sorting: backup trips (S1), answers DSR4 and keeps late parcels that make their own trailer at no cost. Load: another trip (L1), answers SLR8. Dispatch: early dock or hand-over (D1), hold past the limit (D3), loader help (D4), missed-parcel trips (D5), the loader moves on (D6).']);
+      H.push(['Early docks (D1)', 'Sorting asks (SDR3) when 40% of a trailer’s parcels are sorted. Dispatch docks it now if its door is free; if the trailer before it is still working, it docks the moment that one leaves; if that trailer is complete and Inbound, Sorting and Load confirm nothing more is coming, Dispatch releases it and docks 10 min later. The card says how many minutes early.']);
+      H.push(['Agents panel', 'Top right. The four agents (' + ['I', 'S', 'L', 'D'].map((a) => sw('var(--a' + a + ')') + AGX.agents[a]).join(' ') + '): an arrow lights up when its sender sent something in the last 30 minutes (thicker = more). Below, the latest items up to the clock: <span class="aid I">ISM1</span> message, <span class="aid R S">SDR3</span> request with its answer (✓ yes or partly, ✕ no), <span class="aid dec D">D6</span> decision. IDs: &lt;From&gt;&lt;To&gt;M&lt;n&gt; message, &lt;From&gt;&lt;To&gt;R&lt;n&gt; request (I Inbound, S Sorting, L Load, D Dispatch). Every request and decision of this run, with its reason and numbers, is on the run’s page (results home → the run).']);
     }
     $('howdl').innerHTML = H.map((x) => '<dt>' + x[0] + '</dt><dd>' + x[1] + '</dd>').join(''); }
 
@@ -980,7 +979,7 @@ function boot(WF, keep) {
           if (PLANLOAD[OID[k]]) h += '<div class="note mixtag">Assigned at arrival: plan <b>' + fmt(PLANLOAD[OID[k]][1]) + '</b> → now <b>' + fmt(PLANLOAD[OID[k]][0]) + '</b> parcels (demand differs from the plan)</div>';
           if (AGX) {
             const early = ODOCKP[k] - ODOCK[k], hb = CRW.outb.indexOf(b), sw = SWAPS.has(OID[k]);
-            if (early > 1e-6 || sw || hb >= 0) h += '<div class="note">' + [early > 1e-6 ? '<b>Docked ' + Math.round(early) + ' min early</b> (SDR3 → D1)' : '', sw ? '<b>Door moved</b> to the arm its parcels come in on (IDR2 → D2)' : '',
+            if (early > 1e-6 || sw || hb >= 0) h += '<div class="note">' + [early > 1e-6 ? '<b>Docked ' + Math.round(early) + ' min early</b> (SDR3 → D1)' : '', '',
               hb >= 0 ? '<b>Loader of bay ' + (hb + 1) + ' helping</b> until ' + hhmmD(CRW.outbU[hb], t) + ' (D4, 1.8 × ' + RATE + '/min)' : ''].filter(Boolean).join(' · ') + '</div>';
           }
           if (s.ph === 2) h += '<div class="note warn"><b>Late +' + lateText(s.lateNow) + '</b> · ' + whyLate(s) + '</div>';
@@ -1032,17 +1031,14 @@ function boot(WF, keep) {
     $('k_loop').innerHTML = fLoop + ' <small>/ ' + D.loop.capacity + '</small>';
     $('k_loopu').textContent = fIn + ' on inbound arms · ' + fOut + ' on outbound arms';
     $('loopN').textContent = fLoop;
-    $('k_sort').textContent = fmt(n);
-    $('k_delay').innerHTML = (n > 0 ? dly / n : 0).toFixed(2) + ' <small>min</small>';
-    $('k_delayu').textContent = (n > 0 ? 100 * lap / n : 0).toFixed(1) + '% of parcels took an extra lap · ' + fLap + ' now';
-    $('k_bays').innerHTML = ob.atBays + ' <small>/ ' + N_OB + '</small>';
-    $('k_baysu').textContent = ob.waiting ? ob.waiting + ' waiting past planned departure' : 'loading or waiting';
+    let ywS = 0, ywN = 0; for (let i = 0; i < NIR; i++) { if (IST[i] <= t) { ywS += IST[i] - IARR[i]; ywN++; } }
+    $('k_yard').innerHTML = (ywN ? ywS / ywN : 0).toFixed(1) + ' <small>min</small>';
+    $('k_yardu').textContent = 'mean wait of the ' + fmt(ywN) + (ywN === 1 ? ' truck' : ' trucks') + ' started so far';
     const dep = ubr(ALL_DEP, 0, NO, t), lateDep = ubr(LATE_DEP, 0, LATE.length, t);
     $('k_late').innerHTML = lateDep + ' <small>/ ' + fmt(dep) + ' gone</small>';      // HUB_140K_SORT: shorter, fits 3-digit counts (was 'of N departed')
     $('k_lateu').textContent = ob.waiting ? ob.waiting + ' late right now · left after planned departure P' : 'left after planned departure P';
     $('kc_late').className = 'panel kpi' + (ob.waiting || lateDep ? ' warn' : '');
     let lb = 0; for (const k of LBK) lb += ostate(k, t).left;
-    if (LIFO) { $('k_hold').textContent = fmt(ob.held); $('k_holdu').textContent = 'parcels at the bays waiting for their stop’s turn · ' + fmt(D.totals.heldForSequence) + ' in the whole run'; $('kc_hold').className = 'panel kpi' + (ob.held ? ' warn' : ''); }
     if (SON) { $('k_stg').innerHTML = (stgNow[0] + stgNow[1]) + ' <small>/ ' + (2 * SCAP) + '</small>'; $('k_stgu').textContent = 'west ' + stgNow[0] + ' · east ' + stgNow[1] + ' · ' + fmt((D.stageTot || {}).placed || 0) + ' staged in the whole run'; $('kc_stg').className = 'panel kpi' + (stgNow[0] + stgNow[1] ? ' warn' : ''); }
     if (SON) {
       let miss = 0, dn = 0; for (const e of D.stageEv) { if (e[0] <= t) { miss++; if (e[1] >= 0 && e[1] <= t) dn++; } }
@@ -1082,7 +1078,7 @@ function boot(WF, keep) {
       LINKS.push(a + b); }
     for (const a of AGS) { const [x, y] = POS[a]; svg += '<g class="nd"><rect x="' + (x - 40) + '" y="' + (y - 13) + '" width="80" height="26" rx="7" style="fill:var(--a' + a + '-bg);stroke:var(--a' + a + ')"/><text x="' + x + '" y="' + (y + 4) + '" text-anchor="middle">' + AGX.agents[a] + '</text></g>'; }
     svg += '</svg>';
-    $('agpanel').innerHTML = '<div class="panel agp"><div class="hd"><h2>Agents</h2>' + (D.scenario && D.scenario.commPage ? '<a href="' + D.scenario.commPage + '#' + D.scenario.case + '" style="font-size:12px;font-weight:600">full log ↗</a>' : '') + '</div>' + svg +
+    $('agpanel').innerHTML = '<div class="panel agp"><div class="hd"><h2>Agents</h2>' + '<span style="font-size:12px;color:var(--ink3)">decided live · full log on the run page</span>' + '</div>' + svg +
       '<div class="agsum" id="agsum"></div><div class="fchips" role="group" aria-label="Show"><button type="button" data-v="rd" class="on">Requests and decisions</button><button type="button" data-v="all">All</button><button type="button" data-v="m">Messages</button></div><div class="feed" id="agfeed" aria-live="off"></div></div>';
     $('agpanel').querySelectorAll('.fchips button').forEach((b) => b.addEventListener('click', () => { view = b.dataset.v; $('agpanel').querySelectorAll('.fchips button').forEach((x) => x.classList.toggle('on', x === b)); last = ''; upd(curT); }));
     const tag = (r) => '<span class="aid ' + r.f + (r.k === 'R' ? ' R' : r.k === 'D' ? ' dec' : '') + '" title="' + (r.k === 'D' ? 'decision: ' + DEC[r.c][1] : (r.k === 'R' ? 'request: ' : 'message: ') + META[r.c][2] + ' (' + AGX.agents[META[r.c][0]] + ' → ' + AGX.agents[META[r.c][1]] + ')') + '">' + r.c + '</span>';
@@ -1189,7 +1185,7 @@ else {
   const go = () => { const [c, wf] = want(); load(c, wf, () => {
       const [c2, wf2] = want(); if (c2 !== c || wf2 !== wf) return;                      // another case was picked while this one loaded
       const d = window.HUBDATA[key(c, wf)];
-      if (d && d.scenario) { d.scenario.kpiPage = 'kpi_dashboard.html'; d.scenario.commPage = 'agent_communication.html'; d.scenario.links = true; }
+      if (d && d.scenario) { d.scenario.links = true; }
       Object.keys(window.HUBDATA).forEach((k) => { if (k.split('|')[1] !== c) delete window.HUBDATA[k]; });   // keep only this case in memory (each run is large)
       document.querySelectorAll('script[src$="hub_data.js"]').forEach((e) => { if (e.getAttribute('src').split('/')[1] !== c) e.remove(); });
       CASE = c; PAGE.conv = window.HUBDATA[key(c, 'conv')] || null; PAGE.ag = window.HUBDATA[key(c, 'ag')] || null;

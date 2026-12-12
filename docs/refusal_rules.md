@@ -1,0 +1,71 @@
+# Refusal rules: when Inbound, Sorting and Load say partly or no
+
+In the agentic workflow every request is answered **yes**, **partly** or **no**, live, at the minute it is asked, with the reason and the numbers behind the answer (`requests_log.csv` of each run). Dispatch's answers (SDR3 → D1, LDR7 hold → D3, LDR7 take → D5) value their choices in **parcel-minutes**: one parcel delayed by one minute. The three refusal rules below let the other agents also say no when a request is not worth it. They price their choice the same way Dispatch does, so the agents compare like with like:
+
+- a parcel that misses its trailer costs the delay to its **fallback trip**: D5's rule, the earliest same-day trip that stops at its station and that the staging box can still feed (`fallback` in `code/sorting.py`, the same function D3 uses);
+- a parcel sent to the door-floor overflow costs **W_OV = 4** parcel-minutes (two extra laps of 2 minutes; `overflow_weight` in `code/settings.py`);
+- waiting before a parcel's due time costs nothing; lateness counts only past the due time (as in D3).
+
+There are no other weights and no margins. Each rule has its own switch in `code/settings.py`; off means the receiver says yes whenever it physically can (the conventional answer). The run `agentic__no-refusals` switches all three off.
+
+## DSR4 · Sorting keeps a late parcel on its own trailer when that costs nothing
+
+*Request.* Dispatch's loader has stood idle 5 minutes because its station still waits for some parcels, so it moves on to the next station (D6) and asks Sorting to send the late parcels of the passed station to a backup trip.
+
+*Today's answer (switch off).* Every late parcel that has a backup trip (one that stops at its station on time and has room) goes to it.
+
+*Refusal rule (`DSR4_refuse`).* For each late parcel, when it reaches the junction at time t, Sorting keeps it on its own trailer k if
+
+    tf ≤ c_k   and   fin ≤ P_k   and   fin ≤ ready_k(without it)
+
+- tf: when the door worker puts it on k's floor (door worker queue at 10 parcels a minute);
+- c_k: k's cut-off in force (U − 15, moved by D3 if D3 holds k);
+- fin: when k's loader can load it (the loader of the play, stations still to load ahead of it, 12 parcels a minute, 21.6 with a helper);
+- P_k: k's planned departure;
+- ready_k(without it): when k would be ready to leave without this parcel: its floor loaded and every other parcel reported as coming for it arrived.
+
+Then the trailer leaves exactly when it would have left, and the parcel rides its own trip instead of a later backup (the backup's delivery minus its own delivery is saved). Otherwise it goes to a backup trip as before. After P a late parcel is never kept for a held trailer: D3 prices a parcel it does not catch with its staging-box fallback, so keeping late parcels for a held trailer would make the hold look more valuable than it is.
+
+*Answer.* yes (all sent to a backup), partly (some sent, some kept or without a backup), no (none sent: kept, or no backup trip), with the counts.
+
+*KPIs.* M (no parcel is put at risk of missing), L (no departure delay), and fewer parcels on backup trips.
+
+## SLR8 · Load refuses a new trip when the parcel's fallback is no worse
+
+*Request.* A parcel cannot make its trailer and no backup trip of its freight group can take it, so Sorting asks Load for any other trip that stops at its station.
+
+*Today's answer (switch off).* Any trip that stops there on time, has room and can still load it by its limit.
+
+*Refusal rule (`SLR8_refuse`).* Load takes the trip k′ unless
+
+    T_k′ + W_OV · [k′'s door floor is full]  ≥  F_i      or      P_k′ − P_orig,i > 1,440 min
+
+- T_k′: when k′ delivers the parcel at its station (P_k′ plus the drive time);
+- F_i: when the parcel reaches its station if it misses its trailer at its cut-off and rides its fallback trip (D5's rule);
+- P_orig,i: the planned departure of the parcel's first trip ("more than a day late" guard).
+
+*Answer.* yes / partly / no per trailer, destination and minute; accepted answers carry the parcel-minutes saved against the fallback, refusals carry the comparison.
+
+*KPIs.* M, D, O.
+
+*What it does in the ten cases.* It refuses no parcel. Every trip SLR8 offers is already on time, has room counted from all its planned parcels, and can be loaded by its limit, so the fallback trip is never better. The rule is kept because it states when a refusal would pay off; the counts are in the logs.
+
+## SIR1 · Inbound keeps a helper crew when sending it home would make parcels miss
+
+*Request.* The loop reaches its soft cap (90% of 500 parcels), so Sorting asks Inbound to slow the unloading. The only way to slow it is to send the helper crews (I3) back to their own bays.
+
+*Today's answer (switch off).* Every helper crew goes home.
+
+*Refusal rule (`SIR1_refuse`).* For each helper crew h at the bay of truck j, with n_j parcels still in the truck (unloaded at u = 15 a minute alone, 1.8 × u with the helper), Inbound keeps the helper if
+
+    Σ_i∈miss (F_i − T_i)  >  W_OV · n_j · (1 − 1/1.8)
+
+- miss: the parcels in j for a trailer k whose cut-off c_k they reach only with the helper (spread evenly over the rest of the unload, as in Inbound's report);
+- T_i: their delivery on k; F_i: their fallback (D5's rule);
+- the right side: the helper's extra parcels on the full loop, two extra laps each.
+
+*Answer.* yes (all helpers home), partly (some kept), no (all kept, or no helper active), with each helper's valuation.
+
+*KPIs.* M, H, O.
+
+*What it does in the ten cases.* SIR1 is never sent: in the agentic runs the loop peaks at about 290 to 410 of 500 parcels and never reaches its soft cap of 450. A test run with the cap lowered (`loop_soft_cap_share` 0.4, C2) sent SIR1 15 times; every helper's valuation showed no parcel would miss, so every crew went home. The setting `loop_soft_cap_share` in `code/settings.py` makes this test repeatable.

@@ -2,9 +2,12 @@
 
 | File or folder | What it is |
 |---|---|
-| `design_links.md` | Links to the design documents behind the final build (final design, pre-build checks, formulas, the Dispatch story, run B report) |
-| `note_for_teammates.md` | The new numbers for each teammate's cases and the freeze time |
-| `team_notes/` | The notes files that sat at the top of the frozen version (change logs, baseline notes, scenario design, operating procedures). Kept unchanged for the record |
-| `earlier/inputs_30d/` | A 30-day inbound file from earlier work. No run in this repository reads it |
+| `refusal_rules.md` | The refusal rules of Inbound (SIR1), Sorting (DSR4) and Load (SLR8): when they answer partly or no, the formula each uses, and what they did in the ten cases |
+| `figures/` | The request network of the final model (who asks whom, when the answer is partly or no, which KPI each side serves), as a picture for the paper and as a page |
+| `checks.md` | Every check of the final runs and how to re-run it |
+| `note_for_teammates.md` | The final numbers for each teammate's cases |
+| `design_links.md` | Links to the design documents behind the build (live design, Dispatch formulas) |
+| `team_notes/` | Notes files from the team's earlier versions (change logs, baseline notes, scenario design, operating procedures), kept unchanged for the record. Where they differ from the code, the code and `CHANGES.md` are what was built |
+| `earlier/inputs_30d/` | A 30-day inbound file from earlier work. No run reads it |
 
-The slides and the paper are submitted separately on Brightspace. The paper carries the author-contribution statement.
+The paper and the slides are submitted separately. The paper carries the author-contribution statement.

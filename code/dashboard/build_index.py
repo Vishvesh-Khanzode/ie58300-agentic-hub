@@ -5,13 +5,12 @@ build_index.py  -  the results pages, rebuilt from the output folders in seconds
 
 Reads every run folder outputs/<preset>/<case>/ (kpi.json, kpi_extra.json, run_info.json, settings_used.json, checks.csv,
 trailers.js, decisions_log.csv, requests_log.csv) and writes
-    outputs/index.html               home: conventional vs agentic for every case, the effect of each part, trade-offs,
-                                     every run, compare two runs, what each number means
-    outputs/<preset>/<case>/run.html one run: headline numbers, the request network, decisions, one trailer from dock to
+    outputs/index.html               home: Conventional baseline vs Agentic for every case, the effect of each part of the agentic
+                                     workflow, which decision targets which KPI, every run and its checks
+    outputs/<preset>/<case>/run.html one run: headline numbers, the requests between agents, the decisions, one trailer from dock to
                                      departure, checks and settings
     outputs/tables/*.csv             the same numbers for the paper (one script feeds the pages and the tables)
-Plain HTML with the data inside: no server, no internet. Earlier results (old run B, the replay with hindsight) are read from
-outputs/earlier_runs/ and are always labelled as such.
+Plain HTML with the data inside: no server, no internet.
 """
 from __future__ import annotations
 
@@ -27,30 +26,51 @@ CASE_ORDER = ["BASE", "C1", "C2", "BC1", "D1", "D2", "D3", "R1", "R2", "R3"]
 CASE_TEXT = {"BASE": "Base week, nothing goes wrong", "C1": "Inbound delay: normal delays", "C2": "Inbound delay: routine delays",
              "BC1": "Bay closures: random inbound and outbound bays closed", "D1": "Demand: mild volume spike", "D2": "Demand: routine volume spike",
              "D3": "Demand: severe volume spike", "R1": "Road closure: one", "R2": "Road closure: routine", "R3": "Road closure: daily two hours"}
-LABELS = {"conventional": "Conventional", "agentic": "Agentic",
+LABELS = {"conventional": "Conventional baseline", "agentic": "Agentic",
           "agentic__no-hold": "Agentic without holding past the limit (D3)", "agentic__no-help": "Agentic without loader help (D4)",
           "agentic__no-early-dock": "Agentic without early docking (D1)", "agentic__no-requests": "Agentic without the requests",
-          "agentic__no-reports": "Agentic without shared reports", "own-rules": "Own rules, no talking (new engine)",
-          "sanity": "Sanity check: agentic engine, every part off",
-          "earlier__same-rules": "Own rules, no talking (old run B)", "earlier__agentic-replay": "Agentic with replay (hindsight)"}
+          "agentic__no-reports": "Agentic without shared reports", "agentic__no-refusals": "Agentic without the refusal rules (DSR4, SLR8, SIR1)"}
 PART_TEXT = {"agentic__no-hold": "Holding past the limit (D3)", "agentic__no-help": "Loader help (D4)", "agentic__no-early-dock": "Early docking (D1)",
-             "agentic__no-requests": "Requests between agents", "agentic__no-reports": "Shared reports"}
-EXPECTED = {"BASE": (0, 0), "C1": (0, 10), "C2": (100, 200), "BC1": (2300, 2400)}   # pre-build estimate of missed parcels, agentic (pre-build checks)
+             "agentic__no-requests": "Requests between agents", "agentic__no-reports": "Shared reports", "agentic__no-refusals": "Refusal rules (DSR4, SLR8, SIR1)"}
 
-KPIS = [  # key, words, definition, which way is better
-    ("missed", "Missed parcels", "Parcels left behind by their trailer: on the door floor after the cut-off, or not loaded before it left. All journeys of the week.", "lower"),
-    ("late1d", "More than a day late", "Parcels that left the hub more than 24 hours after their trailer's planned departure.", "lower"),
-    ("outstanding", "Still waiting at the end", "Missed parcels not yet on a later trailer when the week ends.", "lower"),
-    ("late_parcel_min", "Late parcel-minutes at stations", "For every parcel delivered in the run: minutes past its due time at its station (missed parcels through their later trip).", "lower"),
-    ("late_trailers", "Trailers leaving after P", "Outbound trailers that left after their planned departure P.", "lower"),
-    ("late_min", "Minutes past P", "Minutes after P, summed over the trailers that left late.", "lower"),
-    ("door_overflow", "Door-floor overflow", "Parcels that found their door floor full and went to the overflow area.", "lower"),
-    ("yard_wait", "Yard wait per inbound truck (min)", "Mean minutes an inbound truck waited in the yard before unloading.", "lower"),
-    ("paused", "Unloading paused (min)", "Minutes the inbound bays paused because the loop was full.", "lower"),
-    ("rerouted", "Parcels on a backup trip", "Parcels Sorting sent to another trip of their group at the junction.", "none"),
-    ("box_overflow", "Staging-box overflow", "Missed parcels that found the staging box full.", "lower"),
+KPIS = [  # key, words, definition, which way is better, KPI letter (L late departure, H yard hold, M missed, D more than a day late, O overflow)
+    ("missed", "Missed parcels", "Parcels left behind by their trailer: on the door floor after the cut-off, or not loaded before it left. All journeys of the week.", "lower", "M"),
+    ("outstanding", "Missed, still waiting at the end", "Missed parcels not yet on a later trailer when the week ends.", "lower", "M"),
+    ("late1d", "More than a day late", "Parcels that left the hub more than 24 hours after their first trailer's planned departure.", "lower", "D"),
+    ("late_trailers", "Trailers leaving after P", "Outbound trailers that left after their planned departure P.", "lower", "L"),
+    ("late_min", "Minutes past P", "Minutes after P, summed over the trailers that left late.", "lower", "L"),
+    ("late_parcel_min", "Late parcel-minutes at stations", "For every parcel: minutes past its due time at its station (missed parcels through their later trip).", "lower", "L"),
+    ("yard_wait", "Yard hold per inbound truck (min)", "Mean minutes an inbound truck waited in the yard before unloading.", "lower", "H"),
+    ("door_overflow", "Door-floor overflow", "Parcels that found their door floor full and went to the overflow area (two extra laps).", "lower", "O"),
+    ("box_overflow", "Staging-box overflow", "Missed parcels that found the staging box full.", "lower", "O"),
+    ("rerouted", "Parcels on a backup trip", "Parcels Sorting sent to another trip at the junction (not a KPI; shows what the refusal of DSR4 changes).", "none", ""),
 ]
+KPI_LETTERS = {"L": "Late departure", "H": "Yard hold", "M": "Missed parcels", "D": "More than a day late", "O": "Overflow"}
 
+# which decision or request targets which KPI, and how each model takes it ("live" = decided during the run from what the agents
+# know at that minute; "rule" = a fixed rule; "-" = not in that model)
+DECISION_MAP = [  # code, owner, what, conventional baseline, agentic, KPI letters
+    ("I1", "Inbound", "Yard release order (Prio)", "rule", "rule", "HM"),
+    ("I3", "Inbound", "Crew help: an idle crew helps a busy bay of its arm", "-", "live", "HM"),
+    ("SIR1", "Sorting → Inbound", "Request: slow the unloading when the loop is at its soft cap; Inbound may keep a helper (refusal)", "-", "live", "OMH"),
+    ("S1", "Sorting", "Backup trip for a parcel at the junction", "rule", "live", "MD"),
+    ("DSR4", "Dispatch → Sorting", "Request: send late parcels of a passed station to a backup trip; Sorting keeps those that make their own trailer at no cost (refusal)", "-", "live", "ML"),
+    ("S2", "Sorting", "Extra laps when a door floor is full", "rule", "rule", "O"),
+    ("S3", "Sorting", "Loop admission (sends SIR1 in the agentic run)", "rule", "live", "OH"),
+    ("S4", "Sorting", "Missed parcels let back onto the loop from the staging box", "rule", "rule", "MO"),
+    ("SLR8", "Sorting → Load", "Request: another trip when a parcel has no backup; Load says no when the parcel's fallback trip is no worse (refusal)", "-", "live", "MD"),
+    ("L3", "Load", "Pick-up order of missed parcels", "rule", "rule", "MD"),
+    ("SDR3", "Sorting → Dispatch", "Request: dock early, answered by D1", "-", "live", "OM"),
+    ("D1", "Dispatch", "Dock early, or hand the door over from a complete trailer", "-", "live", "OM"),
+    ("LDR7 hold", "Load → Dispatch", "Request: hold the trailer past its limit, answered by D3", "-", "live", "MLD"),
+    ("D3", "Dispatch", "Hold past the limit when the parcels caught are worth more than the lateness caused", "-", "live", "MLD"),
+    ("D4", "Dispatch", "Loader help from an empty door of the same arm", "-", "live", "ML"),
+    ("LDR7 take", "Load → Dispatch", "Request: take missed parcels on a later trip, answered by D5", "-", "live", "MDO"),
+    ("D5", "Dispatch", "Earliest same-day trip with room for a missed parcel", "rule", "live", "MDO"),
+    ("D6", "Dispatch", "The loader moves on after 5 idle minutes", "rule", "live", "ML"),
+    ("U", "Dispatch", "Limit U = min(L, next dock − 10), no P + 30 cap", "rule", "rule", "ML"),
+    ("Full", "Dispatch", "A full trailer leaves when full", "rule", "rule", "L"),
+]
 
 def _sum(v):
     return float(sum(v)) if isinstance(v, list) else float(v or 0)
@@ -83,11 +103,10 @@ def read_csv(p: Path) -> list:
 
 def scan(root: Path) -> list:
     runs = []
-    for kp in sorted(root.glob("*/*/kpi.json")) + sorted(root.glob("earlier_runs/*/*/kpi.json")):
+    for kp in sorted(root.glob("*/*/kpi.json")):
         d = kp.parent
-        earlier = d.parent.parent.name == "earlier_runs"
-        folder = ("earlier__" + d.parent.name) if earlier else d.parent.name
-        if folder in ("tables",) or (not earlier and d.parent.name == "earlier_runs"):
+        folder = d.parent.name
+        if folder in ("tables", "logs"):
             continue
         k = read_json(kp)
         if not k:
@@ -95,10 +114,10 @@ def scan(root: Path) -> list:
         x = read_json(d / "kpi_extra.json"); info = read_json(d / "run_info.json") or {}; st = read_json(d / "settings_used.json") or {}
         rel = d.relative_to(root).as_posix()
         label = LABELS.get(folder) or (st.get("text") and (folder + ": " + st.get("text"))) or folder
-        runs.append({"folder": folder, "case": k.get("case", d.name), "label": label, "path": rel, "earlier": earlier,
+        runs.append({"folder": folder, "case": k.get("case", d.name), "label": label, "path": rel,
                      "kpi": kpis_of(k, x), "extra": x or {}, "info": info, "switches_off": info.get("switches_off", []),
                      "changed": info.get("changed", []), "weights": (st.get("weights") or {}),
-                     "hub": (d / "hub_data.js").exists() and folder in ("conventional", "agentic"),   # main runs are in the one hub dashboard (outputs/hub_dashboard.html)
+                     "hub": (d / "hub_data.js").exists() and folder in ("conventional", "agentic"),   # main runs are in the hub playback page (outputs/hub_dashboard.html)
                      "run_page": (d / "trailers.js").exists() or (d / "trailers.json").exists()})
     return runs
 
@@ -108,7 +127,7 @@ def tables(root: Path, runs: list):
     by = {(r["folder"], r["case"]): r for r in runs}
     cases = [c for c in CASE_ORDER if any(r["case"] == c for r in runs)]
     head = ["case", "what happens"]
-    for key, words, _, _ in KPIS:
+    for key, words, *_ in KPIS:
         head += [f"{words} | Conventional", f"{words} | Agentic", f"{words} | change"]
     with open(tdir / "headline_conventional_vs_agentic.csv", "w", newline="", encoding="utf-8") as f:
         w = csv.writer(f); w.writerow(head)
@@ -119,7 +138,7 @@ def tables(root: Path, runs: list):
                 row += [va, vg, (None if va is None or vg is None else round(vg - va, 2))]
             w.writerow(row)
     with open(tdir / "effect_of_each_part.csv", "w", newline="", encoding="utf-8") as f:
-        w = csv.writer(f); w.writerow(["case", "part switched off", "run folder"] + [f"{words} (change vs full agentic)" for _, words, _, _ in KPIS])
+        w = csv.writer(f); w.writerow(["case", "part switched off", "run folder"] + [f"{words} (change vs full agentic)" for _, words, *_ in KPIS])
         for c in cases:
             g = by.get(("agentic", c))
             for part, txt in PART_TEXT.items():
@@ -127,19 +146,14 @@ def tables(root: Path, runs: list):
                 if r and g:
                     w.writerow([c, txt, part] + [(None if r["kpi"].get(k) is None or g["kpi"].get(k) is None else round(r["kpi"][k] - g["kpi"][k], 2)) for k, *_ in KPIS])
     with open(tdir / "all_runs.csv", "w", newline="", encoding="utf-8") as f:
-        w = csv.writer(f); w.writerow(["run folder", "case", "label", "switches off", "checks passed", "checks total", "run time (s)", "code version"] + [words for _, words, _, _ in KPIS])
+        w = csv.writer(f); w.writerow(["run folder", "case", "label", "switches off", "checks passed", "checks total", "run time (s)", "code version"] + [words for _, words, *_ in KPIS])
         for r in runs:
             i = r["info"]
             w.writerow([r["path"], r["case"], r["label"], " ".join(r["switches_off"]), i.get("checks_passed"), i.get("checks_total"), i.get("seconds"), i.get("code_version")]
                        + [r["kpi"].get(k) for k, *_ in KPIS])
-    with open(tdir / "earlier_results_old_run_B_and_replay.csv", "w", newline="", encoding="utf-8") as f:
-        w = csv.writer(f); w.writerow(["case", "Conventional", "Own rules, no talking (old run B)", "Agentic with replay (hindsight)", "Agentic (live, final)", "missed parcels"])
-        for c in cases:
-            vals = [by.get((fo, c), {}).get("kpi", {}).get("missed") if by.get((fo, c)) else None for fo in ("conventional", "earlier__same-rules", "earlier__agentic-replay", "agentic")]
-            w.writerow([c] + vals + ["missed parcels"])
     dcases = [c for c in ("BASE", "D1", "D2", "D3") if c in cases]
     with open(tdir / "demand_variation_cases.csv", "w", newline="", encoding="utf-8") as f:
-        w = csv.writer(f); w.writerow(["case", "what happens", "workflow"] + [words for _, words, _, _ in KPIS])
+        w = csv.writer(f); w.writerow(["case", "what happens", "workflow"] + [words for _, words, *_ in KPIS])
         for c in dcases:
             for fo in ("conventional", "agentic"):
                 r = by.get((fo, c))
@@ -164,13 +178,13 @@ def build(root: Path) -> Path | None:
     gen = time.strftime("%Y-%m-%d %H:%M")
     versions = sorted({r["info"].get("code_version") for r in runs if r["info"].get("code_version")})
     data = {"runs": runs, "kpis": KPIS, "cases": [c for c in CASE_ORDER if any(r["case"] == c for r in runs)], "caseText": CASE_TEXT,
-            "parts": PART_TEXT, "expected": EXPECTED, "generated": gen, "versions": versions, "labels": LABELS}
-    home = page("Parcel hub results: conventional vs agentic", (HERE / "results_home.html").read_text(encoding="utf-8"), data,
+            "parts": PART_TEXT, "generated": gen, "versions": versions, "labels": LABELS, "letters": KPI_LETTERS, "decmap": DECISION_MAP}
+    home = page("Parcel hub: Conventional baseline vs Agentic", (HERE / "results_home.html").read_text(encoding="utf-8"), data,
                 (HERE / "results_home.js").read_text(encoding="utf-8"))
     (root / "index.html").write_text(home, encoding="utf-8")
     body = (HERE / "results_run.html").read_text(encoding="utf-8"); js = (HERE / "results_run.js").read_text(encoding="utf-8")
     for r in runs:
-        if r["earlier"] or not r["run_page"]:
+        if not r["run_page"]:
             continue
         d = root / r["path"]
         reqs = read_csv(d / "requests_log.csv"); counts = {}
@@ -179,7 +193,7 @@ def build(root: Path) -> Path | None:
             if row[7] in c_:
                 c_[row[7]] += 1
         cap = 6000                                                                # very long logs: the page keeps the first rows, the counts use all of them
-        rd = {"run": r, "kpis": KPIS, "caseText": CASE_TEXT.get(r["case"], ""), "trailers": [] if (d / "trailers.js").exists() else (read_json(d / "trailers.json") or []),
+        rd = {"run": r, "kpis": KPIS, "letters": KPI_LETTERS, "decmap": DECISION_MAP, "caseText": CASE_TEXT.get(r["case"], ""), "trailers": [] if (d / "trailers.js").exists() else (read_json(d / "trailers.json") or []),
               "decisions": read_csv(d / "decisions_log.csv"), "requests": reqs[:cap + 1], "reqCounts": counts, "reqTotal": max(0, len(reqs) - 1), "checks": read_csv(d / "checks.csv"),
               "files": [f for f in ("kpi.json", "kpi_extra.json", "hub_results.xlsx", "decisions_log.csv", "requests_log.csv", "settings_used.json", "checks.csv", "bay_assignment.xlsx") if (d / f).exists()],
               "settings": read_json(d / "settings_used.json") or {}, "depth": len(Path(r["path"]).parts)}

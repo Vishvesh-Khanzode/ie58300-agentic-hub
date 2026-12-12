@@ -1,62 +1,53 @@
 <header class="top">
-  <h1>Parcel hub: conventional vs agentic</h1>
-  <p>One week of a 140,000-parcel-a-day hub under ten cases. <b>Conventional</b>: today's rules, each function on its own. <b>Agentic</b>: the four agents (Inbound, Sorting, Load, Dispatch) share reports, send requests and decide live, in one play of the week with no look-ahead.</p>
-  <p class="small" id="meta"></p>
-  <p class="pages"><a href="hub_dashboard.html"><b>Hub replay dashboard</b></a> <span class="small">all 20 main runs in one page: case buttons, Agent network switch</span> · <a href="kpi_dashboard.html">KPI page</a> · <a href="agent_communication.html">Agent communication</a></p>
+  <h1>Parcel hub: Conventional baseline vs Agentic</h1>
+  <p>One week of a 140,000-parcel-a-day hub (10 inbound bays, a 300 m sorting loop, 22 outbound doors, 155 trips a day) under ten cases.
+  <b>Conventional baseline</b>: each function decides on its own by fixed rules, with no messages between them; Dispatch uses four rules that need only its own information.
+  <b>Agentic</b>: the four agents (Inbound, Sorting, Load, Dispatch) share reports, send requests, answer yes, partly or no, and decide during the run.</p>
+  <div class="howread">
+    <div><span class="tag live">live</span> In the agentic run every decision and request was taken <b>during the run</b>, at the minute shown, from what the agents knew at that minute. Nothing looks ahead and the week is played once (checked by the no-look-ahead test).</div>
+    <div><span class="tag rule">rule</span> The Conventional baseline decides by fixed rules.</div>
+    <div><span class="tag play">playback</span> Every page shows runs that have finished. The hub page plays a recorded run back; nothing is decided while you watch.</div>
+  </div>
+  <p class="pages"><a href="hub_dashboard.html"><b>Hub playback</b></a> <span class="small">every case, both models, Agent network switch</span> · <a href="tables/">paper tables (CSV)</a> <span class="small" id="meta"></span></p>
 </header>
 <nav class="tabs" id="tabs">
-  <a href="#headline" class="on">Is agentic better?</a>
-  <a href="#parts">Which part made the difference?</a>
-  <a href="#trade">What did it cost?</a>
-  <a href="#runs">Every run</a>
-  <a href="#compare">Compare two runs</a>
-  <a href="#defs">What the numbers mean</a>
+  <a href="#results" class="on">Results</a>
+  <a href="#parts">Effect of each part</a>
+  <a href="#map">Decisions and KPIs</a>
+  <a href="#runs">Runs and checks</a>
 </nav>
 <main>
-<section id="headline">
-  <h2>Is agentic better than conventional, case by case?</h2>
-  <p class="lead">Each cell compares the agentic run with the conventional run of the same case. Green with ▼ means agentic is better, red with ▲ means it is worse. Hover a cell for both numbers. Click a column name to see that measure in full below.</p>
+<section id="results">
+  <h2>Is the agentic workflow better than the Conventional baseline, case by case?</h2>
+  <p class="lead">Each cell compares the agentic run with the Conventional baseline run of the same case. Green with ▼ means agentic is better, red with ▲ means it is worse. Hover a cell for both numbers; click a column name to see that measure in full below. The letter above each measure is the KPI it belongs to.</p>
   <div class="scroll"><table class="t" id="glance"></table></div>
-  <div class="legend"><span><i style="background:var(--good-bg);border:1px solid var(--good-ink)"></i>agentic better</span><span><i style="background:var(--bad-bg);border:1px solid var(--bad-ink)"></i>agentic worse</span><span><i style="background:var(--same-bg);border:1px solid var(--line)"></i>no change</span><span>— not run</span></div>
+  <div class="legend"><span><i style="background:var(--good-bg);border:1px solid var(--good-ink)"></i>agentic better</span><span><i style="background:var(--bad-bg);border:1px solid var(--bad-ink)"></i>agentic worse</span><span><i style="background:var(--same-bg);border:1px solid var(--line)"></i>no change</span><span id="letterLegend"></span></div>
   <h2 style="margin-top:20px" id="detailTitle">Missed parcels in full</h2>
   <p class="lead" id="detailLead"></p>
   <div class="row ctl"><label for="kpiSel">Measure</label><select id="kpiSel"></select></div>
   <div class="scroll"><table class="t" id="detail"></table></div>
-  <p class="small">The last two columns are <b>earlier results</b>, shown for reference only. <i>Own rules, no talking (old run B)</i> used the conventional engine, which picks departures with perfect foresight. <i>Agentic with replay (hindsight)</i> replayed the week three times with hindsight, so it is an upper bound, not a live result.</p>
+  <details><summary>What each measure means</summary><dl class="defs" id="defList"></dl></details>
 </section>
 
 <section id="parts">
-  <h2>Which part made the difference?</h2>
-  <p class="lead">Each chart takes the full agentic run of one case and switches off one part at a time. A bar to the right means the measure got worse without that part, so that part was helping. The number is the change against full agentic.</p>
+  <h2>Which part of the agentic workflow made the difference?</h2>
+  <p class="lead">Each chart takes the full agentic run of one case and switches off one part at a time; that part then follows the conventional rule. A bar to the right means the measure got worse without that part, so the part was helping.</p>
   <div class="row ctl"><label for="partKpi">Measure</label><select id="partKpi"></select></div>
   <div class="grid" id="partGrid"></div>
 </section>
 
-<section id="trade">
-  <h2>What did it cost?</h2>
-  <p class="lead">Holding a trailer catches late parcels but makes the trailer and its stations later. Each chart puts one case's runs on two measures: missed parcels across, and the chosen cost measure up. Lower-left is better on both.</p>
-  <div class="row ctl"><label for="tradeKpi">Cost measure</label><select id="tradeKpi"></select></div>
-  <div class="grid" id="tradeGrid"></div>
+<section id="map">
+  <h2>Which decision targets which KPI</h2>
+  <p class="lead">Every decision and request of the two models, how each model takes it, and the KPIs it acts on. The refusal rules (when the receiver of a request answers partly or no) are part of the requests they answer.</p>
+  <div class="scroll"><table class="t" id="decmap"></table></div>
+  <p class="small" id="mapLegend"></p>
 </section>
 
 <section id="runs">
-  <h2>Every run</h2>
-  <p class="lead">Every run in the outputs folder: case, settings, checks, run time, and how its missed parcels compare with the estimate made before the build. Open a run's page for its request network, decisions, single trailers and checks.</p>
+  <h2>Every run and its checks</h2>
+  <p class="lead">Every run in the outputs folder, with the checks it passed. Open a run for its numbers, the requests between the agents, the decisions, one trailer from dock to departure, and its checks and settings.</p>
   <div class="row ctl"><label for="runCase">Case</label><select id="runCase"></select></div>
   <div class="scroll"><table class="t" id="runList"></table></div>
-</section>
-
-<section id="compare">
-  <h2>Compare two runs</h2>
-  <p class="lead">Pick any two runs. The table shows the settings that differ and every measure side by side.</p>
-  <div class="row ctl"><label>Run 1</label><select id="cmpA"></select><label>Run 2</label><select id="cmpB"></select></div>
-  <div class="scroll"><table class="t" id="cmpTable"></table></div>
-</section>
-
-<section id="defs">
-  <h2>What the numbers mean</h2>
-  <dl class="defs" id="defList"></dl>
-  <p class="small" style="margin-top:12px">Every number on this page is read from the run folders (<span class="mono">kpi.json</span>, <span class="mono">kpi_extra.json</span>) by <span class="mono">code/dashboard/build_index.py</span>, which also writes the paper's tables to <span class="mono">outputs/tables/</span>. The page and the paper cannot disagree.</p>
 </section>
 </main>
 <div class="tip" id="tip"></div>

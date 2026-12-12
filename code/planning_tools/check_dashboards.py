@@ -1,48 +1,57 @@
-"""Checks of the hub dashboard and the KPI page of one run (needs: pip install playwright; playwright install chromium).
-    python planning_tools/check_dashboards.py outputs/conventional/C1 [outputs/agentic/C2 ...]
-Hub dashboard:     window.hubDash.check() must return four zeros (parcel counts, left behind, loaded counts, load order).
-KPI page:          opens without errors and shows the six KPI charts; the totals on it equal the Summary sheet (late departures, rerouted, missed, outstanding, overflow).
+"""check_dashboards.py  -  the pages show what the model computed
+================================================================
+    python code/planning_tools/check_dashboards.py                 every main run in outputs/ (conventional and agentic, all cases)
+    python code/planning_tools/check_dashboards.py C2 BC1          only these cases
+Needs playwright (pip install playwright; playwright install chromium). For every case and both models:
+  hub playback (outputs/hub_dashboard.html)   window.hubDash.check() must return zeros: the parcels the page plays back, the parcels left
+                                              behind, the parcels loaded and the load order equal the run's own numbers
+                                              (the load-order count is shown, not judged: the loader moving on, D6 in the agentic run and
+                                              Dispatch's rule 6 in the Conventional baseline, lets a later stop start by design)
+  run page (outputs/<model>/<case>/run.html)  opens without a script error and shows the run's missed parcels as in kpi.json
+  results home (outputs/index.html)           opens without a script error
 Exit code 1 if anything differs."""
 import json
 import sys
 from pathlib import Path
-import pandas as pd
+
 from playwright.sync_api import sync_playwright
 
+ROOT = Path(__file__).resolve().parents[2]
+OUT = ROOT / "outputs"
 
-def main(folders):
-    bad_total = 0
+
+def main(cases):
+    bad = 0
     with sync_playwright() as p:
         b = p.chromium.launch()
-        for f in folders:
-            d = Path(f).resolve(); errs = []
-            pg = b.new_page(viewport={"width": 1400, "height": 900})
-            pg.on("pageerror", lambda e: errs.append(str(e)))
-            one = d.parent.parent / "hub_dashboard.html"                                      # main runs: the one hub dashboard, at this case
-            hub = one.as_uri() + "#" + d.name + ("/agentic" if d.parent.name == "agentic" else "") if (d / "hub_data.js").exists() and one.exists() else (d / "hub_dashboard.html").as_uri()
-            pg.goto(hub); pg.wait_for_function("window.hubDash !== undefined", timeout=120000)
-            pg.evaluate("window.hubDash.pause()")
-            chk = pg.evaluate("window.hubDash.check()")
-            if d.parent.name.startswith("agentic") or d.parent.name == "sanity":            # agentic: D6 lets a later stop start before the earlier one is done, by design
-                chk["stopsStartedEarly_D6"] = chk.pop("trucksLoadedOutOfOrder")
-            ok_hub = all(v == 0 for kk, v in chk.items() if kk != "stopsStartedEarly_D6")
-            # KPI page: opens, shows the six charts with this case selected, and its totals equal the Summary sheet
-            kp = next((x / "kpi_dashboard.html" for x in (d.parent.parent, d.parent, d) if (x / "kpi_dashboard.html").exists()), d / "kpi_dashboard.html")
-            kerr = []; pg.on("pageerror", lambda e: kerr.append(str(e)))
-            pg.goto(kp.as_uri() + "#" + d.name); pg.wait_for_timeout(800)
-            n_ch = pg.eval_on_selector_all("section.chart", "e=>e.length"); on = pg.eval_on_selector_all(".scen .chip.on", "e=>e.map(x=>x.textContent)")
-            k = json.loads((d / "kpi.json").read_text()); sm = pd.read_excel(d / "hub_results.xlsx", sheet_name="Summary", header=None).iloc[:, :2]
-            g = lambda key: float(sm[sm[0].astype(str).str.contains(key, regex=False)].iloc[0, 1])
-            ties = (sum(k["k1"]["late"]) == g("Trailers held past planned") and sum(k["k4"]["rerouted"]) == g("Parcels Sorting re-routed") and sum(k["k5"]["missed"]) == g("Parcel misses over the whole")
-                    and k["k5"]["outstanding"] == g("STILL OUTSTANDING") and (not k["k6"]["staging"] or sum(k["k6"]["overflow"]) == g("OVERFLOW: both boxes")))
-            ok_kpi = n_ch == 6 and any(x.startswith(d.name) or (d.name == "BASE" and x == "No scenario") for x in on) and ties and not kerr
-            ok = ok_hub and not errs and ok_kpi
-            bad_total += 0 if ok else 1
-            print(f"{d.name}: hub replay {chk}  |  page errors: {errs[:2]}  |  KPI page: {n_ch} charts, selected {on}, totals = Summary: {ties}, errors {kerr[:2]}  ->  {'OK' if ok else 'MISMATCH'}")
-            pg.close()
+        pg = b.new_page(viewport={"width": 1400, "height": 900}); errs = []
+        pg.on("pageerror", lambda e: errs.append(str(e)[:200]))
+        pg.goto((OUT / "index.html").as_uri()); pg.wait_for_timeout(800)
+        print(f"results home: {'ok' if not errs else 'ERROR ' + errs[0]}"); bad += 1 if errs else 0
+        for case in cases:
+            for model in ("conventional", "agentic"):
+                d = OUT / model / case
+                if not (d / "kpi.json").exists():
+                    continue
+                errs.clear()
+                pg.goto((OUT / "hub_dashboard.html").as_uri() + "#" + case + ("/agentic" if model == "agentic" else ""))
+                pg.wait_for_function("() => window.hubDash && window.hubDash.check", timeout=60000)
+                chk = pg.evaluate("window.hubDash.check()")
+                chk["stopsStartedEarly_D6"] = chk.pop("trucksLoadedOutOfOrder", 0)
+                ok_hub = all(v == 0 for k, v in chk.items() if k != "stopsStartedEarly_D6") and not errs
+                errs.clear()
+                pg.goto((d / "run.html").as_uri()); pg.wait_for_timeout(600)
+                k = json.loads((d / "kpi.json").read_text(encoding="utf-8"))
+                missed = int(round(sum(k["k5"]["missed"]) if isinstance(k["k5"]["missed"], list) else k["k5"]["missed"]))
+                tile = pg.eval_on_selector("#tiles .tile .v", "e => e.textContent").replace(",", "")
+                ok_run = not errs and tile.strip() == str(missed)
+                ok = ok_hub and ok_run
+                bad += 0 if ok else 1
+                print(f"{case:5s} {model:12s} playback {'ok' if ok_hub else 'DIFFERS ' + json.dumps(chk)}  run page {'ok' if ok_run else 'DIFFERS (tile ' + tile + ', kpi ' + str(missed) + ') ' + ' '.join(errs[:1])}")
         b.close()
-    return 1 if bad_total else 0
+    print("ALL PAGES MATCH THE MODEL" if not bad else f"{bad} PROBLEM(S)")
+    return 1 if bad else 0
 
 
 if __name__ == "__main__":
-    sys.exit(main(sys.argv[1:] or ["outputs/C1"]))
+    sys.exit(main(sys.argv[1:] or ["BASE", "C1", "C2", "BC1", "D1", "D2", "D3", "R1", "R2", "R3"]))

@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Request network (final model)</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600&family=STIX+Two+Text:ital@0;1&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1217);--ink:light-dark(#10131a,#e6e8ee);--mute:light-dark(#5a6070,#9aa1b0);--line:light-dark(#d9dce3,#2a2f3a);--card:light-dark(#f6f7f9,#161a22);--red:light-dark(#c1121f,#ff5a63);--blue:light-dark(#0b4f8a,#6fb1ff);--ok:light-dark(#1d6b3a,#5fd18c);--amb:light-dark(#8a5a00,#f0b44c);--kL:light-dark(#0b4f8a,#6fb1ff);--kH:light-dark(#0f7173,#4fd1c5);--kM:light-dark(#6a3fb5,#b79cff);--kD:light-dark(#c1121f,#ff5a63);--kO:light-dark(#8a5a00,#f0b44c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Literata,Georgia,serif;overflow-x:clip}
+h1,h2,h3{font-weight:600;line-height:1.1;text-wrap:balance}h1{font-size:clamp(32px,5vw,48px);margin:.2em 0 .3em}h2{font-size:28px;margin:0 0 .5em}h3{font-size:20px;margin:0}
+.w{max-width:1240px;margin:0 auto;padding-inline:max(16px,env(safe-area-inset-left,0px)) max(16px,env(safe-area-inset-right,0px))}
+pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}html{scroll-padding-top:72px}
+.m{font-family:"STIX Two Text","Cambria Math",serif;font-size:17px}.m i{font-style:italic}
+.k{display:inline-block;font:500 12px/1 "IBM Plex Mono",monospace;padding:4px 6px;border-radius:4px;color:#fff;margin:1px 2px;white-space:nowrap}
+.kL{background:var(--kL)}.kH{background:var(--kH)}.kM{background:var(--kM)}.kD{background:var(--kD)}.kO{background:var(--kO)}
+:root[data-theme=dark] .k,:root:not([data-theme=light]) .k{color:light-dark(#fff,#0f1217)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head><body>
+<style>.band{padding-block:28px}.eq{}table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}th{font-weight:600;font-size:14px;color:var(--mute)}</style><style>
+.fig{margin:0}.fig svg{width:100%;height:auto;max-width:900px;display:block;color:var(--ink)}
+.fig figcaption{font-size:14px;color:var(--mute);max-width:70ch;margin-top:8px}
+.fig text{font-family:Literata,Georgia,serif;fill:currentColor}
+.sh{fill:var(--card);stroke:currentColor;stroke-width:1.2}
+.rj{fill:light-dark(#fdecee,#2a1316);stroke:var(--red);stroke-width:1.4}
+.ac{fill:light-dark(#e8f4ec,#10261a);stroke:var(--ok);stroke-width:1.4}
+.pa{fill:light-dark(#fdf3df,#2a2110);stroke:var(--amb);stroke-width:1.4}
+.ln{stroke:currentColor;stroke-width:1.3;fill:none}
+.lb{font-size:12px;font-style:italic}
+.t1{font-size:14px;font-weight:600}.t2{font-size:12px}
+</style><style>
+.net{overflow-x:auto}.net svg{min-width:900px;max-width:none;width:100%;height:auto;display:block;color:var(--ink)}
+.net text{font-family:Literata,Georgia,serif;fill:currentColor}
+.ag{fill:var(--blue);stroke:none}.agt{fill:#fff!important;font-size:18px;font-weight:600}
+.bx{fill:var(--bg);stroke:var(--line);stroke-width:1.2}
+.rt{fill:var(--red)!important;font-size:11.5px}.bt{font-size:13px;font-weight:600}.st2{font-size:11px;fill:var(--mute)!important}
+.ch rect{rx:3}.ch text{fill:#fff!important;font:500 10.5px "IBM Plex Mono",monospace}
+.cL{fill:var(--kL)}.cH{fill:var(--kH)}.cM{fill:var(--kM)}.cD{fill:var(--kD)}.cO{fill:var(--kO)}
+.nl{stroke:currentColor;stroke-width:1.4;fill:none;opacity:.55}
+td.eqc{font-family:"STIX Two Text","Cambria Math",serif;font-size:16px;line-height:1.6}
+</style>
+<section class="band" id="network"><div class="w">
+<h2>Request network of the final model: who asks whom, when the answer is partly or no, and which KPI each side serves</h2>
+<p style="max-width:70ch;color:var(--mute);margin-top:0">Each box sits on its arrow. The red lines say when the receiving agent answers partly or no. <b>Accept helps</b> lists the KPIs the request improves when it is accepted; <b>Reject protects</b> lists the KPIs the rejection keeps from getting worse.</p>
+<figure class="fig net">
+<svg id="netsvg" viewBox="0 0 1200 900" role="img" aria-label="Network of the four agents, Inbound, Sorting, Load and Dispatch, with each request on its arrow, the condition for rejecting it, the KPIs it helps when accepted and the KPIs a rejection protects.">
+<defs><marker id="ar2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+<path class="nl" d="M930 110 H272" marker-end="url(#ar2)"/>
+<path class="nl" d="M270 790 H928" marker-end="url(#ar2)"/>
+<path class="nl" d="M1000 142 V756" marker-end="url(#ar2)"/>
+<path class="nl" d="M1080 758 V144" marker-end="url(#ar2)"/>
+<path class="nl" d="M960 142 L242 756" marker-end="url(#ar2)"/>
+<g id="agents"></g><g id="boxes"></g>
+</svg>
+<figcaption>All times and prices in parcel-minutes, as Dispatch prices its own decisions: a missed parcel costs the delay to its fallback trip F (D5's rule), an overflow parcel 4. L late departure · H yard hold · M missed parcels · D more than a day late · O overflow.</figcaption>
+</figure>
+
+<h3 style="margin-top:28px">The equation behind each rejection</h3>
+<p style="max-width:70ch;color:var(--mute);margin:6px 0 12px">The receiving agent answers partly or no when this holds (formulas in docs/refusal_rules.md and the final design).</p>
+<div class="scroll"><table class="stack"><thead><tr><th>Request</th><th>Partly or no when</th><th>Reject protects</th></tr></thead><tbody id="rejeq"></tbody></table></div>
+</div></section>
+
+<script>
+{
+const T=(x)=>`<span class="k k${x}">${x}</span>`;
+const NS="http://www.w3.org/2000/svg";
+const AG=[["Inbound",50,78],["Sorting",930,78],["Load",50,758],["Dispatch",930,758]];
+document.getElementById("agents").innerHTML=AG.map(a=>`<rect class="ag" x="${a[1]}" y="${a[2]}" width="220" height="64" rx="10"/><text class="agt" x="${a[1]+110}" y="${a[2]+39}" text-anchor="middle">${a[0]} agent</text>`).join("");
+const BX=[
+ [600,110,"SIR1 · slow the unloading","Sorting → Inbound · I3 answers",["partly/no: keep a helper when sending it home makes","parcels miss (priced with fallback) > its extra laps"],"O","MH"],
+ [1040,300,"SDR3 · dock early","Sorting → Dispatch · D1 answers",["partly: dock when the trailer before leaves; hand-over","only if Inbound, Sorting and Load confirm nothing comes"],"OM","M"],
+ [1040,600,"DSR4 · late parcels to a backup","Dispatch → Sorting · S1 answers",["no: keep a parcel that reaches its own trailer","before P and before it would be ready without it"],"L","M"],
+ [600,400,"SLR8 · another trip","Sorting → Load · L1 answers",["no: its fallback trip delivers no later (overflow 4),","or the trip leaves > 1 day after its first P"],"MD","OD"],
+ [455,790,"LDR7 hold · hold past the limit","Load → Dispatch · D3 answers",["no: no wait has value V(τ) > 0 (caught − lateness","− next trailer's loss); partly: a shorter wait"],"M","LD"],
+ [775,790,"LDR7 take · missed parcels","Load → Dispatch · D5 answers",["no for parcels no same-day trip with room can take","(the box must feed it 10 min before cut-off)"],"MD","O"]];
+const chips=(x,y,ks)=>[...ks].map((k,i)=>`<g class="ch"><rect class="c${k}" x="${x+i*21}" y="${y-12}" width="18" height="16"/><text x="${x+i*21+9}" y="${y}" text-anchor="middle">${k}</text></g>`).join("");
+document.getElementById("boxes").innerHTML=BX.map(b=>{const x=b[0]-150,y=b[1]-59;return `<rect class="bx" x="${x}" y="${y}" width="300" height="118" rx="8"/>
+<text class="bt" x="${x+12}" y="${y+19}">${b[2]}</text><text class="st2" x="${x+12}" y="${y+34}">${b[3]}</text>
+<text class="rt" x="${x+12}" y="${y+51}">✕ ${b[4][0]}</text><text class="rt" x="${x+24}" y="${y+66}">${b[4][1]}</text>
+<text class="st2" x="${x+12}" y="${y+88}">Accept helps</text>${chips(x+104,y+88,b[5])}
+<text class="st2" x="${x+12}" y="${y+108}">Reject protects</text>${chips(x+104,y+108,b[6])}`}).join("");
+
+const RE=[
+ ["SIR1","keep helper h ⇔ Σ<sub><i>i</i>∈miss</sub> (<i>F<sub>i</sub></i> − <i>T<sub>i</sub></i>) &gt; 4 · <i>n<sub>j</sub></i> · (1 − 1/1.8)","MH"],
+ ["SDR3","dock now if the door is free; partly: dock at τ<sub><i>k</i>−</sub> + 10; hand-over only if <i>Q</i><sup>−</sup>(<i>t</i>) = ∅ confirmed by Inbound, Sorting and Load","M"],
+ ["DSR4","keep parcel ⇔ <i>t<sub>f</sub></i> ≤ <i>c<sub>k</sub></i> ∧ <i>fin</i> ≤ <i>P<sub>k</sub></i> ∧ <i>fin</i> ≤ ready<sub><i>k</i></sub>(without it)","M"],
+ ["SLR8","refuse ⇔ <i>T<sub>k′</sub></i> + 4 · 1[floor of <i>k′</i> full] ≥ <i>F<sub>i</sub></i> &nbsp; or &nbsp; <i>P<sub>k′</sub></i> − <i>P</i><sup>orig</sup><sub><i>i</i></sub> &gt; 1440","OD"],
+ ["LDR7 hold","refuse ⇔ max<sub>τ ≥ τ₀</sub> <i>V</i>(τ) ≤ 0, &nbsp; <i>V</i>(τ) = <i>G</i>(τ) − Λ(τ) − <i>K</i>(τ)","LD"],
+ ["LDR7 take","refuse parcel <i>i</i> ⇔ no trip <i>k′</i>: stop for <i>i</i>, booked<sub><i>k′</i></sub>(<i>t</i>) &lt; capacity, box release ≤ <i>c<sub>k′</sub></i> − 10","O"]];
+document.getElementById("rejeq").innerHTML=RE.map(r=>`<tr><td style="white-space:nowrap;font-family:'IBM Plex Mono',monospace;font-size:14px;color:var(--blue)">${r[0]}</td><td class="eqc">${r[1]}</td><td>${[...r[2]].map(T).join("")}</td></tr>`).join("");
+}
+</script>
+</body></html>

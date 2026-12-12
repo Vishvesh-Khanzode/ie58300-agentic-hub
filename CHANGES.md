@@ -1,12 +1,30 @@
-# What changed from the frozen version
+# What changed
+
+## Version 2.0: two models, refusal rules, clearer pages
+
+The repository now has **two models**: the **Conventional baseline** and the **Agentic** workflow.
+
+1. **Conventional baseline = the conventional rules plus Dispatch's four own-information rules** (`code/same_rules.py`, formerly "run B"): same-day trips for missed parcels (rule 1), the limit U without the P + 30 cap (rule 2), a full trailer leaves when full (rule 3), the loader moves on after 5 idle minutes (rule 6). No messages between functions. Its rules and numbers are unchanged from run B: its `kpi.json` matches the earlier run B results on all ten cases (only the label `workflow` changed, from `same-rules` to `conventional`). It now writes every output the agentic run writes (playback data, run page, added measures), so both models are shown side by side. The earlier conventional preset without Dispatch's rules is no longer a model of this repository.
+2. **The agentic workflow is always one live play.** The replay engine (rounds with hindsight) is removed from the code, the presets, the pages and the documents. Removing it changed no agentic result (C2 gave byte-identical `kpi.json`, `kpi_extra.json`, `decisions_log.csv` and `requests_log.csv` before the refusal rules were added).
+3. **Refusal rules for Inbound, Sorting and Load** (`docs/refusal_rules.md`), each behind its own switch (`SIR1_refuse`, `DSR4_refuse`, `SLR8_refuse`; off = yes whenever physically possible) and priced like Dispatch prices its decisions, in parcel-minutes (a missed parcel costs the delay to its D5 fallback trip, an overflow parcel 4). Every answer is logged live with its reason and numbers. New one-off run: `agentic__no-refusals`. New setting: `loop_soft_cap_share` (the loop share at which Sorting sends SIR1, 0.90).
+4. **Only the requests and decisions in the model are named.** The ID lists, the logs, the pages and the documents no longer carry the door swap (IDR2, D2), the yard hold (I2), or the requests to start an inbound truck sooner (DIR5, LIR6). The remaining names are unchanged: requests SIR1, SDR3, DSR4, LDR7 (hold, take), SLR8; decisions I1, I3, S1 to S4, L1 to L4, D1, D3 to D6.
+5. **Reports use only what was known at their time.** A late inbound truck is reported when it is overdue at its scheduled arrival, and again when it arrives (it was reported 60 minutes before its scheduled arrival with its real lateness); the parcels expected per period follow the timetable; a trailer's limit and room are reported as they were before any later hold or booking.
+6. **Pages: three instead of five, live versus playback made explicit.**
+   - `outputs/index.html`: Results (the team's KPIs, each tagged with its letter: L late departure, H yard hold, M missed, D more than a day late, O overflow), Effect of each part, Decisions and KPIs (every decision and request, live or fixed rule in each model, and the KPIs it targets), Runs and checks.
+   - `outputs/<model>/<case>/run.html`: every agentic request and decision is marked *live* with the minute it was asked and answered; the Conventional baseline shows its fixed rules.
+   - `outputs/hub_dashboard.html`: labelled as a playback of a finished run; five tiles, one per KPI; legend texts describe the two current models.
+   - The KPI page and the agent communication page are retired: their content is on the results and run pages.
+7. **Repository tidied for the professor's instructions**: top-level README with setup, commands and settings to rerun both models for every case; a README in each folder; `run_all.py` runs the 20 main runs and the 24 one-off runs; obsolete helper scripts removed; `check_dashboards.py` checks that the playback and the run pages show what the model computed.
+
+## Version 1.0: the live agentic build
 
 The starting point was the team's frozen model, "hub master final - 140k agentic" (md5 82096cd6ac0028f960ecc11d8e12f276). It is not changed by any of the steps below except where a step says so. The conventional workflow gives byte-identical `kpi.json` and identical `hub_results.xlsx` sheets to the frozen version. This was checked on BASE and C2 after every step, and on all ten cases at the end.
 
-## Why
+### Why
 
 The frozen "agentic" workflow played the week once, then replayed it up to three times with hindsight. In the replays, early docks (D1), holds (D3) and loader help (D4) were chosen from what the previous play had shown. The messages between the agents were written after the run. Departures in both workflows used foresight: a trailer left when its last parcel was in, a moment known only after the run. The final build makes the agentic workflow live: one play, decisions from what the agents can see at that minute, and every request answered as it happens.
 
-## Steps
+### Steps
 
 1. **Settings, presets and switches** (`code/settings.py`). The presets are `conventional`, `agentic` and `own-rules`, plus a `sanity` run. The earlier versions are kept as `agentic-replay` and `same-rules`. There is one switch per part of the agentic workflow; off means the conventional rule for that part. The weights live in one place. The old `--workflow` flag still works. Each run copies its settings into its output folder. Outputs moved to `outputs/<preset>/<case>/`.
 2. **Reports.** Each agent publishes what it knows at the minute:
@@ -33,7 +51,7 @@ The frozen "agentic" workflow played the week once, then replayed it up to three
 13. **Repository layout.** `data/`, `code/`, `outputs/`, `docs/`, each with a README. Paths are relative. `run_all.py` re-makes everything. The team's notes files moved to `docs/team_notes/`.
 14. **One hub replay dashboard.** `outputs/hub_dashboard.html` replays all 20 main runs. Case buttons pick the case. The Agent network switch flips between the conventional and the agentic run of that case, at the same clock time. Each run's data is `hub_data.js` in its run folder, loaded when its case is picked. Each `hub.py` run of the conventional or agentic preset writes its data file and updates the page. The 20 runs were converted from their earlier single pages without running again; a fresh run of BASE gave a byte-identical data file. A page with the data inside is still written for `--out` runs.
 
-## Bugs found and fixed while building
+### Bugs found and fixed while building
 
 - The hold value ignored the 15-minute close rule. A parcel counts as caught only if it is on the floor 15 minutes before the trailer leaves.
 - The floor-time projection ignored the next trailer's parcels sharing the same door worker.

@@ -1,10 +1,7 @@
 """
-kpi_page.py  -  the six KPIs of a run, and the KPI page (one page for all cases)
-================================================================================
-Every run writes outputs/<case>/kpi.json (kpi_data); the page outputs/kpi_dashboard.html (write_kpi_page) reads the kpi.json of every case folder it finds
-and shows ONE case at a time (a button per scenario, a sub-button per case, "No scenario" = the baseline), with the baseline drawn as a marker beside every
-bar so the effect of the scenario can be seen. The page is rebuilt after every run, so it holds the cases run so far.
-Rebuild it without a run:  python dashboard/kpi_page.py outputs
+kpi_page.py  -  the team's six KPIs of a run (kpi.json)
+=======================================================
+Every run writes outputs/<preset>/<case>/kpi.json (kpi_data). The results pages (build_index.py) read it.
 
 The KPIs (all times in minutes, day = 06:00 to 06:00, shift = 8 h from 06:00: shift 1 06-14, shift 2 14-22, shift 3 22-06):
   1 late departures           outbound trailers that leave after their planned departure P (held_min > 0), per day of P; minutes late of those
@@ -105,36 +102,3 @@ def write_kpi_json(out: Path, kpi: dict) -> Path:
     return p
 
 
-def write_kpi_page(root: Path, groups: list, links: bool = True, template: str | None = None) -> Path | None:
-    """Reads root/<case>/kpi.json (conventional workflow), root/agentic/<case>/kpi.json (agentic workflow) and root/same_rules/<case>/kpi.json
-    (run B: conventional + Dispatch's rules, SAME_RULES_B) for every case folder (links=True),
-    or root/kpi.json (a single run in its own folder), and writes root/kpi_dashboard.html."""
-    root = Path(root)
-    cases, agentic, same = {}, {}, {}
-    if links:
-        for f in sorted(root.glob("conventional/*/kpi.json")):                    # LIVE_BUILD: outputs/<preset>/<case>/
-            cases[f.parent.name] = json.loads(f.read_text(encoding="utf-8"))
-        for f in sorted(root.glob("agentic/*/kpi.json")):                          # the agentic workflow of the same cases (hub.py --workflow agentic)
-            agentic[f.parent.name] = json.loads(f.read_text(encoding="utf-8"))
-        for f in sorted(root.glob("same_rules/*/kpi.json")) + sorted(root.glob("earlier_runs/same-rules/*/kpi.json")):   # SAME_RULES_B: run B (old, conventional + Dispatch's rules)
-            same[f.parent.name] = json.loads(f.read_text(encoding="utf-8"))
-    elif (root / "kpi.json").exists():
-        k = json.loads((root / "kpi.json").read_text(encoding="utf-8"))
-        (agentic if k.get("workflow") == "agentic" else same if k.get("workflow") == "same-rules" else cases)[k["case"]] = k   # SAME_RULES_B
-    if not cases and not agentic and not same:
-        return None
-    html = template if template is not None else (HERE / "kpi_dashboard_template.html").read_text(encoding="utf-8")
-    data = {"groups": groups, "cases": cases, "agentic": agentic, "same": same, "links": bool(links), "base": "BASE",   # SAME_RULES_B: "same" = run B
-            "comm": (root / "agent_communication.html").exists() or bool(agentic)}
-    page = ('<!doctype html>\n<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">\n'
-            + html.replace("/*__DATA__*/null", json.dumps(data, separators=(",", ":"))) + "\n</html>\n")
-    path = root / "kpi_dashboard.html"
-    path.write_text(page, encoding="utf-8")
-    return path
-
-
-if __name__ == "__main__":
-    sys.path.insert(0, str(HERE.parent))
-    import scenarios
-    r = Path(sys.argv[1] if len(sys.argv) > 1 else HERE.parent / "outputs")
-    print(write_kpi_page(r, scenarios.catalog()))

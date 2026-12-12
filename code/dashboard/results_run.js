@@ -1,4 +1,7 @@
-const D = DATA, run = D.run, K = D.kpis;
+const D = DATA, run = D.run, K = D.kpis, LET = D.letters || {};
+const KMAP = {}; (D.decmap || []).forEach(r => KMAP[r[0]] = r[5]);
+const chip = l => l ? `<span class="kl" title="${LET[l] || ""}">${l}</span>` : "";
+const chips = ks => (ks || "").split("").map(chip).join("");
 const fmt = (v, d) => v === null || v === undefined || Number.isNaN(+v) ? "—" : Number(v).toLocaleString("en-US", {maximumFractionDigits: d === undefined ? (Math.abs(v) < 10 && v % 1 ? 1 : 0) : d});
 const tip = document.getElementById("tip");
 function showTip(e, html) { tip.innerHTML = html; tip.style.display = "block"; tip.style.left = Math.min(e.clientX + 14, innerWidth - 380) + "px"; tip.style.top = (e.clientY + 14) + "px"; }
@@ -11,30 +14,44 @@ document.querySelectorAll("nav.tabs a").forEach(a => a.addEventListener("click",
 const REQ = {SIR1: ["Slow the unloading", "Sorting", "Inbound"], SDR3: ["Dock early", "Sorting", "Dispatch"], DSR4: ["Send late parcels to a backup trip", "Dispatch", "Sorting"],
   LDR7_hold: ["Hold the trailer past its limit", "Load", "Dispatch"], LDR7_take: ["Take missed parcels on a later trip", "Load", "Dispatch"], SLR8: ["Give a parcel another trip", "Sorting", "Load"]};
 const DEC = {D1: "Dock early (D1)", D3: "Hold past the limit (D3)", D4: "Loader help (D4)", D6: "Loader moves on to the next station (D6)", leave: "Trailer leaves"};
+const RQK = {SIR1: "SIR1", SDR3: "SDR3", DSR4: "DSR4", LDR7_hold: "LDR7 hold", LDR7_take: "LDR7 take", SLR8: "SLR8"};
 const live = run.folder !== "conventional" && run.info && run.info.engine === "live";
+const CONV_RULES = [["Prio", "Yard release order: the truck whose parcels are needed first goes next (I1)", "HM"],
+  ["Backup trips", "A parcel that cannot make its trailer goes to another trip of its freight group (S1)", "MD"],
+  ["Extra laps", "When a door floor is full, parcels ride up to 2 more laps, then the overflow area (S2)", "O"],
+  ["Rule 1", "A missed parcel goes on the earliest same-day trip with room that the staging box can feed 10 min before its cut-off (D5's rule)", "MDO"],
+  ["Rule 2", "Limit U = min(L, next dock at the door − 10), no P + 30 cap", "ML"],
+  ["Rule 3", "A full trailer leaves as soon as it is full", "L"],
+  ["Rule 6", "The loader moves on after 5 idle minutes; late parcels are loaded when they arrive (D6's rule)", "ML"],
+  ["Departure", "A trailer leaves when it is ready (its last parcel loaded), never after U", "L"]];
+document.getElementById("howread").innerHTML = live
+  ? '<div><span class="tag live">live</span> Every decision and request below was taken <b>during the run</b>, at the minute shown, from what the agents knew at that minute (no look-ahead; the week is played once).</div><div><span class="tag play">playback</span> This page and the hub playback show the finished run.</div>'
+  : '<div><span class="tag rule">rule</span> The Conventional baseline decides by fixed rules, each function on its own, with no messages between them.</div><div><span class="tag play">playback</span> This page and the hub playback show the finished run.</div>';
+if (!live) { document.getElementById("tabReq").style.display = "none"; document.getElementById("network").style.display = "none"; }
 
 // ---------------- header and numbers
 document.getElementById("title").textContent = `${run.case} · ${run.label}`;
 document.getElementById("sub").textContent = D.caseText;
 const i = run.info || {};
 document.getElementById("meta").textContent = `Code version ${i.code_version || "unknown"} · run finished ${i.finished || "?"} · run time ${i.seconds ? fmt(i.seconds / 60, 1) + " min" : "?"} · checks ${i.checks_passed}/${i.checks_total} passed`;
-document.getElementById("numLead").textContent = live ? "This run uses the live agentic engine: one play of the week, decisions from what the agents can see at that minute." : "This run uses the conventional rules: no agents, departures chosen from the plan's ready times.";
+document.getElementById("numLead").textContent = live ? "The agentic workflow: one play of the week, every decision taken live from what the agents could see at that minute." : "The Conventional baseline: fixed rules, no messages between the functions.";
 const x = run.extra || {}, dd = x.decisions || {};
-const tiles = [["Missed parcels", run.kpi.missed, "left behind by their trailer"], ["More than a day late", run.kpi.late1d, "parcels"], ["Late parcel-minutes", run.kpi.late_parcel_min, "past due at stations"],
-  ["Trailers leaving after P", run.kpi.late_trailers, fmt(run.kpi.late_min) + " minutes in total"], ["Door-floor overflow", run.kpi.door_overflow, "parcels"], ["Yard wait per truck", run.kpi.yard_wait, "minutes"]];
+const tiles = [[chip("M") + " Missed parcels", run.kpi.missed, fmt(run.kpi.outstanding) + " still waiting at the end"], [chip("D") + " More than a day late", run.kpi.late1d, "parcels"],
+  [chip("L") + " Trailers leaving after P", run.kpi.late_trailers, fmt(run.kpi.late_min) + " minutes in total"], [chip("L") + " Late parcel-minutes", run.kpi.late_parcel_min, "past due at stations"],
+  [chip("H") + " Yard hold per truck", run.kpi.yard_wait, "minutes"], [chip("O") + " Door-floor overflow", run.kpi.door_overflow, fmt(run.kpi.box_overflow) + " staging-box overflow"]];
 if (live) tiles.push(["Held past the limit U", dd.held_past_U, fmt(dd.minutes_held_past_U) + " min · " + fmt(dd.parcels_caught_by_holding) + " parcels caught"], ["Loader help windows", dd.help_windows, fmt(dd.help_minutes) + " minutes"],
   ["Docked early", dd.early_docks, fmt(dd.handovers) + " hand-overs"]);
 document.getElementById("tiles").innerHTML = tiles.map(t => `<div class="tile"><div class="k">${t[0]}</div><div class="v">${fmt(t[1])}</div><div class="c small">${t[2]}</div></div>`).join("");
-document.getElementById("files").innerHTML = "Files in this folder: " + (D.files || []).map(f => `<a href="${f}">${f}</a>`).join(" · ") + (run.hub ? ` · <a href="../../hub_dashboard.html#${run.case}${run.folder === "agentic" ? "/agentic" : ""}">hub replay dashboard</a> <span class="small">(the one dashboard for every run; the data of this run is hub_data.js)</span>` : "");
+document.getElementById("files").innerHTML = "Files in this folder: " + (D.files || []).map(f => `<a href="${f}">${f}</a>`).join(" · ") + (run.hub ? ` · <a href="../../hub_dashboard.html#${run.case}${run.folder === "agentic" ? "/agentic" : ""}">hub playback</a> <span class="small">(the one dashboard for every run; the data of this run is hub_data.js)</span>` : "");
 
 // ---------------- requests
-const RQ = (D.requests || []).slice(1).map(r => ({t: +r[0], time: r[1], code: r[2], from: r[3], to: r[4], subj: r[5], ask: r[6], ans: r[7], why: r[8], nums: r[9]}));
+const RQ = (D.requests || []).slice(1).map(r => ({t: +r[0], time: r[1], code: r[2], from: r[3], to: r[4], subj: r[5], ask: r[6], ans: r[7], why: r[8], nums: r[9], at: r[10] === undefined || r[10] === "" ? null : +r[10]}));
 const sum = D.reqCounts || {}; if (!D.reqCounts) RQ.forEach(r => { const s = sum[r.code] = sum[r.code] || {sent: 0, yes: 0, partly: 0, no: 0}; s.sent++; if (s[r.ans] !== undefined) s[r.ans]++; });
 const CUT = (D.reqTotal || 0) > RQ.length;
 let reqFilter = "";
 function network() {
   const wrap = document.getElementById("netWrap");
-  if (!RQ.length && !Object.keys(sum).length) { wrap.innerHTML = "<p class='small'>No requests in this run" + (live ? "." : " (the conventional workflow has no agents).") + "</p>"; document.getElementById("reqSum").innerHTML = ""; return; }
+  if (!RQ.length && !Object.keys(sum).length) { wrap.innerHTML = "<p class='small'>No requests in this run" + (live ? "." : " (the Conventional baseline has no agents).") + "</p>"; document.getElementById("reqSum").innerHTML = ""; return; }
   const W = 900, H = 370, pos = {Inbound: [160, 70], Sorting: [620, 70], Load: [160, 302], Dispatch: [620, 302]};
   // a fixed drawing: each kind of request has its own arrow and label place, so nothing overlaps
   const GEO = {SIR1: [[562, 70, 218, 70], [390, 52, "middle"]], SDR3: [[605, 92, 605, 280], [595, 178, "end"]], DSR4: [[635, 280, 635, 92], [645, 178, "start"]],
@@ -51,8 +68,8 @@ function network() {
   Object.entries(pos).forEach(([n, p]) => { s += `<rect x="${p[0] - 58}" y="${p[1] - 22}" width="116" height="44" rx="10" fill="var(--surface-0)" stroke="var(--line)"/><text x="${p[0]}" y="${p[1] + 5}" text-anchor="middle" style="fill:var(--text-primary);font-size:14px;font-weight:650">${n}</text>`; });
   wrap.innerHTML = s + "</svg>";
   wrap.querySelectorAll("g.arrow").forEach(g => g.addEventListener("click", () => { reqFilter = g.dataset.c; reqList(); document.getElementById("reqListTitle").scrollIntoView({behavior: "smooth"}); }));
-  let h = "<thead><tr><th class='l'>Request</th><th class='l'>From → to</th><th>Sent</th><th>Yes</th><th>Partly</th><th>No</th></tr></thead><tbody>";
-  codes.forEach(c => { const sm = sum[c]; h += `<tr data-c="${c}" style="cursor:pointer"><td class="l">${REQ[c][0]} <span class="small mono">${c}</span></td><td class="l">${REQ[c][1]} → ${REQ[c][2]}</td><td>${fmt(sm.sent)}</td><td>${fmt(sm.yes)}</td><td>${fmt(sm.partly)}</td><td>${fmt(sm.no)}</td></tr>`; });
+  let h = "<thead><tr><th class='l'>Request</th><th class='l'>From → to</th><th class='l'>KPIs</th><th>Sent</th><th>Yes</th><th>Partly</th><th>No</th></tr></thead><tbody>";
+  codes.forEach(c => { const sm = sum[c]; h += `<tr data-c="${c}" style="cursor:pointer"><td class="l">${REQ[c][0]} <span class="small mono">${c}</span></td><td class="l">${REQ[c][1]} → ${REQ[c][2]}</td><td class="l">${chips(KMAP[RQK[c]])}</td><td>${fmt(sm.sent)}</td><td>${fmt(sm.yes)}</td><td>${fmt(sm.partly)}</td><td>${fmt(sm.no)}</td></tr>`; });
   const t = document.getElementById("reqSum"); t.innerHTML = h + "</tbody>";
   t.querySelectorAll("tr[data-c]").forEach(tr => tr.addEventListener("click", () => { reqFilter = tr.dataset.c; reqList(); }));
 }
@@ -61,10 +78,10 @@ function reqList() {
   const rows = RQ.filter(r => (!reqFilter || r.code === reqFilter) && (!ans || r.ans === ans) && (!find || String(r.subj).toUpperCase().includes(find)));
   document.getElementById("reqListTitle").innerHTML = (reqFilter ? REQ[reqFilter][0] : "All requests") + ` <span class="small">(${fmt(rows.length)} shown${reqFilter ? ` · <a href="#reqListTitle" id="clr">show all kinds</a>` : ""})</span>`;
   const c = document.getElementById("clr"); if (c) c.onclick = () => { reqFilter = ""; reqList(); };
-  let h = "<thead><tr><th class='l'>Time</th><th class='l'>Request</th><th class='l'>About</th><th class='l'>Asks</th><th class='l'>Answer</th><th class='l'>Why</th><th class='l'>Numbers</th></tr></thead><tbody>";
-  rows.slice(0, 1500).forEach(r => h += `<tr><td class="l">${esc(r.time)}</td><td class="l">${esc((REQ[r.code] || [r.code])[0])}</td><td class="l">${esc(r.subj)}</td><td class="l sub">${esc(r.ask)}</td><td class="l"><b>${esc(r.ans)}</b></td><td class="l sub">${esc(r.why)}</td><td class="l sub">${esc(r.nums)}</td></tr>`);
-  if (rows.length > 1500) h += `<tr><td class="l" colspan="7"><span class="small">first 1,500 of ${fmt(rows.length)}; the full list is in requests_log.csv</span></td></tr>`;
-  if (CUT) h += `<tr><td class="l" colspan="7"><span class="small">This page holds the first ${fmt(RQ.length)} of ${fmt(D.reqTotal)} requests (the counts above use all of them); the full list is in <a href="requests_log.csv">requests_log.csv</a>.</span></td></tr>`;
+  let h = "<thead><tr><th class='l'>Asked</th><th class='l'>Answered</th><th class='l'>Request</th><th class='l'>About</th><th class='l'>Asks</th><th class='l'>Answer</th><th class='l'>Why</th><th class='l'>Numbers</th></tr></thead><tbody>";
+  rows.slice(0, 1500).forEach(r => h += `<tr><td class="l">${esc(r.time)}</td><td class="l"><span class="tag live">live</span>${r.at === null || Number.isNaN(r.at) ? "" : clk(r.at).slice(3)}</td><td class="l">${esc((REQ[r.code] || [r.code])[0])}</td><td class="l">${esc(r.subj)}</td><td class="l sub">${esc(r.ask)}</td><td class="l"><b>${esc(r.ans)}</b></td><td class="l sub">${esc(r.why)}</td><td class="l sub">${esc(r.nums)}</td></tr>`);
+  if (rows.length > 1500) h += `<tr><td class="l" colspan="8"><span class="small">first 1,500 of ${fmt(rows.length)}; the full list is in requests_log.csv</span></td></tr>`;
+  if (CUT) h += `<tr><td class="l" colspan="8"><span class="small">This page holds the first ${fmt(RQ.length)} of ${fmt(D.reqTotal)} requests (the counts above use all of them); the full list is in <a href="requests_log.csv">requests_log.csv</a>.</span></td></tr>`;
   document.getElementById("reqList").innerHTML = h + "</tbody>";
 }
 document.getElementById("reqAns").onchange = reqList; document.getElementById("reqFind").oninput = reqList;
@@ -72,12 +89,20 @@ document.getElementById("reqAns").onchange = reqList; document.getElementById("r
 // ---------------- decisions
 const DL = (D.decisions || []).slice(1).map(r => ({t: +r[0], time: r[1], agent: r[2], code: r[3], subj: r[4], choice: r[5], nums: r[6]}));
 function decisions() {
-  const c = {}; DL.forEach(d => { if (d.code !== "leave") c[d.code] = (c[d.code] || 0) + 1; });
-  let h = "<thead><tr><th class='l'>Decision</th><th>Log lines</th><th>Trailers</th></tr></thead><tbody>";
-  Object.keys(c).forEach(k => { const tr = new Set(DL.filter(d => d.code === k).map(d => d.subj)).size; h += `<tr><td class="l">${DEC[k] || k}</td><td>${fmt(c[k])}</td><td>${fmt(tr)}</td></tr>`; });
-  if (!Object.keys(c).length) h += `<tr><td class="l" colspan="3"><span class="small">${live ? "none" : "the conventional workflow has no agent decisions"}</span></td></tr>`;
-  document.getElementById("decSum").innerHTML = h + "</tbody><tfoot><tr><td class='l small' colspan='3' style='white-space:normal'>A hold (D3) is re-valued every minute while new reports arrive, so one trailer can have many lines.</td></tr></tfoot>";
-  const w = {}; (D.trailers || []).forEach(t => w[t.why] = (w[t.why] || 0) + 1);
+  if (!live) {
+    document.getElementById("decTitle").textContent = "Decisions: the fixed rules of the Conventional baseline";
+    document.getElementById("decLead").textContent = "Every function applies its own rule; nobody asks another function for anything. Why each trailer left when it did is on the right.";
+    let h = "<thead><tr><th class='l'>Rule</th><th class='l'>What it does</th><th class='l'>KPIs</th></tr></thead><tbody>";
+    CONV_RULES.forEach(r => h += `<tr><td class="l"><span class="tag rule">rule</span>${esc(r[0])}</td><td class="l sub">${esc(r[1])}</td><td class="l">${chips(r[2])}</td></tr>`);
+    document.getElementById("decSum").innerHTML = h + "</tbody>";
+  } else {
+    const c = {}; DL.forEach(d => { if (d.code !== "leave") c[d.code] = (c[d.code] || 0) + 1; });
+    let h = "<thead><tr><th class='l'>Decision</th><th class='l'>KPIs</th><th>Log lines</th><th>Trailers</th></tr></thead><tbody>";
+    Object.keys(c).forEach(k => { const tr = new Set(DL.filter(d => d.code === k).map(d => d.subj)).size; h += `<tr><td class="l"><span class="tag live">live</span>${DEC[k] || k}</td><td class="l">${chips(KMAP[k])}</td><td>${fmt(c[k])}</td><td>${fmt(tr)}</td></tr>`; });
+    if (!Object.keys(c).length) h += `<tr><td class="l" colspan="4"><span class="small">none</span></td></tr>`;
+    document.getElementById("decSum").innerHTML = h + "</tbody><tfoot><tr><td class='l small' colspan='4' style='white-space:normal'>A hold (D3) is re-valued every minute while new reports arrive, so one trailer can have many lines.</td></tr></tfoot>";
+  }
+  const w = {}; TR.forEach(t => w[t.why] = (w[t.why] || 0) + 1);
   let g = "<thead><tr><th class='l'>Reason</th><th>Trailers</th></tr></thead><tbody>";
   Object.entries(w).sort((a, b) => b[1] - a[1]).forEach(([k, v]) => g += `<tr><td class="l">${esc(k)}</td><td>${fmt(v)}</td></tr>`);
   document.getElementById("leaveSum").innerHTML = g + "</tbody>";
@@ -125,7 +150,7 @@ function trailer(j) {
   const ev = DL.filter(d => d.subj === t.id).map(d => [d.t, d.time, DEC[d.code] || d.code, d.choice, d.nums]).concat(RQ.filter(r => r.subj === t.id).map(r => [r.t, r.time, "Request: " + ((REQ[r.code] || [r.code])[0]), r.ask + " → " + r.ans + (r.why ? " (" + r.why + ")" : ""), r.nums])).sort((p, q) => p[0] - q[0]);
   let h = "<thead><tr><th class='l'>Time</th><th class='l'>What</th><th class='l'>Choice</th><th class='l'>Numbers</th></tr></thead><tbody>";
   ev.forEach(e => h += `<tr><td class="l">${esc(e[1])}</td><td class="l">${esc(e[2])}</td><td class="l sub">${esc(e[3])}</td><td class="l sub">${esc(e[4])}</td></tr>`);
-  if (!ev.length) h += `<tr><td class="l" colspan="4"><span class="small">${live ? "no decision or request about this trailer" : "the conventional workflow logs no decisions"}</span></td></tr>`;
+  if (!ev.length) h += `<tr><td class="l" colspan="4"><span class="small">${live ? "no decision or request about this trailer" : "the Conventional baseline logs no decisions: it follows fixed rules"}</span></td></tr>`;
   document.getElementById("trEvents").innerHTML = h + "</tbody>";
 }
 document.getElementById("trSel").onchange = e => trailer(+e.target.value);
@@ -139,7 +164,8 @@ function checks() {
   document.getElementById("ckList").innerHTML = "<tbody>" + C.map(c => `<tr><td class="l sub" style="max-width:none">${esc(c[0])}</td><td class="${c[1] === "True" ? "ok" : "fail"}">${c[1] === "True" ? "✓ passed" : "✗ failed"}</td></tr>`).join("") + "</tbody>";
   const st = D.settings || {}; const sw = st.switches || {}, mean = st.switch_meaning_when_off || {};
   let h = "";
-  if (st.engine !== "live") h = `<tr><td class="l sub" colspan="2">${esc(st.text || "conventional workflow")}: no switches apply.</td></tr>`;
+  if (st.engine !== "live") { document.getElementById("swTitle").textContent = "Rules"; document.getElementById("swNote").textContent = "The Conventional baseline has no switches.";
+    h = `<tr><td class="l sub" colspan="2">${esc(st.text || "Conventional baseline")}</td></tr>`; }
   else Object.keys(sw).forEach(k => h += `<tr><td class="l sub" style="max-width:none"><span class="mono">${k}</span><br><span class="small">off: ${esc(mean[k] || "")}</span></td><td class="${sw[k] ? "ok" : "fail"}">${sw[k] ? "on" : "off"}</td></tr>`);
   document.getElementById("swList").innerHTML = "<tbody>" + h + "</tbody>";
   const w = st.weights || {}, sd = st.seeds || {};

@@ -2,11 +2,12 @@
   <p class="small"><a id="home" href="../../index.html">← all results</a></p>
   <h1 id="title"></h1>
   <p id="sub"></p>
+  <div class="howread" id="howread"></div>
   <p class="small" id="meta"></p>
 </header>
 <nav class="tabs">
   <a href="#numbers" class="on">Numbers</a>
-  <a href="#network">Requests between agents</a>
+  <a href="#network" id="tabReq">Requests between agents</a>
   <a href="#decisions">Decisions</a>
   <a href="#trailer">One trailer</a>
   <a href="#checks">Checks and settings</a>
@@ -20,7 +21,7 @@
 </section>
 <section id="network">
   <h2>Requests between agents</h2>
-  <p class="lead">Each arrow is one kind of request, from the agent that asks to the agent that decides. The label counts how many were sent and how they were answered. Click an arrow, or a row of the table, to list every request with its time, reason and numbers.</p>
+  <p class="lead">Each arrow is one kind of request, from the agent that asks to the agent that decides. Every request was answered live, at the minute shown, with yes, partly or no and the numbers behind the answer. The label counts how many were sent and how they were answered. Click an arrow, or a row of the table, to list every request with its time, reason and numbers.</p>
   <div id="netWrap"></div>
   <div class="scroll"><table class="t" id="reqSum"></table></div>
   <h2 style="margin-top:16px" id="reqListTitle">Requests</h2>
@@ -29,9 +30,9 @@
   <div class="scroll" style="max-height:420px;overflow-y:auto"><table class="t" id="reqList"></table></div>
 </section>
 <section id="decisions">
-  <h2>Decisions</h2>
-  <p class="lead">What Dispatch decided on its own, and why each trailer left when it did.</p>
-  <div class="grid">
+  <h2 id="decTitle">Decisions</h2>
+  <p class="lead" id="decLead">What the agents decided, each at the minute shown, and why each trailer left when it did.</p>
+  <div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(460px,1fr))">
     <div class="card"><h3>Decisions taken</h3><table class="t" id="decSum"></table></div>
     <div class="card"><h3>Why trailers left when they did</h3><table class="t" id="leaveSum"></table></div>
   </div>
@@ -48,7 +49,7 @@
   <h2>Checks and settings</h2>
   <div class="grid">
     <div class="card"><h3 id="ckTitle">Checks</h3><div class="scroll" style="max-height:520px;overflow-y:auto"><table class="t" id="ckList"></table></div></div>
-    <div class="card"><h3>Switches</h3><p class="note">Off means that part follows the conventional rule.</p><table class="t" id="swList"></table>
+    <div class="card"><h3 id="swTitle">Switches</h3><p class="note" id="swNote">Off means that part follows the conventional rule.</p><table class="t" id="swList"></table>
       <h3 style="margin-top:12px">Weights and seeds</h3><table class="t" id="wList"></table></div>
   </div>
 </section>

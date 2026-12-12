@@ -84,13 +84,16 @@ def dashboard_payload(cfg, bcfg, hc, log, P, S, win, trk, asg, outs, L, stginfo=
         "inT": in_t, "outT": out_t, "pieces": [[int(u // 16), int(u % 16)] for u in uniq],
         "parcels": base64.b64encode(words.tobytes()).decode("ascii"),
     }
+    kf = P["out_truck"]; comp = np.asarray(L["comp"], dtype=float)
+    comp_rel = np.where(np.isfinite(comp), comp - win["dock_min"].to_numpy(dtype=float)[kf], -1.0).astype("<f4")   # when each parcel was loaded, after its trailer docked (-1 = not loaded)
+    cmp_x = base64.b64encode(comp_rel.tobytes()).decode("ascii")   # exact loading times from the model: Dispatch's rule 6 (baseline) and D6 / D4 (agentic) change the load order and speed
     if agents is not None:                                         # agentic run: the agents' layer and the exact replay times the agents changed
         st_ = log["start_min"].to_numpy(dtype=float)[P["trailer"]]
         emit_rel = (np.asarray(S["emit"], dtype=float) - st_).astype("<f4")                         # crew help changes the unloading speed: release time after the trailer's start
-        kf = P["out_truck"]; comp = np.asarray(L["comp"], dtype=float)
-        comp_rel = np.where(np.isfinite(comp), comp - win["dock_min"].to_numpy(dtype=float)[kf], -1.0).astype("<f4")   # D6 / D4 change the load order and speed: loaded, after the dock
-        agents = dict(agents, emitX=base64.b64encode(emit_rel.tobytes()).decode("ascii"), cmpX=base64.b64encode(comp_rel.tobytes()).decode("ascii"))
+        agents = dict(agents, emitX=base64.b64encode(emit_rel.tobytes()).decode("ascii"), cmpX=cmp_x)
         pay["agents"] = agents
+    else:
+        pay["cmpX"] = cmp_x
     return pay
 
 
