@@ -4,7 +4,7 @@ build_index.py  -  the results pages, rebuilt from the output folders in seconds
     python code/dashboard/build_index.py              (or: python dashboard/build_index.py OUTPUTS_FOLDER)
 
 Reads every run folder outputs/<preset>/<case>/ (kpi.json, kpi_extra.json, run_info.json, settings_used.json, checks.csv,
-trailers.json, decisions_log.csv, requests_log.csv) and writes
+trailers.js, decisions_log.csv, requests_log.csv) and writes
     outputs/index.html               home: conventional vs agentic for every case, the effect of each part, trade-offs,
                                      every run, compare two runs, what each number means
     outputs/<preset>/<case>/run.html one run: headline numbers, the request network, decisions, one trailer from dock to
@@ -98,7 +98,7 @@ def scan(root: Path) -> list:
         runs.append({"folder": folder, "case": k.get("case", d.name), "label": label, "path": rel, "earlier": earlier,
                      "kpi": kpis_of(k, x), "extra": x or {}, "info": info, "switches_off": info.get("switches_off", []),
                      "changed": info.get("changed", []), "weights": (st.get("weights") or {}),
-                     "hub": (d / "hub_dashboard.html").exists(), "run_page": (d / "trailers.json").exists()})
+                     "hub": (d / "hub_dashboard.html").exists(), "run_page": (d / "trailers.js").exists() or (d / "trailers.json").exists()})
     return runs
 
 
@@ -146,11 +146,11 @@ def tables(root: Path, runs: list):
                     w.writerow([c, CASE_TEXT.get(c, ""), LABELS[fo]] + [r["kpi"].get(k) for k, *_ in KPIS])
 
 
-def page(title: str, body_html: str, data: dict, script: str) -> str:
+def page(title: str, body_html: str, data: dict, script: str, pre: str = "") -> str:
     css = (HERE / "results_style.css").read_text(encoding="utf-8")
     return ("<!doctype html>\n<html lang=\"en\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n"
             f"<title>{title}</title>\n<style>\n{css}\n</style></head>\n<body class=\"viz-root\">\n{body_html}\n"
-            "<script>\nconst DATA = " + json.dumps(data, separators=(",", ":")).replace("</", "<\\/") + ";\n" + script + "\n</script>\n</body></html>\n")
+            + pre + "<script>\nconst DATA = " + json.dumps(data, separators=(",", ":")).replace("</", "<\\/") + ";\n" + script + "\n</script>\n</body></html>\n")
 
 
 def build(root: Path) -> Path | None:
@@ -178,10 +178,10 @@ def build(root: Path) -> Path | None:
             if row[7] in c_:
                 c_[row[7]] += 1
         cap = 6000                                                                # very long logs: the page keeps the first rows, the counts use all of them
-        rd = {"run": r, "kpis": KPIS, "caseText": CASE_TEXT.get(r["case"], ""), "trailers": read_json(d / "trailers.json") or [],
+        rd = {"run": r, "kpis": KPIS, "caseText": CASE_TEXT.get(r["case"], ""), "trailers": [] if (d / "trailers.js").exists() else (read_json(d / "trailers.json") or []),
               "decisions": read_csv(d / "decisions_log.csv"), "requests": reqs[:cap + 1], "reqCounts": counts, "reqTotal": max(0, len(reqs) - 1), "checks": read_csv(d / "checks.csv"),
               "settings": read_json(d / "settings_used.json") or {}, "depth": len(Path(r["path"]).parts)}
-        (d / "run.html").write_text(page(f"{r['case']} · {r['label']}", body, rd, js), encoding="utf-8")
+        (d / "run.html").write_text(page(f"{r['case']} · {r['label']}", body, rd, js, pre='<script src="trailers.js"></script>\n'), encoding="utf-8")
     print("results pages:", root / "index.html", f"({len(runs)} runs)")
     return root / "index.html"
 

@@ -84,7 +84,7 @@ function decisions() {
 }
 
 // ---------------- one trailer
-const TR = D.trailers || [];
+const TR = (window.TRAILERS && window.TRAILERS.length) ? window.TRAILERS : (D.trailers || []);
 const trOrder = TR.map((t, j) => j).sort((a, b) => (TR[b].missed - TR[a].missed) || (TR[a].P - TR[b].P));
 function trFill(filter) {
   const s = document.getElementById("trSel"); const f = (filter || "").toUpperCase();
@@ -140,7 +140,7 @@ function checks() {
   const st = D.settings || {}; const sw = st.switches || {}, mean = st.switch_meaning_when_off || {};
   let h = "";
   if (st.engine !== "live") h = `<tr><td class="l sub" colspan="2">${esc(st.text || "conventional workflow")}: no switches apply.</td></tr>`;
-  else Object.keys(sw).forEach(k => h += `<tr><td class="l"><span class="mono">${k}</span><br><span class="small">off: ${esc(mean[k] || "")}</span></td><td class="${sw[k] ? "ok" : "fail"}">${sw[k] ? "on" : "off"}</td></tr>`);
+  else Object.keys(sw).forEach(k => h += `<tr><td class="l sub" style="max-width:none"><span class="mono">${k}</span><br><span class="small">off: ${esc(mean[k] || "")}</span></td><td class="${sw[k] ? "ok" : "fail"}">${sw[k] ? "on" : "off"}</td></tr>`);
   document.getElementById("swList").innerHTML = "<tbody>" + h + "</tbody>";
   const w = st.weights || {}, sd = st.seeds || {};
   document.getElementById("wList").innerHTML = "<tbody>" + Object.entries(w).map(([k, v]) => `<tr><td class="l mono">${k}</td><td>${fmt(v, 2)}</td></tr>`).join("") + Object.entries(sd).map(([k, v]) => `<tr><td class="l mono">seed: ${k}</td><td>${v}</td></tr>`).join("") + "</tbody>";

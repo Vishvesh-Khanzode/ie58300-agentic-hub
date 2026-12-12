@@ -3,7 +3,7 @@ run_files.py  -  small files every run writes next to kpi.json, for the dashboar
 ==============================================================================================================
   run_info.json   case, preset, switches, seed, code version, run time, checks passed
   checks.csv      every check of the run, passed or not
-  trailers.json   one row per outbound trailer (dock, P, U, L, departure, parcels, missed, why it left) and, per minute,
+  trailers.js     one row per outbound trailer (dock, P, U, L, departure, parcels, missed, why it left) and, per minute,
                   the parcels reaching its door floor and the parcels loaded: the trailer drill-down of the run page
 The conventional run writes them too; kpi.json and hub_results.xlsx are not touched.
 """
@@ -69,7 +69,7 @@ def write(out, case, settings, seeds, t_start, P, S, L, outs, win, checks, n_in)
                      "dep": round(float(dep[j]), 2), "why": str(why[j]), "n": int(len(g)), "missed": int(outs["parcels_left_behind"].iloc[j]),
                      "missed_bay": int(outs["left_behind_missed_the_bay"].iloc[j]), "full": bool(outs["full_trailer"].iloc[j]),
                      "t0": t0, "arr": _counts(a, t0, n), "load": _counts(c, t0, n)})
-    (out / "trailers.json").write_text(json.dumps(rows, separators=(",", ":")), encoding="utf-8")
+    (out / "trailers.js").write_text("window.TRAILERS=" + json.dumps(rows, separators=(",", ":")) + ";\n", encoding="utf-8")   # loaded by run.html with a script tag (works offline)
     info = {"case": case, "folder": out.parent.name if out.parent.name != "outputs" else settings.get("folder"),
             "preset": settings.get("preset"), "engine": settings.get("engine"), "text": settings.get("text"),
             "switches_off": [s for s, v in settings.get("switches", {}).items() if not v] if settings.get("engine") == "live" else [],
