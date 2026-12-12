@@ -1,6 +1,6 @@
 # Checks of the final build
 
-Each check below was run on the final code (tag `v1.0-final`). Each one can be re-run with the command shown.
+Each check below was run on the final code (tag `v1.0-final`), the same code that made every run in `outputs/`. Commits after the tag change only the page builder and the documents, never the model. Each check can be re-run with the command shown.
 
 ## The conventional workflow is unchanged
 
