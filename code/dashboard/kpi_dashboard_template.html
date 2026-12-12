@@ -303,10 +303,10 @@ td .dl { display: block; font-size: 11px; }
     $('wf').querySelectorAll('button[data-wf]').forEach((x) => x.addEventListener('click', () => { st.wf = x.dataset.wf; if (!have(st.c)) { const f = Object.keys(SRC[st.wf]).find((c) => have(c)); if (f) st.c = have(BASE) ? BASE : f; } setHash(); draw(); }));
   }
   function links() {
-    const c = st.c, p = D.links ? c + '/' : '';
+    const c = st.c;
     let h = '';
-    if ((st.wf === 'conv' || st.wf === 'cmp') && D.cases[c]) h += '<a href="' + (D.links ? 'conventional/' : '') + p + 'hub_dashboard.html">Hub dashboard · conventional ↗</a>';
-    if ((st.wf === 'ag' || isCmp()) && AGC[c]) h += '<a href="' + (D.links ? 'agentic/' : '') + p + 'hub_dashboard.html">Hub dashboard · agentic ↗</a>';
+    if ((st.wf === 'conv' || st.wf === 'cmp') && D.cases[c]) h += '<a href="' + (D.links ? 'hub_dashboard.html#' + c : 'hub_dashboard.html') + '">Hub dashboard · conventional ↗</a>';
+    if ((st.wf === 'ag' || isCmp()) && AGC[c]) h += '<a href="' + (D.links ? 'hub_dashboard.html#' + c + '/agentic' : 'hub_dashboard.html#agentic') + '">Hub dashboard · agentic ↗</a>';
     if (D.links) h += '<a href="index.html">All results ↗</a>';
     if (D.comm && D.links) h += '<a href="agent_communication.html#' + c + '">Agent communication ↗</a>';
     $('links').innerHTML = h;

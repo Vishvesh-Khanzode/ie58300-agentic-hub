@@ -199,7 +199,7 @@ details.howto summary { font: 600 12px var(--font); text-transform: uppercase; l
   }
   function links() {
     const c = st.c, x = D.cases[c];
-    $('links').innerHTML = '<a href="kpi_dashboard.html#' + c + '-cmp">KPI page · agentic vs conventional ↗</a><a href="agentic/' + c + '/hub_dashboard.html">Hub dashboard · agentic ↗</a>' + (x.hub ? '<a href="conventional/' + c + '/hub_dashboard.html">conventional ↗</a>' : '') + '<a href="agentic/' + c + '/run.html">Run page: requests, decisions, trailers ↗</a><a href="index.html">All results ↗</a>';
+    $('links').innerHTML = '<a href="kpi_dashboard.html#' + c + '-cmp">KPI page · agentic vs conventional ↗</a><a href="hub_dashboard.html#' + c + '/agentic">Hub dashboard · agentic ↗</a>' + (x.hub ? '<a href="hub_dashboard.html#' + c + '">conventional ↗</a>' : '') + '<a href="agentic/' + c + '/run.html">Run page: requests, decisions, trailers ↗</a><a href="index.html">All results ↗</a>';
     $('subtitle').textContent = nameOf(c) + ' (' + c + ') · ' + fmt(x.summary.n_items) + ' items: ' + fmt(Object.values(x.summary.messages).reduce((a, b) => a + b, 0)) + ' messages, ' +
       fmt(x.summary.requests_table.reduce((a, r) => a + r.sent, 0)) + ' requests, ' + fmt(x.summary.decisions_table.reduce((a, r) => a + r.taken, 0)) + ' decisions';
   }

@@ -14,8 +14,9 @@ Who does what
     sorting.py        SORTING        arm -> loop -> outbound arm -> bay floor -> trailer (LIFO load order, floor worker, loader)
     dashboard/        the live dashboard page (template + data)
 
-Inputs (folder inputs/):  inbound_assignment.xlsx, truck_plan.xlsx        Results (folder outputs/): hub_results.xlsx,
-hub_dashboard.html, bay_assignment.xlsx and 3 charts. Time convention: minutes from 06:00 on day 1.
+Inputs (folder inputs/):  inbound_assignment.xlsx, truck_plan.xlsx        Results (folder outputs/<preset>/<case>/): hub_results.xlsx,
+bay_assignment.xlsx, 3 charts and hub_data.js, the run's data for the ONE hub dashboard outputs/hub_dashboard.html (every case, both workflows).
+Time convention: minutes from 06:00 on day 1.
 """
 from __future__ import annotations
 
@@ -596,7 +597,7 @@ def staging_passes(hc, P0, win, trk, tab, nst, alt, n_in, base_load, max_pass=12
 
 
 def run_hub(cfg, bcfg, log, plan_path, out: Path, seed=1, hc=None, template=None, scenario=None, trucks=None, reassign=True, policy=None, same_rules=None, settings=None):
-    """log = the inbound bay log from bay_model.simulate_bays. Writes hub_results.xlsx and hub_dashboard.html into `out`."""
+    """log = the inbound bay log from bay_model.simulate_bays. Writes hub_results.xlsx and the run's hub data (hub_data.js, shown in outputs/hub_dashboard.html) into `out`."""
     hc = hc or SortingConfig()
     out = Path(out); out.mkdir(parents=True, exist_ok=True)
     inst, asg, trips = load_planning.read_parcel_plan(Path(plan_path))          # LOAD PLANNING: which trailer takes which parcels
@@ -811,19 +812,26 @@ def run_hub(cfg, bcfg, log, plan_path, out: Path, seed=1, hc=None, template=None
     print("Writing the hub dashboard ...")
     payload = hub_page.dashboard_payload(cfg, bcfg, hc, log_ext, P, S, win, trk, asg, outs, L, stginfo=stginfo, n_real=len(log), agents=agents_payload)
     sc_ = getattr(bcfg, "scenario", None) or {}
-    pdir = out                                                                          # LIVE_BUILD: one hub page per run, in its own folder
-    pdir.mkdir(parents=True, exist_ok=True)
-    page = pdir / "hub_dashboard.html"
-    ok = hub_page.write_hub_dashboard(page, payload, template, workflow="ag" if policy is not None else "conv")
-    if pdir != out:
-        hub_page.write_redirect(out / "hub_dashboard.html", "../../" + sc_.get("case", out.name) + "/hub_dashboard.html#agentic")
+    case_ = sc_.get("case", out.name)
+    if sc_.get("links"):                                                                # LIVE_BUILD: ONE hub dashboard for every run, outputs/hub_dashboard.html;
+        (out / "hub_dashboard.html").unlink(missing_ok=True)                            # each conventional or agentic run adds its data file to it
+        if out.parent.name in ("conventional", "agentic"):
+            hub_page.write_hub_data(out / "hub_data.js", payload, out.parent.name + "|" + case_)
+            page = hub_page.write_hub_shell(out.parent.parent, template, last=case_ + ("/agentic" if out.parent.name == "agentic" else ""))
+            page_hash = "#" + case_ + ("/agentic" if out.parent.name == "agentic" else "")
+        else:                                                                           # one-off and check runs: numbers and run page only
+            page = None; page_hash = ""
+        ok = page is not None
+    else:                                                                               # --out FOLDER: one self-contained page with the data inside
+        page = out / "hub_dashboard.html"; page_hash = "#agentic" if policy is not None else ""
+        ok = hub_page.write_hub_dashboard(page, payload, template, workflow="ag" if policy is not None else "conv")
 
     print("\n" + "=" * 78 + "\nSORTING AND OUTBOUND  |  headline numbers\n" + "=" * 78)
     print(summ.to_string(index=False))
     print("\nChecks:", "all passed" if checks["passed"].all() else "SOME FAILED")
     print(checks.to_string(index=False))
     return {"log": log, "P": P, "S": S, "L": L, "outs": outs, "pieces": pieces, "summary": summ, "checks": checks, "xlsx": xlsx, "page": page if ok else None,
-            "payload": payload, "win": win, "trk": trk}
+            "page_hash": page_hash, "payload": payload, "win": win, "trk": trk}
 
 
 def replan(a):
@@ -980,7 +988,7 @@ def main(argv=None):
     print("    " + scenarios.summary_text(a.case, sc_table))
     log, tables = inbound.run_inbound_bays(cfg, bcfg, trucks, out)
 
-    hub_page_path = None; kpi_page_path = None
+    hub_page_path = None; kpi_page_path = None; hub_page_hash = ""
     if hub_mode:
         print("\n" + "=" * 78 + "\nSORTING LOOP AND OUTBOUND BAYS\n" + "=" * 78)
         try:
@@ -1011,7 +1019,7 @@ def main(argv=None):
                 log, tables = inbound.run_inbound_bays(cfg, bcfg, trucks, out, log=log)
             elif bcfg.pauses:                                           # unloading was paused somewhere: the inbound outputs must show the final unloading
                 log, tables = inbound.run_inbound_bays(cfg, bcfg, trucks, out)
-            hub_page_path = res["page"]
+            hub_page_path = res["page"]; hub_page_hash = res.get("page_hash", "")
             root = out.parent.parent if not a.out else out                     # LIVE_BUILD: every run lives in outputs/<preset>/<case>/
             kpi_page_path = kpi_page.write_kpi_page(root, scenarios.catalog(), links=not a.out)      # one KPI page for all the cases run so far (both workflows)
             try:
@@ -1035,14 +1043,14 @@ def main(argv=None):
         print("\nNOTE: only the inbound bays ran (bay_assignment.xlsx and the charts); there is no dashboard. The sorting loop and the outbound bays were not run (the reason is printed above).")
     page = hub_page_path
     if page:
-        print(f"\nDASHBOARD: {page}")
+        print(f"\nDASHBOARD: {page}{hub_page_hash}" + ("   (one dashboard for every run: pick the case and the Agent network switch on the page)" if not a.out else ""))
         if kpi_page_path:
             print(f"KPI PAGE:  {kpi_page_path}")
-        print("Opening it in your browser (if nothing opens, double-click that file).")
         if not a.no_open:
+            print("Opening it in your browser (if nothing opens, double-click that file).")
             try:
                 import webbrowser
-                webbrowser.open(page.as_uri() + ("#agentic" if AG else ""))
+                webbrowser.open(page.as_uri() + hub_page_hash)
             except Exception as exc:
                 print("   (could not open the browser automatically:", exc, ")")
     elif SAME and kpi_page_path:                                                    # SAME_RULES_B: run B writes no hub dashboard by design

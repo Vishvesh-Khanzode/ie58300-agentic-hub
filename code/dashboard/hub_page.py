@@ -117,6 +117,43 @@ def write_hub_dashboard(path: Path, payload: dict, template: str | None = None, 
     return path.exists() and path.stat().st_size > 10_000
 
 
+def write_hub_data(path: Path, payload: dict, key: str) -> Path:
+    """The data of one run for the one hub dashboard (outputs/hub_dashboard.html): a small script that files the run under key, e.g. "agentic|C2"."""
+    js = ("window.HUBDATA=window.HUBDATA||{};window.HUBDATA[" + json.dumps(key) + "]="
+          + json.dumps(payload, separators=(",", ":")).replace("</", "<\\/") + ";\n")
+    Path(path).write_text(js, encoding="utf-8")
+    return Path(path)
+
+
+def write_hub_shell(root: Path, template: str | None = None, last: str | None = None) -> Path:
+    """outputs/hub_dashboard.html: ONE dashboard for every run. It lists the runs that have a hub_data.js (conventional and agentic, every case)
+    and loads a run's data when its case is picked; the Agent network switch flips between the two workflows of the case.
+    last = the run just made (e.g. "C2/agentic"): the page opens there when the address names no case."""
+    root = Path(root)
+    runs = {}
+    for wf, folder in (("conv", "conventional"), ("ag", "agentic")):
+        for f in sorted(root.glob(folder + "/*/hub_data.js")):
+            runs.setdefault(f.parent.name, {})[wf] = f.relative_to(root).as_posix()
+    html = template if template is not None else (HERE / "hub_dashboard_template.html").read_text(encoding="utf-8")
+    page = ('<!doctype html>\n<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">\n'
+            "<script>const HUBRUNS = " + json.dumps(runs, separators=(",", ":")) + "; const HUBLAST = " + json.dumps(last or "") + ";</script>\n" + html + "\n</html>\n")
+    out = root / "hub_dashboard.html"
+    out.write_text(page, encoding="utf-8")
+    return out
+
+
+def hub_data_from_page(page: Path, key: str) -> Path | None:
+    """Turn an older one-run hub_dashboard.html (data inside) into that run's hub_data.js, without running the case again."""
+    import re
+    html = Path(page).read_text(encoding="utf-8")
+    m = re.search(r'<script type="application/json" id="hubdata-(?:conv|ag)">(.*?)</script>', html, re.S)
+    if not m:
+        return None
+    out = Path(page).parent / "hub_data.js"
+    out.write_text("window.HUBDATA=window.HUBDATA||{};window.HUBDATA[" + json.dumps(key) + "]=" + m.group(1) + ";\n", encoding="utf-8")
+    return out
+
+
 def write_redirect(path: Path, target: str) -> None:
     """A small page that opens `target` (the agentic run lives in the case's own page, with the switch on)."""
     Path(path).write_text('<!doctype html>\n<html lang="en"><head><meta charset="utf-8"><meta http-equiv="refresh" content="0; url=' + target + '"><title>Hub Monitor</title></head>'

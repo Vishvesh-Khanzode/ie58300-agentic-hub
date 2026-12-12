@@ -273,8 +273,13 @@ details.howto summary { font: 600 12px var(--font); text-transform: uppercase; l
 <script>
 // ONE PAGE, BOTH WORKFLOWS. The run data sit in two JSON blocks at the top of this file: hubdata-conv (conventional, today's rules) and
 // hubdata-ag (agentic: the four agents decide). The "Agent network" switch in the top bar re-draws the page with the other run at the same clock time.
-const PAGE = (() => { const rd = (id) => { const e = document.getElementById(id); try { return e ? JSON.parse(e.textContent) : null; } catch (x) { return null; } };
+// ONE DASHBOARD FOR EVERY RUN (outputs/hub_dashboard.html): HUBRUNS lists the runs; each run's data file (hub_data.js in its run folder)
+// is loaded when its case is picked. The address ends in #C2 (conventional) or #C2/agentic. A page written with --out has its data inside instead.
+const SHELL = typeof HUBRUNS !== 'undefined';
+const PAGE = SHELL ? { conv: null, ag: null } : (() => { const rd = (id) => { const e = document.getElementById(id); try { return e ? JSON.parse(e.textContent) : null; } catch (x) { return null; } };
   return { conv: rd('hubdata-conv'), ag: rd('hubdata-ag') }; })();
+let CASE = null, KEEP = null;
+const HAS = (c, wf) => SHELL ? !!(HUBRUNS[c] && HUBRUNS[c][wf]) : !!PAGE[wf];
 let GEN = 0;                                                                      // the page that is drawn now (an older animation loop stops itself)
 
 function boot(WF, keep) {
@@ -283,7 +288,7 @@ function boot(WF, keep) {
   const $ = (id) => document.getElementById(id);
   const app = $('app');
   app.innerHTML = '<div class="panel loading">Loading the run ...</div>';
-  if (!D) { app.innerHTML = '<div class="panel err">This page has no data yet. Run <b>python hub.py</b>: it writes <b>hub_dashboard.html</b> with the data inside.</div>'; return; }
+  if (!D) { app.innerHTML = '<div class="panel err">This page has no data yet. Run <b>python code/hub.py --case BASE --preset conventional</b>: each run adds its data to <b>outputs/hub_dashboard.html</b>.</div>'; return; }
 
   // =============================================================================================
   // 1. DATA: constants, trailers, and every parcel rebuilt from the model data
@@ -475,7 +480,7 @@ function boot(WF, keep) {
   // =============================================================================================
   // ph: 0 scheduled (not docked), 1 loading (before planned departure P), 2 late (past P, still at the bay), 3 departed
   function ostate(k, t) {
-    const lim = OU[k] - CLOSE, a0 = OOFF[k], a1 = OOFF[k + 1], nS = NSTG(k), tt = Math.min(t, OU[k]);
+    const lim = OU[k] - CLOSE, a0 = OOFF[k], a1 = OOFF[k + 1], nS = NSTG(k), tt = Math.min(t, ODEP[k] > OU[k] ? ODEP[k] + 0.01 : OU[k]);   // loading stops at U; a departure rounded to 0.01 min can sit a hair past U, then loading runs to it
     const arrived = ubr(TB, a0, a1, t) - a0, arrOk = ubr(TB, a0, a1, Math.min(t, lim)) - a0;
     const ld = []; let loaded = 0, cs = 0;
     for (let q = 0; q < nS; q++) {
@@ -484,7 +489,7 @@ function boot(WF, keep) {
       if (OSTART[k][q] != null && t >= OSTART[k][q]) cs = q;
     }
     const ph = t < ODOCK[k] ? 0 : t >= ODEP[k] ? 3 : t < OP[k] ? 1 : 2;       // 0 not docked, 1 loading, 2 past P and still here, 3 left (a full trailer may leave before P)
-    const left = (arrived - arrOk) + (t >= ODEP[k] ? Math.max(0, arrOk - loaded) : 0);       // missed the bay, or at the bay but not loaded by the time it left
+    const left = t >= ODEP[k] ? Math.max(0, arrived - loaded) : arrived - Math.max(arrOk, Math.min(loaded, arrived));   // after it left: every parcel that came and was not loaded; before: parcels past the cut-off not yet loaded
     let arrLd = arrOk;                                                                         // parcels at the bay that will be loaded (a stop cut by a closed road is not)
     if (RCUT[OID[k]]) { arrLd = 0; for (let q = 0; q < nS; q++) { const j0 = k * MS + q; arrLd += ubr(TBS, SOFF[j0], SOFF[j0 + 1], Math.min(t, lim)) - SOFF[j0]; } }
     const held = ph >= 1 && ph <= 2 ? Math.max(0, arrLd - loaded) : 0;                      // at the bay, waiting for its stop's turn or for the loader
@@ -526,7 +531,7 @@ function boot(WF, keep) {
     <div class="clock"><div class="ttl">Hub monitor · ${WF === 'ag' ? '<span style="color:var(--good)">agentic workflow</span>' : 'conventional workflow'}</div><div class="big" id="clk">Day 1 · 06:00</div><div class="small" id="clksub"></div></div>
     <div class="scrub"><input type="range" id="scrub" min="0" max="${HZ}" step="1" value="0" aria-label="Simulation time"><div class="ticks"><span>Day 1 06:00</span><span id="endlab"></span></div></div>
     <div class="ctrls">
-      <button id="agsw" class="agsw" type="button" role="switch" aria-checked="${WF === 'ag'}"${PAGE.conv && PAGE.ag ? '' : ' disabled'} title="${PAGE.conv && PAGE.ag ? (WF === 'ag' ? 'Switch the agent network off: the same case with today\u2019s rules (conventional)' : 'Switch the agent network on: the same case with the four agents deciding (agentic)') : 'Only one workflow has been run for this case: run python hub.py --case ' + ((D.scenario || {}).case || '') + (WF === 'ag' ? '' : ' --workflow agentic')}"><span class="lbl">Agent network</span><span class="trk" aria-hidden="true"><span class="knb"></span></span><span class="st">${WF === 'ag' ? 'ON' : 'OFF'}</span></button>
+      <button id="agsw" class="agsw" type="button" role="switch" aria-checked="${WF === 'ag'}"${HAS(CASE, 'conv') && HAS(CASE, 'ag') ? '' : ' disabled'} title="${HAS(CASE, 'conv') && HAS(CASE, 'ag') ? (WF === 'ag' ? 'Switch the agent network off: the same case with today\u2019s rules (conventional)' : 'Switch the agent network on: the same case with the four agents deciding (agentic)') : 'Only one workflow has been run for this case: run python code/hub.py --case ' + ((D.scenario || {}).case || '') + (WF === 'ag' ? ' --preset conventional' : ' --preset agentic')}"><span class="lbl">Agent network</span><span class="trk" aria-hidden="true"><span class="knb"></span></span><span class="st">${WF === 'ag' ? 'ON' : 'OFF'}</span></button>
       <button id="play" class="primary" type="button">Pause</button>
       <label class="f">Speed<select id="speed" aria-label="Playback speed"><option value="10">10×</option><option value="30">30× (½ min per s)</option><option value="60" selected>60× (1 min per s)</option><option value="120">120×</option><option value="300">300×</option><option value="1200">1200× (20 min per s)</option><option value="3600">3600× (1 h per s)</option><option value="14400">14400× (4 h per s)</option></select></label>
       <label class="f">Jump to day<select id="day" aria-label="Jump to day"></select></label>
@@ -566,20 +571,21 @@ function boot(WF, keep) {
   function scenBar(page) {
     const sc = D.scenario; if (!sc) return;
     const p = document.createElement('div'); p.className = 'panel scen';
-    const href = (c) => '../' + c + '/' + page + (WF === 'ag' ? '#agentic' : ''), esc = (x) => x.replace(/"/g, '&quot;');
+    const href = (c) => SHELL ? '#' + c + (WF === 'ag' && HAS(c, 'ag') ? '/agentic' : '') : '../' + c + '/' + page + (WF === 'ag' ? '#agentic' : ''), esc = (x) => x.replace(/"/g, '&quot;');
+    const LK = SHELL || sc.links, RUN = (c) => !SHELL || HAS(c, 'conv') || HAS(c, 'ag');
     const cur = sc.groups.find((g) => g.cases.some((c) => c[0] === sc.case));
-    const baseOn = sc.case === 'BASE', baseTag = baseOn || !sc.links ? 'span' : 'a';
+    const baseOn = sc.case === 'BASE', baseTag = baseOn || !LK || !RUN('BASE') ? 'span' : 'a';
     let h = '<b>Scenario</b><span class="chips"><' + baseTag + ' class="chip' + (baseOn ? ' on' : '') + '" title="No scenario selected: the baseline hub, no event"' + (baseTag === 'a' ? ' href="' + href('BASE') + '"' : '') + '>No scenario</' + baseTag + '>' + sc.groups.map((g) => {
-      const on = g === cur, tag = on || !sc.links ? 'span' : 'a';
+      const on = g === cur, tag = on || !LK || !RUN(g.cases[0][0]) ? 'span' : 'a';
       return '<' + tag + ' class="chip' + (on ? ' on' : '') + '"' + (tag === 'a' ? ' href="' + href(g.cases[0][0]) + '"' : '') + '>' + g.name + '</' + tag + '>';
     }).join('') + '</span>';
     if (cur) h += '<span class="chips sub">' + cur.cases.map((c) => {
-      const on = c[0] === sc.case, tag = on || !sc.links ? 'span' : 'a';
-      return '<' + tag + ' class="chip' + (on ? ' on' : '') + '" title="' + esc(c[2]) + '"' + (tag === 'a' ? ' href="' + href(c[0]) + '"' : '') + '>' + c[0] + ' · ' + c[1] + '</' + tag + '>';
+      const on = c[0] === sc.case, tag = on || !LK || !RUN(c[0]) ? 'span' : 'a';
+      return '<' + tag + ' class="chip' + (on ? ' on' : '') + '" title="' + esc(c[2]) + (RUN(c[0]) ? '' : ' (not run yet)') + '"' + (tag === 'a' ? ' href="' + href(c[0]) + '"' : '') + '>' + c[0] + ' · ' + c[1] + '</' + tag + '>';
     }).join('') + '</span>';
     const agOn = WF === 'ag';
-    if (sc.commPage && PAGE.ag) h += '<a href="' + sc.commPage + '#' + sc.case + '">Agent communication ↗</a>';
-    h += '<span class="sd">' + sc.text + (baseOn ? '. Precomputed: pick a scenario button to open its own run.' : '. Precomputed: pick a case to open its own run (No scenario = baseline).') + (agOn ? ' <b>Agent network ON</b>: the four agents decide at the model’s sockets (Agents panel on the right, details at the bottom).' : PAGE.ag ? ' Agent network OFF: today’s rules. Use the <b>Agent network</b> switch at the top to see the same case with the agents.' : '') + '</span>';
+    if (sc.commPage && HAS(sc.case, 'ag')) h += '<a href="' + sc.commPage + '#' + sc.case + '">Agent communication ↗</a>';
+    h += '<span class="sd">' + sc.text + (baseOn ? '. Precomputed: pick a scenario button to open its own run.' : '. Precomputed: pick a case to open its own run (No scenario = baseline).') + (agOn ? ' <b>Agent network ON</b>: the four agents decide live (Agents panel on the right, details at the bottom).' : HAS(sc.case, 'ag') ? ' Agent network OFF: today’s rules. Use the <b>Agent network</b> switch at the top to see the same case with the agents.' : '') + '</span>';
     p.innerHTML = h; app.insertBefore(p, app.children[1]);
   }
   scenBar('hub_dashboard.html');
@@ -1151,16 +1157,43 @@ function boot(WF, keep) {
     check: () => { let bad = 0, badLeft = 0, badLoaded = 0, order = 0; for (let k = 0; k < NO; k++) { const s = ostate(k, HZ); if (s.arrived !== OPLAN[k]) bad++; if (s.left !== OLEFT[k]) badLeft++; if (s.loaded !== OPLAN[k] - OLEFT[k]) badLoaded++;
         for (let q = 0; q + 1 < NSTG(k); q++) { const j0 = k * MS + q; if (SOK[j0] > 0 && SOK[j0 + 1] > 0 && CMP[SOFF[j0] + SOK[j0] - 1] > CMP[SOFF[j0 + 1]] + 1e-5) order++; } }
       return { trucksWithWrongParcelCount: bad, trucksWithWrongLeftBehind: badLeft, trucksWithWrongLoadedCount: badLoaded, trucksLoadedOutOfOrder: order }; },
+    checkDetails: () => { const r = []; for (let k = 0; k < NO; k++) { const s = ostate(k, HZ); if (s.left !== OLEFT[k] || s.loaded !== OPLAN[k] - OLEFT[k])
+      r.push({ trailer: OID[k], planned: OPLAN[k], arrived: s.arrived, arrivedBeforeCutoff: s.arrOk, loadedOnPage: s.loaded, leftOnPage: s.left, leftInModel: OLEFT[k], U: OU[k], dep: ODEP[k] }); } return r; },
     late: LATE, id: OID, planned: OP, dep: ODEP, dock: ODOCK };
   if (keep) { t = Math.max(0, Math.min(HZ, keep.t)); speed = keep.speed; $('speed').value = String(speed); setPlaying(keep.playing); } else setPlaying(true);
   // the AGENT NETWORK switch: same case, same clock time, the other workflow
   { const sw = $('agsw'), other = WF === 'ag' ? 'conv' : 'ag';
-    sw.onclick = () => { if (!PAGE[other]) return; try { history.replaceState(null, '', location.pathname + location.search + (other === 'ag' ? '#agentic' : '')); } catch (e) {}
+    sw.onclick = () => { if (!HAS(CASE, other)) return;
+      if (SHELL) { KEEP = { t, speed, playing }; location.hash = '#' + CASE + (other === 'ag' ? '/agentic' : ''); return; }
+      try { history.replaceState(null, '', location.pathname + location.search + (other === 'ag' ? '#agentic' : '')); } catch (e) {}
       boot(other, { t, speed, playing }); window.scrollTo({ top: 0 }); }; }
   render(true);
   requestAnimationFrame(frame);
 }
-{ const wf = () => { const w = location.hash === '#agentic' ? 'ag' : 'conv'; return PAGE[w] ? w : (PAGE.conv ? 'conv' : 'ag'); };
+if (!SHELL) { CASE = null; const wf = () => { const w = location.hash === '#agentic' ? 'ag' : 'conv'; return PAGE[w] ? w : (PAGE.conv ? 'conv' : 'ag'); };
   window.addEventListener('hashchange', () => boot(wf(), null));
   boot(wf(), null); }
+else {
+  window.HUBDATA = window.HUBDATA || {};
+  const want = () => { const h = decodeURIComponent(location.hash.replace(/^#/, '')) || (typeof HUBLAST === 'string' ? HUBLAST : ''); let [c, w] = h.split('/');
+    if (h === 'agentic') { c = 'BASE'; w = 'agentic'; }
+    if (!HUBRUNS[c]) c = HUBRUNS.BASE ? 'BASE' : Object.keys(HUBRUNS)[0];
+    let wf = w === 'agentic' ? 'ag' : 'conv'; if (!HAS(c, wf)) wf = HAS(c, 'conv') ? 'conv' : 'ag'; return [c, wf]; };
+  const key = (c, wf) => (wf === 'ag' ? 'agentic' : 'conventional') + '|' + c;
+  const load = (c, wf, done) => { const k = key(c, wf); if (window.HUBDATA[k]) return done();
+    GEN++;                                                                               // stop the clock of the run on screen before it is cleared
+    document.getElementById('app').innerHTML = '<div class="panel loading">Loading ' + c + ' (' + (wf === 'ag' ? 'agentic' : 'conventional') + ') ...</div>';
+    const s = document.createElement('script'); s.src = HUBRUNS[c][wf]; s.onload = done;
+    s.onerror = () => { document.getElementById('app').innerHTML = '<div class="panel err">The data file ' + HUBRUNS[c][wf] + ' is missing. Run <b>python code/hub.py --case ' + c + ' --preset ' + (wf === 'ag' ? 'agentic' : 'conventional') + '</b>.</div>'; };
+    document.head.appendChild(s); };
+  const go = () => { const [c, wf] = want(); load(c, wf, () => {
+      const [c2, wf2] = want(); if (c2 !== c || wf2 !== wf) return;                      // another case was picked while this one loaded
+      const d = window.HUBDATA[key(c, wf)];
+      if (d && d.scenario) { d.scenario.kpiPage = 'kpi_dashboard.html'; d.scenario.commPage = 'agent_communication.html'; d.scenario.links = true; }
+      Object.keys(window.HUBDATA).forEach((k) => { if (k.split('|')[1] !== c) delete window.HUBDATA[k]; });   // keep only this case in memory (each run is large)
+      document.querySelectorAll('script[src$="hub_data.js"]').forEach((e) => { if (e.getAttribute('src').split('/')[1] !== c) e.remove(); });
+      CASE = c; PAGE.conv = window.HUBDATA[key(c, 'conv')] || null; PAGE.ag = window.HUBDATA[key(c, 'ag')] || null;
+      const keep = KEEP; KEEP = null; boot(wf, keep); if (!keep) window.scrollTo({ top: 0 }); }); };
+  window.addEventListener('hashchange', go);
+  go(); }
 </script>

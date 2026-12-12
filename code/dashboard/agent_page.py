@@ -42,7 +42,7 @@ def write_comm_page(root: Path, groups: list, template: str | None = None) -> Pa
         c = f.parent.name
         idx[c] = {"text": d.get("text", ""), "summary": {k: d["summary"][k] for k in ("links", "requests_table", "decisions_table", "messages", "n_items")},
                   "rounds": d.get("rounds", []), "kpi": {"conv": _brief(root / "conventional" / c / "kpi.json"), "ag": _brief(f.parent / "kpi.json")},
-                  "hub": (root / "conventional" / c / "hub_dashboard.html").exists()}
+                  "hub": (root / "conventional" / c / "hub_data.js").exists()}                     # its conventional run is in the one hub dashboard
     if not idx:
         return None
     html = template if template is not None else (HERE / "agent_comm_template.html").read_text(encoding="utf-8")

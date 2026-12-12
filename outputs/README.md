@@ -8,6 +8,14 @@ Open **`index.html`** first (double-click; it works offline). It answers five qu
 - What happened in each run?
 - Can the numbers be trusted?
 
+The three other pages at this level:
+
+| Page | What it shows |
+|---|---|
+| `hub_dashboard.html` | The hub replay: one page for all 20 main runs. Case buttons at the top; the **Agent network** switch flips between the conventional and the agentic run of the case |
+| `kpi_dashboard.html` | The six KPIs, case by case, conventional and agentic side by side |
+| `agent_communication.html` | Every message, request and decision of the agentic runs |
+
 ## Folders
 
 | Folder | What it holds |
@@ -23,13 +31,13 @@ Open **`index.html`** first (double-click; it works offline). It answers five qu
 
 ## Files in every run folder
 
-The side runs (one-off, sanity, sensitivity) keep their numbers, logs, checks and run page. Their workbooks (`hub_results.xlsx`, `bay_assignment.xlsx`), inbound charts and replay page are left out to keep the repository light; running the case re-makes them.
+The side runs (one-off, sanity, sensitivity) keep their numbers, logs, checks and run page. Their workbooks (`hub_results.xlsx`, `bay_assignment.xlsx`), inbound charts and replay data are left out to keep the repository light; running the case re-makes them.
 
 
 | File | What it holds |
 |---|---|
 | `run.html` | The run page: headline numbers, the request network, decisions, one trailer from dock to departure, checks and settings |
-| `hub_dashboard.html` | The hub replay dashboard (inbound bays, loop, doors, trailers; agentic runs also show the agents). Main runs only (conventional and agentic). Kept here for viewing; git ignores them because of their size |
+| `hub_data.js` | The data of this run for the one hub replay dashboard, `outputs/hub_dashboard.html` (inbound bays, loop, doors, trailers; agentic runs also show the agents). Main runs only (conventional and agentic). Git ignores these files because of their size |
 | `kpi.json` | The team's six KPIs (K1 to K6), per day; definitions unchanged from the frozen version |
 | `kpi_extra.json` | The added measures: late parcel-minutes at stations, door-floor overflow, decision and request counts |
 | `hub_results.xlsx` | Every table of the run: trailers, parcels, floors, staging, checks; agentic runs add the agent log sheets |

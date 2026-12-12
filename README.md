@@ -24,7 +24,7 @@ python run_all.py --pages                               # only rebuild the pages
 
 Each run writes `outputs/<preset>/<case>/`. Open **`outputs/index.html`** for the results (double-click; no server, no internet).
 
-**Hub replay dashboards.** The animated replay of each main run (`hub_dashboard.html`, 6 to 25 MB each) is in its run folder and opens from the run list on `outputs/index.html`. These files are too large for a light git repository, so `.gitignore` leaves them out of git. To publish them, attach them to a GitHub release; anyone else can re-make one by running its case.
+**Hub replay dashboard.** One page, **`outputs/hub_dashboard.html`**, replays every main run: pick the case with the buttons at the top, and flip the **Agent network** switch between the conventional and the agentic run of that case (same clock time). Each run's data is a file `hub_data.js` in its run folder (6 to 25 MB); the page loads it when its case is picked. Every `hub.py` run of the conventional or agentic preset writes its `hub_data.js` and updates the page, and opens it at that case. The data files are too large for a light git repository, so `.gitignore` leaves them out of git; the zip has them, and anyone can re-make one by running its case.
 
 **Cases** (`--case`): `BASE` (nothing goes wrong), `C1`/`C2` (inbound delays, normal/routine), `BC1` (random inbound and outbound bay closures), `D1`/`D2`/`D3` (demand spike, mild/routine/severe), `R1`/`R2`/`R3` (road closures, one/routine/daily).
 
@@ -151,4 +151,4 @@ git remote add origin <your GitHub repository URL>
 git push -u origin main --tags
 ```
 
-`.gitignore` leaves out the hub replay pages, so no file pushed is larger than 50 MB. To publish the replay pages, zip `outputs/*/*/hub_dashboard.html` and attach the zip to a release.
+`.gitignore` leaves out the hub replay data (`outputs/*/*/hub_data.js`), so no file pushed is larger than 50 MB. To publish the replay, zip `outputs/*/*/hub_data.js` and attach the zip to a release; unzipped next to `outputs/hub_dashboard.html`, the page shows every run.

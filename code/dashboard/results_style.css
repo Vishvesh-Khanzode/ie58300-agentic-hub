@@ -21,6 +21,7 @@ a { color: var(--link); text-decoration: none; } a:hover { text-decoration: unde
 header.top { background: var(--surface-1); border-bottom: 1px solid var(--line); padding: 18px 28px 14px; }
 header.top h1 { margin: 0 0 4px; font-size: 22px; font-weight: 650; }
 header.top p { margin: 2px 0; color: var(--text-secondary); max-width: 1100px; }
+header.top p.pages { margin-top: 8px; color: var(--text-primary); }
 nav.tabs { display: flex; gap: 4px; padding: 0 28px; background: var(--surface-1); border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 5; flex-wrap: wrap; }
 nav.tabs a { padding: 10px 14px; color: var(--text-secondary); border-bottom: 2px solid transparent; font-weight: 550; }
 nav.tabs a.on, nav.tabs a:hover { color: var(--text-primary); border-bottom-color: var(--series-1); text-decoration: none; }

@@ -31,6 +31,7 @@ The frozen "agentic" workflow played the week once, then replayed it up to three
     - A no-look-ahead test: one truck in C2 was delayed 90 minutes, and every decision before its planned arrival stayed the same.
 12. **Results pages.** `outputs/index.html` (home), a `run.html` per run, and paper tables in `outputs/tables/`. All of them are built by `code/dashboard/build_index.py`.
 13. **Repository layout.** `data/`, `code/`, `outputs/`, `docs/`, each with a README. Paths are relative. `run_all.py` re-makes everything. The team's notes files moved to `docs/team_notes/`.
+14. **One hub replay dashboard.** `outputs/hub_dashboard.html` replays all 20 main runs. Case buttons pick the case. The Agent network switch flips between the conventional and the agentic run of that case, at the same clock time. Each run's data is `hub_data.js` in its run folder, loaded when its case is picked. Each `hub.py` run of the conventional or agentic preset writes its data file and updates the page. The 20 runs were converted from their earlier single pages without running again; a fresh run of BASE gave a byte-identical data file. A page with the data inside is still written for `--out` runs.
 
 ## Bugs found and fixed while building
 
@@ -42,3 +43,4 @@ The frozen "agentic" workflow played the week once, then replayed it up to three
 - With D5 switched off, the missed-parcel check now applies the conventional rule's check.
 - A helper's door is now kept closed to D1 until the helper has walked back.
 - Two small look-ahead paths were closed. Staged parcels booked for a trailer are not counted before they reach the box. The 40% dock trigger counts against the planned parcels.
+- The replay page's trailer card could show one parcel more left behind than the model, on 9 of about 11,000 agentic trailers. Departure times are rounded to 0.01 minute, so a departure could sit a hair past U and the page stopped counting loads too early. The model's numbers were right; only the page was off. The page now counts loads up to the departure in that case.

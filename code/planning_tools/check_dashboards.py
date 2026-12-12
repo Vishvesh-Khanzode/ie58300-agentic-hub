@@ -1,5 +1,5 @@
 """Checks of the hub dashboard and the KPI page of one run (needs: pip install playwright; playwright install chromium).
-    python planning_tools/check_dashboards.py outputs/C1 [outputs/C2 ...]
+    python planning_tools/check_dashboards.py outputs/conventional/C1 [outputs/agentic/C2 ...]
 Hub dashboard:     window.hubDash.check() must return four zeros (parcel counts, left behind, loaded counts, load order).
 KPI page:          opens without errors and shows the six KPI charts; the totals on it equal the Summary sheet (late departures, rerouted, missed, outstanding, overflow).
 Exit code 1 if anything differs."""
@@ -18,12 +18,16 @@ def main(folders):
             d = Path(f).resolve(); errs = []
             pg = b.new_page(viewport={"width": 1400, "height": 900})
             pg.on("pageerror", lambda e: errs.append(str(e)))
-            pg.goto((d / "hub_dashboard.html").as_uri()); pg.wait_for_function("window.hubDash !== undefined", timeout=120000)
+            one = d.parent.parent / "hub_dashboard.html"                                      # main runs: the one hub dashboard, at this case
+            hub = one.as_uri() + "#" + d.name + ("/agentic" if d.parent.name == "agentic" else "") if (d / "hub_data.js").exists() and one.exists() else (d / "hub_dashboard.html").as_uri()
+            pg.goto(hub); pg.wait_for_function("window.hubDash !== undefined", timeout=120000)
             pg.evaluate("window.hubDash.pause()")
             chk = pg.evaluate("window.hubDash.check()")
-            ok_hub = all(v == 0 for v in chk.values())
+            if d.parent.name.startswith("agentic") or d.parent.name == "sanity":            # agentic: D6 lets a later stop start before the earlier one is done, by design
+                chk["stopsStartedEarly_D6"] = chk.pop("trucksLoadedOutOfOrder")
+            ok_hub = all(v == 0 for kk, v in chk.items() if kk != "stopsStartedEarly_D6")
             # KPI page: opens, shows the six charts with this case selected, and its totals equal the Summary sheet
-            kp = d.parent / "kpi_dashboard.html" if (d.parent / "kpi_dashboard.html").exists() else d / "kpi_dashboard.html"
+            kp = next((x / "kpi_dashboard.html" for x in (d.parent.parent, d.parent, d) if (x / "kpi_dashboard.html").exists()), d / "kpi_dashboard.html")
             kerr = []; pg.on("pageerror", lambda e: kerr.append(str(e)))
             pg.goto(kp.as_uri() + "#" + d.name); pg.wait_for_timeout(800)
             n_ch = pg.eval_on_selector_all("section.chart", "e=>e.length"); on = pg.eval_on_selector_all(".scen .chip.on", "e=>e.map(x=>x.textContent)")

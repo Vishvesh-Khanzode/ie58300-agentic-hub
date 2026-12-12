@@ -90,7 +90,8 @@ def main(argv=None):
         print(f"all runs finished in {(time.time() - t0) / 60:.1f} min" + (f"; FAILED: {', '.join(failed)}" if failed else ""))
     sys.path.insert(0, str(ROOT / "code"))
     import scenarios
-    from dashboard import build_index, kpi_page, agent_page
+    from dashboard import build_index, kpi_page, agent_page, hub_page
+    hub_page.write_hub_shell(out)                                       # the one hub replay dashboard: every run with a hub_data.js
     kpi_page.write_kpi_page(out, scenarios.catalog())
     agent_page.write_comm_page(out, scenarios.catalog())
     build_index.build(out)
