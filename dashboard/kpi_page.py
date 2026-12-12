@@ -106,22 +106,25 @@ def write_kpi_json(out: Path, kpi: dict) -> Path:
 
 
 def write_kpi_page(root: Path, groups: list, links: bool = True, template: str | None = None) -> Path | None:
-    """Reads root/<case>/kpi.json (conventional workflow) and root/agentic/<case>/kpi.json (agentic workflow) for every case folder (links=True),
+    """Reads root/<case>/kpi.json (conventional workflow), root/agentic/<case>/kpi.json (agentic workflow) and root/same_rules/<case>/kpi.json
+    (run B: conventional + Dispatch's rules, SAME_RULES_B) for every case folder (links=True),
     or root/kpi.json (a single run in its own folder), and writes root/kpi_dashboard.html."""
     root = Path(root)
-    cases, agentic = {}, {}
+    cases, agentic, same = {}, {}, {}
     if links:
         for f in sorted(root.glob("*/kpi.json")):
             cases[f.parent.name] = json.loads(f.read_text(encoding="utf-8"))
         for f in sorted(root.glob("agentic/*/kpi.json")):                          # the agentic workflow of the same cases (hub.py --workflow agentic)
             agentic[f.parent.name] = json.loads(f.read_text(encoding="utf-8"))
+        for f in sorted(root.glob("same_rules/*/kpi.json")):                       # SAME_RULES_B: run B, conventional + Dispatch's rules (hub.py --workflow same-rules)
+            same[f.parent.name] = json.loads(f.read_text(encoding="utf-8"))
     elif (root / "kpi.json").exists():
         k = json.loads((root / "kpi.json").read_text(encoding="utf-8"))
-        (agentic if k.get("workflow") == "agentic" else cases)[k["case"]] = k
-    if not cases and not agentic:
+        (agentic if k.get("workflow") == "agentic" else same if k.get("workflow") == "same-rules" else cases)[k["case"]] = k   # SAME_RULES_B
+    if not cases and not agentic and not same:
         return None
     html = template if template is not None else (HERE / "kpi_dashboard_template.html").read_text(encoding="utf-8")
-    data = {"groups": groups, "cases": cases, "agentic": agentic, "links": bool(links), "base": "BASE",
+    data = {"groups": groups, "cases": cases, "agentic": agentic, "same": same, "links": bool(links), "base": "BASE",   # SAME_RULES_B: "same" = run B
             "comm": (root / "agent_communication.html").exists() or bool(agentic)}
     page = ('<!doctype html>\n<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">\n'
             + html.replace("/*__DATA__*/null", json.dumps(data, separators=(",", ":"))) + "\n</html>\n")

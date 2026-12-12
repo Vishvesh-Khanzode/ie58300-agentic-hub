@@ -110,7 +110,7 @@ td .dl { display: block; font-size: 11px; }
   <div class="grid" id="charts"></div>
   <div class="panel glance"><h2>All cases</h2><div class="sub" id="glsub">Totals of the whole run. Click a row to open that case above.</div><div class="scroll" id="glance"></div></div>
   <details class="panel howto" id="howto"><summary>How to read this page</summary><dl>
-    <dt>Workflow</dt><dd><b>Conventional</b> = today’s rules (the final baseline). <b>Agentic</b> = the same hub, the same cases and the same random draws, with the four agents (Inbound, Sorting, Load, Dispatch) deciding at the model’s sockets. <b>Compare</b> = the agentic run of a case against the conventional run of the <i>same</i> case.</dd>
+    <dt>Workflow</dt><dd><b>Conventional</b> = today’s rules (the final baseline). <b>Agentic</b> = the same hub, the same cases and the same random draws, with the four agents (Inbound, Sorting, Load, Dispatch) deciding at the model’s sockets. <b>Compare</b> = the agentic run of a case against the conventional run of the <i>same</i> case. <b>Same Dispatch rules (B)</b> = the conventional workflow (no messages between functions) with the four Dispatch rules of the agentic run: missed parcels on a same-day trip, no 30-min cap on the holding limit, a full trailer leaves as soon as it is loaded, and the loader moves on after 5 idle minutes. <b>Compare ON vs B</b> = the agentic run against run B of the same case: what the functions talking to each other adds; the table below then shows conventional → B → agentic.</dd>
     <dt>Bars and marker</dt><dd>Bars = the case and workflow selected. The black marker is what the bar is compared with: in Compare, the conventional run of the same case; otherwise, if ticked, the No-scenario run of the same workflow.</dd>
     <dt>Change (Δ)</dt><dd>Every KPI is better when lower. <span class="delta down">−12%</span> green = lower than the comparison (better), <span class="delta up">+12%</span> red = higher (worse), grey = no change.</dd>
     <dt>1 · Late departures</dt><dd>Outbound trailers that leave after their planned departure P. Day = day of P.</dd>
@@ -125,19 +125,24 @@ td .dl { display: block; font-size: 11px; }
 (() => {
   const D = /*__DATA__*/null;
   const $ = (id) => document.getElementById(id);
-  if (!D || (!Object.keys(D.cases).length && !Object.keys(D.agentic || {}).length)) { $('app').innerHTML = '<div class="panel empty">No case has been run yet. Run <b>python hub.py</b>; it writes kpi.json for the case and this page.</div>'; return; }
+  if (!D || (!Object.keys(D.cases).length && !Object.keys(D.agentic || {}).length && !Object.keys(D.same || {}).length)) { $('app').innerHTML = '<div class="panel empty">No case has been run yet. Run <b>python hub.py</b>; it writes kpi.json for the case and this page.</div>'; return; }
   const AGC = D.agentic || {}, HAS_AG = Object.keys(AGC).length > 0, HAS_CV = Object.keys(D.cases).length > 0;
+  const SAMEC = D.same || {}, HAS_B = Object.keys(SAMEC).length > 0;                    // SAME_RULES_B: run B (conventional + Dispatch's rules, no messages)
   const BASE = D.base;
-  const SRC = { conv: D.cases, ag: AGC };
-  const WFN = { conv: 'Conventional', ag: 'Agentic', cmp: 'Compare' };
-  const WFB = { conv: 'OFF · conventional', ag: 'ON · agentic', cmp: 'Compare ON vs OFF' };
-  const have = (c, wf) => { wf = wf || st.wf; return wf === 'cmp' ? !!(D.cases[c] && AGC[c]) : !!SRC[wf][c]; };
+  const SRC = { conv: D.cases, same: SAMEC, ag: AGC, cmp: AGC, cmpB: AGC };             // the bars of each switch position
+  const MARK = { cmp: D.cases, cmpB: SAMEC };                                           // the marker of a compare position
+  const MKN = { cmp: 'conventional', cmpB: 'B' };
+  const isCmp = (w) => !!MARK[w || st.wf];
+  const WFN = { conv: 'Conventional', same: 'Same Dispatch rules (B)', ag: 'Agentic', cmp: 'Compare', cmpB: 'Compare with B' };
+  const WFB = { conv: 'OFF · conventional', same: 'OFF · same Dispatch rules (B)', ag: 'ON · agentic', cmp: 'Compare ON vs OFF', cmpB: 'Compare ON vs B' };
+  const avail = (w) => w === 'conv' ? HAS_CV : w === 'same' ? HAS_B : w === 'ag' ? HAS_AG : w === 'cmp' ? (HAS_AG && HAS_CV) : (HAS_AG && HAS_B);
+  const have = (c, wf) => { wf = wf || st.wf; return isCmp(wf) ? !!(MARK[wf][c] && AGC[c]) : !!SRC[wf][c]; };
   const sum = (a) => a.reduce((x, y) => x + y, 0), fmt = (x, d = 0) => (Math.round(x * Math.pow(10, d)) / Math.pow(10, d)).toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d });
   const esc = (x) => String(x).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
   const st = { wf: HAS_AG && HAS_CV ? 'cmp' : HAS_AG ? 'ag' : 'conv', c: BASE, cmp: true };
-  { const h = decodeURIComponent((location.hash || '').slice(1)).split('-'); if (h[1] && WFN[h[1]] && (h[1] === 'conv' ? HAS_CV : HAS_AG)) st.wf = h[1]; if (h[0]) st.c = h[0]; }
-  if (!have(st.c)) { const all = Object.keys(st.wf === 'conv' ? D.cases : AGC); st.c = have(BASE) ? BASE : all.find((c) => have(c)) || all[0]; }
-  const kOf = (c) => (st.wf === 'conv' ? D.cases[c] : AGC[c]);                         // the bars: the case in the selected workflow (agentic in Compare)
+  { const h = decodeURIComponent((location.hash || '').slice(1)).split('-'); if (h[1] && WFN[h[1]] && avail(h[1])) st.wf = h[1]; if (h[0]) st.c = h[0]; }
+  if (!have(st.c)) { const all = Object.keys(SRC[st.wf]); st.c = have(BASE) ? BASE : all.find((c) => have(c)) || all[0]; }
+  const kOf = (c) => SRC[st.wf][c];                                                     // the bars: the case in the selected workflow (agentic in Compare)
   const setHash = () => { try { history.replaceState(null, '', '#' + st.c + '-' + st.wf); } catch (e) {} };
   const nameOf = (c) => { for (const g of D.groups) for (const k of g.cases) if (k[0] === c) return k[1]; return c === BASE ? 'No scenario' : c; };
   const groupOf = (c) => D.groups.find((g) => g.cases.some((k) => k[0] === c));
@@ -156,12 +161,13 @@ td .dl { display: block; font-size: 11px; }
   function scen() {
     const cur = groupOf(st.c), el = $('scen');
     const chip = (label, on, ok, attr, tip) => '<button class="chip' + (on ? ' on' : '') + '"' + (ok ? '' : ' disabled') + ' ' + attr + ' title="' + esc(tip) + '">' + esc(label) + '</button>';
-    const runCmd = (c) => 'Not run yet: python hub.py --case ' + c + (st.wf === 'conv' ? '' : st.wf === 'ag' ? ' --workflow agentic' : ' (both workflows)');
+    const runCmd = (c) => 'Not run yet: python hub.py --case ' + c + ({ conv: '', same: ' --workflow same-rules', ag: ' --workflow agentic', cmp: ' (both workflows)', cmpB: ' --workflow agentic and --workflow same-rules' })[st.wf];
     let h = '<b>Scenario</b><span class="chips">' + chip('No scenario', st.c === BASE, have(BASE), 'data-case="' + BASE + '"', have(BASE) ? 'The baseline hub, no event' : runCmd(BASE)) +
       D.groups.map((g) => { const ok = g.cases.find((k) => have(k[0])); return chip(g.name, g === cur, !!ok, 'data-case="' + (ok ? ok[0] : '') + '"', ok ? g.name : 'Not run yet'); }).join('') + '</span>';
     if (cur) h += '<span class="chips sub">' + cur.cases.map((k) => chip(k[0] + ' · ' + k[1], k[0] === st.c, have(k[0]), 'data-case="' + k[0] + '"', have(k[0]) ? k[2] : runCmd(k[0]))).join('') + '</span>';
-    if (st.wf !== 'cmp') h += '<label><input type="checkbox" id="cmp"' + (st.cmp ? ' checked' : '') + (st.c === BASE || !have(BASE) ? ' disabled' : '') + '> show No scenario (' + WFN[st.wf].toLowerCase() + ') as a marker</label>';
-    h += '<span class="sd">' + esc(kOf(st.c).text || '') + '. ' + (st.wf === 'cmp' ? 'Bars = agentic run, marker = conventional run of the same case.' : WFN[st.wf] + ' workflow; every case is its own run.') + '</span>';
+    if (!isCmp()) h += '<label><input type="checkbox" id="cmp"' + (st.cmp ? ' checked' : '') + (st.c === BASE || !have(BASE) ? ' disabled' : '') + '> show No scenario (' + WFN[st.wf].toLowerCase() + ') as a marker</label>';
+    h += '<span class="sd">' + esc(kOf(st.c).text || '') + '. ' + (isCmp() ? 'Bars = agentic run, marker = ' + (st.wf === 'cmp' ? 'conventional run' : 'run B (conventional + the same Dispatch rules)') + ' of the same case.'
+      : (st.wf === 'same' ? 'Run B: the conventional workflow (no messages between functions) with the agentic run\u2019s Dispatch rules 1, 2, 3 and 6' : WFN[st.wf] + ' workflow') + '; every case is its own run.') + '</span>';
     el.innerHTML = h;
     el.querySelectorAll('button[data-case]').forEach((b) => b.addEventListener('click', () => { if (b.dataset.case) { st.c = b.dataset.case; setHash(); draw(); } }));
     const cb = $('cmp'); if (cb) cb.addEventListener('change', () => { st.cmp = cb.checked; draw(); });
@@ -179,7 +185,7 @@ td .dl { display: block; font-size: 11px; }
     $('tiles').innerHTML = T.map((t) => {
       let c = '';
       if (bm) { const x = bm[t.key], dl = m[t.key] - x;
-        c = '<div class="cmp">' + (st.wf === 'cmp' ? 'conventional ' : 'No scenario ') + '<b>' + fmt(x, t.dec) + '</b> · ' + deltaChip(m[t.key], x, t.dec) + '</div>'; }
+        c = '<div class="cmp">' + (isCmp() ? MKN[st.wf] + ' ' : 'No scenario ') + '<b>' + fmt(x, t.dec) + '</b> · ' + deltaChip(m[t.key], x, t.dec) + '</div>'; }
       return '<div class="panel tile"><div class="k">' + t.k + '</div><div class="v">' + t.v + '<small>' + t.u + '</small></div><div class="d">' + t.d + '</div>' + c + '</div>';
     }).join('');
   }
@@ -237,35 +243,35 @@ td .dl { display: block; font-size: 11px; }
   }
 
   function draw() {
-    const k = kOf(st.c), b = st.wf === 'cmp' ? D.cases[st.c] : (st.cmp && st.c !== BASE && have(BASE)) ? kOf(BASE) : null, m = M(k), bm = b ? M(b) : null, A = 'var(--accent)', A2 = 'var(--accent2)';
+    const k = kOf(st.c), b = isCmp() ? MARK[st.wf][st.c] : (st.cmp && st.c !== BASE && have(BASE)) ? kOf(BASE) : null, m = M(k), bm = b ? M(b) : null, A = 'var(--accent)', A2 = 'var(--accent2)';
     wfBar(); scen(); tiles(m, bm);
     const days = Math.max(k.n_days, b ? b.n_days : 0), dl = (i) => 'D' + (i + 1), dayHead = (i) => 'Day ' + (i + 1), pad = (a, n) => { const r = a.slice(); while (r.length < n) r.push(0); return r; };
-    const bn = st.wf === 'cmp' ? 'Conventional (same case)' : 'No scenario (' + WFN[st.wf].toLowerCase() + ')', B = (f) => b ? pad(f(b), days) : null;
-    const LB = st.wf === 'cmp' ? 'agentic' : st.c, BL = st.wf === 'cmp' ? 'conventional' : 'baseline';
+    const bn = isCmp() ? (st.wf === 'cmp' ? 'Conventional (same case)' : 'B, same Dispatch rules (same case)') : 'No scenario (' + WFN[st.wf].toLowerCase() + ')', B = (f) => b ? pad(f(b), days) : null;
+    const LB = isCmp() ? 'agentic' : st.c, BL = isCmp() ? MKN[st.wf] : 'baseline';
     const C = [];
     // 1 late departures
     const lateAvg = (K, i) => K.k1.late[i] ? K.k1.late_min_sum[i] / K.k1.late[i] : 0;
     C.push({ id: 'k1', title: '1 · Late departures', sub: 'outbound trailers per day', dec: 0,
       def: 'A trailer is late when it leaves after its planned departure P (held for parcels, or kept waiting for a closed bay). Day = day of P.',
-      n: days, xlab: dl, xtick: () => true, head: dayHead, stacks: [{ v: pad(k.k1.late, days), color: A, name: (st.wf === 'cmp' ? 'Agentic' : st.c) + ' late departures' }], base: B((K) => K.k1.late), baseName: bn,
+      n: days, xlab: dl, xtick: () => true, head: dayHead, stacks: [{ v: pad(k.k1.late, days), color: A, name: (isCmp() ? 'Agentic' : st.c) + ' late departures' }], base: B((K) => K.k1.late), baseName: bn,
       tip: (i) => [[LB, fmt(k.k1.late[i] || 0) + ' of ' + fmt(k.k1.departing[i] || 0)], ['mean minutes late', fmt(lateAvg(k, i), 1)], ['longest', fmt(k.k1.late_max[i] || 0, 0) + ' min']].concat(b ? [[BL, fmt(b.k1.late[i] || 0)]] : []) });
     // 2 inbound hold
     const hm = (K) => pad(K.k2.wait_sum.map((w, i) => K.k2.arrived[i] ? w / K.k2.arrived[i] : 0), days);
     C.push({ id: 'k2', title: '2 · Inbound hold time', sub: 'mean minutes in the truck yard per trailer, by day of arrival', dec: 1,
       def: 'Minutes from a trailer’s arrival at the hub to the start of unloading: it waits for a free bay, the 10-minute changeover, or an open bay.',
-      n: days, xlab: dl, xtick: () => true, head: dayHead, stacks: [{ v: hm(k), color: A, name: (st.wf === 'cmp' ? 'Agentic' : st.c) + ' mean hold' }], base: b ? hm(b) : null, baseName: bn,
+      n: days, xlab: dl, xtick: () => true, head: dayHead, stacks: [{ v: hm(k), color: A, name: (isCmp() ? 'Agentic' : st.c) + ' mean hold' }], base: b ? hm(b) : null, baseName: bn,
       tip: (i) => [[LB + ' mean', fmt(hm(k)[i], 1) + ' min'], ['longest', fmt(k.k2.wait_max[i] || 0, 0) + ' min'], ['trailers held', fmt(k.k2.held[i] || 0) + ' of ' + fmt(k.k2.arrived[i] || 0)]].concat(b ? [[BL + ' mean', fmt(hm(b)[i], 1) + ' min']] : []) });
     // 3 unloading delay
     const none3 = sum(k.k3.paused_min) === 0 && (!b || sum(b.k3.paused_min) === 0);
     C.push({ id: 'k3', title: '3 · Unloading time delay', sub: 'minutes unloading stood still (loop full), per day', dec: 0,
       def: 'When the sorting loop is full the inbound arm backs up and unloading on that arm pauses; these are the minutes the trailers stood still at their bays.',
-      n: days, xlab: dl, xtick: () => true, head: dayHead, stacks: [{ v: pad(k.k3.paused_min, days), color: A, name: (st.wf === 'cmp' ? 'Agentic' : st.c) + ' paused minutes' }], base: B((K) => K.k3.paused_min), baseName: bn,
-      note: none3 ? 'Unloading never paused: the loop peaked at ' + k.k3.loop_peak + (b && st.wf === 'cmp' ? ' (conventional ' + b.k3.loop_peak + ')' : '') + ' of ' + k.k3.loop_capacity + ' parcels' + (k.k3.loop_peak >= k.k3.loop_capacity ? ' (parcels waited briefly to merge; no inbound arm backed up)' : '') : '',
+      n: days, xlab: dl, xtick: () => true, head: dayHead, stacks: [{ v: pad(k.k3.paused_min, days), color: A, name: (isCmp() ? 'Agentic' : st.c) + ' paused minutes' }], base: B((K) => K.k3.paused_min), baseName: bn,
+      note: none3 ? 'Unloading never paused: the loop peaked at ' + k.k3.loop_peak + (b && isCmp() ? ' (' + MKN[st.wf] + ' ' + b.k3.loop_peak + ')' : '') + ' of ' + k.k3.loop_capacity + ' parcels' + (k.k3.loop_peak >= k.k3.loop_capacity ? ' (parcels waited briefly to merge; no inbound arm backed up)' : '') : '',
       tip: (i) => [[LB, fmt(k.k3.paused_min[i] || 0, 0) + ' min'], ['trailers affected', fmt(k.k3.paused_trailers[i] || 0)]].concat(b ? [[BL, fmt(b.k3.paused_min[i] || 0, 0) + ' min']] : []) });
     // 4 rerouted
     C.push({ id: 'k4', title: '4 · Rerouted parcels', sub: 'parcels sent to an alternate trip, per day', dec: 0,
       def: 'Parcels Sorting sent to another trip because the planned trip could not take them (same count as the Summary line). Day = day the parcel reached its bay.',
-      n: days, xlab: dl, xtick: () => true, head: dayHead, stacks: [{ v: pad(k.k4.rerouted, days), color: A, name: (st.wf === 'cmp' ? 'Agentic' : st.c) + ' rerouted' }], base: B((K) => K.k4.rerouted), baseName: bn,
+      n: days, xlab: dl, xtick: () => true, head: dayHead, stacks: [{ v: pad(k.k4.rerouted, days), color: A, name: (isCmp() ? 'Agentic' : st.c) + ' rerouted' }], base: B((K) => K.k4.rerouted), baseName: bn,
       tip: (i) => [[LB, fmt(k.k4.rerouted[i] || 0)], ['share of parcels', fmt(100 * (k.k4.rerouted[i] || 0) / Math.max(1, k.k4.parcels[i] || 0), 1) + '%']].concat(b ? [[BL, fmt(b.k4.rerouted[i] || 0)]] : []) });
     // 5 missed
     C.push({ id: 'k5', title: '5 · Missed outstanding', sub: 'parcels per day', dec: 0,   /* HUB_140K_AG 2026-12-09: outstanding + more than a day late (was total misses) */
@@ -289,27 +295,32 @@ td .dl { display: block; font-size: 11px; }
 
   function wfBar() {
     const b = (w, ok, tip) => '<button type="button" data-wf="' + w + '"' + (st.wf === w ? ' class="on" aria-pressed="true"' : ' aria-pressed="false"') + (ok ? '' : ' disabled') + ' title="' + esc(tip) + '">' + WFB[w] + '</button>';
-    $('wf').innerHTML = b('conv', HAS_CV, 'Today’s rules: the final baseline') + b('ag', HAS_AG, HAS_AG ? 'The four agents decide at the sockets' : 'Not run yet: python hub.py --workflow agentic') +
-      b('cmp', HAS_AG && HAS_CV, 'Agentic run against the conventional run of the same case');
-    $('wf').querySelectorAll('button[data-wf]').forEach((x) => x.addEventListener('click', () => { st.wf = x.dataset.wf; if (!have(st.c)) { const f = Object.keys(st.wf === 'conv' ? D.cases : AGC).find((c) => have(c)); if (f) st.c = have(BASE) ? BASE : f; } setHash(); draw(); }));
+    $('wf').innerHTML = b('conv', HAS_CV, 'Today’s rules: the final baseline') +
+      (HAS_B ? b('same', HAS_B, 'Run B: the conventional workflow, no messages between functions, with the agentic run’s Dispatch rules 1, 2, 3 and 6') : '') +
+      b('ag', HAS_AG, HAS_AG ? 'The four agents decide at the sockets' : 'Not run yet: python hub.py --workflow agentic') +
+      b('cmp', HAS_AG && HAS_CV, 'Agentic run against the conventional run of the same case') +
+      (HAS_B ? b('cmpB', HAS_AG && HAS_B, 'Agentic run against run B of the same case: what the functions talking to each other adds') : '');
+    $('wf').querySelectorAll('button[data-wf]').forEach((x) => x.addEventListener('click', () => { st.wf = x.dataset.wf; if (!have(st.c)) { const f = Object.keys(SRC[st.wf]).find((c) => have(c)); if (f) st.c = have(BASE) ? BASE : f; } setHash(); draw(); }));
   }
   function links() {
     const c = st.c, p = D.links ? c + '/' : '';
     let h = '';
-    if (st.wf !== 'ag' && D.cases[c]) h += '<a href="' + p + 'hub_dashboard.html">Hub dashboard · conventional ↗</a>';
-    if (st.wf !== 'conv' && AGC[c]) h += '<a href="' + p + 'hub_dashboard.html#agentic">Hub dashboard · agentic ↗</a>';
+    if ((st.wf === 'conv' || st.wf === 'cmp') && D.cases[c]) h += '<a href="' + p + 'hub_dashboard.html">Hub dashboard · conventional ↗</a>';
+    if ((st.wf === 'ag' || isCmp()) && AGC[c]) h += '<a href="' + p + 'hub_dashboard.html#agentic">Hub dashboard · agentic ↗</a>';
     if (D.comm && D.links) h += '<a href="agent_communication.html#' + c + '">Agent communication ↗</a>';
     $('links').innerHTML = h;
-    $('subtitle').textContent = 'Six KPIs per case · ' + WFN[st.wf] + (st.wf === 'cmp' ? ' (agentic vs conventional)' : '') + ' · ' + (st.c === BASE ? 'No scenario' : nameOf(st.c)) + ' (' + st.c + ') · ' +
-      Object.keys(D.cases).length + ' conventional and ' + Object.keys(AGC).length + ' agentic cases run';
+    $('subtitle').textContent = 'Six KPIs per case · ' + WFN[st.wf] + (st.wf === 'cmp' ? ' (agentic vs conventional)' : st.wf === 'cmpB' ? ' (agentic vs B)' : '') + ' · ' + (st.c === BASE ? 'No scenario' : nameOf(st.c)) + ' (' + st.c + ') · ' +
+      Object.keys(D.cases).length + ' conventional, ' + (HAS_B ? Object.keys(SAMEC).length + ' run B and ' : '') + Object.keys(AGC).length + ' agentic cases run';
   }
   function glance() {
     const order = [BASE].concat(D.groups.flatMap((g) => g.cases.map((k) => k[0]))).filter((c) => have(c));
-    if (st.wf === 'cmp') {                                                                  // conventional → agentic and the change, for every case run in both workflows
+    if (isCmp()) {                                                                          // conventional (or B) → agentic and the change, for every case run in both
       const cols = [['1 · Late departures', 'late', 0], ['2 · Mean hold min', 'holdMean', 1], ['3 · Paused min', 'paused', 0], ['4 · Rerouted parcels', 'rer', 0], ['5 · Missed outstanding at end', 'outstanding', 0], ['5 · More than a day late', 'late1d', 0], ['6 · Overflow / shift', 'ovAvg', 1]];
-      $('glsub').textContent = 'Totals of the whole run, conventional → agentic, and the change (green = better). Click a row to open that case above.';
-      $('glance').innerHTML = '<table><tr><th>Case</th>' + cols.map((x) => '<th>' + x[0] + '</th>').join('') + '</tr>' + order.map((c) => { const a = M(D.cases[c]), g = M(AGC[c]);
-        return '<tr class="pick' + (c === st.c ? ' sel' : '') + '" data-case="' + c + '"><td>' + esc(c + ' · ' + nameOf(c)) + '</td>' + cols.map((x) => '<td><span class="cv">' + fmt(a[x[1]], x[2]) + '</span><span class="ar">→</span><span class="ag">' + fmt(g[x[1]], x[2]) + '</span><span class="dl">' + deltaChip(g[x[1]], a[x[1]], x[2]) + '</span></td>').join('') + '</tr>'; }).join('') + '</table>';
+      const withB = st.wf === 'cmpB';                                                      // SAME_RULES_B: conventional → B → agentic, the change = agentic vs B
+      $('glsub').textContent = withB ? 'Totals of the whole run, conventional → B (same Dispatch rules, no messages) → agentic, and the change from B to agentic = what the talking adds (green = better). Click a row to open that case above.'
+        : 'Totals of the whole run, conventional → agentic, and the change (green = better). Click a row to open that case above.';
+      $('glance').innerHTML = '<table><tr><th>Case</th>' + cols.map((x) => '<th>' + x[0] + '</th>').join('') + '</tr>' + order.map((c) => { const a = M(MARK[st.wf][c]), g = M(AGC[c]), a0 = withB && D.cases[c] ? M(D.cases[c]) : null;
+        return '<tr class="pick' + (c === st.c ? ' sel' : '') + '" data-case="' + c + '"><td>' + esc(c + ' · ' + nameOf(c)) + '</td>' + cols.map((x) => '<td>' + (a0 ? '<span class="cv">' + fmt(a0[x[1]], x[2]) + '</span><span class="ar">→</span>' : '') + '<span class="cv">' + fmt(a[x[1]], x[2]) + '</span><span class="ar">→</span><span class="ag">' + fmt(g[x[1]], x[2]) + '</span><span class="dl">' + deltaChip(g[x[1]], a[x[1]], x[2]) + '</span></td>').join('') + '</tr>'; }).join('') + '</table>';
       $('glance').querySelectorAll('tr.pick').forEach((r) => r.addEventListener('click', () => { st.c = r.dataset.case; setHash(); draw(); window.scrollTo({ top: 0, behavior: 'smooth' }); }));
       return;
     }

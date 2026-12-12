@@ -295,6 +295,8 @@ def simulate_sorting(hc: SortingConfig, P: dict, win: pd.DataFrame, stage=None, 
     rl = [float(x) for x in pol["r_ld_k"]] if AG and pol.get("r_ld_k") is not None else [r_ld] * ntr      # socket 7: loader speed per trailer (D4)
     ev = pol.setdefault("ev", []) if AG else None
     D6 = bool(AG and pol.get("stage_release")); REL_IDLE = float(pol.get("release_idle_min", 5.0)) if AG else 0.0
+    DSR4 = bool(D6 and pol.get("dsr4", True))               # SAME_RULES_B: the loader moving on (D6) asks Sorting to send the late parcels to another trip (DSR4).
+                                                            # Default True = as before. Run B (hub.py --workflow same-rules) sets False: the loader moves on, nobody is asked
     relsd = [False] * (ntr * MS)                             # stage passed by a stage release (D6): its late parcels are stragglers (DSR4)
     cur_k = [-1] * NOB                                       # trailer docked last at each outbound bay (HUB_140K_SORT, was 6)
     cnt_ag = {"dsr4_alt": 0, "dsr4_kept": 0, "slr8": 0, "d6": 0}
@@ -750,7 +752,7 @@ def simulate_sorting(hc: SortingConfig, P: dict, win: pd.DataFrame, stage=None, 
             if use_alt and mv[p] < MAXMV and not cut_l[p]:
                 direct = t >= dock_l[k] and s <= osl[k]
                 refused = (not direct) and ((floor[b] >= F and flr[p] >= R) or (H > 0 and floor[b] >= H))        # would go to the overflow floor, or the floor is at its hard limit
-                strag = D6 and 0 <= s < osl[k] and relsd[k * MS + s]                                              # DSR4: its stage was passed by a stage release
+                strag = DSR4 and 0 <= s < osl[k] and relsd[k * MS + s]                                            # DSR4: its stage was passed by a stage release (SAME_RULES_B: was D6)
                 if refused or strag or not proj_ok(k, s, t + dout_l[p] / v_arm, b):
                     got = pick_alt(p, t, k)
                     if strag:

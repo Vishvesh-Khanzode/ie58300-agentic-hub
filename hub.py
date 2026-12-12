@@ -260,7 +260,9 @@ def road_checks(road, P, L, win, cutk, plan_path):
             ["Road closed: the roads and their weights in the scenario are the plan's (Trips sheet)", _rc.road_weights(trips) == _rc.ROADS]]
 
 
-def run_checks(hc, P, S, outs, win, L, sg=None, agentic=False):
+def run_checks(hc, P, S, outs, win, L, sg=None, agentic=False, rules=None):
+    """rules: run B (same_rules.py) - the Dispatch rules it uses; the checks of those rules follow the agentic run's versions. SAME_RULES_B"""
+    rules = tuple(rules or ())
     ok = []
     N = len(P["emit"])
     ok.append(("Every parcel reaches an outbound bay", bool((S["t_bay"] > 0).all())))
@@ -276,7 +278,9 @@ def run_checks(hc, P, S, outs, win, L, sg=None, agentic=False):
         mv = S["moves"] > 0
         ok.append(("Every re-routed parcel went to a trip " + ("of its own freight group, or one Load gave it (SLR8), " if agentic else "of its own freight group ") + "that serves its destination", bool(S["stage"][mv].min(initial=0) >= 0)))
     if dispatch.FULL_LEAVES_EARLY:
-        ok.append(("Every trailer leaves between P and U (a full trailer may leave before P: " + ("D3, the owner's decision)" if agentic else "--early-full)"), bool((((outs["depart_min"] >= outs["P_min"] - 1e-6) | outs["full_trailer"]) & (outs["depart_min"] <= outs["U_min"] + 1e-6)).all())))
+        ok.append(("Every trailer leaves between P and U (a full trailer may leave before P: " + ("D3, the owner's decision)" if agentic else ("rule 3 of run B)" if 3 in rules else "--early-full)")), bool((((outs["depart_min"] >= outs["P_min"] - 1e-6) | outs["full_trailer"]) & (outs["depart_min"] <= outs["U_min"] + 1e-6)).all())))
+    elif 2 in rules:                                                                 # SAME_RULES_B: run B with rule 2 has no 30-min cap (checked in same_rules.checks)
+        ok.append(("Every trailer leaves at or after P and never after U, full trailers too (U from rule 2 of run B)", bool(((outs["depart_min"] >= outs["P_min"] - 1e-6) & (outs["depart_min"] <= outs["U_min"] + 1e-6)).all())))
     else:
         ok.append(("Every trailer leaves at or after P and never after U, full trailers too (U <= P + 30)", bool(((outs["depart_min"] >= outs["P_min"] - 1e-6) & (outs["depart_min"] <= outs["U_min"] + 1e-6) & (outs["U_min"] <= outs["P_min"] + dispatch.HOLD_MAX + 1e-6)).all())))
     fewer = outs["parcels_left_behind"] > outs["parcels_left_behind_if_no_sorting_delay"]      # a trailer that drops more parcels may leave sooner: not a fault
@@ -296,7 +300,7 @@ def run_checks(hc, P, S, outs, win, L, sg=None, agentic=False):
                    (max(sg["peak_box"]) <= hc.stage_box_cap) if not hc.stage_overflow else (max(sg["peak_box"]) - hc.stage_box_cap <= sg["overflow"])))
         ok.append(("A staged parcel leaves its box only after the trailer Dispatch gave it has docked", bool((stg["t_rel"][pl] >= dockv[stg["target"][pl]] - 1e-9).all())))
         Pm = win["P_min"].to_numpy(dtype=float)
-        if agentic:                                                                  # D5: same day allowed; the trip docks after the parcel is in the box
+        if agentic or 1 in rules:                                                    # D5: same day allowed; the trip docks after the parcel is in the box (SAME_RULES_B: also run B rule 1)
             ok.append(("D5: staged parcels go only to trips that stop at their destination and dock after the parcel is in the staging box (same day allowed)",
                        bool((stg["stop_ok"][pl]).all() and (dockv[stg["target"][pl]] >= stg["t_miss"][pl] - 1e-9).all())))
         else:
@@ -309,7 +313,7 @@ def run_checks(hc, P, S, outs, win, L, sg=None, agentic=False):
                             and (ph > 0).all())))
         ok.append(("Staged parcels per trailer stay within the room Dispatch counts on (parcels the trip really carries + staged <= %d, unless it already carries more)" % hc.stage_room,
                    bool((stg["real_load"] + np.bincount(stg["target"][pl], minlength=len(win)) <= np.maximum(hc.stage_room, stg["real_load"])).all())))
-    if hc.lifo and not agentic:                                                      # agentic: the LIFO check with the D6 exceptions is in agents/policy.py
+    if hc.lifo and not agentic and 6 not in rules:                                   # agentic: the LIFO check with the D6 exceptions is in agents/policy.py (run B rule 6: in same_rules.checks)
         ok.append(("LIFO: on every trailer the last stop is loaded first, the first stop last", lifo_order_ok(P, S, L)))
     return pd.DataFrame(ok, columns=["check", "passed"])
 
@@ -569,7 +573,7 @@ def staging_passes(hc, P0, win, trk, tab, nst, alt, n_in, base_load, max_pass=12
     return Pc, S, L, outs, stg, runs, A, it, converged
 
 
-def run_hub(cfg, bcfg, log, plan_path, out: Path, seed=1, hc=None, template=None, scenario=None, trucks=None, reassign=True, policy=None):
+def run_hub(cfg, bcfg, log, plan_path, out: Path, seed=1, hc=None, template=None, scenario=None, trucks=None, reassign=True, policy=None, same_rules=None):
     """log = the inbound bay log from bay_model.simulate_bays. Writes hub_results.xlsx and hub_dashboard.html into `out`."""
     hc = hc or SortingConfig()
     out = Path(out); out.mkdir(parents=True, exist_ok=True)
@@ -646,7 +650,13 @@ def run_hub(cfg, bcfg, log, plan_path, out: Path, seed=1, hc=None, template=None
            "key": ([(np.floor(x / 5.0), y, z, w) for x, y, z, w in zip(log["prio_score_min"], log["load_stage"], log["arrival_min"], log["truck_id"])]   # PRIO_HOOK
                    if "prio_score_min" in log else None)}      # the inbound bays run inside the sorting loop (agentic: the Inbound agent's I1 keys replace this order)
     base_load = np.bincount(P["out_truck"], minlength=len(win))                         # what the plan puts on every trailer: the room Dispatch counts on
-    if policy is None:                                                                  # CONVENTIONAL workflow: today's rules at every socket
+    if policy is None and same_rules is not None:                                       # SAME_RULES_B: run B = conventional + Dispatch's rules (same_rules.py), no messages
+        import same_rules as SR
+        ctx = dict(hc=hc, cfg=cfg, bcfg=bcfg, P=P, win=win, trk=trk, tab=tab, nst=nst, asg=asg, log=log, cand_fg=cand_fg, off_trip=off_trip, g2fg=g2fg,
+                   tab_open=tab_open, n_in=n_in, base_load=base_load, inb=inb, staging_passes=staging_passes, alt_tables=alt_tables)
+        print("RUN B: conventional workflow + Dispatch rules " + ", ".join(str(r) for r in same_rules) + (" (none)" if not same_rules else "") + "; no messages between functions")
+        P, S, L, outs, stg, runs, A, npass, conv, win, alt = SR.run(ctx, tuple(same_rules))
+    elif policy is None:                                                                # CONVENTIONAL workflow: today's rules at every socket
         P, S, L, outs, stg, runs, A, npass, conv = staging_passes(hc, P, win, trk, tab, nst, alt, n_in, base_load, inb=inb, tab_open=tab_open)
     else:                                                                               # AGENTIC workflow: the agents (agents/) answer at the sockets
         ctx = dict(hc=hc, cfg=cfg, bcfg=bcfg, P=P, win=win, trk=trk, tab=tab, nst=nst, asg=asg, log=log, cand_fg=cand_fg, off_trip=off_trip, g2fg=g2fg,
@@ -687,15 +697,19 @@ def run_hub(cfg, bcfg, log, plan_path, out: Path, seed=1, hc=None, template=None
     pieces = piece_table(hc, P, S, win, asg, log_ext, list(cfg.types))
     stginfo = staging_info(hc, P, S, L, win, outs, stg, alt, n_in, is_stg, npass, conv)
     summ = summarise(hc, P, S, outs, pieces, win, asg, L, stginfo, scenario=scenario, log=log, bcfg=bcfg, cfg=cfg, arrival=arrival, road=road, alt=alt, n_in=n_in)
-    checks = run_checks(hc, P, S, outs, win, L, stginfo, agentic=policy is not None)
+    checks = run_checks(hc, P, S, outs, win, L, stginfo, agentic=policy is not None, rules=same_rules)
     _oc = getattr(bcfg, "out_closures", []) or []
     _bay0 = win["bay"].to_numpy(dtype=int) - 1; _dk = win["dock_min"].to_numpy(dtype=float); _nd = win["no_dock"].to_numpy(dtype=bool)
     _in_closed = [k for k in range(len(win)) if not _nd[k] and any(b == _bay0[k] and a <= _dk[k] < e - 1e-9 for b, a, e in _oc)]
     checks.loc[len(checks)] = ["No outbound trailer docks at a bay while it is closed (a trailer already docked finishes)", len(_in_closed) == 0]
     if policy is None:
         _early = bool((win["dock_min"].to_numpy(dtype=float) >= win["dock_plan_min"].to_numpy(dtype=float) - 1e-9).all())
-        checks.loc[len(checks)] = ["No outbound trailer docks before its planned dock time; plan values (P, L, U) are unchanged", _early]
+        checks.loc[len(checks)] = ["No outbound trailer docks before its planned dock time; plan values (P, L, U) are unchanged" + ("" if not same_rules or 2 not in same_rules else " (run B: U follows rule 2)"), _early]
         checks.loc[len(checks)] = ["The inbound bay model (with the unloading pauses) gives the same starts, ends and bays as the bays run inside the sorting loop", same_bays]
+        if same_rules is not None:                                                     # SAME_RULES_B
+            import same_rules as SR
+            for c in SR.checks(tuple(same_rules), win, outs, P, S, L):
+                checks.loc[len(checks)] = c
     else:
         for c in policy.agent_checks(win, outs, P, S, L):
             checks.loc[len(checks)] = c
@@ -744,13 +758,26 @@ def run_hub(cfg, bcfg, log, plan_path, out: Path, seed=1, hc=None, template=None
     write_excel(xlsx, hc, bcfg, summ, outs, pieces, daily, floor_tbl, t["bay"], checks, rr, stginfo)
 
     kpi = kpi_page.kpi_data((scenario or {}).get("case", "BASE"), (scenario or {}).get("text", ""), outs, log, S, stginfo, cfg.n_days, hc.loop_capacity, n_in)
-    kpi["workflow"] = "agentic" if policy is not None else "conventional"
+    kpi["workflow"] = "agentic" if policy is not None else ("same-rules" if same_rules is not None else "conventional")   # SAME_RULES_B
+    if same_rules is not None:
+        kpi["rules"] = [int(r) for r in same_rules]
     kpi_page.write_kpi_json(out, kpi)                                              # the six KPIs of this run (the KPI page reads it)
     agents_payload = None
     if policy is not None:                                                              # what the agents said to each other and what they decided
         agents_payload = policy.write_outputs(out, dict(P=P, S=S, L=L, outs=outs, win=win, log=log, stg=stg, stginfo=stginfo, cfg=cfg, hc=hc, bcfg=bcfg, n_in=n_in, scenario=scenario, trk_routes=trk["route_stops"].tolist()))
         policy.add_excel(xlsx)                                                       # sheets Agent_Log, Agent_Requests, Agent_Decisions, Agent_Rounds
 
+    if same_rules is not None:                                                          # SAME_RULES_B: run B writes no hub dashboard (the dashboards stay A and C);
+        import same_rules as SR                                                         # its numbers are in hub_results.xlsx, kpi.json and the KPI page
+        rows = [[r, SR.RULES[r], "on" if r in same_rules else "off"] for r in SR.RULES]
+        with pd.ExcelWriter(xlsx, engine="openpyxl", mode="a", if_sheet_exists="replace") as w:
+            pd.DataFrame(rows, columns=["rule", "Dispatch rule (run B = conventional + these rules, no messages)", "in this run"]).to_excel(w, sheet_name="Same_Rules", index=False)
+        print("\n" + "=" * 78 + "\nSORTING AND OUTBOUND  |  headline numbers  (run B)\n" + "=" * 78)
+        print(summ.to_string(index=False))
+        print("\nChecks:", "all passed" if checks["passed"].all() else "SOME FAILED")
+        print(checks.to_string(index=False))
+        return {"log": log, "P": P, "S": S, "L": L, "outs": outs, "pieces": pieces, "summary": summ, "checks": checks, "xlsx": xlsx, "page": None,
+                "payload": None, "win": win, "trk": trk}
     print("Writing the hub dashboard ...")
     payload = hub_page.dashboard_payload(cfg, bcfg, hc, log_ext, P, S, win, trk, asg, outs, L, stginfo=stginfo, n_real=len(log), agents=agents_payload)
     sc_ = getattr(bcfg, "scenario", None) or {}
@@ -818,11 +845,18 @@ def main(argv=None):
     ap.add_argument("--floor-rate", type=float, default=None, help="conveyor-to-floor speed, parcels/min per outbound bay (0 = instant; default 10)")
     ap.add_argument("--load-rate", type=float, default=None, help="loader speed, parcels/min per outbound bay (0 = instant; default 12)")
     ap.add_argument("--inbound-only", action="store_true", help="inbound bays only: trailers from the inbound model, no sorting / outbound part")
-    ap.add_argument("--workflow", default="conventional", choices=["conventional", "agentic"], help="conventional = today's rules (the final baseline); agentic = the four agents (agents/) decide at the model's sockets. Output: outputs/<case>/ or outputs/agentic/<case>/")
+    ap.add_argument("--workflow", default="conventional", choices=["conventional", "agentic", "same-rules"], help="conventional = today's rules (the final baseline); agentic = the four agents (agents/) decide at the model's sockets; same-rules = run B: conventional + Dispatch's rules of the agentic run, no messages (same_rules.py). Output: outputs/<case>/, outputs/agentic/<case>/ or outputs/same_rules/<case>/")
+    ap.add_argument("--b-rules", default=None, help="run B only: which of Dispatch's rules 1, 2, 3, 6 it uses (default 1236 = all four; e.g. 126 = full trailers wait for P; none = test). See same_rules.py")   # SAME_RULES_B
     ap.add_argument("--rounds", type=int, default=3, help="agentic: plan rounds after the live-decision round (0 = live decisions only)")
     a, _ = ap.parse_known_args(argv)
     AG = a.workflow == "agentic"
-    dispatch.FULL_LEAVES_EARLY = bool(a.early_full) or AG    # default: every trailer leaves at or after P (professor); --early-full: version-2 rule; agentic D3: a FULL trailer leaves when loaded (owner's decision)
+    SAME = a.workflow == "same-rules"                                               # SAME_RULES_B: run B
+    if SAME:
+        import same_rules as SR
+        b_rules = SR.parse(a.b_rules)
+    else:
+        b_rules = None
+    dispatch.FULL_LEAVES_EARLY = bool(a.early_full) or AG or bool(SAME and 3 in b_rules)   # SAME_RULES_B: run B rule 3    # default: every trailer leaves at or after P (professor); --early-full: version-2 rule; agentic D3: a FULL trailer leaves when loaded (owner's decision)
 
     if a.replan:
         replan(a)
@@ -860,7 +894,7 @@ def main(argv=None):
     elif bcfg.rule == "prio":
         raise SystemExit("--inbound-rule prio needs the truck plan (inputs/truck_plan.xlsx)")
     base_out = HERE / ("outputs_fcfs" if a.inbound_rule == "fcfs" else "outputs")
-    out = Path(a.out).resolve() if a.out else ((base_out / "agentic" / a.case) if AG else (base_out / a.case)).resolve()   # HUB_140K_AG: agentic runs in <outputs>/agentic/<case>/
+    out = Path(a.out).resolve() if a.out else ((base_out / "agentic" / a.case) if AG else (base_out / SR.folder(b_rules) / a.case) if SAME else (base_out / a.case)).resolve()   # HUB_140K_AG: agentic runs in <outputs>/agentic/<case>/; SAME_RULES_B: run B in <outputs>/same_rules/<case>/
     out.mkdir(parents=True, exist_ok=True)
 
     if hub_mode:
@@ -913,14 +947,14 @@ def main(argv=None):
                 policy = AgenticPolicy(case=a.case, rounds=a.rounds)
             res = run_hub(cfg, bcfg, log, Path(xplan), out, hc=hc, seed=a.seed if a.seed is not None else 1,
                           scenario={"case": a.case, "text": scenarios.describe(a.case), "rows": scenarios.summary_rows(a.case, sc_table)}, trucks=trucks,
-                          reassign=not a.no_reassign, policy=policy)
+                          reassign=not a.no_reassign, policy=policy, same_rules=b_rules)
             log = res["log"]
             if AG:                                                      # agentic: the inbound outputs show the Prio order and the crew help of the run
                 log, tables = inbound.run_inbound_bays(cfg, bcfg, trucks, out, log=log)
             elif bcfg.pauses:                                           # unloading was paused somewhere: the inbound outputs must show the final unloading
                 log, tables = inbound.run_inbound_bays(cfg, bcfg, trucks, out)
             hub_page_path = res["page"]
-            root = (out.parent.parent if AG else out.parent) if not a.out else out
+            root = (out.parent.parent if (AG or SAME) else out.parent) if not a.out else out     # SAME_RULES_B: run B lives one level deeper, like agentic
             kpi_page_path = kpi_page.write_kpi_page(root, scenarios.catalog(), links=not a.out)      # one KPI page for all the cases run so far (both workflows)
             try:
                 from dashboard import agent_page
@@ -950,6 +984,8 @@ def main(argv=None):
                 webbrowser.open(page.as_uri() + ("#agentic" if AG else ""))
             except Exception as exc:
                 print("   (could not open the browser automatically:", exc, ")")
+    elif SAME and kpi_page_path:                                                    # SAME_RULES_B: run B writes no hub dashboard by design
+        print(f"\nRUN B: no hub dashboard (by design). Numbers: {out / 'hub_results.xlsx'} and the KPI page:\nKPI PAGE:  {kpi_page_path}")
     else:
         print("\nNo dashboard was written (the sorting loop and the outbound bays did not run).")
     print("=" * 78)
