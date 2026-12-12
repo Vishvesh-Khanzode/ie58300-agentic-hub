@@ -23,6 +23,9 @@ Open **`index.html`** first (double-click; it works offline). It answers five qu
 
 ## Files in every run folder
 
+The side runs (one-off, sanity, sensitivity) keep their numbers, logs, checks and run page. Their workbooks (`hub_results.xlsx`, `bay_assignment.xlsx`), inbound charts and replay page are left out to keep the repository light; running the case re-makes them.
+
+
 | File | What it holds |
 |---|---|
 | `run.html` | The run page: headline numbers, the request network, decisions, one trailer from dock to departure, checks and settings |
