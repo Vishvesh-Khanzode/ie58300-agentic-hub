@@ -284,7 +284,7 @@ def run_checks(hc, P, S, outs, win, L, sg=None, agentic=False, rules=None, d5_sa
     if live:
         ok.append(("Every trailer leaves by its limit in force (U, or the new limit of a D3 hold)", bool((outs["depart_min"] <= outs["U_min"] + 0.006).all())))   # depart_min is rounded to 0.01
     elif dispatch.FULL_LEAVES_EARLY:
-        ok.append(("Every trailer leaves between P and U (a full trailer may leave before P: " + ("D3, the owner's decision)" if agentic else ("rule 3 of run B)" if 3 in rules else "--early-full)")), bool((((outs["depart_min"] >= outs["P_min"] - 1e-6) | outs["full_trailer"]) & (outs["depart_min"] <= outs["U_min"] + 1e-6)).all())))
+        ok.append(("Every trailer leaves between P and U (a full trailer may leave before P: " + ("D3, the owner's decision)" if agentic else ("Dispatch's rule 3)" if 3 in rules else "never")), bool((((outs["depart_min"] >= outs["P_min"] - 1e-6) | outs["full_trailer"]) & (outs["depart_min"] <= outs["U_min"] + 1e-6)).all())))
     elif 2 in rules:                                                                 # SAME_RULES_B: run B with rule 2 has no 30-min cap (checked in same_rules.checks)
         ok.append(("Every trailer leaves at or after P and never after U, full trailers too (U from Dispatch's rule 2)", bool(((outs["depart_min"] >= outs["P_min"] - 1e-6) & (outs["depart_min"] <= outs["U_min"] + 1e-6)).all())))
     else:
@@ -960,9 +960,8 @@ def main(argv=None):
             trucks.loc[m_, "arrival_min"] += mn
             trucks = trucks.sort_values(["arrival_min", "truck_id"], kind="stable").reset_index(drop=True)
         print(f"TEST  inbound truck {tid} arrives {mn:g} min later than in case {a.case}")
-    bcfg.scenario = {"case": a.case, "groups": scenarios.catalog(), "text": scenarios.describe(a.case), "links": not a.out,      # the hub page of a case lives in outputs/<case>/ (both workflows)
-                    "kpiPage": "../../kpi_dashboard.html" if not a.out else "kpi_dashboard.html",   # the dashboards show the scenario buttons and a link to the KPI page
-                    "workflow": a.workflow, "commPage": "../../agent_communication.html" if not a.out else "agent_communication.html"}
+    bcfg.scenario = {"case": a.case, "groups": scenarios.catalog(), "text": scenarios.describe(a.case), "links": not a.out,      # the hub playback page shows the case buttons
+                    "workflow": a.workflow}
     if scenarios.is_demand(a.case):                                       # the dashboards mark the inbound trailers whose mix differs from the plan
         bcfg.scenario["mix"] = scenarios._demand.mix_text(sc_table["changes"])
     scenarios.write_tables(a.case, sc_table, out)
@@ -970,7 +969,7 @@ def main(argv=None):
     print("    " + scenarios.summary_text(a.case, sc_table))
     log, tables = inbound.run_inbound_bays(cfg, bcfg, trucks, out)
 
-    hub_page_path = None; kpi_page_path = None; hub_page_hash = ""
+    hub_page_path = None; hub_page_hash = ""; root_out = base_out
     if hub_mode:
         print("\n" + "=" * 78 + "\nSORTING LOOP AND OUTBOUND BAYS\n" + "=" * 78)
         try:
@@ -1002,15 +1001,8 @@ def main(argv=None):
             elif bcfg.pauses:                                           # unloading was paused somewhere: the inbound outputs must show the final unloading
                 log, tables = inbound.run_inbound_bays(cfg, bcfg, trucks, out)
             hub_page_path = res["page"]; hub_page_hash = res.get("page_hash", "")
-            root = out.parent.parent if not a.out else out                     # LIVE_BUILD: every run lives in outputs/<preset>/<case>/
-            kpi_page_path = kpi_page.write_kpi_page(root, scenarios.catalog(), links=not a.out)      # one KPI page for all the cases run so far (both workflows)
-            try:
-                from dashboard import agent_page
-            except ImportError:
-                agent_page = None
-            if agent_page is not None:
-                agent_page.write_comm_page(root, scenarios.catalog())                               # the agent communication page (agentic cases run so far)
-            if not a.out:                                                                            # LIVE_BUILD: the results pages (outputs/index.html, run.html of every run)
+            root = out.parent.parent if not a.out else out                     # every run lives in outputs/<preset>/<case>/
+            if not a.out:                                                       # the results pages (outputs/index.html, run.html of every run)
                 from dashboard import build_index
                 build_index.build(root)
         except Exception as exc:
@@ -1025,9 +1017,9 @@ def main(argv=None):
         print("\nNOTE: only the inbound bays ran (bay_assignment.xlsx and the charts); there is no dashboard. The sorting loop and the outbound bays were not run (the reason is printed above).")
     page = hub_page_path
     if page:
-        print(f"\nDASHBOARD: {page}{hub_page_hash}" + ("   (one dashboard for every run: pick the case and the Agent network switch on the page)" if not a.out else ""))
-        if kpi_page_path:
-            print(f"KPI PAGE:  {kpi_page_path}")
+        print(f"\nHUB PLAYBACK: {page}{hub_page_hash}" + ("   (one page for every run: pick the case and the Agent network switch on the page)" if not a.out else ""))
+        if not a.out:
+            print(f"RESULTS:      {root_out / 'index.html'}")
         if not a.no_open:
             print("Opening it in your browser (if nothing opens, double-click that file).")
             try:

@@ -18,7 +18,8 @@ import json
 from pathlib import Path
 
 # ----------------------------------------------------------------------------------------------------------------------
-# SWITCHES. Layer: R = reports (information), Q = request, D = decision. "Others' info" = the rule needs another agent's reports.
+# SWITCHES. Layer: R = reports (information), Q = request, N = refusal rule (when the receiver of a request says partly or no),
+# D = decision. "Others' info" = the rule needs another agent's reports.
 # ----------------------------------------------------------------------------------------------------------------------
 SWITCHES = {
     # name               (layer, owner,      others' info, what OFF means)
@@ -29,6 +30,9 @@ SWITCHES = {
     "LDR7_hold":         ("Q", "Load",       True,  "Load never asks for a hold, so D3 never fires"),
     "LDR7_take":         ("Q", "Load",       True,  "missed parcels get the conventional trip (same shift, next day)"),
     "SLR8":              ("Q", "Sorting",    True,  "a parcel with no backup in its freight group gets no other trip"),
+    "SIR1_refuse":       ("N", "Inbound",    True,  "every helper crew goes back to its own bay when the loop reaches its soft cap"),
+    "DSR4_refuse":       ("N", "Sorting",    True,  "every late parcel of a passed station that has a backup trip goes to it"),
+    "SLR8_refuse":       ("N", "Load",       True,  "any other trip that stops there on time with room takes the parcel"),
     "I3_crews":          ("D", "Inbound",    False, "each inbound bay keeps its own crew"),
     "D1_free_door":      ("D", "Dispatch",   False, "a trailer docks at its planned time even if its door is free earlier"),
     "D1_handover":       ("D", "Dispatch",   True,  "a complete trailer is never released early to free the door"),
@@ -41,7 +45,8 @@ SWITCHES = {
     "full_leaves_early": ("D", "Dispatch",   False, "a full trailer waits for P"),
 }
 NEEDS = {"D1_handover": ["reports", "SDR3"], "D1_free_door": ["SDR3"], "D3_hold": ["reports", "LDR7_hold"], "D4_reports": ["reports", "D4_help"],
-         "D5_same_day": ["LDR7_take"], "DSR4": ["D6_move_on"], "SIR1": ["I3_crews"]}
+         "D5_same_day": ["LDR7_take"], "DSR4": ["D6_move_on"], "SIR1": ["I3_crews"],
+         "SIR1_refuse": ["SIR1"], "DSR4_refuse": ["DSR4"], "SLR8_refuse": ["SLR8"]}
 
 WEIGHTS = {
     "overflow_weight": 4.0,      # parcel-minutes per parcel sent to the door-floor overflow (2 extra laps x 2 min)
@@ -56,6 +61,7 @@ WEIGHTS = {
     "d3_search_min": 240.0,      # D3: candidate leave times are searched up to U + this (a search range, not a limit on the wait)
     "ride_min": 3.2,             # reports: belt end of an inbound bay -> outbound door, minutes
     "overdue_default_min": 30.0, # reports: expected lateness of an overdue truck before any late truck has been seen
+    "loop_soft_cap_share": 0.90, # S3: Sorting asks Inbound to slow down (SIR1) when the loop holds this share of its capacity; it resumes at 0.80
 }
 
 PRESETS = {
@@ -72,6 +78,7 @@ ONE_OFF = {
     "agentic__no-early-dock": {"D1_free_door": False, "D1_handover": False},
     "agentic__no-requests":   {"SIR1": False, "SDR3": False, "DSR4": False, "LDR7_hold": False, "LDR7_take": False, "SLR8": False},
     "agentic__no-reports":    {"reports": False},
+    "agentic__no-refusals":   {"SIR1_refuse": False, "DSR4_refuse": False, "SLR8_refuse": False},
 }
 
 

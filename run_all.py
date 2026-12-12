@@ -1,21 +1,20 @@
 """
 run_all.py  -  every run behind the results, then the results pages
 ===================================================================
-    python run_all.py                     everything (about 1.5 to 2.5 hours on a laptop, two runs at a time)
-    python run_all.py --only main         conventional and agentic for the ten cases
+    python run_all.py                     everything: both models on the ten cases, then the runs with one part switched off
+    python run_all.py --only main         Conventional baseline and Agentic, all ten cases (20 runs)
+    python run_all.py --only oneoff       the agentic workflow with one part switched off, on C1, C2, BC1 and D2 (24 runs)
     python run_all.py --cases C2 BC1      only these cases
     python run_all.py --jobs 1            one run at a time (less memory)
     python run_all.py --skip-existing     keep runs whose output folder already has kpi.json
     python run_all.py --pages             only rebuild the results pages from the existing outputs (seconds)
 
 Runs (each writes outputs/<folder>/<case>/):
-    main         conventional and agentic, all ten cases
-    oneoff       agentic with one part switched off, on C1, C2, BC1 and D2:
-                 agentic__no-hold, agentic__no-help, agentic__no-early-dock, agentic__no-requests, agentic__no-reports
-    sanity       the agentic engine with every decision and request off (reports on), on BASE and C2
-    sensitivity  agentic on C2 with the overflow weight 10 instead of 4
+    main     conventional and agentic, all ten cases
+    oneoff   agentic with one part switched off, on C1, C2, BC1 and D2:
+             agentic__no-hold, agentic__no-help, agentic__no-early-dock, agentic__no-requests, agentic__no-reports, agentic__no-refusals
 Works on Windows, macOS and Linux (only the Python standard library is used here). The demand cases D2 and D3 need about
-1 GB of memory each, so two of them never run at the same time.
+1 GB of memory each, so two of them never run at the same time unless --heavy-parallel is given.
 """
 from __future__ import annotations
 
@@ -29,7 +28,7 @@ ROOT = Path(__file__).resolve().parent
 HUB = ROOT / "code" / "hub.py"
 CASES = ["BASE", "C1", "C2", "BC1", "D1", "D2", "D3", "R1", "R2", "R3"]
 ONE_OFF_CASES = ["C1", "C2", "BC1", "D2"]
-ONE_OFF = ["agentic__no-hold", "agentic__no-help", "agentic__no-early-dock", "agentic__no-requests", "agentic__no-reports"]
+ONE_OFF = ["agentic__no-hold", "agentic__no-help", "agentic__no-early-dock", "agentic__no-requests", "agentic__no-reports", "agentic__no-refusals"]
 HEAVY = {"D2", "D3"}
 
 
@@ -43,17 +42,12 @@ def plan(only, cases):
         for c in [c for c in ONE_OFF_CASES if c in cases]:
             for f in ONE_OFF:
                 jobs.append((f, c, ["--preset", f, "--name", f]))
-    if only in ("all", "sanity"):
-        for c in [c for c in ("BASE", "C2") if c in cases]:
-            jobs.append(("sanity", c, ["--preset", "sanity"]))
-    if only in ("all", "sensitivity") and "C2" in cases:
-        jobs.append(("agentic__overflow-weight-10", "C2", ["--settings", str(ROOT / "code" / "settings_overflow10.json")]))
     return jobs
 
 
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--only", default="all", choices=["all", "main", "oneoff", "sanity", "sensitivity"])
+    ap.add_argument("--only", default="all", choices=["all", "main", "oneoff"])
     ap.add_argument("--cases", nargs="*", default=CASES)
     ap.add_argument("--jobs", type=int, default=2)
     ap.add_argument("--skip-existing", action="store_true")
@@ -89,11 +83,8 @@ def main(argv=None):
             time.sleep(2)
         print(f"all runs finished in {(time.time() - t0) / 60:.1f} min" + (f"; FAILED: {', '.join(failed)}" if failed else ""))
     sys.path.insert(0, str(ROOT / "code"))
-    import scenarios
-    from dashboard import build_index, kpi_page, agent_page, hub_page
-    hub_page.write_hub_shell(out)                                       # the one hub replay dashboard: every run with a hub_data.js
-    kpi_page.write_kpi_page(out, scenarios.catalog())
-    agent_page.write_comm_page(out, scenarios.catalog())
+    from dashboard import build_index, hub_page
+    hub_page.write_hub_shell(out)                                       # the hub playback page: every main run with a hub_data.js
     build_index.build(out)
 
 

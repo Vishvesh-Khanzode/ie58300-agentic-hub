@@ -45,7 +45,8 @@ class AgenticPolicy:
         cap = int(hc.loop_capacity)
         crews = None
         if sw["I3_crews"]:                                                             # SIR1 off: the loop never asks the helper crews to go back
-            crews = dict(IA.CREW, soft=int(round(IA.SOFT_SHARE * cap)) if sw["SIR1"] else 10 ** 9, resume=int(round(IA.RESUME_SHARE * cap)) if sw["SIR1"] else 0)
+            soft_share = float(w.get("loop_soft_cap_share", IA.SOFT_SHARE)); resume_share = soft_share - (IA.SOFT_SHARE - IA.RESUME_SHARE)
+            crews = dict(IA.CREW, soft=int(round(soft_share * cap)) if sw["SIR1"] else 10 ** 9, resume=int(round(resume_share * cap)) if sw["SIR1"] else 0)
         win = st["win"]
         return {"prio": self.keys, "crews": crews, "stage_release": bool(sw["D6_move_on"]), "release_idle_min": float(w["move_on_idle_min"]),
                 "slr8": bool(sw["SLR8"]), "dsr4": bool(sw["DSR4"]), "agentic_load": True, "help_factor": float(w["help_factor"]), "help_win": {}, "r_ld_k": None,
@@ -161,24 +162,37 @@ class AgenticPolicy:
             extra.append([t, "LDR7_take", "Load", "Dispatch", ids[k0], f"take {n} missed {types[ty]} parcels", "yes", f"on {ids[kk]}", f"{n} parcels", t])
         for e in self.best["pol"].get("ev", []):                                      # SIR1 (Sorting -> Inbound) and SLR8 (Sorting -> Load), as the play recorded them
             if e[0] == "SIR1":
-                _, t, occ, nh = e
-                extra.append([t, "SIR1", "Sorting", "Inbound", "loop", f"loop at {occ} parcels: slow or pause unloading", "yes" if nh else "no",
-                              (f"{nh} helper crew{'s' if nh > 1 else ''} back to {'their' if nh > 1 else 'its'} own bay" if nh else "no helper crew active, nothing to slow; the arm-buffer pause still applies"), f"loop {occ}", t])
+                _, t, occ, nh, nkept, kept_txt = e
+                home = nh - nkept
+                if not nh:
+                    ans, why = "no", "no helper crew active, nothing to slow; the arm-buffer pause still applies"
+                elif not nkept:
+                    ans, why = "yes", f"{nh} helper crew{'s' if nh > 1 else ''} back to {'their' if nh > 1 else 'its'} own bay" + (f" ({kept_txt})" if kept_txt else "")
+                else:
+                    ans = "partly" if home else "no"
+                    why = f"{nkept} helper crew{'s' if nkept > 1 else ''} kept, {home} back home: {kept_txt}"
+                extra.append([t, "SIR1", "Sorting", "Inbound", "loop", f"loop at {occ} parcels: slow or pause unloading", ans, why, f"loop {occ}; helpers {nh}, kept {nkept}", t])
         sl = {}
         for e in self.best["pol"].get("ev", []):
             if e[0] == "SLR8":
-                _, t, k, ty, kk = e
-                r = sl.setdefault((k, ty, int(t)), {"t": t, "ok": {}, "no": 0})          # one row per trailer, destination and minute
+                _, t, k, ty, kk, why, nums = e
+                r = sl.setdefault((k, ty, int(t)), {"t": t, "ok": {}, "no": 0, "ref": 0, "why": "", "nums": "", "save": 0.0})   # one row per trailer, destination and minute
                 if kk >= 0:
                     r["ok"][kk] = r["ok"].get(kk, 0) + 1
+                    if nums.startswith("saves "):
+                        r["save"] += float(nums.split()[1])
+                elif kk == -2:                                                         # Load refused: the parcel's fallback trip is no worse
+                    r["ref"] += 1; r["why"] = r["why"] or why; r["nums"] = r["nums"] or nums
                 else:
                     r["no"] += 1
         for (k, ty, _m), r in sl.items():
-            n = sum(r["ok"].values())
-            ans = "yes" if n and not r["no"] else ("partly" if n else "no")
+            n = sum(r["ok"].values()); bad = r["no"] + r["ref"]
+            ans = "yes" if n and not bad else ("partly" if n else "no")
+            parts = ([f"{n} parcels to " + ", ".join(ids[x] for x in list(r["ok"])[:3])] if n else []) + \
+                    ([f"{r['ref']} refused: {r['why']}"] if r["ref"] else []) + ([f"{r['no']}: no other trip stops there on time with room"] if r["no"] else [])
             extra.append([r["t"], "SLR8", "Sorting", "Load", ids[k], f"{types[ty]} parcels of {ids[k]}: no backup in their freight group", ans,
-                          (f"{n} parcels to " + ", ".join(ids[x] for x in list(r["ok"])[:3]) if n else "no other trip stops there on time with room") + (f"; {r['no']} found none" if n and r["no"] else ""),
-                          f"{n + r['no']} parcels", r["t"]])
+                          "; ".join(parts), f"{n + bad} parcels" + (f"; saves {r['save']:.0f} parcel-min against their fallback trips" if r["save"] else "")
+                          + (f"; refused: {r['nums']}" if r["nums"] else ""), r["t"]])
         stg = d.get("stg")
         if stg is not None and (stg["target"] < 0).any():
             nt = stg["target"] < 0

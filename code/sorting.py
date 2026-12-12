@@ -299,7 +299,7 @@ def simulate_sorting(hc: SortingConfig, P: dict, win: pd.DataFrame, stage=None, 
                                                             # Default True. The Conventional baseline (same_rules.py) sets False: the loader moves on, nobody is asked
     relsd = [False] * (ntr * MS)                             # stage passed by a stage release (D6): its late parcels are stragglers (DSR4)
     cur_k = [-1] * NOB                                       # trailer docked last at each outbound bay (HUB_140K_SORT, was 6)
-    cnt_ag = {"dsr4_alt": 0, "dsr4_kept": 0, "slr8": 0, "d6": 0}
+    cnt_ag = {"dsr4_alt": 0, "dsr4_kept": 0, "dsr4_refused": 0, "slr8": 0, "slr8_refused": 0, "sir1_kept": 0, "d6": 0}
     st90 = [False] * NOB; stF = [False] * NOB
 
     # what Sorting can see of every trailer's loader and every bay's floor worker (a running queue, updated as parcels become loadable)
@@ -496,10 +496,17 @@ def simulate_sorting(hc: SortingConfig, P: dict, win: pd.DataFrame, stage=None, 
             finally:
                 slr8_pass[0] = False
             if got2 is not None and got2 != "wait":
+                nums_ = ""
+                if ON_SLR8R:                                                    # SLR8 refusal: Load says no when the parcel's fallback trip is no worse
+                    take, why_, nums_ = slr8_value(p, t, k, got2[0], got2[1])
+                    if not take:
+                        cnt_ag["slr8_refused"] += 1
+                        ev.append(("SLR8", t, k, typ_l[p], -2, why_, nums_))
+                        return None
                 cnt_ag["slr8"] += 1
-                ev.append(("SLR8", t, k, typ_l[p], got2[0]))
+                ev.append(("SLR8", t, k, typ_l[p], got2[0], "", nums_))
                 return got2
-            ev.append(("SLR8", t, k, typ_l[p], -1))
+            ev.append(("SLR8", t, k, typ_l[p], -1, "", ""))
         return None
 
     slr8_on = bool(AG and use_alt and pol.get("slr8")); slr8_pass = [False]
@@ -526,6 +533,7 @@ def simulate_sorting(hc: SortingConfig, P: dict, win: pd.DataFrame, stage=None, 
     # change for future times only; one door worker and one loader per door, parcel by parcel; a trailer leaves when the clock reaches the moment Dispatch
     # chose from the reports; D1, D3, D4, D6 decide here and write the live log. Nothing below runs in the conventional workflow (pol None) or the replay.
     LIVE = bool(AG and pol.get("live"))
+    ON_DSR4R = ON_SLR8R = ON_SIR1R = False                                      # the refusal rules of Sorting (DSR4), Load (SLR8) and Inbound (SIR1): live only
     if LIVE:
         from agents import live_math as LM
         assert dyn and pol.get("prio") is not None, "the live play needs the inbound bays inside the loop (Prio order)"
@@ -536,6 +544,7 @@ def simulate_sorting(hc: SortingConfig, P: dict, win: pd.DataFrame, stage=None, 
         RIDE = float(WT["ride_min"]); SHARE = float(WT["dock_trigger_share"])
         ON_D1F = bool(SW["D1_free_door"]); ON_D1H = bool(SW["D1_handover"]); ON_D3 = bool(SW["D3_hold"] and use_alt); ON_D4 = bool(SW["D4_help"])
         ON_D4R = bool(SW["D4_reports"]); ON_SDR3 = bool(SW["SDR3"]); ON_DSR4 = bool(SW["DSR4"]); ON_D5 = bool(SW["D5_same_day"])
+        ON_DSR4R = bool(SW.get("DSR4_refuse", False)); ON_SLR8R = bool(SW.get("SLR8_refuse", False)); ON_SIR1R = bool(SW.get("SIR1_refuse", False))
         IDLE_P = REL_IDLE if D6 else INF
         clo = {}
         for cb_, ca_, ce_ in (pol.get("out_closures") or []):
@@ -549,6 +558,7 @@ def simulate_sorting(hc: SortingConfig, P: dict, win: pd.DataFrame, stage=None, 
                     x = e_
             return x
         ids_o = [str(x) for x in (pol.get("truck_ids") if pol.get("truck_ids") is not None else range(ntr))]
+        oP = [float(x) for x in P["orig_P"]] if "orig_P" in P else None        # planned departure of each parcel's first trip ("more than a day late")
         P_l = win["P_min"].tolist(); dock0 = list(dock_l); U0 = list(U_l); Uk = list(U_l)
         prv_k = [-1] * ntr; nxt_k = [-1] * ntr
         for b_ in range(NOB):
@@ -615,7 +625,7 @@ def simulate_sorting(hc: SortingConfig, P: dict, win: pd.DataFrame, stage=None, 
                     for j_, kk_ in enumerate(ks_):
                         trip_of[int(kk_)] = (trip_, j_)
         else:
-            ON_D3 = False
+            ON_D3 = False; ON_SLR8R = False; ON_SIR1R = False                   # no fallback trips known: the refusal rules that price a miss are off
 
         def fallback(ty, tau):
             """F: when a parcel missed at tau reaches its stop on its fallback trip (D5's rule: the first trip to that stop docking after the miss;
@@ -623,6 +633,84 @@ def simulate_sorting(hc: SortingConfig, P: dict, win: pd.DataFrame, stage=None, 
             x = tau if ON_D5 else tau + 1440.0 - 480.0
             d_ = fb_d[ty]; j_ = int(np.searchsorted(d_, x, side="right"))
             return float(fb_v[ty][j_]) if j_ < len(d_) else tau + 2880.0
+
+        # ---- the refusal rules of Sorting (DSR4), Load (SLR8) and Inbound (SIR1), priced like Dispatch prices its decisions (parcel-minutes:
+        #      a parcel that misses its trailer costs the delay to its fallback trip, D5's rule; a parcel sent to the door-floor overflow costs W_OV)
+        def keep_strag(p, k, s, tb, b):
+            """DSR4 (Sorting): keep a late parcel of a passed station on its own trailer when it costs that trailer nothing: the door worker
+            puts it on the floor before the cut-off, and the loader can load it before the trailer's planned departure P and before the
+            trailer would be ready without it (its floor loaded and every other parcel reported as coming arrived). Then the trailer leaves
+            exactly when it would have left, and the parcel rides its own trip instead of a later backup. Otherwise it goes to a backup trip
+            as before. (After P a hold (D3) prices a parcel it does not catch with the staging-box fallback, so a late parcel kept for a held
+            trailer would overvalue the hold.) Returns (keep, projected load time)."""
+            if gone[k]:
+                return False, INF
+            t0 = tb - d_out_bay[b] / v_arm
+            ld_adv(k, t0)
+            tf = ((tb if tb > fw[b] else fw[b]) + 1.0 / r_fl) if r_fl > 0 else tb
+            if tf > lim_l[k] + 1e-9:
+                return False, INF
+            base = k * MS; ahead = 0
+            see_box(t0)
+            for s2 in range(s):
+                ahead += tot[base + s2] - unseen[base + s2] - loaded[base + s2]
+            ahead += arr[base + s] - loaded[base + s] + 1
+            start = ldt[k] if dkd[k] else dock_l[k]
+            start = start if start > t0 else t0
+            fin = max(start + ahead / ld_rate(k, t0), tf + 1.0 / ld_rate(k, t0))
+            if fin > P_l[k] + 1e-9:
+                return False, fin
+            had = p in infl[k]
+            infl[k].discard(p)
+            lo_o, hi_o = coming(k, t0, lim_l[k])                                 # the other parcels reported as coming for k
+            if had:
+                infl[k].add(p)
+            ready_o = start + (len(rdy[k]) + len(incq[k])) / ld_rate(k, t0)      # its floor loaded
+            if hi_o > -INF:
+                ready_o = max(ready_o, min(hi_o, lim_l[k]) + 1.0 / ld_rate(k, t0))
+            return fin <= ready_o + 1e-9, fin
+
+        def slr8_value(p, t, k, kk, b2):
+            """SLR8 (Load): the parcel has no backup in its freight group; trip kk stops at its station on time and has room.
+            Load takes it unless missing its trailer and riding its fallback trip (D5's rule) would deliver it no later than kk does, counting
+            W_OV if it would reach kk's door floor while that floor is full; and never more than a day after its first trip's planned departure.
+            Returns (take, reason, numbers)."""
+            ty = typ_l[p]
+            t_new = Pm_l[kk] + float(off_tab[kk, ty])
+            extra = W_OV if (floor[b2] >= F and not (t >= dock_l[kk] and st_l[p] <= osl[kk])) else 0.0
+            f_i = fallback(ty, max(t, lim_l[k]))
+            if oP is not None and Pm_l[kk] - oP[p] > 1440.0 + 1e-9:
+                return False, "it would arrive more than a day after its first trip's planned departure", f"{ids_o[kk]} leaves {Pm_l[kk] - oP[p]:.0f} min after P"
+            if t_new + extra >= f_i - 1e-9:
+                return False, "its fallback trip delivers it no later", f"{ids_o[kk]} delivers at {ckt(t_new)}{' + overflow ' + format(W_OV, 'g') if extra else ''}; fallback {ckt(f_i)}"
+            return True, "", f"saves {f_i - t_new - extra:.0f} parcel-min against its fallback"
+
+        def sir1_keep(h, t):
+            """SIR1 (Inbound): the loop is at its soft cap and Sorting asks Inbound to slow down. Inbound keeps helper crew h (answers partly)
+            when sending it home would make parcels still in its truck miss their trailer's cut-off, and those misses (each priced with its
+            fallback trip) cost more than the extra laps the helper's extra parcels cause on the full loop (W_OV each). Returns (keep, numbers)."""
+            b_ = helping[h]
+            i_ = busy[b_] if b_ >= 0 else -1
+            if i_ < 0:
+                return False, "its truck is done"
+            n_ = float(loadR[i_] - k_em[b_])
+            if n_ <= 0:
+                return False, "its truck is done"
+            miss_c = 0.0; n_miss = 0
+            for k_ in range(ntr):
+                if gone[k_] or not rem[k_]:
+                    continue
+                for (j_, s_), (c_, p0_) in rem[k_].items():
+                    if j_ != i_:
+                        continue
+                    ty_ = typ_x[p0_]; t_k = P_l[k_] + off_x[k_, ty_]; f_k = fallback(ty_, lim_l[k_])
+                    for q_ in range(c_):
+                        x1 = t + (q_ + 0.5) / c_ * n_ / Uu + RIDE                 # one crew
+                        x2 = t + (q_ + 0.5) / c_ * n_ / (FAC * Uu) + RIDE         # with the helper
+                        if x1 > lim_l[k_] + 1e-9 and x2 <= lim_l[k_] + 1e-9:
+                            n_miss += 1; miss_c += max(0.0, f_k - t_k)
+            laps = W_OV * n_ * (1.0 - 1.0 / FAC)
+            return miss_c > laps, f"{n_miss} parcels would miss ({miss_c:.0f} parcel-min) against {laps:.0f} parcel-min of extra laps"
 
         def ckt(m):
             m = float(m); d_ = int(m // 1440) + 1; r_ = m - (d_ - 1) * 1440 + 360
@@ -1236,10 +1324,17 @@ def simulate_sorting(hc: SortingConfig, P: dict, win: pd.DataFrame, stage=None, 
                 home_at[h] = t + WALK
 
             def soft_cap(t):
-                ev.append(("SIR1", t, occ, sum(1 for h in range(nb) if helping[h] >= 0)))
+                nh_ = sum(1 for h in range(nb) if helping[h] >= 0); kept_ = []; txt_ = []
                 for h in range(nb):
                     if helping[h] >= 0:
+                        if ON_SIR1R:                                            # SIR1 refusal: Inbound keeps a helper whose truck feeds a trailer near its cut-off
+                            keep_, nums_ = sir1_keep(h, t)
+                            txt_.append(f"crew of B{h + 1} at B{helping[h] + 1} {'stays' if keep_ else 'goes home'}: {nums_}")
+                            if keep_:
+                                kept_.append(h); cnt_ag["sir1_kept"] += 1
+                                continue
                         release_helper(h, t, "SIR1")
+                ev.append(("SIR1", t, occ, nh_, len(kept_), "; ".join(txt_)))
 
             def crew_check(t):
                 if not crew_on or capblock[0] or yard:
@@ -1346,8 +1441,15 @@ def simulate_sorting(hc: SortingConfig, P: dict, win: pd.DataFrame, stage=None, 
             if use_alt and mv[p] < MAXMV and not cut_l[p]:
                 direct = t >= dock_l[k] and s <= osl[k]
                 refused = (not direct) and ((floor[b] >= F and flr[p] >= R) or (H > 0 and floor[b] >= H))        # would go to the overflow floor, or the floor is at its hard limit
-                strag = DSR4 and 0 <= s < osl[k] and relsd[k * MS + s]                                            # DSR4: its stage was passed by a stage release (SAME_RULES_B: was D6)
-                if refused or strag or not proj_ok(k, s, t + dout_l[p] / v_arm, b):
+                strag = DSR4 and 0 <= s < osl[k] and relsd[k * MS + s]                                            # DSR4: its stage was passed by a stage release (D6)
+                kept_r = False
+                if strag and ON_DSR4R and not refused:                                                            # DSR4 refusal: it makes its own trailer at no cost to it
+                    kept_r, fin_r = keep_strag(p, k, s, t + dout_l[p] / v_arm, b)
+                    if kept_r:
+                        cnt_ag["dsr4_refused"] += 1
+                        ev.append(("STRAG", t, k, s, -2))
+                        sn_ = strag_n.setdefault((k, s), [0, 0, 0]); sn_[2] += 1
+                if not kept_r and (refused or strag or not proj_ok(k, s, t + dout_l[p] / v_arm, b)):
                     got = pick_alt(p, t, k)
                     if strag:
                         cnt_ag["dsr4_alt" if (got is not None and got != "wait") else "dsr4_kept"] += 1
@@ -1355,7 +1457,7 @@ def simulate_sorting(hc: SortingConfig, P: dict, win: pd.DataFrame, stage=None, 
                             got = None
                         ev.append(("STRAG", t, k, s, got[0] if got is not None else -1))
                         if LIVE:
-                            sn_ = strag_n.setdefault((k, s), [0, 0]); sn_[0 if got is not None else 1] += 1
+                            sn_ = strag_n.setdefault((k, s), [0, 0, 0]); sn_[0 if got is not None else 1] += 1
                     if got == "wait" and rot[p] < ALAPS:
                         rot[p] += 1; passes[p] += 1                             # ride the loop until the alternate bay is assigned
                         cnt += 1
@@ -1498,9 +1600,12 @@ def simulate_sorting(hc: SortingConfig, P: dict, win: pd.DataFrame, stage=None, 
             if not gone[k]:
                 raise RuntimeError(f"live play ended with trailer {ids_o[k]} still at its door")
         for (kk, o), rid in d6_req.items():
-            na_, nk_ = strag_n.get((kk, o), [0, 0])
-            lg_ans(rid, rlog[rid][0], "yes" if na_ and not nk_ else ("partly" if na_ else ("no" if nk_ else "yes")),
-                   (f"{na_} sent to a backup trip" + (f", {nk_} had none (loaded out of order)" if nk_ else "")) if (na_ or nk_) else "no late parcel reached the junction before the cut-off")
+            na_, nk_, nr_ = strag_n.get((kk, o), [0, 0, 0])
+            ans_ = "yes" if na_ and not (nk_ or nr_) else ("partly" if na_ else ("no" if (nk_ or nr_) else "yes"))
+            parts_ = ([f"{na_} sent to a backup trip"] if na_ else []) + ([f"{nr_} kept: they reach their own trailer and are loaded before it leaves (no re-route, no delay)"] if nr_ else []) + \
+                     ([f"{nk_} had no backup trip (loaded out of order)"] if nk_ else [])
+            lg_ans(rid, rlog[rid][0], ans_, "; ".join(parts_) if parts_ else "no late parcel reached the junction before the cut-off",
+                   f"sent {na_}, kept {nr_}, no backup {nk_}")
         Ufin = np.array(Uk); depa = np.array(dep)
         res["t_floor"] = np.array(tfl, dtype=float)
         res["live"] = {"comp": np.array(comp, dtype=float), "start_load": np.array(sst, dtype=float), "dep": depa, "U": Ufin, "U0": np.array(U0),

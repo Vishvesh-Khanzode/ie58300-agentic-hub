@@ -142,11 +142,13 @@ def build(pol, d: dict):
             _, t, b, rate, h, why = e
             M(t, "ISM2", f"B{b + 1}", f"bay B{b + 1} unloads at {rate:.0f} parcels/min ({why})")
         elif e[0] == "SIR1":
-            _, t, occ, nh = e
+            _, t, occ, nh, nkept, kept_txt = e
             bus.decision(t, "S3", "", f"loop at its soft cap ({occ} of {hc.loop_capacity}): ask Inbound to slow down")
             rid = bus.request(t, "SIR1", "", f"loop at {occ} of {hc.loop_capacity}: slow or pause unloading")
-            if nh:
-                bus.answer(t, "SIR1", rid, True, "", f"{nh} helper crew{'s' if nh > 1 else ''} back to {'their' if nh > 1 else 'its'} own bay: unloading back to U")
+            if nh and nkept < nh:
+                bus.answer(t, "SIR1", rid, True, "", f"{nh - nkept} helper crew{'s' if nh - nkept > 1 else ''} back to {'their' if nh - nkept > 1 else 'its'} own bay" + (f" ({kept_txt})" if kept_txt else ""))
+            elif nh:
+                bus.answer(t, "SIR1", rid, False, "", kept_txt)
             else:
                 bus.answer(t, "SIR1", rid, False, "", f"no helper crew active, nothing to slow; the {hc.arm_buffer}-parcel arm-buffer pause (P2) still applies")
         elif e[0] == "SIM1":
@@ -204,17 +206,22 @@ def build(pol, d: dict):
     sl = {}
     for e in ev:
         if e[0] == "SLR8":
-            _, t, k, ty, kk = e
-            r = sl.setdefault((k, ty), {"t": t, "ok": {}, "no": 0})
+            _, t, k, ty, kk = e[:5]
+            r = sl.setdefault((k, ty), {"t": t, "ok": {}, "no": 0, "ref": 0, "why": ""})
             if kk >= 0:
                 r["ok"][kk] = r["ok"].get(kk, 0) + 1
+            elif kk == -2:
+                r["ref"] += 1; r["why"] = r["why"] or e[5]
             else:
                 r["no"] += 1
     for (k, ty), r in sl.items():
         rid = bus.request(r["t"], "SLR8", ids_o[k], f"{types[ty]} parcels of {ids_o[k]}: no feasible alternate in their freight group")
+        extra_ = (f"; {r['ref']} refused: {r['why']}" if r["ref"] else "") + (f"; {r['no']} found no trip" if r["no"] and r["ok"] else "")
         if r["ok"]:
             n = sum(r["ok"].values())
-            bus.answer(r["t"], "SLR8", rid, True, ids_o[k], f"{n} parcels to " + ", ".join(ids_o[x] for x in list(r["ok"])[:3]) + (" …" if len(r["ok"]) > 3 else "") + " (stops there, on time, room)")
+            bus.answer(r["t"], "SLR8", rid, True, ids_o[k], f"{n} parcels to " + ", ".join(ids_o[x] for x in list(r["ok"])[:3]) + (" …" if len(r["ok"]) > 3 else "") + " (stops there, on time, room)" + extra_)
+        elif r["ref"]:
+            bus.answer(r["t"], "SLR8", rid, False, ids_o[k], f"refused {r['ref']}: {r['why']}" + (f"; {r['no']} found no trip" if r["no"] else ""))
         else:
             bus.answer(r["t"], "SLR8", rid, False, ids_o[k], "no other trip stops there on time with room")
     # road closures (route closure, R cases)
