@@ -43,7 +43,7 @@ python run_all.py --only main                          # both models, all ten ca
 python run_all.py --pages                              # only rebuild the pages from the existing outputs (seconds)
 ```
 
-Each run writes `outputs/<preset>/<case>/` and rebuilds the pages. Open **`outputs/index.html`** for the results and **`outputs/hub_dashboard.html`** to play the runs back (double-click; no server, no internet). Add `--no-open` to stop the browser from opening after a run.
+Each run writes `outputs/<preset>/<case>/` and rebuilds the pages. Open **`outputs/index.html`** for the results, **`outputs/kpi_dashboard.html`** for the team's six KPIs per case and per day, and **`outputs/hub_dashboard.html`** to play the runs back (double-click; no server, no internet). Add `--no-open` to stop the browser from opening after a run.
 
 **Operating cases** (`--case`):
 
@@ -108,28 +108,28 @@ Measured on a cloud machine with two cores, two runs at a time; a laptop is simi
 | Effect of each part of the agentic workflow | `outputs/tables/effect_of_each_part.csv` (home page, Effect of each part) |
 | Demand-variation cases | `outputs/tables/demand_variation_cases.csv` |
 | Every run with its settings and checks | `outputs/tables/all_runs.csv` |
+| The team's six KPIs (K1 to K6) per case and per day, each model, compared, and with one part off | `outputs/kpi_dashboard.html` (the KPI page), from each run's `kpi.json` |
 | A single trailer, request or decision | `run.html`, `decisions_log.csv` and `requests_log.csv` of that run |
 | The refusal rules and their formulas | `docs/refusal_rules.md` |
 
-The pages and the tables are written by the same script (`code/dashboard/build_index.py`), so they cannot disagree.
+The pages and the tables are written by the same script (`code/dashboard/build_index.py`), so they cannot disagree; `code/planning_tools/check_dashboards.py` checks the playback, the run pages and the KPI page against the model's own numbers.
 
 ## Results in short
 
-Conventional baseline / **Agentic**, one week per case. The full table, with every KPI, is on the results home page and in `outputs/tables/`.
+Conventional baseline / **Agentic**, one week per case. K1 to K6 are the team's six KPIs; the KPI page (`outputs/kpi_dashboard.html`) shows them per day. The full table, with every measure, is on the results home page and in `outputs/tables/`.
 
-| Case | Missed parcels | More than a day late | Trailers leaving after P | Yard hold per truck (min) | Door-floor overflow |
-|---|---|---|---|---|---|
-| BASE | 0 / **0** | 0 / **0** | 4 / **3** | 3.3 / **4.4** | 336,676 / **4,452** |
-| C1 | 155 / **0** | 0 / **0** | 8 / **7** | 3.3 / **4.4** | 322,383 / **7,188** |
-| C2 | 1,005 / **24** | 0 / **0** | 79 / **20** | 3.1 / **4.3** | 281,181 / **13,182** |
-| BC1 | 3,308 / **1,611** | 0 / **0** | 9 / **8** | 3.5 / **4.5** | 338,132 / **7,099** |
-| D1 | 0 / **0** | 0 / **0** | 3 / **2** | 3.9 / **4.9** | 351,675 / **5,148** |
-| D2 | 61,096 / **26,657** | 16,197 / **13,749** | 151 / **159** | 74.8 / **74.5** | 362,830 / **77,406** |
-| D3 | 53,120 / **22,754** | 5,739 / **4,917** | 276 / **225** | 91.9 / **91.5** | 268,973 / **28,700** |
-| R1 | 0 / **0** | 0 / **0** | 4 / **3** | 3.3 / **4.4** | 336,676 / **4,452** |
-| R2 | 412 / **412** | 0 / **0** | 4 / **3** | 3.3 / **4.4** | 337,240 / **4,899** |
-| R3 | 1,252 / **1,252** | 0 / **0** | 4 / **3** | 3.3 / **4.4** | 338,109 / **5,450** |
-
+| Case | Missed parcels (K5) | More than a day late (K5) | Trailers leaving after P (K1) | Yard hold per truck, min (K2) | Unloading paused, min (K3) | Re-routed parcels (K4) | Staging-box overflow (K6) | Door-floor overflow (added) |
+|---|---|---|---|---|---|---|---|---|
+| BASE | 0 / **0** | 0 / **0** | 4 / **3** | 3.3 / **4.4** | 1 / **0** | 4,059 / **1,461** | 0 / **0** | 336,676 / **4,452** |
+| C1 | 155 / **0** | 0 / **0** | 8 / **7** | 3.3 / **4.4** | 2 / **0** | 4,346 / **1,457** | 0 / **0** | 322,383 / **7,188** |
+| C2 | 1,005 / **24** | 0 / **0** | 79 / **20** | 3.2 / **4.3** | 0 / **0** | 5,041 / **4,211** | 0 / **0** | 281,181 / **13,182** |
+| BC1 | 3,308 / **1,611** | 0 / **0** | 9 / **8** | 3.5 / **4.5** | 0 / **0** | 7,306 / **3,320** | 0 / **0** | 338,132 / **7,099** |
+| D1 | 0 / **0** | 0 / **0** | 3 / **2** | 3.9 / **4.9** | 2 / **0** | 4,048 / **1,170** | 0 / **0** | 351,675 / **5,148** |
+| D2 | 61,096 / **26,657** | 16,197 / **13,749** | 151 / **159** | 74.8 / **74.5** | 0 / **0** | 25,767 / **19,351** | 15,721 / **11,758** | 362,830 / **77,406** |
+| D3 | 53,120 / **22,754** | 5,739 / **4,917** | 276 / **225** | 91.9 / **91.5** | 0 / **0** | 13,870 / **9,170** | 4,448 / **3,099** | 268,973 / **28,700** |
+| R1 | 0 / **0** | 0 / **0** | 4 / **3** | 3.3 / **4.4** | 1 / **0** | 4,059 / **1,461** | 0 / **0** | 336,676 / **4,452** |
+| R2 | 412 / **412** | 0 / **0** | 4 / **3** | 3.3 / **4.4** | 1 / **0** | 4,471 / **1,876** | 0 / **0** | 337,240 / **4,899** |
+| R3 | 1,252 / **1,252** | 0 / **0** | 4 / **3** | 3.3 / **4.4** | 1 / **0** | 5,311 / **2,716** | 0 / **0** | 338,109 / **5,450** |
 
 ## Checks
 

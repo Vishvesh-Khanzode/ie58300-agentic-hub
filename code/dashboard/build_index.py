@@ -9,6 +9,8 @@ trailers.js, decisions_log.csv, requests_log.csv) and writes
                                      workflow, which decision targets which KPI, every run and its checks
     outputs/<preset>/<case>/run.html one run: headline numbers, the requests between agents, the decisions, one trailer from dock to
                                      departure, checks and settings
+    outputs/kpi_dashboard.html       the KPI page: the team's six KPIs per case and per day, for each model, the two compared, and the
+                                     agentic run compared with the same run with one part switched off (kpi_page.write_kpi_page)
     outputs/tables/*.csv             the same numbers for the paper (one script feeds the pages and the tables)
 Plain HTML with the data inside: no server, no internet.
 """
@@ -33,7 +35,7 @@ LABELS = {"conventional": "Conventional baseline", "agentic": "Agentic",
 PART_TEXT = {"agentic__no-hold": "Holding past the limit (D3)", "agentic__no-help": "Loader help (D4)", "agentic__no-early-dock": "Early docking (D1)",
              "agentic__no-requests": "Requests between agents", "agentic__no-reports": "Shared reports", "agentic__no-refusals": "Refusal rules (DSR4, SLR8, SIR1)"}
 
-KPIS = [  # key, words, definition, which way is better, KPI letter (L late departure, H yard hold, M missed, D more than a day late, O overflow)
+KPIS = [  # key, words, definition, which way is better, KPI letter (KPI_LETTERS: the team's six KPIs K1-K6 and the measures added with them)
     ("missed", "Missed parcels", "Parcels left behind by their trailer: on the door floor after the cut-off, or not loaded before it left. All journeys of the week.", "lower", "M"),
     ("outstanding", "Missed, still waiting at the end", "Missed parcels not yet on a later trailer when the week ends.", "lower", "M"),
     ("late1d", "More than a day late", "Parcels that left the hub more than 24 hours after their first trailer's planned departure.", "lower", "D"),
@@ -41,24 +43,27 @@ KPIS = [  # key, words, definition, which way is better, KPI letter (L late depa
     ("late_min", "Minutes past P", "Minutes after P, summed over the trailers that left late.", "lower", "L"),
     ("late_parcel_min", "Late parcel-minutes at stations", "For every parcel: minutes past its due time at its station (missed parcels through their later trip).", "lower", "L"),
     ("yard_wait", "Yard hold per inbound truck (min)", "Mean minutes an inbound truck waited in the yard before unloading.", "lower", "H"),
+    ("paused", "Unloading paused (min)", "Minutes unloading stood still because the inbound arm backed up (sorting loop full), summed over the bays.", "lower", "U"),
+    ("rerouted", "Re-routed parcels", "Parcels Sorting sent to another trip (a backup trip) because their planned trailer could not take them.", "lower", "R"),
     ("door_overflow", "Door-floor overflow", "Parcels that found their door floor full and went to the overflow area (two extra laps).", "lower", "O"),
     ("box_overflow", "Staging-box overflow", "Missed parcels that found the staging box full.", "lower", "O"),
-    ("rerouted", "Parcels on a backup trip", "Parcels Sorting sent to another trip at the junction (not a KPI; shows what the refusal of DSR4 changes).", "none", ""),
 ]
-KPI_LETTERS = {"L": "Late departure", "H": "Yard hold", "M": "Missed parcels", "D": "More than a day late", "O": "Overflow"}
+KPI_LETTERS = {"L": "Late departures (K1), and the added late parcel-minutes", "H": "Inbound hold time (K2)", "U": "Unloading time delay (K3)",
+               "R": "Re-routed parcels (K4)", "M": "Missed parcels (K5)", "D": "More than a day late (K5)",
+               "O": "Overflow: staging box (K6), and the added door-floor overflow"}
 
 # which decision or request targets which KPI, and how each model takes it ("live" = decided during the run from what the agents
 # know at that minute; "rule" = a fixed rule; "-" = not in that model)
 DECISION_MAP = [  # code, owner, what, conventional baseline, agentic, KPI letters
     ("I1", "Inbound", "Yard release order (Prio)", "rule", "rule", "HM"),
     ("I3", "Inbound", "Crew help: an idle crew helps a busy bay of its arm", "-", "live", "HM"),
-    ("SIR1", "Sorting → Inbound", "Request: slow the unloading when the loop is at its soft cap; Inbound may keep a helper (refusal)", "-", "live", "OMH"),
-    ("S1", "Sorting", "Backup trip for a parcel at the junction", "rule", "live", "MD"),
-    ("DSR4", "Dispatch → Sorting", "Request: send late parcels of a passed station to a backup trip; Sorting keeps those that make their own trailer at no cost (refusal)", "-", "live", "ML"),
+    ("SIR1", "Sorting → Inbound", "Request: slow the unloading when the loop is at its soft cap; Inbound may keep a helper (refusal)", "-", "live", "OMHU"),
+    ("S1", "Sorting", "Backup trip for a parcel at the junction", "rule", "live", "MDR"),
+    ("DSR4", "Dispatch → Sorting", "Request: send late parcels of a passed station to a backup trip; Sorting keeps those that make their own trailer at no cost (refusal)", "-", "live", "RML"),
     ("S2", "Sorting", "Extra laps when a door floor is full", "rule", "rule", "O"),
-    ("S3", "Sorting", "Loop admission (sends SIR1 in the agentic run)", "rule", "live", "OH"),
+    ("S3", "Sorting", "Loop admission (sends SIR1 in the agentic run)", "rule", "live", "OHU"),
     ("S4", "Sorting", "Missed parcels let back onto the loop from the staging box", "rule", "rule", "MO"),
-    ("SLR8", "Sorting → Load", "Request: another trip when a parcel has no backup; Load says no when the parcel's fallback trip is no worse (refusal)", "-", "live", "MD"),
+    ("SLR8", "Sorting → Load", "Request: another trip when a parcel has no backup; Load says no when the parcel's fallback trip is no worse (refusal)", "-", "live", "RMD"),
     ("L3", "Load", "Pick-up order of missed parcels", "rule", "rule", "MD"),
     ("SDR3", "Sorting → Dispatch", "Request: dock early, answered by D1", "-", "live", "OM"),
     ("D1", "Dispatch", "Dock early, or hand the door over from a complete trailer", "-", "live", "OM"),
@@ -67,7 +72,7 @@ DECISION_MAP = [  # code, owner, what, conventional baseline, agentic, KPI lette
     ("D4", "Dispatch", "Loader help from an empty door of the same arm", "-", "live", "ML"),
     ("LDR7 take", "Load → Dispatch", "Request: take missed parcels on a later trip, answered by D5", "-", "live", "MDO"),
     ("D5", "Dispatch", "Earliest same-day trip with room for a missed parcel", "rule", "live", "MDO"),
-    ("D6", "Dispatch", "The loader moves on after 5 idle minutes", "rule", "live", "ML"),
+    ("D6", "Dispatch", "The loader moves on after 5 idle minutes (sends DSR4 in the agentic run)", "rule", "live", "MLR"),
     ("U", "Dispatch", "Limit U = min(L, next dock − 10), no P + 30 cap", "rule", "rule", "ML"),
     ("Full", "Dispatch", "A full trailer leaves when full", "rule", "rule", "L"),
 ]
@@ -198,7 +203,12 @@ def build(root: Path) -> Path | None:
               "files": [f for f in ("kpi.json", "kpi_extra.json", "hub_results.xlsx", "decisions_log.csv", "requests_log.csv", "settings_used.json", "checks.csv", "bay_assignment.xlsx") if (d / f).exists()],
               "settings": read_json(d / "settings_used.json") or {}, "depth": len(Path(r["path"]).parts)}
         (d / "run.html").write_text(page(f"{r['case']} · {r['label']}", body, rd, js, pre='<script src="trailers.js"></script>\n'), encoding="utf-8")
-    print("results pages:", root / "index.html", f"({len(runs)} runs)")
+    if str(HERE.parent) not in sys.path:
+        sys.path.insert(0, str(HERE.parent))
+    import scenarios
+    from dashboard import kpi_page
+    kp = kpi_page.write_kpi_page(root, scenarios.catalog(), PART_TEXT)          # the KPI page reads the same kpi.json files
+    print("results pages:", root / "index.html", f"({len(runs)} runs)", "· KPI page:", kp)
     return root / "index.html"
 
 

@@ -7,6 +7,8 @@ Open **`index.html`** first (double-click; it works offline, no server, no inter
 - **Decisions and KPIs**: every decision and request, how each model takes it (live or a fixed rule), and the KPIs it acts on.
 - **Runs and checks**: every run, its checks, and links to its run page and its playback.
 
+**`kpi_dashboard.html`**, the KPI page, shows the team's six KPIs (K1 late departures, K2 inbound hold time, K3 unloading time delay, K4 re-routed parcels, K5 missed parcels, K6 overflow) per case and per day. Its switch picks the Conventional baseline, the Agentic run, the two compared, or the Agentic run compared with the same run with one part switched off.
+
 **`hub_dashboard.html`** plays back the 20 main runs: case buttons at the top, and the **Agent network** switch flips between the Conventional baseline and the Agentic run of the case at the same clock time. It is a playback of finished runs; in the agentic run every decision it shows was taken live, during the run.
 
 ## Folders

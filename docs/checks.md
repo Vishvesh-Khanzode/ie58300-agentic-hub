@@ -60,9 +60,9 @@ The agentic D2 and D3 runs settle.
 
 ## The playback agrees with the model
 
-`python code/planning_tools/check_dashboards.py` opens the playback of all 20 main runs in a headless browser. For every outbound trailer it compares, with the model's output, three counts: parcels that reached the door, parcels loaded, and parcels left behind. It also checks the missed-parcel tile of each run page against `kpi.json`, and that the results home page opens. Needs Playwright; `requirements.txt` says how to install it.
+`python code/planning_tools/check_dashboards.py` opens the playback of all 20 main runs in a headless browser. For every outbound trailer it compares, with the model's output, three counts: parcels that reached the door, parcels loaded, and parcels left behind. It also checks the missed-parcel tile of each run page against `kpi.json`, and that the results home page opens. On the KPI page it opens every case in every position of the switch (Conventional baseline, Agentic, the two compared, and Agentic compared with each of the six one-off runs): 54 views. In each view it compares the six KPI tiles, and the compared run's values below them, with the same KPIs worked out from each run's `kpi.json`. Needs Playwright; `requirements.txt` says how to install it.
 
-**Result: 20 of 20 playbacks and 20 of 20 run pages agree.**
+**Result: 20 of 20 playbacks, 20 of 20 run pages and 54 of 54 KPI-page views agree, with no script error.**
 
 The first try found one disagreement: one trailer in Conventional baseline D3 (T94-D06). The cause was in the page. The playback rebuilt the baseline's loading itself, with one loader per stop. Under Dispatch's rule 6 the loader can move on before a stop is complete, and the page then loaded two stops at once. The model was right. The playback now takes the model's exact loading times, as the agentic playback already did. The ten baseline runs were then re-made, and their `kpi.json` files are again identical to run B.
 

@@ -76,6 +76,8 @@ label.f { display: flex; flex-direction: column; gap: 2px; font-size: 11px; colo
 .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
 .pbanner { font-size: 13px; color: var(--ink2); padding: 8px 14px; border-left: 4px solid var(--accent); }
 .pbanner .live { color: var(--good); }
+.pbanner .plinks { float: right; font-weight: 600; margin-left: 12px; white-space: nowrap; }
+.pbanner .plinks a { color: var(--accent); }
 .kl { display: inline-block; min-width: 16px; padding: 0 4px; margin-right: 4px; border-radius: 4px; background: var(--accent-soft); color: var(--accent); font-weight: 700; letter-spacing: 0; text-align: center; }
 .kpi { padding: 11px 14px; display: flex; flex-direction: column; gap: 2px; min-width: 0; }
 .kpi .k { font-size: 11px; text-transform: uppercase; letter-spacing: .07em; color: var(--ink3); }
@@ -544,7 +546,8 @@ function boot(WF, keep) {
     </div>
   </div>
   <div class="panel pbanner"><b>Playback of a finished run.</b> Nothing is decided while you watch: the page replays what the run recorded, minute by minute.
-    ${WF === 'ag' ? '<b class="live">Agentic: every decision and request shown was taken live during the run</b>, at its clock time, from what the agents knew at that minute (no look-ahead, no replay of the week).' : '<b>Conventional baseline: fixed rules</b>, each function on its own, no messages between them.'}</div>
+    ${WF === 'ag' ? '<b class="live">Agentic: every decision and request shown was taken live during the run</b>, at its clock time, from what the agents knew at that minute (no look-ahead, no replay of the week).' : '<b>Conventional baseline: fixed rules</b>, each function on its own, no messages between them.'}
+    ${(D.scenario || {}).links === false ? '' : '<span class="plinks"><a href="index.html">All results</a> · <a href="kpi_dashboard.html#' + CASE + '/' + (WF === 'ag' ? 'cmp' : 'conv') + '">KPI page</a></span>'}</div>
   <div class="kpis">
     <div class="panel kpi"><div class="k">On the sorting loop</div><div class="v" id="k_loop">0</div><div class="u" id="k_loopu"></div></div>
     <div class="panel kpi" id="kc_late"><div class="k"><span class="kl">L</span> Late departures</div><div class="v" id="k_late">0</div><div class="u" id="k_lateu">left after planned departure</div></div>

@@ -9,6 +9,8 @@ function hoverable(el, html) { el.addEventListener("mousemove", e => showTip(e, 
 function clk(m) { m = +m; const d = Math.floor(m / 1440) + 1, r = ((m % 1440) + 1440) % 1440 + 360; const h = Math.floor(r / 60) % 24, mi = Math.floor(r % 60); return `d${d} ${String(h).padStart(2, "0")}:${String(mi).padStart(2, "0")}`; }
 const esc = s => String(s === undefined || s === null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;");
 document.getElementById("home").href = "../".repeat(D.depth) + "index.html";
+{ const kl = document.getElementById("kpiLink"), mode = run.folder === "conventional" ? "conv" : run.folder === "agentic" ? "cmp" : "part/" + run.folder;
+  if (kl) kl.href = "../".repeat(D.depth) + "kpi_dashboard.html#" + run.case + "/" + mode; }
 document.querySelectorAll("nav.tabs a").forEach(a => a.addEventListener("click", () => { document.querySelectorAll("nav.tabs a").forEach(b => b.classList.remove("on")); a.classList.add("on"); }));
 
 const REQ = {SIR1: ["Slow the unloading", "Sorting", "Inbound"], SDR3: ["Dock early", "Sorting", "Dispatch"], DSR4: ["Send late parcels to a backup trip", "Dispatch", "Sorting"],
@@ -38,7 +40,8 @@ document.getElementById("numLead").textContent = live ? "The agentic workflow: o
 const x = run.extra || {}, dd = x.decisions || {};
 const tiles = [[chip("M") + " Missed parcels", run.kpi.missed, fmt(run.kpi.outstanding) + " still waiting at the end"], [chip("D") + " More than a day late", run.kpi.late1d, "parcels"],
   [chip("L") + " Trailers leaving after P", run.kpi.late_trailers, fmt(run.kpi.late_min) + " minutes in total"], [chip("L") + " Late parcel-minutes", run.kpi.late_parcel_min, "past due at stations"],
-  [chip("H") + " Yard hold per truck", run.kpi.yard_wait, "minutes"], [chip("O") + " Door-floor overflow", run.kpi.door_overflow, fmt(run.kpi.box_overflow) + " staging-box overflow"]];
+  [chip("H") + " Yard hold per truck", run.kpi.yard_wait, "minutes"], [chip("U") + " Unloading paused", run.kpi.paused, "minutes, all bays (sorting loop full)"],
+  [chip("R") + " Re-routed parcels", run.kpi.rerouted, "sent to a backup trip"], [chip("O") + " Door-floor overflow", run.kpi.door_overflow, fmt(run.kpi.box_overflow) + " staging-box overflow"]];
 if (live) tiles.push(["Held past the limit U", dd.held_past_U, fmt(dd.minutes_held_past_U) + " min · " + fmt(dd.parcels_caught_by_holding) + " parcels caught"], ["Loader help windows", dd.help_windows, fmt(dd.help_minutes) + " minutes"],
   ["Docked early", dd.early_docks, fmt(dd.handovers) + " hand-overs"]);
 document.getElementById("tiles").innerHTML = tiles.map(t => `<div class="tile"><div class="k">${t[0]}</div><div class="v">${fmt(t[1])}</div><div class="c small">${t[2]}</div></div>`).join("");

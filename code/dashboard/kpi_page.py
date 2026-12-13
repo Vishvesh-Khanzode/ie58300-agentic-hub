@@ -1,7 +1,9 @@
 """
 kpi_page.py  -  the team's six KPIs of a run (kpi.json)
 =======================================================
-Every run writes outputs/<preset>/<case>/kpi.json (kpi_data). The results pages (build_index.py) read it.
+Every run writes outputs/<preset>/<case>/kpi.json (kpi_data). The results pages (build_index.py) read it, and so does the KPI page
+outputs/kpi_dashboard.html (write_kpi_page): the six KPIs per case and per day, for the Conventional baseline, the agentic run, the two
+compared, and the agentic run compared with the same run with one part switched off (the one-off runs).
 
 The KPIs (all times in minutes, day = 06:00 to 06:00, shift = 8 h from 06:00: shift 1 06-14, shift 2 14-22, shift 3 22-06):
   1 late departures           outbound trailers that leave after their planned departure P (held_min > 0), per day of P; minutes late of those
@@ -100,5 +102,25 @@ def write_kpi_json(out: Path, kpi: dict) -> Path:
     p = Path(out) / "kpi.json"
     p.write_text(json.dumps(kpi, separators=(",", ":")), encoding="utf-8")
     return p
+
+
+def write_kpi_page(root: Path, groups: list, parts: dict) -> Path | None:
+    """Reads root/conventional/<case>/kpi.json (Conventional baseline), root/agentic/<case>/kpi.json (agentic) and
+    root/agentic__<part>/<case>/kpi.json (the one-off runs: agentic with one part off; parts = {folder: what is switched off}),
+    and writes root/kpi_dashboard.html. groups = the case catalogue (scenarios.catalog()) for the case buttons."""
+    root = Path(root)
+    read = lambda folder: {f.parent.name: json.loads(f.read_text(encoding="utf-8")) for f in sorted(root.glob(folder + "/*/kpi.json"))}
+    cases, agentic = read("conventional"), read("agentic")
+    oneoff = {k: {"label": v, "cases": read(k)} for k, v in parts.items()}
+    oneoff = {k: v for k, v in oneoff.items() if v["cases"]}
+    if not cases and not agentic:
+        return None
+    html = (HERE / "kpi_dashboard_template.html").read_text(encoding="utf-8")
+    data = {"groups": groups, "cases": cases, "agentic": agentic, "oneoff": oneoff, "base": "BASE"}
+    page = ('<!doctype html>\n<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">\n'
+            + html.replace("/*__DATA__*/null", json.dumps(data, separators=(",", ":"))) + "\n</html>\n")
+    path = root / "kpi_dashboard.html"
+    path.write_text(page, encoding="utf-8")
+    return path
 
 
