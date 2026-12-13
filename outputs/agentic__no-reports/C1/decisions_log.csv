@@ -1,0 +1,1583 @@
+time_min,time,agent,decision,subject,choice,numbers
+165.0,d1 08:45,Dispatch,leave,T18-D01,ready (own manifest),loaded 140; on the floor not loaded 0; P d1 08:45; U d1 09:05
+165.0,d1 08:45,Dispatch,D1,T41-D01,dock when the trailer before leaves,"dock d1 08:55, 20 min before plan"
+180.0,d1 09:00,Dispatch,leave,T19-D01,ready (own manifest),loaded 127; on the floor not loaded 0; P d1 09:00; U d1 09:05
+180.0,d1 09:00,Dispatch,D1,T38-D01,dock when the trailer before leaves,"dock d1 09:10, 5 min before plan"
+195.0,d1 09:15,Dispatch,leave,T20-D01,ready (own manifest),loaded 172; on the floor not loaded 0; P d1 09:15; U d1 09:45
+195.0,d1 09:15,Dispatch,leave,T21-D01,ready (own manifest),loaded 121; on the floor not loaded 0; P d1 09:15; U d1 09:45
+195.0,d1 09:15,Dispatch,leave,T22-D01,ready (own manifest),loaded 165; on the floor not loaded 0; P d1 09:15; U d1 09:45
+195.0,d1 09:15,Dispatch,leave,T25-D01,ready (own manifest),loaded 146; on the floor not loaded 0; P d1 09:15; U d1 09:45
+195.0,d1 09:15,Dispatch,leave,T24-D01,ready (own manifest),loaded 65; on the floor not loaded 0; P d1 09:15; U d1 09:45
+195.0,d1 09:15,Dispatch,D1,T42-D01,dock when the trailer before leaves,"dock d1 09:25, 50 min before plan"
+195.0,d1 09:15,Dispatch,leave,T29-D01,ready (own manifest),loaded 86; on the floor not loaded 0; P d1 09:15; U d1 09:45
+195.0,d1 09:15,Dispatch,leave,T28-D01,ready (own manifest),loaded 234; on the floor not loaded 0; P d1 09:15; U d1 09:45
+195.0,d1 09:15,Dispatch,leave,T27-D01,ready (own manifest),loaded 46; on the floor not loaded 0; P d1 09:15; U d1 09:45
+195.0,d1 09:15,Dispatch,D1,T43-D01,dock when the trailer before leaves,"dock d1 09:25, 50 min before plan"
+195.0,d1 09:15,Dispatch,leave,T26-D01,ready (own manifest),loaded 130; on the floor not loaded 0; P d1 09:15; U d1 09:45
+195.0,d1 09:15,Dispatch,leave,T23-D01,ready (own manifest),loaded 122; on the floor not loaded 0; P d1 09:15; U d1 09:45
+204.0,d1 09:24,Dispatch,leave,T37-D01,full,loaded 1200; on the floor not loaded 0; P d1 11:15; U d1 11:45
+255.0,d1 10:15,Dispatch,leave,T30-D01,ready (own manifest),loaded 876; on the floor not loaded 0; P d1 10:15; U d1 10:45
+255.0,d1 10:15,Dispatch,D1,T45-D01,dock when the trailer before leaves,"dock d1 10:25, 50 min before plan"
+275.0,d1 10:35,Dispatch,leave,T41-D01,full,loaded 1200; on the floor not loaded 0; P d1 11:15; U d1 11:45
+285.0,d1 10:45,Dispatch,leave,T31-D01,ready (own manifest),loaded 1035; on the floor not loaded 0; P d1 10:45; U d1 11:05
+285.0,d1 10:45,Dispatch,D1,T48-D01,dock when the trailer before leaves,"dock d1 10:55, 20 min before plan"
+290.0,d1 10:50,Dispatch,leave,T38-D01,full,loaded 1200; on the floor not loaded 0; P d1 11:15; U d1 11:45
+310.0,d1 11:10,Dispatch,leave,T42-D01,full,loaded 1200; on the floor not loaded 0; P d1 12:15; U d1 12:45
+311.0,d1 11:11,Dispatch,leave,T50-D01,full,loaded 1200; on the floor not loaded 0; P d1 13:15; U d1 13:45
+314.0,d1 11:14,Dispatch,leave,T46-D01,full,loaded 1200; on the floor not loaded 0; P d1 13:15; U d1 13:45
+315.0,d1 11:15,Dispatch,leave,T34-D01,ready (own manifest),loaded 823; on the floor not loaded 0; P d1 11:15; U d1 11:45
+315.0,d1 11:15,Dispatch,D1,T56-D01,dock when the trailer before leaves,"dock d1 11:25, 50 min before plan"
+315.0,d1 11:15,Dispatch,leave,T33-D01,ready (own manifest),loaded 814; on the floor not loaded 0; P d1 11:15; U d1 11:45
+315.0,d1 11:15,Dispatch,D1,T55-D01,dock when the trailer before leaves,"dock d1 11:25, 50 min before plan"
+315.0,d1 11:15,Dispatch,leave,T35-D01,ready (own manifest),loaded 1073; on the floor not loaded 0; P d1 11:15; U d1 11:45
+315.0,d1 11:15,Dispatch,D1,T54-D01,dock when the trailer before leaves,"dock d1 11:25, 50 min before plan"
+315.0,d1 11:15,Dispatch,leave,T32-D01,ready (own manifest),loaded 1113; on the floor not loaded 0; P d1 11:15; U d1 11:45
+315.0,d1 11:15,Dispatch,leave,T36-D01,ready (own manifest),loaded 951; on the floor not loaded 0; P d1 11:15; U d1 11:45
+315.0,d1 11:15,Dispatch,D1,T57-D01,dock when the trailer before leaves,"dock d1 11:25, 50 min before plan"
+315.0,d1 11:15,Dispatch,leave,T39-D01,ready (own manifest),loaded 1079; on the floor not loaded 0; P d1 11:15; U d1 11:45
+315.0,d1 11:15,Dispatch,leave,T40-D01,ready (own manifest),loaded 1076; on the floor not loaded 0; P d1 11:15; U d1 11:45
+315.0,d1 11:15,Dispatch,D1,T60-D01,dock when the trailer before leaves,"dock d1 11:25, 50 min before plan"
+322.0,d1 11:22,Dispatch,leave,T51-D01,full,loaded 1200; on the floor not loaded 0; P d1 13:15; U d1 13:45
+360.0,d1 12:00,Dispatch,D6,T61-D01,move on to station 2 of 2,loader idle 5.1 min; station 1 waits for 108 parcels; 441 parcels of station 2 on the floor
+365.0,d1 12:05,Dispatch,leave,T45-D01,full,loaded 1200; on the floor not loaded 0; P d1 13:15; U d1 13:45
+375.0,d1 12:15,Dispatch,leave,T43-D01,ready (own manifest),loaded 895; on the floor not loaded 0; P d1 12:15; U d1 12:45
+375.0,d1 12:15,Dispatch,D1,T66-D01,dock when the trailer before leaves,"dock d1 12:25, 50 min before plan"
+420.0,d1 13:00,Dispatch,leave,T44-D01,ready (own manifest),loaded 992; on the floor not loaded 0; P d1 13:00; U d1 13:05
+420.0,d1 13:00,Dispatch,D1,T62-D01,dock when the trailer before leaves,"dock d1 13:10, 5 min before plan"
+435.0,d1 13:15,Dispatch,leave,T47-D01,ready (own manifest),loaded 856; on the floor not loaded 0; P d1 13:15; U d1 13:45
+435.0,d1 13:15,Dispatch,leave,T48-D01,ready (own manifest),loaded 544; on the floor not loaded 0; P d1 13:15; U d1 13:45
+435.0,d1 13:15,Dispatch,D1,T69-D01,dock when the trailer before leaves,"dock d1 13:25, 50 min before plan"
+435.0,d1 13:15,Dispatch,leave,T49-D01,ready (own manifest),loaded 1180; on the floor not loaded 0; P d1 13:15; U d1 13:45
+435.0,d1 13:15,Dispatch,leave,T53-D01,ready (own manifest),loaded 817; on the floor not loaded 0; P d1 13:15; U d1 13:45
+435.0,d1 13:15,Dispatch,D1,T72-D01,dock when the trailer before leaves,"dock d1 13:25, 50 min before plan"
+435.0,d1 13:15,Dispatch,leave,T52-D01,ready (own manifest),loaded 872; on the floor not loaded 0; P d1 13:15; U d1 13:45
+435.0,d1 13:15,Dispatch,D1,T71-D01,dock when the trailer before leaves,"dock d1 13:25, 50 min before plan"
+495.0,d1 14:15,Dispatch,leave,T56-D01,ready (own manifest),loaded 504; on the floor not loaded 0; P d1 14:15; U d1 14:45
+495.0,d1 14:15,Dispatch,leave,T55-D01,ready (own manifest),loaded 849; on the floor not loaded 0; P d1 14:15; U d1 14:45
+495.0,d1 14:15,Dispatch,leave,T54-D01,ready (own manifest),loaded 1075; on the floor not loaded 0; P d1 14:15; U d1 14:45
+495.0,d1 14:15,Dispatch,D1,T75-D01,dock when the trailer before leaves,"dock d1 14:25, 50 min before plan"
+495.0,d1 14:15,Dispatch,leave,T57-D01,ready (own manifest),loaded 757; on the floor not loaded 0; P d1 14:15; U d1 14:45
+495.0,d1 14:15,Dispatch,D1,T80-D01,dock when the trailer before leaves,"dock d1 14:25, 50 min before plan"
+495.0,d1 14:15,Dispatch,leave,T58-D01,ready (own manifest),loaded 567; on the floor not loaded 0; P d1 14:15; U d1 14:45
+495.0,d1 14:15,Dispatch,leave,T59-D01,ready (own manifest),loaded 648; on the floor not loaded 0; P d1 14:15; U d1 14:45
+495.0,d1 14:15,Dispatch,leave,T60-D01,ready (own manifest),loaded 590; on the floor not loaded 0; P d1 14:15; U d1 14:45
+495.0,d1 14:15,Dispatch,D1,T78-D01,dock when the trailer before leaves,"dock d1 14:25, 50 min before plan"
+525.0,d1 14:45,Dispatch,leave,T61-D01,ready (own manifest),loaded 848; on the floor not loaded 0; P d1 14:45; U d1 15:05
+525.0,d1 14:45,Dispatch,D1,T74-D01,dock when the trailer before leaves,"dock d1 14:55, 20 min before plan"
+555.0,d1 15:15,Dispatch,leave,T62-D01,ready (own manifest),loaded 777; on the floor not loaded 0; P d1 15:15; U d1 15:45
+555.0,d1 15:15,Dispatch,D1,T88-D01,dock when the trailer before leaves,"dock d1 15:25, 110 min before plan"
+555.0,d1 15:15,Dispatch,leave,T63-D01,ready (own manifest),loaded 738; on the floor not loaded 0; P d1 15:15; U d1 15:45
+555.0,d1 15:15,Dispatch,D1,T82-D01,dock when the trailer before leaves,"dock d1 15:25, 50 min before plan"
+555.0,d1 15:15,Dispatch,leave,T64-D01,ready (own manifest),loaded 958; on the floor not loaded 0; P d1 15:15; U d1 15:45
+555.0,d1 15:15,Dispatch,D1,T85-D01,dock when the trailer before leaves,"dock d1 15:25, 50 min before plan"
+555.0,d1 15:15,Dispatch,leave,T65-D01,ready (own manifest),loaded 911; on the floor not loaded 0; P d1 15:15; U d1 15:45
+555.0,d1 15:15,Dispatch,D1,T84-D01,dock when the trailer before leaves,"dock d1 15:25, 50 min before plan"
+555.0,d1 15:15,Dispatch,leave,T66-D01,ready (own manifest),loaded 417; on the floor not loaded 0; P d1 15:15; U d1 15:45
+555.0,d1 15:15,Dispatch,D1,T86-D01,dock when the trailer before leaves,"dock d1 15:25, 50 min before plan"
+605.0,d1 16:05,Dispatch,leave,T75-D01,full,loaded 1200; on the floor not loaded 0; P d1 17:15; U d1 17:45
+605.0,d1 16:05,Dispatch,leave,T80-D01,full,loaded 1200; on the floor not loaded 0; P d1 17:15; U d1 17:45
+615.0,d1 16:15,Dispatch,leave,T67-D01,ready (own manifest),loaded 1084; on the floor not loaded 0; P d1 16:15; U d1 16:45
+615.0,d1 16:15,Dispatch,leave,T68-D01,ready (own manifest),loaded 871; on the floor not loaded 0; P d1 16:15; U d1 16:45
+615.0,d1 16:15,Dispatch,D1,T87-D01,dock when the trailer before leaves,"dock d1 16:25, 50 min before plan"
+615.0,d1 16:15,Dispatch,leave,T69-D01,ready (own manifest),loaded 614; on the floor not loaded 0; P d1 16:15; U d1 16:45
+615.0,d1 16:15,Dispatch,D1,T89-D01,dock when the trailer before leaves,"dock d1 16:25, 50 min before plan"
+615.0,d1 16:15,Dispatch,leave,T72-D01,ready (own manifest),loaded 1050; on the floor not loaded 0; P d1 16:15; U d1 16:45
+615.0,d1 16:15,Dispatch,D1,T93-D01,dock when the trailer before leaves,"dock d1 16:25, 50 min before plan"
+615.0,d1 16:15,Dispatch,leave,T71-D01,ready (own manifest),loaded 930; on the floor not loaded 0; P d1 16:15; U d1 16:45
+615.0,d1 16:15,Dispatch,D1,T92-D01,dock when the trailer before leaves,"dock d1 16:25, 50 min before plan"
+615.0,d1 16:15,Dispatch,leave,T73-D01,ready (own manifest),loaded 690; on the floor not loaded 0; P d1 16:15; U d1 16:45
+615.0,d1 16:15,Dispatch,D1,T91-D01,dock when the trailer before leaves,"dock d1 16:25, 50 min before plan"
+615.0,d1 16:15,Dispatch,leave,T70-D01,ready (own manifest),loaded 662; on the floor not loaded 0; P d1 16:15; U d1 16:45
+665.0,d1 17:05,Dispatch,leave,T82-D01,full,loaded 1200; on the floor not loaded 0; P d1 18:15; U d1 18:45
+675.0,d1 17:15,Dispatch,leave,T76-D01,ready (own manifest),loaded 918; on the floor not loaded 0; P d1 17:15; U d1 17:45
+675.0,d1 17:15,Dispatch,leave,T74-D01,ready (own manifest),loaded 566; on the floor not loaded 0; P d1 17:15; U d1 17:45
+675.0,d1 17:15,Dispatch,leave,T77-D01,ready (own manifest),loaded 1036; on the floor not loaded 0; P d1 17:15; U d1 17:45
+675.0,d1 17:15,Dispatch,leave,T79-D01,ready (own manifest),loaded 1104; on the floor not loaded 0; P d1 17:15; U d1 17:45
+675.0,d1 17:15,Dispatch,leave,T78-D01,ready (own manifest),loaded 953; on the floor not loaded 0; P d1 17:15; U d1 17:45
+675.0,d1 17:15,Dispatch,D1,T99-D01,dock when the trailer before leaves,"dock d1 17:25, 50 min before plan"
+705.0,d1 17:45,Dispatch,leave,T81-D01,ready (own manifest),loaded 1110; on the floor not loaded 0; P d1 17:45; U d1 17:50
+705.0,d1 17:45,Dispatch,D1,T94-D01,dock when the trailer before leaves,"dock d1 17:55, 5 min before plan"
+735.0,d1 18:15,Dispatch,leave,T83-D01,ready (own manifest),loaded 888; on the floor not loaded 0; P d1 18:15; U d1 18:45
+735.0,d1 18:15,Dispatch,D1,T103-D01,dock when the trailer before leaves,"dock d1 18:25, 50 min before plan"
+735.0,d1 18:15,Dispatch,leave,T85-D01,ready (own manifest),loaded 611; on the floor not loaded 0; P d1 18:15; U d1 18:45
+735.0,d1 18:15,Dispatch,leave,T84-D01,ready (own manifest),loaded 1049; on the floor not loaded 0; P d1 18:15; U d1 18:45
+735.0,d1 18:15,Dispatch,D1,T106-D01,dock when the trailer before leaves,"dock d1 18:25, 50 min before plan"
+735.0,d1 18:15,Dispatch,leave,T86-D01,ready (own manifest),loaded 920; on the floor not loaded 0; P d1 18:15; U d1 18:35
+735.0,d1 18:15,Dispatch,D1,T101-D01,dock when the trailer before leaves,"dock d1 18:25, 20 min before plan"
+795.0,d1 19:15,Dispatch,leave,T87-D01,ready (own manifest),loaded 518; on the floor not loaded 0; P d1 19:15; U d1 19:45
+795.0,d1 19:15,Dispatch,leave,T88-D01,ready (own manifest),loaded 875; on the floor not loaded 0; P d1 19:15; U d1 19:45
+795.0,d1 19:15,Dispatch,leave,T89-D01,ready (own manifest),loaded 437; on the floor not loaded 0; P d1 19:15; U d1 19:45
+795.0,d1 19:15,Dispatch,D1,T108-D01,dock when the trailer before leaves,"dock d1 19:25, 50 min before plan"
+795.0,d1 19:15,Dispatch,leave,T90-D01,ready (own manifest),loaded 1058; on the floor not loaded 0; P d1 19:15; U d1 19:45
+795.0,d1 19:15,Dispatch,leave,T93-D01,ready (own manifest),loaded 942; on the floor not loaded 0; P d1 19:15; U d1 19:45
+795.0,d1 19:15,Dispatch,leave,T92-D01,ready (own manifest),loaded 758; on the floor not loaded 0; P d1 19:15; U d1 19:45
+795.0,d1 19:15,Dispatch,leave,T91-D01,ready (own manifest),loaded 685; on the floor not loaded 0; P d1 19:15; U d1 19:45
+795.0,d1 19:15,Dispatch,D1,T110-D01,dock when the trailer before leaves,"dock d1 19:25, 50 min before plan"
+845.0,d1 20:05,Dispatch,leave,T94-D01,limit U,loaded 675; on the floor not loaded 0; P d1 20:00; U d1 20:05
+855.0,d1 20:15,Dispatch,leave,T95-D01,ready (own manifest),loaded 741; on the floor not loaded 0; P d1 20:15; U d1 20:45
+855.0,d1 20:15,Dispatch,leave,T96-D01,ready (own manifest),loaded 540; on the floor not loaded 0; P d1 20:15; U d1 20:45
+855.0,d1 20:15,Dispatch,leave,T97-D01,ready (own manifest),loaded 599; on the floor not loaded 0; P d1 20:15; U d1 20:45
+855.0,d1 20:15,Dispatch,leave,T99-D01,ready (own manifest),loaded 555; on the floor not loaded 0; P d1 20:15; U d1 20:45
+855.0,d1 20:15,Dispatch,leave,T98-D01,ready (own manifest),loaded 732; on the floor not loaded 0; P d1 20:15; U d1 20:45
+856.039,d1 20:16,Dispatch,leave,T100-D01,full,loaded 1200; on the floor not loaded 0; P d1 20:45; U d1 21:05
+856.039,d1 20:16,Dispatch,D1,T116-D01,dock when the trailer before leaves,"dock d1 20:26, 49 min before plan"
+885.0,d1 20:45,Dispatch,leave,T101-D01,ready (own manifest),loaded 1066; on the floor not loaded 0; P d1 20:45; U d1 21:05
+885.0,d1 20:45,Dispatch,D1,T117-D01,dock when the trailer before leaves,"dock d1 20:55, 20 min before plan"
+901.0,d1 21:01,Dispatch,D6,T112-D01,move on to station 2 of 2,loader idle 5.1 min; station 1 waits for 52 parcels; 361 parcels of station 2 on the floor
+905.0,d1 21:05,Dispatch,leave,T108-D01,full,loaded 1200; on the floor not loaded 0; P d1 22:15; U d1 22:45
+915.0,d1 21:15,Dispatch,leave,T104-D01,ready (own manifest),loaded 1126; on the floor not loaded 0; P d1 21:15; U d1 21:45
+915.0,d1 21:15,Dispatch,D1,T119-D01,dock when the trailer before leaves,"dock d1 21:25, 35 min before plan"
+915.0,d1 21:15,Dispatch,leave,T103-D01,ready (own manifest),loaded 1151; on the floor not loaded 0; P d1 21:15; U d1 21:45
+915.0,d1 21:15,Dispatch,D1,T123-D01,dock when the trailer before leaves,"dock d1 21:25, 50 min before plan"
+915.0,d1 21:15,Dispatch,leave,T102-D01,ready (own manifest),loaded 1027; on the floor not loaded 0; P d1 21:15; U d1 21:45
+915.0,d1 21:15,Dispatch,leave,T105-D01,ready (own manifest),loaded 1157; on the floor not loaded 0; P d1 21:15; U d1 21:45
+915.0,d1 21:15,Dispatch,D1,T125-D01,dock when the trailer before leaves,"dock d1 21:25, 50 min before plan"
+924.0,d1 21:24,Dispatch,leave,T118-D01,full,loaded 1200; on the floor not loaded 0; P d1 23:15; U d1 23:45
+945.0,d1 21:45,Dispatch,leave,T106-D01,limit U,loaded 1177; on the floor not loaded 0; P d1 21:15; U d1 21:45
+945.0,d1 21:45,Dispatch,D1,T128-D01,dock when the trailer before leaves,"dock d1 21:55, 50 min before plan"
+955.0,d1 21:55,Dispatch,leave,T109-D01,full,loaded 1200; on the floor not loaded 0; P d1 22:15; U d1 22:45
+955.0,d1 21:55,Dispatch,D1,T129-D01,dock when the trailer before leaves,"dock d1 22:05, 70 min before plan"
+966.039,d1 22:06,Dispatch,leave,T116-D01,full,loaded 1200; on the floor not loaded 0; P d1 23:15; U d1 23:45
+975.0,d1 22:15,Dispatch,leave,T107-D01,ready (own manifest),loaded 1188; on the floor not loaded 0; P d1 22:15; U d1 22:45
+975.0,d1 22:15,Dispatch,leave,T111-D01,ready (own manifest),loaded 1106; on the floor not loaded 0; P d1 22:15; U d1 22:45
+975.0,d1 22:15,Dispatch,leave,T110-D01,ready (own manifest),loaded 1182; on the floor not loaded 0; P d1 22:15; U d1 22:45
+1005.0,d1 22:45,Dispatch,leave,T112-D01,ready (own manifest),loaded 864; on the floor not loaded 0; P d1 22:45; U d1 23:05
+1005.0,d1 22:45,Dispatch,D1,T130-D01,dock when the trailer before leaves,"dock d1 22:55, 20 min before plan"
+1035.0,d1 23:15,Dispatch,leave,T113-D01,ready (own manifest),loaded 950; on the floor not loaded 0; P d1 23:15; U d1 23:45
+1035.0,d1 23:15,Dispatch,D1,T133-D01,dock when the trailer before leaves,"dock d1 23:25, 50 min before plan"
+1035.0,d1 23:15,Dispatch,leave,T114-D01,ready (own manifest),loaded 1168; on the floor not loaded 0; P d1 23:15; U d1 23:45
+1035.0,d1 23:15,Dispatch,D1,T131-D01,dock when the trailer before leaves,"dock d1 23:25, 35 min before plan"
+1035.0,d1 23:15,Dispatch,leave,T115-D01,ready (own manifest),loaded 1184; on the floor not loaded 0; P d1 23:15; U d1 23:45
+1035.0,d1 23:15,Dispatch,D1,T137-D01,dock when the trailer before leaves,"dock d1 23:25, 50 min before plan"
+1035.0,d1 23:15,Dispatch,leave,T117-D01,ready (own manifest),loaded 1013; on the floor not loaded 0; P d1 23:15; U d1 23:45
+1035.0,d1 23:15,Dispatch,D1,T138-D01,dock when the trailer before leaves,"dock d1 23:25, 50 min before plan"
+1065.0,d1 23:45,Dispatch,leave,T129-D01,full,loaded 1200; on the floor not loaded 0; P d1 01:15; U d1 01:45
+1080.0,d1 00:00,Dispatch,leave,T119-D01,ready (own manifest),loaded 229; on the floor not loaded 0; P d1 00:00; U d1 00:05
+1080.0,d1 00:00,Dispatch,D1,T134-D01,dock when the trailer before leaves,"dock d1 00:10, 5 min before plan"
+1095.0,d1 00:15,Dispatch,leave,T120-D01,ready (own manifest),loaded 1066; on the floor not loaded 0; P d1 00:15; U d1 00:45
+1095.0,d1 00:15,Dispatch,leave,T123-D01,ready (own manifest),loaded 830; on the floor not loaded 0; P d1 00:15; U d1 00:45
+1095.0,d1 00:15,Dispatch,leave,T121-D01,ready (own manifest),loaded 343; on the floor not loaded 0; P d1 00:15; U d1 00:45
+1095.0,d1 00:15,Dispatch,leave,T122-D01,ready (own manifest),loaded 799; on the floor not loaded 0; P d1 00:15; U d1 00:45
+1095.0,d1 00:15,Dispatch,leave,T124-D01,ready (own manifest),loaded 1199; on the floor not loaded 0; P d1 00:15; U d1 00:45
+1095.0,d1 00:15,Dispatch,leave,T125-D01,ready (own manifest),loaded 1061; on the floor not loaded 0; P d1 00:15; U d1 00:35
+1095.0,d1 00:15,Dispatch,D1,T142-D01,dock when the trailer before leaves,"dock d1 00:25, 20 min before plan"
+1095.0,d1 00:15,Dispatch,leave,T126-D01,ready (own manifest),loaded 605; on the floor not loaded 0; P d1 00:15; U d1 00:45
+1095.0,d1 00:15,Dispatch,D1,T153-D01,dock when the trailer before leaves,"dock d1 00:25, 110 min before plan"
+1095.0,d1 00:15,Dispatch,leave,T127-D01,ready (own manifest),loaded 721; on the floor not loaded 0; P d1 00:15; U d1 00:45
+1125.0,d1 00:45,Dispatch,leave,T128-D01,ready (own manifest),loaded 718; on the floor not loaded 0; P d1 00:45; U d1 01:28
+1125.0,d1 00:45,Dispatch,D1,T151-D01,dock when the trailer before leaves,"dock d1 00:55, 80 min before plan"
+1155.0,d1 01:15,Dispatch,leave,T130-D01,ready (own manifest),loaded 572; on the floor not loaded 0; P d1 01:15; U d1 01:45
+1155.0,d1 01:15,Dispatch,D1,T152-D01,dock when the trailer before leaves,"dock d1 01:25, 50 min before plan"
+1200.0,d1 02:00,Dispatch,leave,T131-D01,ready (own manifest),loaded 966; on the floor not loaded 0; P d1 02:00; U d1 02:05
+1200.0,d1 02:00,Dispatch,D1,T145-D01,dock when the trailer before leaves,"dock d1 02:10, 5 min before plan"
+1205.0,d1 02:05,Dispatch,leave,T142-D01,full,loaded 1200; on the floor not loaded 0; P d1 02:45; U d1 03:05
+1205.0,d1 02:05,Dispatch,D1,T154-D01,dock when the trailer before leaves,"dock d1 02:15, 60 min before plan"
+1215.0,d1 02:15,Dispatch,leave,T133-D01,ready (own manifest),loaded 583; on the floor not loaded 0; P d1 02:15; U d1 02:45
+1215.0,d1 02:15,Dispatch,leave,T134-D01,ready (own manifest),loaded 843; on the floor not loaded 0; P d1 02:15; U d1 02:45
+1215.0,d1 02:15,Dispatch,leave,T135-D01,ready (own manifest),loaded 721; on the floor not loaded 0; P d1 02:15; U d1 02:45
+1215.0,d1 02:15,Dispatch,leave,T137-D01,ready (own manifest),loaded 1076; on the floor not loaded 0; P d1 02:15; U d1 02:45
+1215.0,d1 02:15,Dispatch,leave,T136-D01,ready (own manifest),loaded 589; on the floor not loaded 0; P d1 02:15; U d1 02:45
+1215.0,d1 02:15,Dispatch,leave,T139-D01,ready (own manifest),loaded 893; on the floor not loaded 0; P d1 02:15; U d1 02:45
+1215.0,d1 02:15,Dispatch,leave,T140-D01,ready (own manifest),loaded 300; on the floor not loaded 0; P d1 02:15; U d1 02:45
+1215.0,d1 02:15,Dispatch,leave,T141-D01,ready (own manifest),loaded 989; on the floor not loaded 0; P d1 02:15; U d1 02:45
+1215.0,d1 02:15,Dispatch,leave,T138-D01,ready (own manifest),loaded 962; on the floor not loaded 0; P d1 02:15; U d1 02:45
+1215.0,d1 02:15,Dispatch,leave,T132-D01,ready (own manifest),loaded 673; on the floor not loaded 0; P d1 02:15; U d1 02:45
+1305.0,d1 03:45,Dispatch,leave,T143-D01,ready (own manifest),loaded 1126; on the floor not loaded 0; P d1 03:45; U d1 04:05
+1305.0,d1 03:45,Dispatch,D1,T02-D02,dock when the trailer before leaves,"dock d1 03:55, 20 min before plan"
+1335.0,d1 04:15,Dispatch,leave,T145-D01,ready (own manifest),loaded 124; on the floor not loaded 0; P d1 04:15; U d1 04:45
+1335.0,d1 04:15,Dispatch,leave,T148-D01,ready (own manifest),loaded 660; on the floor not loaded 0; P d1 04:15; U d1 04:45
+1335.0,d1 04:15,Dispatch,leave,T149-D01,ready (own manifest),loaded 1068; on the floor not loaded 0; P d1 04:15; U d1 04:35
+1335.0,d1 04:15,Dispatch,leave,T147-D01,ready (own manifest),loaded 773; on the floor not loaded 0; P d1 04:15; U d1 04:45
+1335.0,d1 04:15,Dispatch,leave,T144-D01,ready (own manifest),loaded 954; on the floor not loaded 0; P d1 04:15; U d1 04:45
+1335.0,d1 04:15,Dispatch,leave,T150-D01,ready (own manifest),loaded 726; on the floor not loaded 0; P d1 04:15; U d1 04:45
+1335.0,d1 04:15,Dispatch,D1,T17-D02,dock when the trailer before leaves,"dock d1 04:25, 110 min before plan"
+1335.0,d1 04:15,Dispatch,leave,T151-D01,ready (own manifest),loaded 1071; on the floor not loaded 0; P d1 04:15; U d1 04:45
+1335.0,d1 04:15,Dispatch,D1,T15-D02,dock when the trailer before leaves,"dock d1 04:25, 50 min before plan"
+1335.0,d1 04:15,Dispatch,leave,T153-D01,ready (own manifest),loaded 701; on the floor not loaded 0; P d1 04:15; U d1 04:45
+1335.0,d1 04:15,Dispatch,D1,T16-D02,dock when the trailer before leaves,"dock d1 04:25, 50 min before plan"
+1335.0,d1 04:15,Dispatch,leave,T152-D01,ready (own manifest),loaded 679; on the floor not loaded 0; P d1 04:15; U d1 04:35
+1335.0,d1 04:15,Dispatch,leave,T146-D01,ready (own manifest),loaded 1137; on the floor not loaded 0; P d1 04:15; U d1 04:45
+1345.0,d1 04:25,Dispatch,leave,T10-D02,full,loaded 1200; on the floor not loaded 0; P d2 06:15; U d2 06:45
+1350.0,d1 04:30,Dispatch,leave,T04-D02,full,loaded 1200; on the floor not loaded 0; P d2 06:15; U d2 06:45
+1352.0,d1 04:32,Dispatch,leave,T06-D02,full,loaded 1200; on the floor not loaded 0; P d2 06:15; U d2 06:45
+1395.0,d1 05:15,Dispatch,leave,T154-D01,ready (own manifest),loaded 718; on the floor not loaded 0; P d1 05:15; U d1 05:45
+1425.0,d1 05:45,Dispatch,leave,T155-D01,ready (own manifest),loaded 1114; on the floor not loaded 0; P d1 05:45; U d2 06:29
+1440.0,d2 06:00,Dispatch,leave,T01-D02,ready (own manifest),loaded 1197; on the floor not loaded 0; P d2 06:00; U d2 06:30
+1445.0,d2 06:05,Dispatch,leave,T16-D02,full,loaded 1200; on the floor not loaded 0; P d2 07:15; U d2 07:45
+1455.0,d2 06:15,Dispatch,leave,T02-D02,ready (own manifest),loaded 508; on the floor not loaded 0; P d2 06:15; U d2 06:45
+1455.0,d2 06:15,Dispatch,leave,T05-D02,ready (own manifest),loaded 1160; on the floor not loaded 0; P d2 06:15; U d2 06:45
+1455.0,d2 06:15,Dispatch,leave,T03-D02,ready (own manifest),loaded 677; on the floor not loaded 0; P d2 06:15; U d2 06:45
+1455.0,d2 06:15,Dispatch,leave,T07-D02,ready (own manifest),loaded 856; on the floor not loaded 0; P d2 06:15; U d2 06:45
+1455.0,d2 06:15,Dispatch,leave,T09-D02,ready (own manifest),loaded 878; on the floor not loaded 0; P d2 06:15; U d2 06:35
+1455.0,d2 06:15,Dispatch,D1,T18-D02,dock when the trailer before leaves,"dock d2 06:25, 20 min before plan"
+1455.0,d2 06:15,Dispatch,leave,T08-D02,ready (own manifest),loaded 696; on the floor not loaded 0; P d2 06:15; U d2 06:45
+1455.0,d2 06:15,Dispatch,D1,T27-D02,dock when the trailer before leaves,"dock d2 06:25, 50 min before plan"
+1498.0,d2 06:58,Dispatch,leave,T12-D02,full,loaded 1200; on the floor not loaded 0; P d2 06:45; U d2 07:05
+1498.0,d2 06:58,Dispatch,D1,T28-D02,dock when the trailer before leaves,"dock d2 07:08, 7 min before plan"
+1500.0,d2 07:00,Dispatch,leave,T13-D02,ready (own manifest),loaded 784; on the floor not loaded 0; P d2 07:00; U d2 07:05
+1500.0,d2 07:00,Dispatch,D1,T21-D02,dock when the trailer before leaves,"dock d2 07:10, 5 min before plan"
+1505.0,d2 07:05,Dispatch,leave,T11-D02,limit U,loaded 1165; on the floor not loaded 0; P d2 06:45; U d2 07:05
+1515.0,d2 07:15,Dispatch,leave,T14-D02,ready (own manifest),loaded 555; on the floor not loaded 0; P d2 07:15; U d2 07:58
+1515.0,d2 07:15,Dispatch,leave,T15-D02,ready (own manifest),loaded 1165; on the floor not loaded 0; P d2 07:15; U d2 07:45
+1568.0,d2 08:08,Dispatch,D6,T31-D02,move on to station 2 of 2,loader idle 5.0 min; station 1 waits for 63 parcels; 221 parcels of station 2 on the floor
+1575.0,d2 08:15,Dispatch,leave,T17-D02,ready (own manifest),loaded 525; on the floor not loaded 0; P d2 08:15; U d2 08:45
+1575.0,d2 08:15,Dispatch,D1,T36-D02,dock when the trailer before leaves,"dock d2 08:25, 50 min before plan"
+1605.0,d2 08:45,Dispatch,leave,T18-D02,ready (own manifest),loaded 668; on the floor not loaded 0; P d2 08:45; U d2 09:05
+1605.0,d2 08:45,Dispatch,D1,T41-D02,dock when the trailer before leaves,"dock d2 08:55, 20 min before plan"
+1620.0,d2 09:00,Dispatch,leave,T19-D02,ready (own manifest),loaded 603; on the floor not loaded 0; P d2 09:00; U d2 09:05
+1620.0,d2 09:00,Dispatch,D1,T38-D02,dock when the trailer before leaves,"dock d2 09:10, 5 min before plan"
+1635.0,d2 09:15,Dispatch,leave,T20-D02,ready (own manifest),loaded 567; on the floor not loaded 0; P d2 09:15; U d2 09:45
+1635.0,d2 09:15,Dispatch,leave,T22-D02,ready (own manifest),loaded 693; on the floor not loaded 0; P d2 09:15; U d2 09:45
+1635.0,d2 09:15,Dispatch,leave,T24-D02,ready (own manifest),loaded 1013; on the floor not loaded 0; P d2 09:15; U d2 09:45
+1635.0,d2 09:15,Dispatch,D1,T42-D02,dock when the trailer before leaves,"dock d2 09:25, 50 min before plan"
+1635.0,d2 09:15,Dispatch,leave,T29-D02,ready (own manifest),loaded 661; on the floor not loaded 0; P d2 09:15; U d2 09:45
+1635.0,d2 09:15,Dispatch,leave,T27-D02,ready (own manifest),loaded 652; on the floor not loaded 0; P d2 09:15; U d2 09:45
+1635.0,d2 09:15,Dispatch,D1,T43-D02,dock when the trailer before leaves,"dock d2 09:25, 50 min before plan"
+1635.0,d2 09:15,Dispatch,leave,T26-D02,ready (own manifest),loaded 844; on the floor not loaded 0; P d2 09:15; U d2 09:45
+1635.0,d2 09:15,Dispatch,leave,T23-D02,ready (own manifest),loaded 1044; on the floor not loaded 0; P d2 09:15; U d2 09:45
+1665.0,d2 09:45,Dispatch,leave,T21-D02,limit U,loaded 612; on the floor not loaded 0; P d2 09:15; U d2 09:45
+1665.0,d2 09:45,Dispatch,D1,T44-D02,dock when the trailer before leaves,"dock d2 09:55, 65 min before plan"
+1665.0,d2 09:45,Dispatch,leave,T25-D02,limit U,loaded 651; on the floor not loaded 0; P d2 09:15; U d2 09:45
+1665.0,d2 09:45,Dispatch,D1,T49-D02,dock when the trailer before leaves,"dock d2 09:55, 80 min before plan"
+1665.0,d2 09:45,Dispatch,leave,T28-D02,limit U,loaded 600; on the floor not loaded 0; P d2 09:15; U d2 09:45
+1665.0,d2 09:45,Dispatch,D1,T52-D02,dock when the trailer before leaves,"dock d2 09:55, 80 min before plan"
+1695.0,d2 10:15,Dispatch,leave,T30-D02,ready (own manifest),loaded 848; on the floor not loaded 0; P d2 10:15; U d2 10:45
+1695.0,d2 10:15,Dispatch,D1,T45-D02,dock when the trailer before leaves,"dock d2 10:25, 50 min before plan"
+1725.0,d2 10:45,Dispatch,leave,T31-D02,ready (own manifest),loaded 682; on the floor not loaded 0; P d2 10:45; U d2 11:05
+1725.0,d2 10:45,Dispatch,D1,T48-D02,dock when the trailer before leaves,"dock d2 10:55, 20 min before plan"
+1745.0,d2 11:05,Dispatch,leave,T42-D02,full,loaded 1200; on the floor not loaded 0; P d2 12:15; U d2 12:45
+1755.0,d2 11:15,Dispatch,leave,T34-D02,ready (own manifest),loaded 453; on the floor not loaded 0; P d2 11:15; U d2 11:45
+1755.0,d2 11:15,Dispatch,D1,T56-D02,dock when the trailer before leaves,"dock d2 11:25, 50 min before plan"
+1755.0,d2 11:15,Dispatch,leave,T33-D02,ready (own manifest),loaded 917; on the floor not loaded 0; P d2 11:15; U d2 11:45
+1755.0,d2 11:15,Dispatch,D1,T55-D02,dock when the trailer before leaves,"dock d2 11:25, 50 min before plan"
+1755.0,d2 11:15,Dispatch,leave,T35-D02,ready (own manifest),loaded 785; on the floor not loaded 0; P d2 11:15; U d2 11:45
+1755.0,d2 11:15,Dispatch,D1,T54-D02,dock when the trailer before leaves,"dock d2 11:25, 50 min before plan"
+1755.0,d2 11:15,Dispatch,leave,T32-D02,ready (own manifest),loaded 906; on the floor not loaded 0; P d2 11:15; U d2 11:45
+1755.0,d2 11:15,Dispatch,D1,T61-D02,dock when the trailer before leaves,"dock d2 11:25, 80 min before plan"
+1755.0,d2 11:15,Dispatch,leave,T36-D02,ready (own manifest),loaded 477; on the floor not loaded 0; P d2 11:15; U d2 11:45
+1755.0,d2 11:15,Dispatch,D1,T57-D02,dock when the trailer before leaves,"dock d2 11:25, 50 min before plan"
+1755.0,d2 11:15,Dispatch,leave,T37-D02,ready (own manifest),loaded 594; on the floor not loaded 0; P d2 11:15; U d2 11:45
+1755.0,d2 11:15,Dispatch,leave,T38-D02,ready (own manifest),loaded 808; on the floor not loaded 0; P d2 11:15; U d2 11:45
+1755.0,d2 11:15,Dispatch,leave,T39-D02,ready (own manifest),loaded 925; on the floor not loaded 0; P d2 11:15; U d2 11:45
+1755.0,d2 11:15,Dispatch,leave,T41-D02,ready (own manifest),loaded 958; on the floor not loaded 0; P d2 11:15; U d2 11:45
+1755.0,d2 11:15,Dispatch,D1,T59-D02,dock when the trailer before leaves,"dock d2 11:25, 50 min before plan"
+1755.0,d2 11:15,Dispatch,leave,T40-D02,ready (own manifest),loaded 727; on the floor not loaded 0; P d2 11:15; U d2 11:45
+1755.0,d2 11:15,Dispatch,D1,T60-D02,dock when the trailer before leaves,"dock d2 11:25, 50 min before plan"
+1815.0,d2 12:15,Dispatch,leave,T43-D02,ready (own manifest),loaded 546; on the floor not loaded 0; P d2 12:15; U d2 12:45
+1815.0,d2 12:15,Dispatch,D1,T66-D02,dock when the trailer before leaves,"dock d2 12:25, 50 min before plan"
+1860.0,d2 13:00,Dispatch,leave,T44-D02,ready (own manifest),loaded 729; on the floor not loaded 0; P d2 13:00; U d2 13:05
+1860.0,d2 13:00,Dispatch,D1,T62-D02,dock when the trailer before leaves,"dock d2 13:10, 5 min before plan"
+1875.0,d2 13:15,Dispatch,leave,T45-D02,ready (own manifest),loaded 747; on the floor not loaded 0; P d2 13:15; U d2 13:45
+1875.0,d2 13:15,Dispatch,D1,T67-D02,dock when the trailer before leaves,"dock d2 13:25, 50 min before plan"
+1875.0,d2 13:15,Dispatch,leave,T46-D02,ready (own manifest),loaded 863; on the floor not loaded 0; P d2 13:15; U d2 13:45
+1875.0,d2 13:15,Dispatch,D1,T68-D02,dock when the trailer before leaves,"dock d2 13:25, 50 min before plan"
+1875.0,d2 13:15,Dispatch,leave,T47-D02,ready (own manifest),loaded 799; on the floor not loaded 0; P d2 13:15; U d2 13:45
+1875.0,d2 13:15,Dispatch,leave,T48-D02,ready (own manifest),loaded 574; on the floor not loaded 0; P d2 13:15; U d2 13:45
+1875.0,d2 13:15,Dispatch,D1,T69-D02,dock when the trailer before leaves,"dock d2 13:25, 50 min before plan"
+1875.0,d2 13:15,Dispatch,leave,T49-D02,ready (own manifest),loaded 914; on the floor not loaded 0; P d2 13:15; U d2 13:45
+1875.0,d2 13:15,Dispatch,leave,T53-D02,ready (own manifest),loaded 555; on the floor not loaded 0; P d2 13:15; U d2 13:45
+1875.0,d2 13:15,Dispatch,D1,T72-D02,dock when the trailer before leaves,"dock d2 13:25, 50 min before plan"
+1875.0,d2 13:15,Dispatch,leave,T52-D02,ready (own manifest),loaded 790; on the floor not loaded 0; P d2 13:15; U d2 13:45
+1875.0,d2 13:15,Dispatch,D1,T71-D02,dock when the trailer before leaves,"dock d2 13:25, 50 min before plan"
+1875.0,d2 13:15,Dispatch,leave,T51-D02,ready (own manifest),loaded 1148; on the floor not loaded 0; P d2 13:15; U d2 13:45
+1875.0,d2 13:15,Dispatch,D1,T73-D02,dock when the trailer before leaves,"dock d2 13:25, 50 min before plan"
+1875.0,d2 13:15,Dispatch,leave,T50-D02,ready (own manifest),loaded 538; on the floor not loaded 0; P d2 13:15; U d2 13:45
+1875.0,d2 13:15,Dispatch,D1,T70-D02,dock when the trailer before leaves,"dock d2 13:25, 50 min before plan"
+1897.0,d2 13:37,Dispatch,leave,T61-D02,full,loaded 1200; on the floor not loaded 0; P d2 14:45; U d2 15:05
+1935.0,d2 14:15,Dispatch,leave,T56-D02,ready (own manifest),loaded 296; on the floor not loaded 0; P d2 14:15; U d2 14:45
+1935.0,d2 14:15,Dispatch,leave,T55-D02,ready (own manifest),loaded 655; on the floor not loaded 0; P d2 14:15; U d2 14:45
+1935.0,d2 14:15,Dispatch,leave,T54-D02,ready (own manifest),loaded 870; on the floor not loaded 0; P d2 14:15; U d2 14:45
+1935.0,d2 14:15,Dispatch,D1,T75-D02,dock when the trailer before leaves,"dock d2 14:25, 50 min before plan"
+1935.0,d2 14:15,Dispatch,leave,T57-D02,ready (own manifest),loaded 609; on the floor not loaded 0; P d2 14:15; U d2 14:45
+1935.0,d2 14:15,Dispatch,D1,T80-D02,dock when the trailer before leaves,"dock d2 14:25, 50 min before plan"
+1935.0,d2 14:15,Dispatch,leave,T58-D02,ready (own manifest),loaded 579; on the floor not loaded 0; P d2 14:15; U d2 14:45
+1935.0,d2 14:15,Dispatch,leave,T59-D02,ready (own manifest),loaded 864; on the floor not loaded 0; P d2 14:15; U d2 14:45
+1935.0,d2 14:15,Dispatch,D1,T79-D02,dock when the trailer before leaves,"dock d2 14:25, 50 min before plan"
+1935.0,d2 14:15,Dispatch,leave,T60-D02,ready (own manifest),loaded 682; on the floor not loaded 0; P d2 14:15; U d2 14:45
+1935.0,d2 14:15,Dispatch,D1,T78-D02,dock when the trailer before leaves,"dock d2 14:25, 50 min before plan"
+1985.0,d2 15:05,Dispatch,leave,T67-D02,full,loaded 1200; on the floor not loaded 0; P d2 16:15; U d2 16:45
+1985.0,d2 15:05,Dispatch,leave,T68-D02,full,loaded 1200; on the floor not loaded 0; P d2 16:15; U d2 16:45
+1985.0,d2 15:05,Dispatch,leave,T72-D02,full,loaded 1200; on the floor not loaded 0; P d2 16:15; U d2 16:45
+1985.0,d2 15:05,Dispatch,leave,T71-D02,full,loaded 1200; on the floor not loaded 0; P d2 16:15; U d2 16:45
+1985.0,d2 15:05,Dispatch,leave,T73-D02,full,loaded 1200; on the floor not loaded 0; P d2 16:15; U d2 16:45
+1985.0,d2 15:05,Dispatch,leave,T70-D02,full,loaded 1200; on the floor not loaded 0; P d2 16:15; U d2 16:45
+1995.0,d2 15:15,Dispatch,leave,T62-D02,ready (own manifest),loaded 1115; on the floor not loaded 0; P d2 15:15; U d2 15:45
+1995.0,d2 15:15,Dispatch,leave,T63-D02,ready (own manifest),loaded 961; on the floor not loaded 0; P d2 15:15; U d2 15:45
+1995.0,d2 15:15,Dispatch,D1,T82-D02,dock when the trailer before leaves,"dock d2 15:25, 50 min before plan"
+1995.0,d2 15:15,Dispatch,leave,T64-D02,ready (own manifest),loaded 1024; on the floor not loaded 0; P d2 15:15; U d2 15:45
+1995.0,d2 15:15,Dispatch,D1,T85-D02,dock when the trailer before leaves,"dock d2 15:25, 50 min before plan"
+1995.0,d2 15:15,Dispatch,leave,T65-D02,ready (own manifest),loaded 1104; on the floor not loaded 0; P d2 15:15; U d2 15:45
+1995.0,d2 15:15,Dispatch,D1,T84-D02,dock when the trailer before leaves,"dock d2 15:25, 50 min before plan"
+1995.0,d2 15:15,Dispatch,leave,T66-D02,ready (own manifest),loaded 849; on the floor not loaded 0; P d2 15:15; U d2 15:45
+1995.0,d2 15:15,Dispatch,D1,T86-D02,dock when the trailer before leaves,"dock d2 15:25, 50 min before plan"
+2055.0,d2 16:15,Dispatch,leave,T69-D02,ready (own manifest),loaded 696; on the floor not loaded 0; P d2 16:15; U d2 16:45
+2055.0,d2 16:15,Dispatch,D1,T89-D02,dock when the trailer before leaves,"dock d2 16:25, 50 min before plan"
+2074.0,d2 16:34,Dispatch,leave,T81-D02,full,loaded 1200; on the floor not loaded 0; P d2 17:45; U d2 17:50
+2074.0,d2 16:34,Dispatch,D1,T94-D02,dock when the trailer before leaves,"dock d2 16:44, 76 min before plan"
+2111.0,d2 17:11,Dispatch,D6,T94-D02,move on to station 2 of 2,loader idle 5.1 min; station 1 waits for 144 parcels; 108 parcels of station 2 on the floor
+2115.0,d2 17:15,Dispatch,leave,T76-D02,ready (own manifest),loaded 1005; on the floor not loaded 0; P d2 17:15; U d2 17:45
+2115.0,d2 17:15,Dispatch,leave,T75-D02,ready (own manifest),loaded 1147; on the floor not loaded 0; P d2 17:15; U d2 17:45
+2115.0,d2 17:15,Dispatch,D1,T96-D02,dock when the trailer before leaves,"dock d2 17:25, 50 min before plan"
+2115.0,d2 17:15,Dispatch,leave,T74-D02,ready (own manifest),loaded 964; on the floor not loaded 0; P d2 17:15; U d2 17:45
+2115.0,d2 17:15,Dispatch,leave,T80-D02,ready (own manifest),loaded 1094; on the floor not loaded 0; P d2 17:15; U d2 17:45
+2115.0,d2 17:15,Dispatch,D1,T97-D02,dock when the trailer before leaves,"dock d2 17:25, 50 min before plan"
+2115.0,d2 17:15,Dispatch,leave,T77-D02,ready (own manifest),loaded 749; on the floor not loaded 0; P d2 17:15; U d2 17:45
+2115.0,d2 17:15,Dispatch,leave,T79-D02,ready (own manifest),loaded 747; on the floor not loaded 0; P d2 17:15; U d2 17:45
+2115.0,d2 17:15,Dispatch,leave,T78-D02,ready (own manifest),loaded 1113; on the floor not loaded 0; P d2 17:15; U d2 17:45
+2115.0,d2 17:15,Dispatch,D1,T99-D02,dock when the trailer before leaves,"dock d2 17:25, 50 min before plan"
+2148.0,d2 17:48,Dispatch,D6,T100-D02,move on to station 2 of 2,loader idle 5.0 min; station 1 waits for 126 parcels; 367 parcels of station 2 on the floor
+2175.0,d2 18:15,Dispatch,leave,T83-D02,ready (own manifest),loaded 613; on the floor not loaded 0; P d2 18:15; U d2 18:45
+2175.0,d2 18:15,Dispatch,D1,T103-D02,dock when the trailer before leaves,"dock d2 18:25, 50 min before plan"
+2175.0,d2 18:15,Dispatch,leave,T85-D02,ready (own manifest),loaded 626; on the floor not loaded 0; P d2 18:15; U d2 18:45
+2175.0,d2 18:15,Dispatch,leave,T84-D02,ready (own manifest),loaded 1159; on the floor not loaded 0; P d2 18:15; U d2 18:45
+2175.0,d2 18:15,Dispatch,D1,T106-D02,dock when the trailer before leaves,"dock d2 18:25, 50 min before plan"
+2175.0,d2 18:15,Dispatch,leave,T86-D02,ready (own manifest),loaded 804; on the floor not loaded 0; P d2 18:15; U d2 18:35
+2175.0,d2 18:15,Dispatch,D1,T101-D02,dock when the trailer before leaves,"dock d2 18:25, 20 min before plan"
+2197.181,d2 18:37,Dispatch,D6,T101-D02,move on to station 2 of 2,loader idle 5.0 min; station 1 waits for 49 parcels; 575 parcels of station 2 on the floor
+2205.0,d2 18:45,Dispatch,leave,T82-D02,limit U,loaded 1034; on the floor not loaded 0; P d2 18:15; U d2 18:45
+2205.0,d2 18:45,Dispatch,D1,T102-D02,dock when the trailer before leaves,"dock d2 18:55, 20 min before plan"
+2235.0,d2 19:15,Dispatch,leave,T87-D02,ready (own manifest),loaded 912; on the floor not loaded 0; P d2 19:15; U d2 19:45
+2235.0,d2 19:15,Dispatch,leave,T88-D02,ready (own manifest),loaded 1021; on the floor not loaded 0; P d2 19:15; U d2 19:45
+2235.0,d2 19:15,Dispatch,leave,T89-D02,ready (own manifest),loaded 1032; on the floor not loaded 0; P d2 19:15; U d2 19:45
+2235.0,d2 19:15,Dispatch,D1,T108-D02,dock when the trailer before leaves,"dock d2 19:25, 50 min before plan"
+2235.0,d2 19:15,Dispatch,leave,T90-D02,ready (own manifest),loaded 701; on the floor not loaded 0; P d2 19:15; U d2 19:45
+2235.0,d2 19:15,Dispatch,leave,T93-D02,ready (own manifest),loaded 1092; on the floor not loaded 0; P d2 19:15; U d2 19:45
+2235.0,d2 19:15,Dispatch,leave,T92-D02,ready (own manifest),loaded 886; on the floor not loaded 0; P d2 19:15; U d2 19:45
+2235.0,d2 19:15,Dispatch,leave,T91-D02,ready (own manifest),loaded 864; on the floor not loaded 0; P d2 19:15; U d2 19:45
+2235.0,d2 19:15,Dispatch,D1,T110-D02,dock when the trailer before leaves,"dock d2 19:25, 50 min before plan"
+2280.0,d2 20:00,Dispatch,leave,T94-D02,ready (own manifest),loaded 515; on the floor not loaded 0; P d2 20:00; U d2 20:05
+2280.0,d2 20:00,Dispatch,D1,T109-D02,dock when the trailer before leaves,"dock d2 20:10, 5 min before plan"
+2295.0,d2 20:15,Dispatch,leave,T95-D02,ready (own manifest),loaded 865; on the floor not loaded 0; P d2 20:15; U d2 20:45
+2295.0,d2 20:15,Dispatch,leave,T96-D02,ready (own manifest),loaded 1013; on the floor not loaded 0; P d2 20:15; U d2 20:45
+2295.0,d2 20:15,Dispatch,leave,T97-D02,ready (own manifest),loaded 718; on the floor not loaded 0; P d2 20:15; U d2 20:45
+2295.0,d2 20:15,Dispatch,leave,T99-D02,ready (own manifest),loaded 458; on the floor not loaded 0; P d2 20:15; U d2 20:45
+2295.0,d2 20:15,Dispatch,leave,T98-D02,ready (own manifest),loaded 1014; on the floor not loaded 0; P d2 20:15; U d2 20:45
+2325.0,d2 20:45,Dispatch,leave,T100-D02,ready (own manifest),loaded 790; on the floor not loaded 0; P d2 20:45; U d2 21:05
+2325.0,d2 20:45,Dispatch,D1,T116-D02,dock when the trailer before leaves,"dock d2 20:55, 20 min before plan"
+2325.0,d2 20:45,Dispatch,leave,T101-D02,ready (own manifest),loaded 881; on the floor not loaded 0; P d2 20:45; U d2 21:05
+2325.0,d2 20:45,Dispatch,D1,T117-D02,dock when the trailer before leaves,"dock d2 20:55, 20 min before plan"
+2326.0,d2 20:46,Dispatch,leave,T107-D02,full,loaded 1200; on the floor not loaded 0; P d2 22:15; U d2 22:45
+2345.0,d2 21:05,Dispatch,leave,T113-D02,full,loaded 1200; on the floor not loaded 0; P d2 23:15; U d2 23:45
+2345.0,d2 21:05,Dispatch,leave,T115-D02,full,loaded 1200; on the floor not loaded 0; P d2 23:15; U d2 23:45
+2351.0,d2 21:11,Dispatch,leave,T118-D02,full,loaded 1200; on the floor not loaded 0; P d2 23:15; U d2 23:45
+2352.0,d2 21:12,Dispatch,leave,T114-D02,full,loaded 1200; on the floor not loaded 0; P d2 23:15; U d2 23:45
+2355.0,d2 21:15,Dispatch,leave,T104-D02,ready (own manifest),loaded 851; on the floor not loaded 0; P d2 21:15; U d2 21:45
+2355.0,d2 21:15,Dispatch,D1,T119-D02,dock when the trailer before leaves,"dock d2 21:25, 35 min before plan"
+2355.0,d2 21:15,Dispatch,leave,T103-D02,ready (own manifest),loaded 680; on the floor not loaded 0; P d2 21:15; U d2 21:45
+2355.0,d2 21:15,Dispatch,leave,T102-D02,ready (own manifest),loaded 640; on the floor not loaded 0; P d2 21:15; U d2 21:45
+2355.0,d2 21:15,Dispatch,D1,T121-D02,dock when the trailer before leaves,"dock d2 21:25, 50 min before plan"
+2355.0,d2 21:15,Dispatch,leave,T105-D02,ready (own manifest),loaded 675; on the floor not loaded 0; P d2 21:15; U d2 21:45
+2355.0,d2 21:15,Dispatch,D1,T125-D02,dock when the trailer before leaves,"dock d2 21:25, 50 min before plan"
+2355.0,d2 21:15,Dispatch,leave,T106-D02,ready (own manifest),loaded 697; on the floor not loaded 0; P d2 21:15; U d2 21:45
+2390.0,d2 21:50,Dispatch,leave,T109-D02,full,loaded 1200; on the floor not loaded 0; P d2 22:15; U d2 22:45
+2415.0,d2 22:15,Dispatch,leave,T108-D02,ready (own manifest),loaded 778; on the floor not loaded 0; P d2 22:15; U d2 22:45
+2415.0,d2 22:15,Dispatch,leave,T111-D02,ready (own manifest),loaded 1154; on the floor not loaded 0; P d2 22:15; U d2 22:45
+2415.0,d2 22:15,Dispatch,leave,T110-D02,ready (own manifest),loaded 1168; on the floor not loaded 0; P d2 22:15; U d2 22:45
+2429.0,d2 22:29,Dispatch,leave,T120-D02,full,loaded 1200; on the floor not loaded 0; P d2 00:15; U d2 00:45
+2435.0,d2 22:35,Dispatch,leave,T116-D02,full,loaded 1200; on the floor not loaded 0; P d2 23:15; U d2 23:45
+2435.0,d2 22:35,Dispatch,leave,T117-D02,full,loaded 1200; on the floor not loaded 0; P d2 23:15; U d2 23:45
+2445.0,d2 22:45,Dispatch,leave,T112-D02,ready (own manifest),loaded 1095; on the floor not loaded 0; P d2 22:45; U d2 23:05
+2445.0,d2 22:45,Dispatch,D1,T130-D02,dock when the trailer before leaves,"dock d2 22:55, 20 min before plan"
+2500.0,d2 23:40,Dispatch,leave,T129-D02,full,loaded 1200; on the floor not loaded 0; P d2 01:15; U d2 01:45
+2520.0,d2 00:00,Dispatch,leave,T119-D02,ready (own manifest),loaded 1088; on the floor not loaded 0; P d2 00:00; U d2 00:05
+2520.0,d2 00:00,Dispatch,D1,T134-D02,dock when the trailer before leaves,"dock d2 00:10, 5 min before plan"
+2535.0,d2 00:15,Dispatch,leave,T123-D02,ready (own manifest),loaded 517; on the floor not loaded 0; P d2 00:15; U d2 00:45
+2535.0,d2 00:15,Dispatch,leave,T121-D02,ready (own manifest),loaded 1004; on the floor not loaded 0; P d2 00:15; U d2 00:45
+2535.0,d2 00:15,Dispatch,leave,T122-D02,ready (own manifest),loaded 1055; on the floor not loaded 0; P d2 00:15; U d2 00:45
+2535.0,d2 00:15,Dispatch,leave,T124-D02,ready (own manifest),loaded 1160; on the floor not loaded 0; P d2 00:15; U d2 00:45
+2535.0,d2 00:15,Dispatch,leave,T125-D02,ready (own manifest),loaded 1106; on the floor not loaded 0; P d2 00:15; U d2 00:35
+2535.0,d2 00:15,Dispatch,D1,T142-D02,dock when the trailer before leaves,"dock d2 00:25, 20 min before plan"
+2535.0,d2 00:15,Dispatch,leave,T126-D02,ready (own manifest),loaded 515; on the floor not loaded 0; P d2 00:15; U d2 00:45
+2535.0,d2 00:15,Dispatch,leave,T127-D02,ready (own manifest),loaded 1092; on the floor not loaded 0; P d2 00:15; U d2 00:45
+2565.0,d2 00:45,Dispatch,leave,T128-D02,ready (own manifest),loaded 872; on the floor not loaded 0; P d2 00:45; U d2 01:28
+2565.0,d2 00:45,Dispatch,D1,T151-D02,dock when the trailer before leaves,"dock d2 00:55, 80 min before plan"
+2595.0,d2 01:15,Dispatch,leave,T130-D02,ready (own manifest),loaded 776; on the floor not loaded 0; P d2 01:15; U d2 01:45
+2595.0,d2 01:15,Dispatch,D1,T152-D02,dock when the trailer before leaves,"dock d2 01:25, 50 min before plan"
+2640.0,d2 02:00,Dispatch,leave,T131-D02,ready (own manifest),loaded 1165; on the floor not loaded 0; P d2 02:00; U d2 02:05
+2640.0,d2 02:00,Dispatch,D1,T145-D02,dock when the trailer before leaves,"dock d2 02:10, 5 min before plan"
+2645.0,d2 02:05,Dispatch,leave,T142-D02,full,loaded 1200; on the floor not loaded 0; P d2 02:45; U d2 03:05
+2645.0,d2 02:05,Dispatch,D1,T154-D02,dock when the trailer before leaves,"dock d2 02:15, 60 min before plan"
+2655.0,d2 02:15,Dispatch,leave,T133-D02,ready (own manifest),loaded 792; on the floor not loaded 0; P d2 02:15; U d2 02:45
+2655.0,d2 02:15,Dispatch,leave,T134-D02,ready (own manifest),loaded 910; on the floor not loaded 0; P d2 02:15; U d2 02:45
+2655.0,d2 02:15,Dispatch,leave,T135-D02,ready (own manifest),loaded 363; on the floor not loaded 0; P d2 02:15; U d2 02:45
+2655.0,d2 02:15,Dispatch,leave,T137-D02,ready (own manifest),loaded 854; on the floor not loaded 0; P d2 02:15; U d2 02:45
+2655.0,d2 02:15,Dispatch,leave,T136-D02,ready (own manifest),loaded 723; on the floor not loaded 0; P d2 02:15; U d2 02:45
+2655.0,d2 02:15,Dispatch,leave,T139-D02,ready (own manifest),loaded 718; on the floor not loaded 0; P d2 02:15; U d2 02:45
+2655.0,d2 02:15,Dispatch,leave,T140-D02,ready (own manifest),loaded 400; on the floor not loaded 0; P d2 02:15; U d2 02:45
+2655.0,d2 02:15,Dispatch,leave,T141-D02,ready (own manifest),loaded 904; on the floor not loaded 0; P d2 02:15; U d2 02:45
+2655.0,d2 02:15,Dispatch,leave,T138-D02,ready (own manifest),loaded 1070; on the floor not loaded 0; P d2 02:15; U d2 02:45
+2655.0,d2 02:15,Dispatch,leave,T132-D02,ready (own manifest),loaded 926; on the floor not loaded 0; P d2 02:15; U d2 02:45
+2672.0,d2 02:32,Dispatch,leave,T146-D02,full,loaded 1200; on the floor not loaded 0; P d2 04:15; U d2 04:45
+2677.0,d2 02:37,Dispatch,D6,T155-D02,move on to station 2 of 2,loader idle 5.8 min; station 1 waits for 85 parcels; 362 parcels of station 2 on the floor
+2745.0,d2 03:45,Dispatch,leave,T143-D02,ready (own manifest),loaded 1069; on the floor not loaded 0; P d2 03:45; U d2 04:05
+2745.0,d2 03:45,Dispatch,D1,T02-D03,dock when the trailer before leaves,"dock d2 03:55, 20 min before plan"
+2771.0,d2 04:11,Dispatch,leave,T10-D03,full,loaded 1200; on the floor not loaded 0; P d3 06:15; U d3 06:45
+2775.0,d2 04:15,Dispatch,leave,T145-D02,ready (own manifest),loaded 291; on the floor not loaded 0; P d2 04:15; U d2 04:45
+2775.0,d2 04:15,Dispatch,leave,T148-D02,ready (own manifest),loaded 713; on the floor not loaded 0; P d2 04:15; U d2 04:45
+2775.0,d2 04:15,Dispatch,leave,T149-D02,ready (own manifest),loaded 1138; on the floor not loaded 0; P d2 04:15; U d2 04:35
+2775.0,d2 04:15,Dispatch,leave,T147-D02,ready (own manifest),loaded 922; on the floor not loaded 0; P d2 04:15; U d2 04:45
+2775.0,d2 04:15,Dispatch,leave,T144-D02,ready (own manifest),loaded 964; on the floor not loaded 0; P d2 04:15; U d2 04:45
+2775.0,d2 04:15,Dispatch,leave,T150-D02,ready (own manifest),loaded 1012; on the floor not loaded 0; P d2 04:15; U d2 04:45
+2775.0,d2 04:15,Dispatch,leave,T151-D02,ready (own manifest),loaded 778; on the floor not loaded 0; P d2 04:15; U d2 04:45
+2775.0,d2 04:15,Dispatch,D1,T15-D03,dock when the trailer before leaves,"dock d2 04:25, 50 min before plan"
+2775.0,d2 04:15,Dispatch,leave,T153-D02,ready (own manifest),loaded 672; on the floor not loaded 0; P d2 04:15; U d2 04:45
+2775.0,d2 04:15,Dispatch,D1,T16-D03,dock when the trailer before leaves,"dock d2 04:25, 50 min before plan"
+2775.0,d2 04:15,Dispatch,leave,T152-D02,ready (own manifest),loaded 413; on the floor not loaded 0; P d2 04:15; U d2 04:35
+2775.0,d2 04:15,Dispatch,D1,T12-D03,dock when the trailer before leaves,"dock d2 04:25, 20 min before plan"
+2835.0,d2 05:15,Dispatch,leave,T154-D02,ready (own manifest),loaded 866; on the floor not loaded 0; P d2 05:15; U d2 05:45
+2865.0,d2 05:45,Dispatch,leave,T155-D02,ready (own manifest),loaded 829; on the floor not loaded 0; P d2 05:45; U d3 06:29
+2865.0,d2 05:45,Dispatch,D1,T20-D03,dock when the trailer before leaves,"dock d2 05:55, 80 min before plan"
+2880.0,d3 06:00,Dispatch,leave,T01-D03,ready (own manifest),loaded 1010; on the floor not loaded 0; P d3 06:00; U d3 06:30
+2885.0,d3 06:05,Dispatch,leave,T16-D03,full,loaded 1200; on the floor not loaded 0; P d3 07:15; U d3 07:45
+2895.0,d3 06:15,Dispatch,leave,T02-D03,ready (own manifest),loaded 368; on the floor not loaded 0; P d3 06:15; U d3 06:45
+2895.0,d3 06:15,Dispatch,leave,T04-D03,ready (own manifest),loaded 974; on the floor not loaded 0; P d3 06:15; U d3 06:45
+2895.0,d3 06:15,Dispatch,D1,T22-D03,dock when the trailer before leaves,"dock d3 06:25, 50 min before plan"
+2895.0,d3 06:15,Dispatch,leave,T05-D03,ready (own manifest),loaded 952; on the floor not loaded 0; P d3 06:15; U d3 06:45
+2895.0,d3 06:15,Dispatch,leave,T03-D03,ready (own manifest),loaded 538; on the floor not loaded 0; P d3 06:15; U d3 06:45
+2895.0,d3 06:15,Dispatch,leave,T07-D03,ready (own manifest),loaded 801; on the floor not loaded 0; P d3 06:15; U d3 06:45
+2895.0,d3 06:15,Dispatch,leave,T09-D03,ready (own manifest),loaded 488; on the floor not loaded 0; P d3 06:15; U d3 06:35
+2895.0,d3 06:15,Dispatch,D1,T18-D03,dock when the trailer before leaves,"dock d3 06:25, 20 min before plan"
+2895.0,d3 06:15,Dispatch,leave,T08-D03,ready (own manifest),loaded 814; on the floor not loaded 0; P d3 06:15; U d3 06:45
+2895.0,d3 06:15,Dispatch,D1,T27-D03,dock when the trailer before leaves,"dock d3 06:25, 50 min before plan"
+2895.0,d3 06:15,Dispatch,leave,T06-D03,ready (own manifest),loaded 1019; on the floor not loaded 0; P d3 06:15; U d3 06:45
+2895.0,d3 06:15,Dispatch,D1,T26-D03,dock when the trailer before leaves,"dock d3 06:25, 50 min before plan"
+2925.0,d3 06:45,Dispatch,leave,T11-D03,ready (own manifest),loaded 1008; on the floor not loaded 0; P d3 06:45; U d3 07:05
+2925.0,d3 06:45,Dispatch,D1,T25-D03,dock when the trailer before leaves,"dock d3 06:55, 20 min before plan"
+2935.0,d3 06:55,Dispatch,leave,T12-D03,full,loaded 1200; on the floor not loaded 0; P d3 06:45; U d3 07:05
+2935.0,d3 06:55,Dispatch,D1,T28-D03,dock when the trailer before leaves,"dock d3 07:05, 10 min before plan"
+2940.0,d3 07:00,Dispatch,leave,T13-D03,ready (own manifest),loaded 942; on the floor not loaded 0; P d3 07:00; U d3 07:05
+2940.0,d3 07:00,Dispatch,D1,T21-D03,dock when the trailer before leaves,"dock d3 07:10, 5 min before plan"
+2955.0,d3 07:15,Dispatch,leave,T14-D03,ready (own manifest),loaded 601; on the floor not loaded 0; P d3 07:15; U d3 07:58
+2955.0,d3 07:15,Dispatch,leave,T15-D03,ready (own manifest),loaded 917; on the floor not loaded 0; P d3 07:15; U d3 07:45
+3005.0,d3 08:05,Dispatch,leave,T18-D03,full,loaded 1200; on the floor not loaded 0; P d3 08:45; U d3 09:05
+3005.0,d3 08:05,Dispatch,D1,T41-D03,dock when the trailer before leaves,"dock d3 08:15, 60 min before plan"
+3015.0,d3 08:15,Dispatch,leave,T17-D03,ready (own manifest),loaded 412; on the floor not loaded 0; P d3 08:15; U d3 08:45
+3015.0,d3 08:15,Dispatch,D1,T36-D03,dock when the trailer before leaves,"dock d3 08:25, 50 min before plan"
+3060.0,d3 09:00,Dispatch,leave,T19-D03,ready (own manifest),loaded 623; on the floor not loaded 0; P d3 09:00; U d3 09:05
+3060.0,d3 09:00,Dispatch,D1,T38-D03,dock when the trailer before leaves,"dock d3 09:10, 5 min before plan"
+3075.0,d3 09:15,Dispatch,leave,T20-D03,ready (own manifest),loaded 503; on the floor not loaded 0; P d3 09:15; U d3 09:45
+3075.0,d3 09:15,Dispatch,leave,T22-D03,ready (own manifest),loaded 683; on the floor not loaded 0; P d3 09:15; U d3 09:45
+3075.0,d3 09:15,Dispatch,leave,T24-D03,ready (own manifest),loaded 752; on the floor not loaded 0; P d3 09:15; U d3 09:45
+3075.0,d3 09:15,Dispatch,D1,T42-D03,dock when the trailer before leaves,"dock d3 09:25, 50 min before plan"
+3075.0,d3 09:15,Dispatch,leave,T29-D03,ready (own manifest),loaded 391; on the floor not loaded 0; P d3 09:15; U d3 09:45
+3075.0,d3 09:15,Dispatch,leave,T26-D03,ready (own manifest),loaded 684; on the floor not loaded 0; P d3 09:15; U d3 09:45
+3075.0,d3 09:15,Dispatch,leave,T23-D03,ready (own manifest),loaded 920; on the floor not loaded 0; P d3 09:15; U d3 09:45
+3105.0,d3 09:45,Dispatch,leave,T21-D03,limit U,loaded 600; on the floor not loaded 0; P d3 09:15; U d3 09:45
+3105.0,d3 09:45,Dispatch,D1,T44-D03,dock when the trailer before leaves,"dock d3 09:55, 65 min before plan"
+3105.0,d3 09:45,Dispatch,leave,T25-D03,limit U,loaded 613; on the floor not loaded 0; P d3 09:15; U d3 09:45
+3105.0,d3 09:45,Dispatch,leave,T28-D03,limit U,loaded 675; on the floor not loaded 0; P d3 09:15; U d3 09:45
+3105.0,d3 09:45,Dispatch,D1,T52-D03,dock when the trailer before leaves,"dock d3 09:55, 80 min before plan"
+3105.0,d3 09:45,Dispatch,leave,T27-D03,limit U,loaded 776; on the floor not loaded 0; P d3 09:15; U d3 09:45
+3105.0,d3 09:45,Dispatch,D1,T43-D03,dock when the trailer before leaves,"dock d3 09:55, 20 min before plan"
+3135.0,d3 10:15,Dispatch,leave,T30-D03,ready (own manifest),loaded 838; on the floor not loaded 0; P d3 10:15; U d3 10:45
+3135.0,d3 10:15,Dispatch,D1,T45-D03,dock when the trailer before leaves,"dock d3 10:25, 50 min before plan"
+3165.0,d3 10:45,Dispatch,leave,T31-D03,ready (own manifest),loaded 904; on the floor not loaded 0; P d3 10:45; U d3 11:05
+3165.0,d3 10:45,Dispatch,D1,T48-D03,dock when the trailer before leaves,"dock d3 10:55, 20 min before plan"
+3185.0,d3 11:05,Dispatch,leave,T42-D03,full,loaded 1200; on the floor not loaded 0; P d3 12:15; U d3 12:45
+3195.0,d3 11:15,Dispatch,leave,T34-D03,ready (own manifest),loaded 524; on the floor not loaded 0; P d3 11:15; U d3 11:45
+3195.0,d3 11:15,Dispatch,D1,T56-D03,dock when the trailer before leaves,"dock d3 11:25, 50 min before plan"
+3195.0,d3 11:15,Dispatch,leave,T33-D03,ready (own manifest),loaded 835; on the floor not loaded 0; P d3 11:15; U d3 11:45
+3195.0,d3 11:15,Dispatch,D1,T55-D03,dock when the trailer before leaves,"dock d3 11:25, 50 min before plan"
+3195.0,d3 11:15,Dispatch,leave,T35-D03,ready (own manifest),loaded 966; on the floor not loaded 0; P d3 11:15; U d3 11:45
+3195.0,d3 11:15,Dispatch,D1,T54-D03,dock when the trailer before leaves,"dock d3 11:25, 50 min before plan"
+3195.0,d3 11:15,Dispatch,leave,T32-D03,ready (own manifest),loaded 940; on the floor not loaded 0; P d3 11:15; U d3 11:45
+3195.0,d3 11:15,Dispatch,leave,T36-D03,ready (own manifest),loaded 699; on the floor not loaded 0; P d3 11:15; U d3 11:45
+3195.0,d3 11:15,Dispatch,D1,T57-D03,dock when the trailer before leaves,"dock d3 11:25, 50 min before plan"
+3195.0,d3 11:15,Dispatch,leave,T37-D03,ready (own manifest),loaded 1088; on the floor not loaded 0; P d3 11:15; U d3 11:45
+3195.0,d3 11:15,Dispatch,leave,T38-D03,ready (own manifest),loaded 1079; on the floor not loaded 0; P d3 11:15; U d3 11:45
+3195.0,d3 11:15,Dispatch,leave,T39-D03,ready (own manifest),loaded 1037; on the floor not loaded 0; P d3 11:15; U d3 11:45
+3195.0,d3 11:15,Dispatch,leave,T41-D03,ready (own manifest),loaded 1003; on the floor not loaded 0; P d3 11:15; U d3 11:45
+3195.0,d3 11:15,Dispatch,D1,T59-D03,dock when the trailer before leaves,"dock d3 11:25, 50 min before plan"
+3195.0,d3 11:15,Dispatch,leave,T40-D03,ready (own manifest),loaded 1185; on the floor not loaded 0; P d3 11:15; U d3 11:45
+3195.0,d3 11:15,Dispatch,D1,T60-D03,dock when the trailer before leaves,"dock d3 11:25, 50 min before plan"
+3200.0,d3 11:20,Dispatch,leave,T50-D03,full,loaded 1200; on the floor not loaded 0; P d3 13:15; U d3 13:45
+3206.0,d3 11:26,Dispatch,leave,T51-D03,full,loaded 1200; on the floor not loaded 0; P d3 13:15; U d3 13:45
+3255.0,d3 12:15,Dispatch,leave,T43-D03,ready (own manifest),loaded 834; on the floor not loaded 0; P d3 12:15; U d3 12:45
+3255.0,d3 12:15,Dispatch,D1,T66-D03,dock when the trailer before leaves,"dock d3 12:25, 50 min before plan"
+3268.0,d3 12:28,Dispatch,leave,T49-D03,full,loaded 1200; on the floor not loaded 0; P d3 13:15; U d3 13:45
+3271.0,d3 12:31,Dispatch,leave,T44-D03,full,loaded 1200; on the floor not loaded 0; P d3 13:00; U d3 13:05
+3271.0,d3 12:31,Dispatch,D1,T62-D03,dock when the trailer before leaves,"dock d3 12:41, 34 min before plan"
+3274.0,d3 12:34,Dispatch,leave,T46-D03,full,loaded 1200; on the floor not loaded 0; P d3 13:15; U d3 13:45
+3279.0,d3 12:39,Dispatch,leave,T45-D03,full,loaded 1200; on the floor not loaded 0; P d3 13:15; U d3 13:45
+3315.0,d3 13:15,Dispatch,leave,T47-D03,ready (own manifest),loaded 1066; on the floor not loaded 0; P d3 13:15; U d3 13:45
+3315.0,d3 13:15,Dispatch,leave,T48-D03,ready (own manifest),loaded 598; on the floor not loaded 0; P d3 13:15; U d3 13:45
+3315.0,d3 13:15,Dispatch,D1,T69-D03,dock when the trailer before leaves,"dock d3 13:25, 50 min before plan"
+3315.0,d3 13:15,Dispatch,leave,T53-D03,ready (own manifest),loaded 866; on the floor not loaded 0; P d3 13:15; U d3 13:45
+3315.0,d3 13:15,Dispatch,D1,T72-D03,dock when the trailer before leaves,"dock d3 13:25, 50 min before plan"
+3315.0,d3 13:15,Dispatch,leave,T52-D03,ready (own manifest),loaded 912; on the floor not loaded 0; P d3 13:15; U d3 13:45
+3315.0,d3 13:15,Dispatch,D1,T71-D03,dock when the trailer before leaves,"dock d3 13:25, 50 min before plan"
+3375.0,d3 14:15,Dispatch,leave,T56-D03,ready (own manifest),loaded 440; on the floor not loaded 0; P d3 14:15; U d3 14:45
+3375.0,d3 14:15,Dispatch,leave,T55-D03,ready (own manifest),loaded 812; on the floor not loaded 0; P d3 14:15; U d3 14:45
+3375.0,d3 14:15,Dispatch,leave,T54-D03,ready (own manifest),loaded 1131; on the floor not loaded 0; P d3 14:15; U d3 14:45
+3375.0,d3 14:15,Dispatch,D1,T75-D03,dock when the trailer before leaves,"dock d3 14:25, 50 min before plan"
+3375.0,d3 14:15,Dispatch,leave,T57-D03,ready (own manifest),loaded 655; on the floor not loaded 0; P d3 14:15; U d3 14:45
+3375.0,d3 14:15,Dispatch,D1,T80-D03,dock when the trailer before leaves,"dock d3 14:25, 50 min before plan"
+3375.0,d3 14:15,Dispatch,leave,T58-D03,ready (own manifest),loaded 849; on the floor not loaded 0; P d3 14:15; U d3 14:45
+3375.0,d3 14:15,Dispatch,D1,T77-D03,dock when the trailer before leaves,"dock d3 14:25, 50 min before plan"
+3375.0,d3 14:15,Dispatch,leave,T59-D03,ready (own manifest),loaded 901; on the floor not loaded 0; P d3 14:15; U d3 14:45
+3375.0,d3 14:15,Dispatch,leave,T60-D03,ready (own manifest),loaded 920; on the floor not loaded 0; P d3 14:15; U d3 14:45
+3375.0,d3 14:15,Dispatch,D1,T78-D03,dock when the trailer before leaves,"dock d3 14:25, 50 min before plan"
+3405.0,d3 14:45,Dispatch,leave,T61-D03,ready (own manifest),loaded 933; on the floor not loaded 0; P d3 14:45; U d3 15:05
+3405.0,d3 14:45,Dispatch,D1,T74-D03,dock when the trailer before leaves,"dock d3 14:55, 20 min before plan"
+3435.0,d3 15:15,Dispatch,leave,T62-D03,ready (own manifest),loaded 1055; on the floor not loaded 0; P d3 15:15; U d3 15:45
+3435.0,d3 15:15,Dispatch,leave,T63-D03,ready (own manifest),loaded 750; on the floor not loaded 0; P d3 15:15; U d3 15:45
+3435.0,d3 15:15,Dispatch,D1,T82-D03,dock when the trailer before leaves,"dock d3 15:25, 50 min before plan"
+3435.0,d3 15:15,Dispatch,leave,T64-D03,ready (own manifest),loaded 687; on the floor not loaded 0; P d3 15:15; U d3 15:45
+3435.0,d3 15:15,Dispatch,D1,T85-D03,dock when the trailer before leaves,"dock d3 15:25, 50 min before plan"
+3435.0,d3 15:15,Dispatch,leave,T65-D03,ready (own manifest),loaded 1109; on the floor not loaded 0; P d3 15:15; U d3 15:45
+3435.0,d3 15:15,Dispatch,D1,T84-D03,dock when the trailer before leaves,"dock d3 15:25, 50 min before plan"
+3435.0,d3 15:15,Dispatch,leave,T66-D03,ready (own manifest),loaded 717; on the floor not loaded 0; P d3 15:15; U d3 15:45
+3435.0,d3 15:15,Dispatch,D1,T86-D03,dock when the trailer before leaves,"dock d3 15:25, 50 min before plan"
+3495.0,d3 16:15,Dispatch,leave,T67-D03,ready (own manifest),loaded 1055; on the floor not loaded 0; P d3 16:15; U d3 16:45
+3495.0,d3 16:15,Dispatch,leave,T68-D03,ready (own manifest),loaded 1002; on the floor not loaded 0; P d3 16:15; U d3 16:45
+3495.0,d3 16:15,Dispatch,leave,T69-D03,ready (own manifest),loaded 483; on the floor not loaded 0; P d3 16:15; U d3 16:45
+3495.0,d3 16:15,Dispatch,D1,T89-D03,dock when the trailer before leaves,"dock d3 16:25, 50 min before plan"
+3495.0,d3 16:15,Dispatch,leave,T72-D03,ready (own manifest),loaded 882; on the floor not loaded 0; P d3 16:15; U d3 16:45
+3495.0,d3 16:15,Dispatch,D1,T93-D03,dock when the trailer before leaves,"dock d3 16:25, 50 min before plan"
+3495.0,d3 16:15,Dispatch,leave,T71-D03,ready (own manifest),loaded 957; on the floor not loaded 0; P d3 16:15; U d3 16:45
+3495.0,d3 16:15,Dispatch,D1,T92-D03,dock when the trailer before leaves,"dock d3 16:25, 50 min before plan"
+3495.0,d3 16:15,Dispatch,leave,T73-D03,ready (own manifest),loaded 962; on the floor not loaded 0; P d3 16:15; U d3 16:45
+3495.0,d3 16:15,Dispatch,D1,T91-D03,dock when the trailer before leaves,"dock d3 16:25, 50 min before plan"
+3495.0,d3 16:15,Dispatch,leave,T70-D03,ready (own manifest),loaded 908; on the floor not loaded 0; P d3 16:15; U d3 16:45
+3545.0,d3 17:05,Dispatch,leave,T82-D03,full,loaded 1200; on the floor not loaded 0; P d3 18:15; U d3 18:45
+3555.0,d3 17:15,Dispatch,leave,T76-D03,ready (own manifest),loaded 796; on the floor not loaded 0; P d3 17:15; U d3 17:45
+3555.0,d3 17:15,Dispatch,leave,T75-D03,ready (own manifest),loaded 879; on the floor not loaded 0; P d3 17:15; U d3 17:45
+3555.0,d3 17:15,Dispatch,D1,T96-D03,dock when the trailer before leaves,"dock d3 17:25, 50 min before plan"
+3555.0,d3 17:15,Dispatch,leave,T74-D03,ready (own manifest),loaded 321; on the floor not loaded 0; P d3 17:15; U d3 17:45
+3555.0,d3 17:15,Dispatch,leave,T80-D03,ready (own manifest),loaded 472; on the floor not loaded 0; P d3 17:15; U d3 17:45
+3555.0,d3 17:15,Dispatch,D1,T97-D03,dock when the trailer before leaves,"dock d3 17:25, 50 min before plan"
+3555.0,d3 17:15,Dispatch,leave,T77-D03,ready (own manifest),loaded 433; on the floor not loaded 0; P d3 17:15; U d3 17:45
+3555.0,d3 17:15,Dispatch,leave,T79-D03,ready (own manifest),loaded 613; on the floor not loaded 0; P d3 17:15; U d3 17:45
+3555.0,d3 17:15,Dispatch,leave,T78-D03,ready (own manifest),loaded 944; on the floor not loaded 0; P d3 17:15; U d3 17:45
+3555.0,d3 17:15,Dispatch,D1,T99-D03,dock when the trailer before leaves,"dock d3 17:25, 50 min before plan"
+3585.0,d3 17:45,Dispatch,leave,T81-D03,ready (own manifest),loaded 1088; on the floor not loaded 0; P d3 17:45; U d3 17:50
+3585.0,d3 17:45,Dispatch,D1,T94-D03,dock when the trailer before leaves,"dock d3 17:55, 5 min before plan"
+3586.0,d3 17:46,Dispatch,leave,T88-D03,full,loaded 1200; on the floor not loaded 0; P d3 19:15; U d3 19:45
+3605.0,d3 18:05,Dispatch,leave,T92-D03,full,loaded 1200; on the floor not loaded 0; P d3 19:15; U d3 19:45
+3605.0,d3 18:05,Dispatch,leave,T91-D03,full,loaded 1200; on the floor not loaded 0; P d3 19:15; U d3 19:45
+3615.0,d3 18:15,Dispatch,leave,T83-D03,ready (own manifest),loaded 513; on the floor not loaded 0; P d3 18:15; U d3 18:45
+3615.0,d3 18:15,Dispatch,D1,T103-D03,dock when the trailer before leaves,"dock d3 18:25, 50 min before plan"
+3615.0,d3 18:15,Dispatch,leave,T85-D03,ready (own manifest),loaded 731; on the floor not loaded 0; P d3 18:15; U d3 18:45
+3615.0,d3 18:15,Dispatch,leave,T84-D03,ready (own manifest),loaded 736; on the floor not loaded 0; P d3 18:15; U d3 18:45
+3615.0,d3 18:15,Dispatch,D1,T106-D03,dock when the trailer before leaves,"dock d3 18:25, 50 min before plan"
+3615.0,d3 18:15,Dispatch,leave,T86-D03,ready (own manifest),loaded 669; on the floor not loaded 0; P d3 18:15; U d3 18:35
+3675.0,d3 19:15,Dispatch,leave,T87-D03,ready (own manifest),loaded 816; on the floor not loaded 0; P d3 19:15; U d3 19:45
+3675.0,d3 19:15,Dispatch,leave,T89-D03,ready (own manifest),loaded 950; on the floor not loaded 0; P d3 19:15; U d3 19:45
+3675.0,d3 19:15,Dispatch,D1,T108-D03,dock when the trailer before leaves,"dock d3 19:25, 50 min before plan"
+3675.0,d3 19:15,Dispatch,leave,T90-D03,ready (own manifest),loaded 1078; on the floor not loaded 0; P d3 19:15; U d3 19:45
+3675.0,d3 19:15,Dispatch,leave,T93-D03,ready (own manifest),loaded 1199; on the floor not loaded 0; P d3 19:15; U d3 19:45
+3714.989,d3 19:54,Dispatch,D6,T112-D03,move on to station 2 of 2,loader idle 5.1 min; station 1 waits for 74 parcels; 297 parcels of station 2 on the floor
+3725.0,d3 20:05,Dispatch,leave,T94-D03,limit U,loaded 834; on the floor not loaded 0; P d3 20:00; U d3 20:05
+3735.0,d3 20:15,Dispatch,leave,T95-D03,ready (own manifest),loaded 925; on the floor not loaded 0; P d3 20:15; U d3 20:45
+3735.0,d3 20:15,Dispatch,leave,T96-D03,ready (own manifest),loaded 1080; on the floor not loaded 0; P d3 20:15; U d3 20:45
+3735.0,d3 20:15,Dispatch,leave,T97-D03,ready (own manifest),loaded 890; on the floor not loaded 0; P d3 20:15; U d3 20:45
+3735.0,d3 20:15,Dispatch,leave,T99-D03,ready (own manifest),loaded 926; on the floor not loaded 0; P d3 20:15; U d3 20:45
+3735.0,d3 20:15,Dispatch,leave,T98-D03,ready (own manifest),loaded 899; on the floor not loaded 0; P d3 20:15; U d3 20:45
+3765.0,d3 20:45,Dispatch,leave,T101-D03,ready (own manifest),loaded 1102; on the floor not loaded 0; P d3 20:45; U d3 21:05
+3765.0,d3 20:45,Dispatch,D1,T117-D03,dock when the trailer before leaves,"dock d3 20:55, 20 min before plan"
+3785.0,d3 21:05,Dispatch,leave,T100-D03,limit U,loaded 987; on the floor not loaded 0; P d3 20:45; U d3 21:05
+3795.0,d3 21:15,Dispatch,leave,T104-D03,ready (own manifest),loaded 974; on the floor not loaded 0; P d3 21:15; U d3 21:45
+3795.0,d3 21:15,Dispatch,D1,T119-D03,dock when the trailer before leaves,"dock d3 21:25, 35 min before plan"
+3795.0,d3 21:15,Dispatch,leave,T102-D03,ready (own manifest),loaded 997; on the floor not loaded 0; P d3 21:15; U d3 21:45
+3795.0,d3 21:15,Dispatch,D1,T121-D03,dock when the trailer before leaves,"dock d3 21:25, 50 min before plan"
+3795.0,d3 21:15,Dispatch,leave,T105-D03,ready (own manifest),loaded 985; on the floor not loaded 0; P d3 21:15; U d3 21:45
+3795.0,d3 21:15,Dispatch,D1,T125-D03,dock when the trailer before leaves,"dock d3 21:25, 50 min before plan"
+3825.0,d3 21:45,Dispatch,leave,T103-D03,limit U,loaded 989; on the floor not loaded 0; P d3 21:15; U d3 21:45
+3825.0,d3 21:45,Dispatch,D1,T123-D03,dock when the trailer before leaves,"dock d3 21:55, 20 min before plan"
+3825.0,d3 21:45,Dispatch,leave,T106-D03,limit U,loaded 832; on the floor not loaded 0; P d3 21:15; U d3 21:45
+3825.0,d3 21:45,Dispatch,D1,T128-D03,dock when the trailer before leaves,"dock d3 21:55, 50 min before plan"
+3855.0,d3 22:15,Dispatch,leave,T108-D03,ready (own manifest),loaded 815; on the floor not loaded 0; P d3 22:15; U d3 22:45
+3855.0,d3 22:15,Dispatch,leave,T109-D03,ready (own manifest),loaded 1001; on the floor not loaded 0; P d3 22:15; U d3 22:45
+3855.0,d3 22:15,Dispatch,D1,T129-D03,dock when the trailer before leaves,"dock d3 22:25, 50 min before plan"
+3855.0,d3 22:15,Dispatch,leave,T107-D03,ready (own manifest),loaded 824; on the floor not loaded 0; P d3 22:15; U d3 22:45
+3855.0,d3 22:15,Dispatch,leave,T111-D03,ready (own manifest),loaded 927; on the floor not loaded 0; P d3 22:15; U d3 22:45
+3855.0,d3 22:15,Dispatch,leave,T110-D03,ready (own manifest),loaded 1051; on the floor not loaded 0; P d3 22:15; U d3 22:45
+3885.0,d3 22:45,Dispatch,leave,T112-D03,ready (own manifest),loaded 632; on the floor not loaded 0; P d3 22:45; U d3 23:05
+3885.0,d3 22:45,Dispatch,D1,T130-D03,dock when the trailer before leaves,"dock d3 22:55, 20 min before plan"
+3915.0,d3 23:15,Dispatch,leave,T113-D03,ready (own manifest),loaded 778; on the floor not loaded 0; P d3 23:15; U d3 23:45
+3915.0,d3 23:15,Dispatch,D1,T133-D03,dock when the trailer before leaves,"dock d3 23:25, 50 min before plan"
+3915.0,d3 23:15,Dispatch,leave,T114-D03,ready (own manifest),loaded 857; on the floor not loaded 0; P d3 23:15; U d3 23:45
+3915.0,d3 23:15,Dispatch,D1,T131-D03,dock when the trailer before leaves,"dock d3 23:25, 35 min before plan"
+3915.0,d3 23:15,Dispatch,leave,T115-D03,ready (own manifest),loaded 762; on the floor not loaded 0; P d3 23:15; U d3 23:45
+3915.0,d3 23:15,Dispatch,D1,T137-D03,dock when the trailer before leaves,"dock d3 23:25, 50 min before plan"
+3915.0,d3 23:15,Dispatch,leave,T116-D03,ready (own manifest),loaded 345; on the floor not loaded 0; P d3 23:15; U d3 23:45
+3915.0,d3 23:15,Dispatch,D1,T140-D03,dock when the trailer before leaves,"dock d3 23:25, 50 min before plan"
+3915.0,d3 23:15,Dispatch,leave,T118-D03,ready (own manifest),loaded 917; on the floor not loaded 0; P d3 23:15; U d3 23:45
+3915.0,d3 23:15,Dispatch,D1,T141-D03,dock when the trailer before leaves,"dock d3 23:25, 50 min before plan"
+3915.0,d3 23:15,Dispatch,leave,T117-D03,ready (own manifest),loaded 467; on the floor not loaded 0; P d3 23:15; U d3 23:45
+3915.0,d3 23:15,Dispatch,D1,T138-D03,dock when the trailer before leaves,"dock d3 23:25, 50 min before plan"
+3960.0,d3 00:00,Dispatch,leave,T119-D03,ready (own manifest),loaded 846; on the floor not loaded 0; P d3 00:00; U d3 00:05
+3960.0,d3 00:00,Dispatch,D1,T134-D03,dock when the trailer before leaves,"dock d3 00:10, 5 min before plan"
+3965.0,d3 00:05,Dispatch,leave,T129-D03,full,loaded 1200; on the floor not loaded 0; P d3 01:15; U d3 01:45
+3975.0,d3 00:15,Dispatch,leave,T120-D03,ready (own manifest),loaded 946; on the floor not loaded 0; P d3 00:15; U d3 00:45
+3975.0,d3 00:15,Dispatch,leave,T123-D03,ready (own manifest),loaded 546; on the floor not loaded 0; P d3 00:15; U d3 00:45
+3975.0,d3 00:15,Dispatch,leave,T121-D03,ready (own manifest),loaded 778; on the floor not loaded 0; P d3 00:15; U d3 00:45
+3975.0,d3 00:15,Dispatch,leave,T122-D03,ready (own manifest),loaded 498; on the floor not loaded 0; P d3 00:15; U d3 00:45
+3975.0,d3 00:15,Dispatch,leave,T124-D03,ready (own manifest),loaded 664; on the floor not loaded 0; P d3 00:15; U d3 00:45
+3975.0,d3 00:15,Dispatch,leave,T125-D03,ready (own manifest),loaded 842; on the floor not loaded 0; P d3 00:15; U d3 00:35
+3975.0,d3 00:15,Dispatch,D1,T142-D03,dock when the trailer before leaves,"dock d3 00:25, 20 min before plan"
+3975.0,d3 00:15,Dispatch,leave,T126-D03,ready (own manifest),loaded 423; on the floor not loaded 0; P d3 00:15; U d3 00:45
+3975.0,d3 00:15,Dispatch,leave,T127-D03,ready (own manifest),loaded 867; on the floor not loaded 0; P d3 00:15; U d3 00:45
+4005.0,d3 00:45,Dispatch,leave,T128-D03,ready (own manifest),loaded 701; on the floor not loaded 0; P d3 00:45; U d3 01:28
+4005.0,d3 00:45,Dispatch,D1,T151-D03,dock when the trailer before leaves,"dock d3 00:55, 80 min before plan"
+4025.0,d3 01:05,Dispatch,leave,T137-D03,full,loaded 1200; on the floor not loaded 0; P d3 02:15; U d3 02:45
+4035.0,d3 01:15,Dispatch,leave,T130-D03,ready (own manifest),loaded 963; on the floor not loaded 0; P d3 01:15; U d3 01:45
+4035.0,d3 01:15,Dispatch,D1,T152-D03,dock when the trailer before leaves,"dock d3 01:25, 50 min before plan"
+4080.0,d3 02:00,Dispatch,leave,T131-D03,ready (own manifest),loaded 922; on the floor not loaded 0; P d3 02:00; U d3 02:05
+4080.0,d3 02:00,Dispatch,D1,T145-D03,dock when the trailer before leaves,"dock d3 02:10, 5 min before plan"
+4095.0,d3 02:15,Dispatch,leave,T133-D03,ready (own manifest),loaded 369; on the floor not loaded 0; P d3 02:15; U d3 02:45
+4095.0,d3 02:15,Dispatch,leave,T134-D03,ready (own manifest),loaded 913; on the floor not loaded 0; P d3 02:15; U d3 02:45
+4095.0,d3 02:15,Dispatch,leave,T135-D03,ready (own manifest),loaded 745; on the floor not loaded 0; P d3 02:15; U d3 02:45
+4095.0,d3 02:15,Dispatch,leave,T136-D03,ready (own manifest),loaded 486; on the floor not loaded 0; P d3 02:15; U d3 02:45
+4095.0,d3 02:15,Dispatch,leave,T139-D03,ready (own manifest),loaded 998; on the floor not loaded 0; P d3 02:15; U d3 02:45
+4095.0,d3 02:15,Dispatch,leave,T140-D03,ready (own manifest),loaded 435; on the floor not loaded 0; P d3 02:15; U d3 02:45
+4095.0,d3 02:15,Dispatch,leave,T141-D03,ready (own manifest),loaded 886; on the floor not loaded 0; P d3 02:15; U d3 02:45
+4095.0,d3 02:15,Dispatch,leave,T138-D03,ready (own manifest),loaded 1125; on the floor not loaded 0; P d3 02:15; U d3 02:45
+4095.0,d3 02:15,Dispatch,leave,T132-D03,ready (own manifest),loaded 659; on the floor not loaded 0; P d3 02:15; U d3 02:45
+4125.0,d3 02:45,Dispatch,leave,T142-D03,ready (own manifest),loaded 1119; on the floor not loaded 0; P d3 02:45; U d3 03:05
+4125.0,d3 02:45,Dispatch,D1,T154-D03,dock when the trailer before leaves,"dock d3 02:55, 20 min before plan"
+4185.0,d3 03:45,Dispatch,leave,T143-D03,ready (own manifest),loaded 908; on the floor not loaded 0; P d3 03:45; U d3 04:05
+4185.0,d3 03:45,Dispatch,D1,T02-D04,dock when the trailer before leaves,"dock d3 03:55, 20 min before plan"
+4211.0,d3 04:11,Dispatch,leave,T155-D03,full,loaded 1200; on the floor not loaded 0; P d3 05:45; U d4 06:29
+4215.0,d3 04:15,Dispatch,leave,T145-D03,ready (own manifest),loaded 232; on the floor not loaded 0; P d3 04:15; U d3 04:45
+4215.0,d3 04:15,Dispatch,leave,T148-D03,ready (own manifest),loaded 500; on the floor not loaded 0; P d3 04:15; U d3 04:45
+4215.0,d3 04:15,Dispatch,D1,T14-D04,dock when the trailer before leaves,"dock d3 04:25, 50 min before plan"
+4215.0,d3 04:15,Dispatch,leave,T149-D03,ready (own manifest),loaded 1182; on the floor not loaded 0; P d3 04:15; U d3 04:35
+4215.0,d3 04:15,Dispatch,leave,T147-D03,ready (own manifest),loaded 1063; on the floor not loaded 0; P d3 04:15; U d3 04:45
+4215.0,d3 04:15,Dispatch,leave,T144-D03,ready (own manifest),loaded 1056; on the floor not loaded 0; P d3 04:15; U d3 04:45
+4215.0,d3 04:15,Dispatch,leave,T150-D03,ready (own manifest),loaded 1006; on the floor not loaded 0; P d3 04:15; U d3 04:45
+4215.0,d3 04:15,Dispatch,D1,T17-D04,dock when the trailer before leaves,"dock d3 04:25, 110 min before plan"
+4215.0,d3 04:15,Dispatch,leave,T151-D03,ready (own manifest),loaded 1127; on the floor not loaded 0; P d3 04:15; U d3 04:45
+4215.0,d3 04:15,Dispatch,D1,T15-D04,dock when the trailer before leaves,"dock d3 04:25, 50 min before plan"
+4215.0,d3 04:15,Dispatch,leave,T153-D03,ready (own manifest),loaded 900; on the floor not loaded 0; P d3 04:15; U d3 04:45
+4215.0,d3 04:15,Dispatch,D1,T16-D04,dock when the trailer before leaves,"dock d3 04:25, 50 min before plan"
+4215.0,d3 04:15,Dispatch,leave,T152-D03,ready (own manifest),loaded 610; on the floor not loaded 0; P d3 04:15; U d3 04:35
+4215.0,d3 04:15,Dispatch,D1,T12-D04,dock when the trailer before leaves,"dock d3 04:25, 20 min before plan"
+4215.0,d3 04:15,Dispatch,leave,T146-D03,ready (own manifest),loaded 868; on the floor not loaded 0; P d3 04:15; U d3 04:45
+4217.0,d3 04:17,Dispatch,leave,T10-D04,full,loaded 1200; on the floor not loaded 0; P d4 06:15; U d4 06:45
+4236.0,d3 04:36,Dispatch,leave,T06-D04,full,loaded 1200; on the floor not loaded 0; P d4 06:15; U d4 06:45
+4275.0,d3 05:15,Dispatch,leave,T154-D03,ready (own manifest),loaded 848; on the floor not loaded 0; P d3 05:15; U d3 05:45
+4320.0,d4 06:00,Dispatch,leave,T01-D04,ready (own manifest),loaded 1083; on the floor not loaded 0; P d4 06:00; U d4 06:30
+4325.0,d4 06:05,Dispatch,leave,T16-D04,full,loaded 1200; on the floor not loaded 0; P d4 07:15; U d4 07:45
+4335.0,d4 06:15,Dispatch,leave,T02-D04,ready (own manifest),loaded 675; on the floor not loaded 0; P d4 06:15; U d4 06:45
+4335.0,d4 06:15,Dispatch,leave,T04-D04,ready (own manifest),loaded 1199; on the floor not loaded 0; P d4 06:15; U d4 06:45
+4335.0,d4 06:15,Dispatch,D1,T22-D04,dock when the trailer before leaves,"dock d4 06:25, 50 min before plan"
+4335.0,d4 06:15,Dispatch,leave,T05-D04,ready (own manifest),loaded 1151; on the floor not loaded 0; P d4 06:15; U d4 06:45
+4335.0,d4 06:15,Dispatch,leave,T03-D04,ready (own manifest),loaded 724; on the floor not loaded 0; P d4 06:15; U d4 06:45
+4335.0,d4 06:15,Dispatch,leave,T07-D04,ready (own manifest),loaded 1193; on the floor not loaded 0; P d4 06:15; U d4 06:45
+4335.0,d4 06:15,Dispatch,leave,T09-D04,ready (own manifest),loaded 995; on the floor not loaded 0; P d4 06:15; U d4 06:35
+4335.0,d4 06:15,Dispatch,D1,T18-D04,dock when the trailer before leaves,"dock d4 06:25, 20 min before plan"
+4335.0,d4 06:15,Dispatch,leave,T08-D04,ready (own manifest),loaded 831; on the floor not loaded 0; P d4 06:15; U d4 06:45
+4335.0,d4 06:15,Dispatch,D1,T27-D04,dock when the trailer before leaves,"dock d4 06:25, 50 min before plan"
+4365.0,d4 06:45,Dispatch,leave,T11-D04,ready (own manifest),loaded 876; on the floor not loaded 0; P d4 06:45; U d4 07:05
+4365.0,d4 06:45,Dispatch,D1,T25-D04,dock when the trailer before leaves,"dock d4 06:55, 20 min before plan"
+4365.0,d4 06:45,Dispatch,leave,T12-D04,ready (own manifest),loaded 969; on the floor not loaded 0; P d4 06:45; U d4 07:05
+4365.0,d4 06:45,Dispatch,D1,T28-D04,dock when the trailer before leaves,"dock d4 06:55, 20 min before plan"
+4380.0,d4 07:00,Dispatch,leave,T13-D04,ready (own manifest),loaded 732; on the floor not loaded 0; P d4 07:00; U d4 07:05
+4380.0,d4 07:00,Dispatch,D1,T21-D04,dock when the trailer before leaves,"dock d4 07:10, 5 min before plan"
+4395.0,d4 07:15,Dispatch,leave,T14-D04,ready (own manifest),loaded 251; on the floor not loaded 0; P d4 07:15; U d4 07:58
+4395.0,d4 07:15,Dispatch,leave,T15-D04,ready (own manifest),loaded 1032; on the floor not loaded 0; P d4 07:15; U d4 07:45
+4455.0,d4 08:15,Dispatch,leave,T17-D04,ready (own manifest),loaded 460; on the floor not loaded 0; P d4 08:15; U d4 08:45
+4455.0,d4 08:15,Dispatch,D1,T36-D04,dock when the trailer before leaves,"dock d4 08:25, 50 min before plan"
+4485.0,d4 08:45,Dispatch,leave,T18-D04,ready (own manifest),loaded 927; on the floor not loaded 0; P d4 08:45; U d4 09:05
+4485.0,d4 08:45,Dispatch,D1,T41-D04,dock when the trailer before leaves,"dock d4 08:55, 20 min before plan"
+4500.0,d4 09:00,Dispatch,leave,T19-D04,ready (own manifest),loaded 839; on the floor not loaded 0; P d4 09:00; U d4 09:05
+4500.0,d4 09:00,Dispatch,D1,T38-D04,dock when the trailer before leaves,"dock d4 09:10, 5 min before plan"
+4513.0,d4 09:13,Dispatch,leave,T40-D04,full,loaded 1200; on the floor not loaded 0; P d4 11:15; U d4 11:45
+4515.0,d4 09:15,Dispatch,leave,T20-D04,ready (own manifest),loaded 780; on the floor not loaded 0; P d4 09:15; U d4 09:45
+4515.0,d4 09:15,Dispatch,leave,T22-D04,ready (own manifest),loaded 1029; on the floor not loaded 0; P d4 09:15; U d4 09:45
+4515.0,d4 09:15,Dispatch,leave,T24-D04,ready (own manifest),loaded 973; on the floor not loaded 0; P d4 09:15; U d4 09:45
+4515.0,d4 09:15,Dispatch,D1,T42-D04,dock when the trailer before leaves,"dock d4 09:25, 50 min before plan"
+4515.0,d4 09:15,Dispatch,leave,T37-D04,full,loaded 1200; on the floor not loaded 0; P d4 11:15; U d4 11:45
+4515.0,d4 09:15,Dispatch,leave,T29-D04,ready (own manifest),loaded 753; on the floor not loaded 0; P d4 09:15; U d4 09:45
+4515.0,d4 09:15,Dispatch,leave,T28-D04,ready (own manifest),loaded 1122; on the floor not loaded 0; P d4 09:15; U d4 09:45
+4515.0,d4 09:15,Dispatch,leave,T27-D04,ready (own manifest),loaded 604; on the floor not loaded 0; P d4 09:15; U d4 09:45
+4515.0,d4 09:15,Dispatch,D1,T43-D04,dock when the trailer before leaves,"dock d4 09:25, 50 min before plan"
+4515.0,d4 09:15,Dispatch,leave,T26-D04,ready (own manifest),loaded 854; on the floor not loaded 0; P d4 09:15; U d4 09:45
+4515.0,d4 09:15,Dispatch,leave,T23-D04,ready (own manifest),loaded 659; on the floor not loaded 0; P d4 09:15; U d4 09:45
+4545.0,d4 09:45,Dispatch,leave,T21-D04,limit U,loaded 823; on the floor not loaded 0; P d4 09:15; U d4 09:45
+4545.0,d4 09:45,Dispatch,D1,T44-D04,dock when the trailer before leaves,"dock d4 09:55, 65 min before plan"
+4545.0,d4 09:45,Dispatch,leave,T25-D04,limit U,loaded 756; on the floor not loaded 0; P d4 09:15; U d4 09:45
+4545.0,d4 09:45,Dispatch,D1,T49-D04,dock when the trailer before leaves,"dock d4 09:55, 80 min before plan"
+4575.0,d4 10:15,Dispatch,leave,T30-D04,ready (own manifest),loaded 885; on the floor not loaded 0; P d4 10:15; U d4 10:45
+4575.0,d4 10:15,Dispatch,D1,T45-D04,dock when the trailer before leaves,"dock d4 10:25, 50 min before plan"
+4605.0,d4 10:45,Dispatch,leave,T31-D04,ready (own manifest),loaded 976; on the floor not loaded 0; P d4 10:45; U d4 11:05
+4605.0,d4 10:45,Dispatch,D1,T48-D04,dock when the trailer before leaves,"dock d4 10:55, 20 min before plan"
+4610.0,d4 10:50,Dispatch,leave,T38-D04,full,loaded 1200; on the floor not loaded 0; P d4 11:15; U d4 11:45
+4625.0,d4 11:05,Dispatch,leave,T42-D04,full,loaded 1200; on the floor not loaded 0; P d4 12:15; U d4 12:45
+4626.0,d4 11:06,Dispatch,leave,T51-D04,full,loaded 1200; on the floor not loaded 0; P d4 13:15; U d4 13:45
+4635.0,d4 11:15,Dispatch,leave,T34-D04,ready (own manifest),loaded 623; on the floor not loaded 0; P d4 11:15; U d4 11:45
+4635.0,d4 11:15,Dispatch,D1,T56-D04,dock when the trailer before leaves,"dock d4 11:25, 50 min before plan"
+4635.0,d4 11:15,Dispatch,leave,T33-D04,ready (own manifest),loaded 952; on the floor not loaded 0; P d4 11:15; U d4 11:45
+4635.0,d4 11:15,Dispatch,leave,T35-D04,ready (own manifest),loaded 987; on the floor not loaded 0; P d4 11:15; U d4 11:45
+4635.0,d4 11:15,Dispatch,leave,T32-D04,ready (own manifest),loaded 991; on the floor not loaded 0; P d4 11:15; U d4 11:45
+4635.0,d4 11:15,Dispatch,leave,T36-D04,ready (own manifest),loaded 913; on the floor not loaded 0; P d4 11:15; U d4 11:45
+4635.0,d4 11:15,Dispatch,D1,T57-D04,dock when the trailer before leaves,"dock d4 11:25, 50 min before plan"
+4635.0,d4 11:15,Dispatch,leave,T39-D04,ready (own manifest),loaded 822; on the floor not loaded 0; P d4 11:15; U d4 11:45
+4635.0,d4 11:15,Dispatch,leave,T41-D04,ready (own manifest),loaded 1017; on the floor not loaded 0; P d4 11:15; U d4 11:45
+4635.0,d4 11:15,Dispatch,D1,T59-D04,dock when the trailer before leaves,"dock d4 11:25, 50 min before plan"
+4685.0,d4 12:05,Dispatch,leave,T45-D04,full,loaded 1200; on the floor not loaded 0; P d4 13:15; U d4 13:45
+4695.0,d4 12:15,Dispatch,leave,T43-D04,ready (own manifest),loaded 918; on the floor not loaded 0; P d4 12:15; U d4 12:45
+4721.0,d4 12:41,Dispatch,D6,T61-D04,move on to station 2 of 2,loader idle 5.3 min; station 1 waits for 51 parcels; 566 parcels of station 2 on the floor
+4740.0,d4 13:00,Dispatch,leave,T44-D04,ready (own manifest),loaded 1148; on the floor not loaded 0; P d4 13:00; U d4 13:05
+4740.0,d4 13:00,Dispatch,D1,T62-D04,dock when the trailer before leaves,"dock d4 13:10, 5 min before plan"
+4755.0,d4 13:15,Dispatch,leave,T46-D04,ready (own manifest),loaded 1060; on the floor not loaded 0; P d4 13:15; U d4 13:45
+4755.0,d4 13:15,Dispatch,D1,T68-D04,dock when the trailer before leaves,"dock d4 13:25, 50 min before plan"
+4755.0,d4 13:15,Dispatch,leave,T47-D04,ready (own manifest),loaded 858; on the floor not loaded 0; P d4 13:15; U d4 13:45
+4755.0,d4 13:15,Dispatch,leave,T48-D04,ready (own manifest),loaded 428; on the floor not loaded 0; P d4 13:15; U d4 13:45
+4755.0,d4 13:15,Dispatch,D1,T69-D04,dock when the trailer before leaves,"dock d4 13:25, 50 min before plan"
+4755.0,d4 13:15,Dispatch,leave,T49-D04,ready (own manifest),loaded 1022; on the floor not loaded 0; P d4 13:15; U d4 13:45
+4755.0,d4 13:15,Dispatch,leave,T53-D04,ready (own manifest),loaded 668; on the floor not loaded 0; P d4 13:15; U d4 13:45
+4755.0,d4 13:15,Dispatch,D1,T72-D04,dock when the trailer before leaves,"dock d4 13:25, 50 min before plan"
+4755.0,d4 13:15,Dispatch,leave,T52-D04,ready (own manifest),loaded 1162; on the floor not loaded 0; P d4 13:15; U d4 13:45
+4755.0,d4 13:15,Dispatch,D1,T71-D04,dock when the trailer before leaves,"dock d4 13:25, 50 min before plan"
+4755.0,d4 13:15,Dispatch,leave,T50-D04,ready (own manifest),loaded 1191; on the floor not loaded 0; P d4 13:15; U d4 13:45
+4755.0,d4 13:15,Dispatch,D1,T70-D04,dock when the trailer before leaves,"dock d4 13:25, 50 min before plan"
+4815.0,d4 14:15,Dispatch,leave,T56-D04,ready (own manifest),loaded 349; on the floor not loaded 0; P d4 14:15; U d4 14:45
+4815.0,d4 14:15,Dispatch,leave,T55-D04,ready (own manifest),loaded 463; on the floor not loaded 0; P d4 14:15; U d4 14:45
+4815.0,d4 14:15,Dispatch,leave,T54-D04,ready (own manifest),loaded 750; on the floor not loaded 0; P d4 14:15; U d4 14:45
+4815.0,d4 14:15,Dispatch,D1,T75-D04,dock when the trailer before leaves,"dock d4 14:25, 50 min before plan"
+4815.0,d4 14:15,Dispatch,leave,T57-D04,ready (own manifest),loaded 812; on the floor not loaded 0; P d4 14:15; U d4 14:45
+4815.0,d4 14:15,Dispatch,leave,T58-D04,ready (own manifest),loaded 511; on the floor not loaded 0; P d4 14:15; U d4 14:45
+4815.0,d4 14:15,Dispatch,D1,T77-D04,dock when the trailer before leaves,"dock d4 14:25, 50 min before plan"
+4815.0,d4 14:15,Dispatch,leave,T59-D04,ready (own manifest),loaded 1110; on the floor not loaded 0; P d4 14:15; U d4 14:45
+4815.0,d4 14:15,Dispatch,D1,T79-D04,dock when the trailer before leaves,"dock d4 14:25, 50 min before plan"
+4815.0,d4 14:15,Dispatch,leave,T60-D04,ready (own manifest),loaded 1069; on the floor not loaded 0; P d4 14:15; U d4 14:45
+4815.0,d4 14:15,Dispatch,D1,T78-D04,dock when the trailer before leaves,"dock d4 14:25, 50 min before plan"
+4845.0,d4 14:45,Dispatch,leave,T61-D04,ready (own manifest),loaded 918; on the floor not loaded 0; P d4 14:45; U d4 15:05
+4845.0,d4 14:45,Dispatch,D1,T74-D04,dock when the trailer before leaves,"dock d4 14:55, 20 min before plan"
+4850.0,d4 14:50,Dispatch,leave,T62-D04,full,loaded 1200; on the floor not loaded 0; P d4 15:15; U d4 15:45
+4865.0,d4 15:05,Dispatch,leave,T68-D04,full,loaded 1200; on the floor not loaded 0; P d4 16:15; U d4 16:45
+4865.0,d4 15:05,Dispatch,leave,T71-D04,full,loaded 1200; on the floor not loaded 0; P d4 16:15; U d4 16:45
+4875.0,d4 15:15,Dispatch,leave,T63-D04,ready (own manifest),loaded 815; on the floor not loaded 0; P d4 15:15; U d4 15:45
+4875.0,d4 15:15,Dispatch,D1,T82-D04,dock when the trailer before leaves,"dock d4 15:25, 50 min before plan"
+4875.0,d4 15:15,Dispatch,leave,T64-D04,ready (own manifest),loaded 750; on the floor not loaded 0; P d4 15:15; U d4 15:45
+4875.0,d4 15:15,Dispatch,D1,T85-D04,dock when the trailer before leaves,"dock d4 15:25, 50 min before plan"
+4875.0,d4 15:15,Dispatch,leave,T65-D04,ready (own manifest),loaded 1065; on the floor not loaded 0; P d4 15:15; U d4 15:45
+4875.0,d4 15:15,Dispatch,D1,T84-D04,dock when the trailer before leaves,"dock d4 15:25, 50 min before plan"
+4875.0,d4 15:15,Dispatch,leave,T66-D04,ready (own manifest),loaded 782; on the floor not loaded 0; P d4 15:15; U d4 15:45
+4875.0,d4 15:15,Dispatch,D1,T86-D04,dock when the trailer before leaves,"dock d4 15:25, 50 min before plan"
+4935.0,d4 16:15,Dispatch,leave,T67-D04,ready (own manifest),loaded 1175; on the floor not loaded 0; P d4 16:15; U d4 16:45
+4935.0,d4 16:15,Dispatch,leave,T69-D04,ready (own manifest),loaded 530; on the floor not loaded 0; P d4 16:15; U d4 16:45
+4935.0,d4 16:15,Dispatch,D1,T89-D04,dock when the trailer before leaves,"dock d4 16:25, 50 min before plan"
+4935.0,d4 16:15,Dispatch,leave,T72-D04,ready (own manifest),loaded 1106; on the floor not loaded 0; P d4 16:15; U d4 16:45
+4935.0,d4 16:15,Dispatch,D1,T93-D04,dock when the trailer before leaves,"dock d4 16:25, 50 min before plan"
+4935.0,d4 16:15,Dispatch,leave,T73-D04,ready (own manifest),loaded 874; on the floor not loaded 0; P d4 16:15; U d4 16:45
+4935.0,d4 16:15,Dispatch,D1,T91-D04,dock when the trailer before leaves,"dock d4 16:25, 50 min before plan"
+4935.0,d4 16:15,Dispatch,leave,T70-D04,ready (own manifest),loaded 1123; on the floor not loaded 0; P d4 16:15; U d4 16:45
+4995.0,d4 17:15,Dispatch,leave,T76-D04,ready (own manifest),loaded 856; on the floor not loaded 0; P d4 17:15; U d4 17:45
+4995.0,d4 17:15,Dispatch,leave,T75-D04,ready (own manifest),loaded 1173; on the floor not loaded 0; P d4 17:15; U d4 17:45
+4995.0,d4 17:15,Dispatch,D1,T96-D04,dock when the trailer before leaves,"dock d4 17:25, 50 min before plan"
+4995.0,d4 17:15,Dispatch,leave,T74-D04,ready (own manifest),loaded 310; on the floor not loaded 0; P d4 17:15; U d4 17:45
+4995.0,d4 17:15,Dispatch,leave,T80-D04,ready (own manifest),loaded 843; on the floor not loaded 0; P d4 17:15; U d4 17:45
+4995.0,d4 17:15,Dispatch,D1,T97-D04,dock when the trailer before leaves,"dock d4 17:25, 50 min before plan"
+4995.0,d4 17:15,Dispatch,leave,T79-D04,ready (own manifest),loaded 946; on the floor not loaded 0; P d4 17:15; U d4 17:45
+4995.0,d4 17:15,Dispatch,leave,T78-D04,ready (own manifest),loaded 957; on the floor not loaded 0; P d4 17:15; U d4 17:45
+4995.0,d4 17:15,Dispatch,D1,T99-D04,dock when the trailer before leaves,"dock d4 17:25, 50 min before plan"
+5025.0,d4 17:45,Dispatch,leave,T77-D04,limit U,loaded 1182; on the floor not loaded 0; P d4 17:15; U d4 17:45
+5025.0,d4 17:45,Dispatch,D1,T105-D04,dock when the trailer before leaves,"dock d4 17:55, 80 min before plan"
+5025.0,d4 17:45,Dispatch,leave,T81-D04,ready (own manifest),loaded 1130; on the floor not loaded 0; P d4 17:45; U d4 17:50
+5025.0,d4 17:45,Dispatch,D1,T94-D04,dock when the trailer before leaves,"dock d4 17:55, 5 min before plan"
+5055.0,d4 18:15,Dispatch,leave,T83-D04,ready (own manifest),loaded 1189; on the floor not loaded 0; P d4 18:15; U d4 18:45
+5055.0,d4 18:15,Dispatch,D1,T103-D04,dock when the trailer before leaves,"dock d4 18:25, 50 min before plan"
+5055.0,d4 18:15,Dispatch,leave,T85-D04,ready (own manifest),loaded 654; on the floor not loaded 0; P d4 18:15; U d4 18:45
+5055.0,d4 18:15,Dispatch,leave,T84-D04,ready (own manifest),loaded 1006; on the floor not loaded 0; P d4 18:15; U d4 18:45
+5055.0,d4 18:15,Dispatch,D1,T106-D04,dock when the trailer before leaves,"dock d4 18:25, 50 min before plan"
+5055.0,d4 18:15,Dispatch,leave,T86-D04,ready (own manifest),loaded 878; on the floor not loaded 0; P d4 18:15; U d4 18:35
+5055.0,d4 18:15,Dispatch,D1,T101-D04,dock when the trailer before leaves,"dock d4 18:25, 20 min before plan"
+5085.0,d4 18:45,Dispatch,leave,T82-D04,limit U,loaded 922; on the floor not loaded 0; P d4 18:15; U d4 18:45
+5085.0,d4 18:45,Dispatch,D1,T102-D04,dock when the trailer before leaves,"dock d4 18:55, 20 min before plan"
+5115.0,d4 19:15,Dispatch,leave,T87-D04,ready (own manifest),loaded 351; on the floor not loaded 0; P d4 19:15; U d4 19:45
+5115.0,d4 19:15,Dispatch,leave,T88-D04,ready (own manifest),loaded 771; on the floor not loaded 0; P d4 19:15; U d4 19:45
+5115.0,d4 19:15,Dispatch,leave,T89-D04,ready (own manifest),loaded 690; on the floor not loaded 0; P d4 19:15; U d4 19:45
+5115.0,d4 19:15,Dispatch,D1,T108-D04,dock when the trailer before leaves,"dock d4 19:25, 50 min before plan"
+5115.0,d4 19:15,Dispatch,leave,T90-D04,ready (own manifest),loaded 670; on the floor not loaded 0; P d4 19:15; U d4 19:45
+5115.0,d4 19:15,Dispatch,leave,T93-D04,ready (own manifest),loaded 486; on the floor not loaded 0; P d4 19:15; U d4 19:45
+5115.0,d4 19:15,Dispatch,D1,T118-D04,dock when the trailer before leaves,"dock d4 19:25, 110 min before plan"
+5115.0,d4 19:15,Dispatch,leave,T92-D04,ready (own manifest),loaded 651; on the floor not loaded 0; P d4 19:15; U d4 19:45
+5115.0,d4 19:15,Dispatch,leave,T91-D04,ready (own manifest),loaded 699; on the floor not loaded 0; P d4 19:15; U d4 19:45
+5115.0,d4 19:15,Dispatch,D1,T110-D04,dock when the trailer before leaves,"dock d4 19:25, 50 min before plan"
+5116.0,d4 19:16,Dispatch,leave,T104-D04,full,loaded 1200; on the floor not loaded 0; P d4 21:15; U d4 21:45
+5135.0,d4 19:35,Dispatch,leave,T105-D04,full,loaded 1200; on the floor not loaded 0; P d4 21:15; U d4 21:45
+5160.0,d4 20:00,Dispatch,leave,T94-D04,ready (own manifest),loaded 534; on the floor not loaded 0; P d4 20:00; U d4 20:05
+5160.0,d4 20:00,Dispatch,D1,T109-D04,dock when the trailer before leaves,"dock d4 20:10, 5 min before plan"
+5175.0,d4 20:15,Dispatch,leave,T95-D04,ready (own manifest),loaded 604; on the floor not loaded 0; P d4 20:15; U d4 20:45
+5175.0,d4 20:15,Dispatch,leave,T96-D04,ready (own manifest),loaded 589; on the floor not loaded 0; P d4 20:15; U d4 20:45
+5175.0,d4 20:15,Dispatch,leave,T97-D04,ready (own manifest),loaded 675; on the floor not loaded 0; P d4 20:15; U d4 20:45
+5175.0,d4 20:15,Dispatch,leave,T99-D04,ready (own manifest),loaded 555; on the floor not loaded 0; P d4 20:15; U d4 20:45
+5175.0,d4 20:15,Dispatch,leave,T98-D04,ready (own manifest),loaded 600; on the floor not loaded 0; P d4 20:15; U d4 20:45
+5176.0,d4 20:16,Dispatch,leave,T100-D04,full,loaded 1200; on the floor not loaded 0; P d4 20:45; U d4 21:05
+5225.0,d4 21:05,Dispatch,leave,T101-D04,limit U,loaded 1122; on the floor not loaded 0; P d4 20:45; U d4 21:05
+5225.0,d4 21:05,Dispatch,leave,T115-D04,full,loaded 1200; on the floor not loaded 0; P d4 23:15; U d4 23:45
+5225.0,d4 21:05,Dispatch,leave,T118-D04,full,loaded 1200; on the floor not loaded 0; P d4 23:15; U d4 23:45
+5235.0,d4 21:15,Dispatch,leave,T103-D04,ready (own manifest),loaded 1094; on the floor not loaded 0; P d4 21:15; U d4 21:45
+5235.0,d4 21:15,Dispatch,D1,T123-D04,dock when the trailer before leaves,"dock d4 21:25, 50 min before plan"
+5235.0,d4 21:15,Dispatch,leave,T102-D04,ready (own manifest),loaded 1177; on the floor not loaded 0; P d4 21:15; U d4 21:45
+5235.0,d4 21:15,Dispatch,D1,T121-D04,dock when the trailer before leaves,"dock d4 21:25, 50 min before plan"
+5235.0,d4 21:15,Dispatch,leave,T106-D04,ready (own manifest),loaded 1158; on the floor not loaded 0; P d4 21:15; U d4 21:45
+5244.0,d4 21:24,Dispatch,leave,T114-D04,full,loaded 1200; on the floor not loaded 0; P d4 23:15; U d4 23:45
+5270.0,d4 21:50,Dispatch,leave,T109-D04,full,loaded 1200; on the floor not loaded 0; P d4 22:15; U d4 22:45
+5295.0,d4 22:15,Dispatch,leave,T108-D04,ready (own manifest),loaded 911; on the floor not loaded 0; P d4 22:15; U d4 22:45
+5295.0,d4 22:15,Dispatch,leave,T107-D04,ready (own manifest),loaded 1025; on the floor not loaded 0; P d4 22:15; U d4 22:45
+5295.0,d4 22:15,Dispatch,leave,T111-D04,ready (own manifest),loaded 1151; on the floor not loaded 0; P d4 22:15; U d4 22:45
+5295.0,d4 22:15,Dispatch,leave,T110-D04,ready (own manifest),loaded 1146; on the floor not loaded 0; P d4 22:15; U d4 22:45
+5307.0,d4 22:27,Dispatch,leave,T127-D04,full,loaded 1200; on the floor not loaded 0; P d4 00:15; U d4 00:45
+5325.0,d4 22:45,Dispatch,leave,T112-D04,ready (own manifest),loaded 1021; on the floor not loaded 0; P d4 22:45; U d4 23:05
+5325.0,d4 22:45,Dispatch,D1,T130-D04,dock when the trailer before leaves,"dock d4 22:55, 20 min before plan"
+5355.0,d4 23:15,Dispatch,leave,T113-D04,ready (own manifest),loaded 846; on the floor not loaded 0; P d4 23:15; U d4 23:45
+5355.0,d4 23:15,Dispatch,D1,T133-D04,dock when the trailer before leaves,"dock d4 23:25, 50 min before plan"
+5355.0,d4 23:15,Dispatch,leave,T116-D04,ready (own manifest),loaded 1129; on the floor not loaded 0; P d4 23:15; U d4 23:45
+5355.0,d4 23:15,Dispatch,D1,T140-D04,dock when the trailer before leaves,"dock d4 23:25, 50 min before plan"
+5355.0,d4 23:15,Dispatch,leave,T117-D04,ready (own manifest),loaded 985; on the floor not loaded 0; P d4 23:15; U d4 23:45
+5355.0,d4 23:15,Dispatch,D1,T138-D04,dock when the trailer before leaves,"dock d4 23:25, 50 min before plan"
+5380.0,d4 23:40,Dispatch,leave,T129-D04,full,loaded 1200; on the floor not loaded 0; P d4 01:15; U d4 01:45
+5400.0,d4 00:00,Dispatch,leave,T119-D04,ready (own manifest),loaded 337; on the floor not loaded 0; P d4 00:00; U d4 00:05
+5400.0,d4 00:00,Dispatch,D1,T134-D04,dock when the trailer before leaves,"dock d4 00:10, 5 min before plan"
+5415.0,d4 00:15,Dispatch,leave,T120-D04,ready (own manifest),loaded 910; on the floor not loaded 0; P d4 00:15; U d4 00:45
+5415.0,d4 00:15,Dispatch,leave,T123-D04,ready (own manifest),loaded 645; on the floor not loaded 0; P d4 00:15; U d4 00:45
+5415.0,d4 00:15,Dispatch,leave,T121-D04,ready (own manifest),loaded 385; on the floor not loaded 0; P d4 00:15; U d4 00:45
+5415.0,d4 00:15,Dispatch,leave,T122-D04,ready (own manifest),loaded 987; on the floor not loaded 0; P d4 00:15; U d4 00:45
+5415.0,d4 00:15,Dispatch,leave,T124-D04,ready (own manifest),loaded 1126; on the floor not loaded 0; P d4 00:15; U d4 00:45
+5415.0,d4 00:15,Dispatch,leave,T125-D04,ready (own manifest),loaded 912; on the floor not loaded 0; P d4 00:15; U d4 00:35
+5415.0,d4 00:15,Dispatch,D1,T142-D04,dock when the trailer before leaves,"dock d4 00:25, 20 min before plan"
+5415.0,d4 00:15,Dispatch,leave,T126-D04,ready (own manifest),loaded 488; on the floor not loaded 0; P d4 00:15; U d4 00:45
+5445.0,d4 00:45,Dispatch,leave,T128-D04,ready (own manifest),loaded 486; on the floor not loaded 0; P d4 00:45; U d4 01:28
+5445.0,d4 00:45,Dispatch,D1,T151-D04,dock when the trailer before leaves,"dock d4 00:55, 80 min before plan"
+5475.0,d4 01:15,Dispatch,leave,T130-D04,ready (own manifest),loaded 566; on the floor not loaded 0; P d4 01:15; U d4 01:45
+5475.0,d4 01:15,Dispatch,D1,T152-D04,dock when the trailer before leaves,"dock d4 01:25, 50 min before plan"
+5520.0,d4 02:00,Dispatch,leave,T131-D04,ready (own manifest),loaded 604; on the floor not loaded 0; P d4 02:00; U d4 02:05
+5520.0,d4 02:00,Dispatch,D1,T145-D04,dock when the trailer before leaves,"dock d4 02:10, 5 min before plan"
+5535.0,d4 02:15,Dispatch,leave,T133-D04,ready (own manifest),loaded 528; on the floor not loaded 0; P d4 02:15; U d4 02:45
+5535.0,d4 02:15,Dispatch,leave,T134-D04,ready (own manifest),loaded 659; on the floor not loaded 0; P d4 02:15; U d4 02:45
+5535.0,d4 02:15,Dispatch,D1,T04-D05,dock when the trailer before leaves,"dock d4 02:25, 110 min before plan"
+5535.0,d4 02:15,Dispatch,leave,T135-D04,ready (own manifest),loaded 698; on the floor not loaded 0; P d4 02:15; U d4 02:45
+5535.0,d4 02:15,Dispatch,leave,T137-D04,ready (own manifest),loaded 478; on the floor not loaded 0; P d4 02:15; U d4 02:45
+5535.0,d4 02:15,Dispatch,leave,T136-D04,ready (own manifest),loaded 462; on the floor not loaded 0; P d4 02:15; U d4 02:45
+5535.0,d4 02:15,Dispatch,D1,T01-D05,dock when the trailer before leaves,"dock d4 02:25, 95 min before plan"
+5535.0,d4 02:15,Dispatch,leave,T139-D04,ready (own manifest),loaded 668; on the floor not loaded 0; P d4 02:15; U d4 02:45
+5535.0,d4 02:15,Dispatch,leave,T140-D04,ready (own manifest),loaded 240; on the floor not loaded 0; P d4 02:15; U d4 02:45
+5535.0,d4 02:15,Dispatch,leave,T141-D04,ready (own manifest),loaded 625; on the floor not loaded 0; P d4 02:15; U d4 02:45
+5535.0,d4 02:15,Dispatch,leave,T138-D04,ready (own manifest),loaded 850; on the floor not loaded 0; P d4 02:15; U d4 02:45
+5535.0,d4 02:15,Dispatch,leave,T132-D04,ready (own manifest),loaded 593; on the floor not loaded 0; P d4 02:15; U d4 02:45
+5537.0,d4 02:17,Dispatch,leave,T149-D04,full,loaded 1200; on the floor not loaded 0; P d4 04:15; U d4 04:35
+5544.0,d4 02:24,Dispatch,leave,T146-D04,full,loaded 1200; on the floor not loaded 0; P d4 04:15; U d4 04:45
+5565.0,d4 02:45,Dispatch,leave,T142-D04,ready (own manifest),loaded 862; on the floor not loaded 0; P d4 02:45; U d4 03:05
+5565.0,d4 02:45,Dispatch,D1,T154-D04,dock when the trailer before leaves,"dock d4 02:55, 20 min before plan"
+5621.0,d4 03:41,Dispatch,D6,T01-D05,move on to station 2 of 2,loader idle 5.4 min; station 1 waits for 101 parcels; 270 parcels of station 2 on the floor
+5625.0,d4 03:45,Dispatch,leave,T143-D04,ready (own manifest),loaded 854; on the floor not loaded 0; P d4 03:45; U d4 04:05
+5625.0,d4 03:45,Dispatch,D1,T02-D05,dock when the trailer before leaves,"dock d4 03:55, 20 min before plan"
+5655.0,d4 04:15,Dispatch,leave,T145-D04,ready (own manifest),loaded 238; on the floor not loaded 0; P d4 04:15; U d4 04:45
+5655.0,d4 04:15,Dispatch,D1,T13-D05,dock when the trailer before leaves,"dock d4 04:25, 35 min before plan"
+5655.0,d4 04:15,Dispatch,leave,T148-D04,ready (own manifest),loaded 445; on the floor not loaded 0; P d4 04:15; U d4 04:45
+5655.0,d4 04:15,Dispatch,D1,T14-D05,dock when the trailer before leaves,"dock d4 04:25, 50 min before plan"
+5655.0,d4 04:15,Dispatch,leave,T147-D04,ready (own manifest),loaded 566; on the floor not loaded 0; P d4 04:15; U d4 04:45
+5655.0,d4 04:15,Dispatch,leave,T144-D04,ready (own manifest),loaded 799; on the floor not loaded 0; P d4 04:15; U d4 04:45
+5655.0,d4 04:15,Dispatch,leave,T150-D04,ready (own manifest),loaded 1016; on the floor not loaded 0; P d4 04:15; U d4 04:45
+5655.0,d4 04:15,Dispatch,D1,T17-D05,dock when the trailer before leaves,"dock d4 04:25, 110 min before plan"
+5655.0,d4 04:15,Dispatch,leave,T151-D04,ready (own manifest),loaded 675; on the floor not loaded 0; P d4 04:15; U d4 04:45
+5655.0,d4 04:15,Dispatch,D1,T15-D05,dock when the trailer before leaves,"dock d4 04:25, 50 min before plan"
+5655.0,d4 04:15,Dispatch,leave,T153-D04,ready (own manifest),loaded 759; on the floor not loaded 0; P d4 04:15; U d4 04:45
+5655.0,d4 04:15,Dispatch,D1,T16-D05,dock when the trailer before leaves,"dock d4 04:25, 50 min before plan"
+5655.0,d4 04:15,Dispatch,leave,T152-D04,ready (own manifest),loaded 302; on the floor not loaded 0; P d4 04:15; U d4 04:35
+5655.0,d4 04:15,Dispatch,D1,T12-D05,dock when the trailer before leaves,"dock d4 04:25, 20 min before plan"
+5680.0,d4 04:40,Dispatch,leave,T10-D05,full,loaded 1200; on the floor not loaded 0; P d5 06:15; U d5 06:45
+5682.0,d4 04:42,Dispatch,leave,T05-D05,full,loaded 1200; on the floor not loaded 0; P d5 06:15; U d5 06:45
+5715.0,d4 05:15,Dispatch,leave,T154-D04,ready (own manifest),loaded 618; on the floor not loaded 0; P d4 05:15; U d4 05:45
+5745.0,d4 05:45,Dispatch,leave,T155-D04,ready (own manifest),loaded 874; on the floor not loaded 0; P d4 05:45; U d5 06:29
+5745.0,d4 05:45,Dispatch,D1,T20-D05,dock when the trailer before leaves,"dock d4 05:55, 80 min before plan"
+5760.0,d5 06:00,Dispatch,leave,T01-D05,ready (own manifest),loaded 1075; on the floor not loaded 0; P d5 06:00; U d5 06:30
+5765.0,d5 06:05,Dispatch,leave,T15-D05,full,loaded 1200; on the floor not loaded 0; P d5 07:15; U d5 07:45
+5775.0,d5 06:15,Dispatch,leave,T02-D05,ready (own manifest),loaded 371; on the floor not loaded 0; P d5 06:15; U d5 06:45
+5775.0,d5 06:15,Dispatch,leave,T04-D05,ready (own manifest),loaded 1124; on the floor not loaded 0; P d5 06:15; U d5 06:45
+5775.0,d5 06:15,Dispatch,D1,T22-D05,dock when the trailer before leaves,"dock d5 06:25, 50 min before plan"
+5775.0,d5 06:15,Dispatch,leave,T03-D05,ready (own manifest),loaded 688; on the floor not loaded 0; P d5 06:15; U d5 06:45
+5775.0,d5 06:15,Dispatch,leave,T07-D05,ready (own manifest),loaded 914; on the floor not loaded 0; P d5 06:15; U d5 06:45
+5775.0,d5 06:15,Dispatch,leave,T09-D05,ready (own manifest),loaded 528; on the floor not loaded 0; P d5 06:15; U d5 06:35
+5775.0,d5 06:15,Dispatch,D1,T18-D05,dock when the trailer before leaves,"dock d5 06:25, 20 min before plan"
+5775.0,d5 06:15,Dispatch,leave,T08-D05,ready (own manifest),loaded 532; on the floor not loaded 0; P d5 06:15; U d5 06:45
+5775.0,d5 06:15,Dispatch,D1,T27-D05,dock when the trailer before leaves,"dock d5 06:25, 50 min before plan"
+5775.0,d5 06:15,Dispatch,leave,T06-D05,ready (own manifest),loaded 999; on the floor not loaded 0; P d5 06:15; U d5 06:45
+5775.0,d5 06:15,Dispatch,D1,T26-D05,dock when the trailer before leaves,"dock d5 06:25, 50 min before plan"
+5805.0,d5 06:45,Dispatch,leave,T11-D05,ready (own manifest),loaded 528; on the floor not loaded 0; P d5 06:45; U d5 07:05
+5805.0,d5 06:45,Dispatch,D1,T25-D05,dock when the trailer before leaves,"dock d5 06:55, 20 min before plan"
+5820.0,d5 07:00,Dispatch,leave,T13-D05,ready (own manifest),loaded 538; on the floor not loaded 0; P d5 07:00; U d5 07:05
+5820.0,d5 07:00,Dispatch,D1,T21-D05,dock when the trailer before leaves,"dock d5 07:10, 5 min before plan"
+5825.0,d5 07:05,Dispatch,leave,T12-D05,limit U,loaded 983; on the floor not loaded 0; P d5 06:45; U d5 07:05
+5830.0,d5 07:10,Dispatch,leave,T24-D05,full,loaded 1200; on the floor not loaded 0; P d5 09:15; U d5 09:45
+5835.0,d5 07:15,Dispatch,leave,T14-D05,ready (own manifest),loaded 504; on the floor not loaded 0; P d5 07:15; U d5 07:58
+5835.0,d5 07:15,Dispatch,leave,T16-D05,ready (own manifest),loaded 853; on the floor not loaded 0; P d5 07:15; U d5 07:45
+5885.0,d5 08:05,Dispatch,leave,T18-D05,full,loaded 1200; on the floor not loaded 0; P d5 08:45; U d5 09:05
+5885.0,d5 08:05,Dispatch,D1,T41-D05,dock when the trailer before leaves,"dock d5 08:15, 60 min before plan"
+5895.0,d5 08:15,Dispatch,leave,T17-D05,ready (own manifest),loaded 500; on the floor not loaded 0; P d5 08:15; U d5 08:45
+5895.0,d5 08:15,Dispatch,D1,T36-D05,dock when the trailer before leaves,"dock d5 08:25, 50 min before plan"
+5935.0,d5 08:55,Dispatch,leave,T28-D05,full,loaded 1200; on the floor not loaded 0; P d5 09:15; U d5 09:45
+5940.0,d5 09:00,Dispatch,leave,T19-D05,ready (own manifest),loaded 742; on the floor not loaded 0; P d5 09:00; U d5 09:05
+5940.0,d5 09:00,Dispatch,D1,T38-D05,dock when the trailer before leaves,"dock d5 09:10, 5 min before plan"
+5955.0,d5 09:15,Dispatch,leave,T20-D05,ready (own manifest),loaded 666; on the floor not loaded 0; P d5 09:15; U d5 09:45
+5955.0,d5 09:15,Dispatch,leave,T21-D05,ready (own manifest),loaded 1028; on the floor not loaded 0; P d5 09:15; U d5 09:45
+5955.0,d5 09:15,Dispatch,leave,T22-D05,ready (own manifest),loaded 860; on the floor not loaded 0; P d5 09:15; U d5 09:45
+5955.0,d5 09:15,Dispatch,leave,T29-D05,ready (own manifest),loaded 783; on the floor not loaded 0; P d5 09:15; U d5 09:45
+5955.0,d5 09:15,Dispatch,leave,T27-D05,ready (own manifest),loaded 865; on the floor not loaded 0; P d5 09:15; U d5 09:45
+5955.0,d5 09:15,Dispatch,D1,T43-D05,dock when the trailer before leaves,"dock d5 09:25, 50 min before plan"
+5955.0,d5 09:15,Dispatch,leave,T26-D05,ready (own manifest),loaded 890; on the floor not loaded 0; P d5 09:15; U d5 09:45
+5955.0,d5 09:15,Dispatch,leave,T23-D05,ready (own manifest),loaded 880; on the floor not loaded 0; P d5 09:15; U d5 09:45
+5965.0,d5 09:25,Dispatch,leave,T33-D05,full,loaded 1200; on the floor not loaded 0; P d5 11:15; U d5 11:45
+5965.0,d5 09:25,Dispatch,leave,T37-D05,full,loaded 1200; on the floor not loaded 0; P d5 11:15; U d5 11:45
+5965.0,d5 09:25,Dispatch,leave,T39-D05,full,loaded 1200; on the floor not loaded 0; P d5 11:15; U d5 11:45
+5971.0,d5 09:31,Dispatch,leave,T31-D05,full,loaded 1200; on the floor not loaded 0; P d5 10:45; U d5 11:05
+5985.0,d5 09:45,Dispatch,leave,T25-D05,limit U,loaded 736; on the floor not loaded 0; P d5 09:15; U d5 09:45
+5995.0,d5 09:55,Dispatch,leave,T41-D05,full,loaded 1200; on the floor not loaded 0; P d5 11:15; U d5 11:45
+6015.0,d5 10:15,Dispatch,leave,T30-D05,ready (own manifest),loaded 1124; on the floor not loaded 0; P d5 10:15; U d5 10:45
+6015.0,d5 10:15,Dispatch,D1,T45-D05,dock when the trailer before leaves,"dock d5 10:25, 50 min before plan"
+6050.0,d5 10:50,Dispatch,leave,T38-D05,full,loaded 1200; on the floor not loaded 0; P d5 11:15; U d5 11:45
+6075.0,d5 11:15,Dispatch,leave,T34-D05,ready (own manifest),loaded 854; on the floor not loaded 0; P d5 11:15; U d5 11:45
+6075.0,d5 11:15,Dispatch,D1,T56-D05,dock when the trailer before leaves,"dock d5 11:25, 50 min before plan"
+6075.0,d5 11:15,Dispatch,leave,T35-D05,ready (own manifest),loaded 1028; on the floor not loaded 0; P d5 11:15; U d5 11:45
+6075.0,d5 11:15,Dispatch,leave,T32-D05,ready (own manifest),loaded 794; on the floor not loaded 0; P d5 11:15; U d5 11:45
+6075.0,d5 11:15,Dispatch,leave,T36-D05,ready (own manifest),loaded 600; on the floor not loaded 0; P d5 11:15; U d5 11:45
+6075.0,d5 11:15,Dispatch,D1,T57-D05,dock when the trailer before leaves,"dock d5 11:25, 50 min before plan"
+6075.0,d5 11:15,Dispatch,leave,T40-D05,ready (own manifest),loaded 915; on the floor not loaded 0; P d5 11:15; U d5 11:45
+6075.0,d5 11:15,Dispatch,D1,T60-D05,dock when the trailer before leaves,"dock d5 11:25, 50 min before plan"
+6079.0,d5 11:19,Dispatch,leave,T51-D05,full,loaded 1200; on the floor not loaded 0; P d5 13:15; U d5 13:45
+6080.0,d5 11:20,Dispatch,leave,T44-D05,full,loaded 1200; on the floor not loaded 0; P d5 13:00; U d5 13:05
+6083.0,d5 11:23,Dispatch,leave,T46-D05,full,loaded 1200; on the floor not loaded 0; P d5 13:15; U d5 13:45
+6125.0,d5 12:05,Dispatch,leave,T45-D05,full,loaded 1200; on the floor not loaded 0; P d5 13:15; U d5 13:45
+6135.0,d5 12:15,Dispatch,leave,T42-D05,ready (own manifest),loaded 1125; on the floor not loaded 0; P d5 12:15; U d5 12:45
+6135.0,d5 12:15,Dispatch,D1,T63-D05,dock when the trailer before leaves,"dock d5 12:25, 50 min before plan"
+6135.0,d5 12:15,Dispatch,leave,T43-D05,ready (own manifest),loaded 718; on the floor not loaded 0; P d5 12:15; U d5 12:45
+6135.0,d5 12:15,Dispatch,D1,T66-D05,dock when the trailer before leaves,"dock d5 12:25, 50 min before plan"
+6147.0,d5 12:27,Dispatch,leave,T52-D05,full,loaded 1200; on the floor not loaded 0; P d5 13:15; U d5 13:45
+6168.0,d5 12:48,Dispatch,D6,T61-D05,move on to station 2 of 2,loader idle 5.8 min; station 1 waits for 46 parcels; 534 parcels of station 2 on the floor
+6179.0,d5 12:59,Dispatch,leave,T59-D05,full,loaded 1200; on the floor not loaded 0; P d5 14:15; U d5 14:45
+6195.0,d5 13:15,Dispatch,leave,T47-D05,ready (own manifest),loaded 948; on the floor not loaded 0; P d5 13:15; U d5 13:45
+6195.0,d5 13:15,Dispatch,leave,T48-D05,ready (own manifest),loaded 837; on the floor not loaded 0; P d5 13:15; U d5 13:45
+6195.0,d5 13:15,Dispatch,D1,T69-D05,dock when the trailer before leaves,"dock d5 13:25, 50 min before plan"
+6195.0,d5 13:15,Dispatch,leave,T49-D05,ready (own manifest),loaded 1031; on the floor not loaded 0; P d5 13:15; U d5 13:45
+6195.0,d5 13:15,Dispatch,leave,T53-D05,ready (own manifest),loaded 953; on the floor not loaded 0; P d5 13:15; U d5 13:45
+6195.0,d5 13:15,Dispatch,D1,T72-D05,dock when the trailer before leaves,"dock d5 13:25, 50 min before plan"
+6195.0,d5 13:15,Dispatch,leave,T50-D05,ready (own manifest),loaded 1102; on the floor not loaded 0; P d5 13:15; U d5 13:45
+6195.0,d5 13:15,Dispatch,D1,T70-D05,dock when the trailer before leaves,"dock d5 13:25, 50 min before plan"
+6208.0,d5 13:28,Dispatch,leave,T62-D05,full,loaded 1200; on the floor not loaded 0; P d5 15:15; U d5 15:45
+6255.0,d5 14:15,Dispatch,leave,T56-D05,ready (own manifest),loaded 534; on the floor not loaded 0; P d5 14:15; U d5 14:45
+6255.0,d5 14:15,Dispatch,leave,T55-D05,ready (own manifest),loaded 734; on the floor not loaded 0; P d5 14:15; U d5 14:45
+6255.0,d5 14:15,Dispatch,leave,T54-D05,ready (own manifest),loaded 952; on the floor not loaded 0; P d5 14:15; U d5 14:45
+6255.0,d5 14:15,Dispatch,D1,T75-D05,dock when the trailer before leaves,"dock d5 14:25, 50 min before plan"
+6255.0,d5 14:15,Dispatch,leave,T57-D05,ready (own manifest),loaded 626; on the floor not loaded 0; P d5 14:15; U d5 14:45
+6255.0,d5 14:15,Dispatch,D1,T80-D05,dock when the trailer before leaves,"dock d5 14:25, 50 min before plan"
+6255.0,d5 14:15,Dispatch,leave,T58-D05,ready (own manifest),loaded 863; on the floor not loaded 0; P d5 14:15; U d5 14:45
+6255.0,d5 14:15,Dispatch,leave,T60-D05,ready (own manifest),loaded 780; on the floor not loaded 0; P d5 14:15; U d5 14:45
+6255.0,d5 14:15,Dispatch,D1,T78-D05,dock when the trailer before leaves,"dock d5 14:25, 50 min before plan"
+6285.0,d5 14:45,Dispatch,leave,T61-D05,ready (own manifest),loaded 1175; on the floor not loaded 0; P d5 14:45; U d5 15:05
+6285.0,d5 14:45,Dispatch,D1,T74-D05,dock when the trailer before leaves,"dock d5 14:55, 20 min before plan"
+6315.0,d5 15:15,Dispatch,leave,T64-D05,ready (own manifest),loaded 743; on the floor not loaded 0; P d5 15:15; U d5 15:45
+6315.0,d5 15:15,Dispatch,D1,T85-D05,dock when the trailer before leaves,"dock d5 15:25, 50 min before plan"
+6315.0,d5 15:15,Dispatch,leave,T65-D05,ready (own manifest),loaded 1098; on the floor not loaded 0; P d5 15:15; U d5 15:45
+6315.0,d5 15:15,Dispatch,D1,T84-D05,dock when the trailer before leaves,"dock d5 15:25, 50 min before plan"
+6315.0,d5 15:15,Dispatch,leave,T66-D05,ready (own manifest),loaded 1137; on the floor not loaded 0; P d5 15:15; U d5 15:45
+6315.0,d5 15:15,Dispatch,D1,T86-D05,dock when the trailer before leaves,"dock d5 15:25, 50 min before plan"
+6345.0,d5 15:45,Dispatch,leave,T63-D05,limit U,loaded 1085; on the floor not loaded 0; P d5 15:15; U d5 15:45
+6345.0,d5 15:45,Dispatch,D1,T82-D05,dock when the trailer before leaves,"dock d5 15:55, 20 min before plan"
+6375.0,d5 16:15,Dispatch,leave,T67-D05,ready (own manifest),loaded 1194; on the floor not loaded 0; P d5 16:15; U d5 16:45
+6375.0,d5 16:15,Dispatch,leave,T68-D05,ready (own manifest),loaded 1073; on the floor not loaded 0; P d5 16:15; U d5 16:45
+6375.0,d5 16:15,Dispatch,leave,T69-D05,ready (own manifest),loaded 380; on the floor not loaded 0; P d5 16:15; U d5 16:45
+6375.0,d5 16:15,Dispatch,leave,T71-D05,ready (own manifest),loaded 885; on the floor not loaded 0; P d5 16:15; U d5 16:45
+6375.0,d5 16:15,Dispatch,D1,T92-D05,dock when the trailer before leaves,"dock d5 16:25, 50 min before plan"
+6375.0,d5 16:15,Dispatch,leave,T73-D05,ready (own manifest),loaded 790; on the floor not loaded 0; P d5 16:15; U d5 16:45
+6375.0,d5 16:15,Dispatch,D1,T91-D05,dock when the trailer before leaves,"dock d5 16:25, 50 min before plan"
+6375.0,d5 16:15,Dispatch,leave,T70-D05,ready (own manifest),loaded 912; on the floor not loaded 0; P d5 16:15; U d5 16:45
+6405.0,d5 16:45,Dispatch,leave,T72-D05,limit U,loaded 1017; on the floor not loaded 0; P d5 16:15; U d5 16:45
+6405.0,d5 16:45,Dispatch,D1,T93-D05,dock when the trailer before leaves,"dock d5 16:55, 20 min before plan"
+6435.0,d5 17:15,Dispatch,leave,T76-D05,ready (own manifest),loaded 723; on the floor not loaded 0; P d5 17:15; U d5 17:45
+6435.0,d5 17:15,Dispatch,leave,T74-D05,ready (own manifest),loaded 420; on the floor not loaded 0; P d5 17:15; U d5 17:45
+6435.0,d5 17:15,Dispatch,leave,T80-D05,ready (own manifest),loaded 809; on the floor not loaded 0; P d5 17:15; U d5 17:45
+6435.0,d5 17:15,Dispatch,D1,T97-D05,dock when the trailer before leaves,"dock d5 17:25, 50 min before plan"
+6435.0,d5 17:15,Dispatch,leave,T77-D05,ready (own manifest),loaded 659; on the floor not loaded 0; P d5 17:15; U d5 17:45
+6435.0,d5 17:15,Dispatch,leave,T79-D05,ready (own manifest),loaded 1152; on the floor not loaded 0; P d5 17:15; U d5 17:45
+6435.0,d5 17:15,Dispatch,leave,T78-D05,ready (own manifest),loaded 956; on the floor not loaded 0; P d5 17:15; U d5 17:45
+6435.0,d5 17:15,Dispatch,D1,T99-D05,dock when the trailer before leaves,"dock d5 17:25, 50 min before plan"
+6465.0,d5 17:45,Dispatch,leave,T75-D05,limit U,loaded 1136; on the floor not loaded 0; P d5 17:15; U d5 17:45
+6465.0,d5 17:45,Dispatch,D1,T96-D05,dock when the trailer before leaves,"dock d5 17:55, 20 min before plan"
+6465.0,d5 17:45,Dispatch,leave,T81-D05,ready (own manifest),loaded 855; on the floor not loaded 0; P d5 17:45; U d5 17:50
+6465.0,d5 17:45,Dispatch,D1,T94-D05,dock when the trailer before leaves,"dock d5 17:55, 5 min before plan"
+6475.0,d5 17:55,Dispatch,leave,T90-D05,full,loaded 1200; on the floor not loaded 0; P d5 19:15; U d5 19:45
+6485.0,d5 18:05,Dispatch,leave,T92-D05,full,loaded 1200; on the floor not loaded 0; P d5 19:15; U d5 19:45
+6485.0,d5 18:05,Dispatch,leave,T91-D05,full,loaded 1200; on the floor not loaded 0; P d5 19:15; U d5 19:45
+6495.0,d5 18:15,Dispatch,leave,T83-D05,ready (own manifest),loaded 631; on the floor not loaded 0; P d5 18:15; U d5 18:45
+6495.0,d5 18:15,Dispatch,D1,T103-D05,dock when the trailer before leaves,"dock d5 18:25, 50 min before plan"
+6495.0,d5 18:15,Dispatch,leave,T82-D05,ready (own manifest),loaded 1037; on the floor not loaded 0; P d5 18:15; U d5 18:45
+6495.0,d5 18:15,Dispatch,D1,T102-D05,dock when the trailer before leaves,"dock d5 18:25, 50 min before plan"
+6495.0,d5 18:15,Dispatch,leave,T85-D05,ready (own manifest),loaded 473; on the floor not loaded 0; P d5 18:15; U d5 18:45
+6495.0,d5 18:15,Dispatch,leave,T84-D05,ready (own manifest),loaded 765; on the floor not loaded 0; P d5 18:15; U d5 18:45
+6495.0,d5 18:15,Dispatch,D1,T106-D05,dock when the trailer before leaves,"dock d5 18:25, 50 min before plan"
+6495.0,d5 18:15,Dispatch,leave,T86-D05,ready (own manifest),loaded 856; on the floor not loaded 0; P d5 18:15; U d5 18:35
+6495.0,d5 18:15,Dispatch,D1,T101-D05,dock when the trailer before leaves,"dock d5 18:25, 20 min before plan"
+6529.889,d5 18:49,Dispatch,D6,T101-D05,move on to station 2 of 2,loader idle 5.1 min; station 1 waits for 2 parcels; 550 parcels of station 2 on the floor
+6555.0,d5 19:15,Dispatch,leave,T87-D05,ready (own manifest),loaded 910; on the floor not loaded 0; P d5 19:15; U d5 19:45
+6555.0,d5 19:15,Dispatch,leave,T88-D05,ready (own manifest),loaded 1131; on the floor not loaded 0; P d5 19:15; U d5 19:45
+6555.0,d5 19:15,Dispatch,leave,T89-D05,ready (own manifest),loaded 1003; on the floor not loaded 0; P d5 19:15; U d5 19:45
+6555.0,d5 19:15,Dispatch,D1,T108-D05,dock when the trailer before leaves,"dock d5 19:25, 50 min before plan"
+6555.0,d5 19:15,Dispatch,leave,T93-D05,ready (own manifest),loaded 1147; on the floor not loaded 0; P d5 19:15; U d5 19:45
+6605.0,d5 20:05,Dispatch,leave,T94-D05,limit U,loaded 1003; on the floor not loaded 0; P d5 20:00; U d5 20:05
+6615.0,d5 20:15,Dispatch,leave,T95-D05,ready (own manifest),loaded 786; on the floor not loaded 0; P d5 20:15; U d5 20:45
+6615.0,d5 20:15,Dispatch,leave,T96-D05,ready (own manifest),loaded 1008; on the floor not loaded 0; P d5 20:15; U d5 20:45
+6615.0,d5 20:15,Dispatch,leave,T97-D05,ready (own manifest),loaded 926; on the floor not loaded 0; P d5 20:15; U d5 20:45
+6615.0,d5 20:15,Dispatch,leave,T99-D05,ready (own manifest),loaded 1058; on the floor not loaded 0; P d5 20:15; U d5 20:45
+6615.0,d5 20:15,Dispatch,leave,T98-D05,ready (own manifest),loaded 1131; on the floor not loaded 0; P d5 20:15; U d5 20:45
+6645.0,d5 20:45,Dispatch,leave,T101-D05,ready (own manifest),loaded 624; on the floor not loaded 0; P d5 20:45; U d5 21:05
+6645.0,d5 20:45,Dispatch,D1,T117-D05,dock when the trailer before leaves,"dock d5 20:55, 20 min before plan"
+6665.0,d5 21:05,Dispatch,leave,T100-D05,limit U,loaded 1019; on the floor not loaded 0; P d5 20:45; U d5 21:05
+6675.0,d5 21:15,Dispatch,leave,T104-D05,ready (own manifest),loaded 930; on the floor not loaded 0; P d5 21:15; U d5 21:45
+6675.0,d5 21:15,Dispatch,D1,T119-D05,dock when the trailer before leaves,"dock d5 21:25, 35 min before plan"
+6675.0,d5 21:15,Dispatch,leave,T103-D05,ready (own manifest),loaded 738; on the floor not loaded 0; P d5 21:15; U d5 21:45
+6675.0,d5 21:15,Dispatch,D1,T123-D05,dock when the trailer before leaves,"dock d5 21:25, 50 min before plan"
+6675.0,d5 21:15,Dispatch,leave,T102-D05,ready (own manifest),loaded 848; on the floor not loaded 0; P d5 21:15; U d5 21:45
+6675.0,d5 21:15,Dispatch,leave,T105-D05,ready (own manifest),loaded 1026; on the floor not loaded 0; P d5 21:15; U d5 21:45
+6675.0,d5 21:15,Dispatch,D1,T125-D05,dock when the trailer before leaves,"dock d5 21:25, 50 min before plan"
+6681.0,d5 21:21,Dispatch,leave,T118-D05,full,loaded 1200; on the floor not loaded 0; P d5 23:15; U d5 23:45
+6705.0,d5 21:45,Dispatch,leave,T106-D05,limit U,loaded 1104; on the floor not loaded 0; P d5 21:15; U d5 21:45
+6715.0,d5 21:55,Dispatch,leave,T109-D05,full,loaded 1200; on the floor not loaded 0; P d5 22:15; U d5 22:45
+6715.0,d5 21:55,Dispatch,D1,T129-D05,dock when the trailer before leaves,"dock d5 22:05, 70 min before plan"
+6735.0,d5 22:15,Dispatch,leave,T108-D05,ready (own manifest),loaded 1185; on the floor not loaded 0; P d5 22:15; U d5 22:45
+6735.0,d5 22:15,Dispatch,leave,T107-D05,ready (own manifest),loaded 1005; on the floor not loaded 0; P d5 22:15; U d5 22:45
+6735.0,d5 22:15,Dispatch,leave,T111-D05,ready (own manifest),loaded 1154; on the floor not loaded 0; P d5 22:15; U d5 22:45
+6735.0,d5 22:15,Dispatch,leave,T110-D05,ready (own manifest),loaded 752; on the floor not loaded 0; P d5 22:15; U d5 22:45
+6765.0,d5 22:45,Dispatch,leave,T112-D05,ready (own manifest),loaded 1127; on the floor not loaded 0; P d5 22:45; U d5 23:05
+6765.0,d5 22:45,Dispatch,D1,T130-D05,dock when the trailer before leaves,"dock d5 22:55, 20 min before plan"
+6795.0,d5 23:15,Dispatch,leave,T113-D05,ready (own manifest),loaded 711; on the floor not loaded 0; P d5 23:15; U d5 23:45
+6795.0,d5 23:15,Dispatch,leave,T114-D05,ready (own manifest),loaded 797; on the floor not loaded 0; P d5 23:15; U d5 23:45
+6795.0,d5 23:15,Dispatch,D1,T131-D05,dock when the trailer before leaves,"dock d5 23:25, 35 min before plan"
+6795.0,d5 23:15,Dispatch,leave,T115-D05,ready (own manifest),loaded 1133; on the floor not loaded 0; P d5 23:15; U d5 23:45
+6795.0,d5 23:15,Dispatch,D1,T137-D05,dock when the trailer before leaves,"dock d5 23:25, 50 min before plan"
+6795.0,d5 23:15,Dispatch,leave,T116-D05,ready (own manifest),loaded 1065; on the floor not loaded 0; P d5 23:15; U d5 23:45
+6795.0,d5 23:15,Dispatch,leave,T117-D05,ready (own manifest),loaded 757; on the floor not loaded 0; P d5 23:15; U d5 23:45
+6795.0,d5 23:15,Dispatch,D1,T138-D05,dock when the trailer before leaves,"dock d5 23:25, 50 min before plan"
+6825.0,d5 23:45,Dispatch,leave,T129-D05,full,loaded 1200; on the floor not loaded 0; P d5 01:15; U d5 01:45
+6840.0,d5 00:00,Dispatch,leave,T119-D05,ready (own manifest),loaded 619; on the floor not loaded 0; P d5 00:00; U d5 00:05
+6840.0,d5 00:00,Dispatch,D1,T134-D05,dock when the trailer before leaves,"dock d5 00:10, 5 min before plan"
+6855.0,d5 00:15,Dispatch,leave,T120-D05,ready (own manifest),loaded 1032; on the floor not loaded 0; P d5 00:15; U d5 00:45
+6855.0,d5 00:15,Dispatch,leave,T123-D05,ready (own manifest),loaded 887; on the floor not loaded 0; P d5 00:15; U d5 00:45
+6855.0,d5 00:15,Dispatch,leave,T121-D05,ready (own manifest),loaded 471; on the floor not loaded 0; P d5 00:15; U d5 00:45
+6855.0,d5 00:15,Dispatch,leave,T122-D05,ready (own manifest),loaded 1046; on the floor not loaded 0; P d5 00:15; U d5 00:45
+6855.0,d5 00:15,Dispatch,leave,T124-D05,ready (own manifest),loaded 1091; on the floor not loaded 0; P d5 00:15; U d5 00:45
+6855.0,d5 00:15,Dispatch,leave,T125-D05,ready (own manifest),loaded 886; on the floor not loaded 0; P d5 00:15; U d5 00:35
+6855.0,d5 00:15,Dispatch,D1,T142-D05,dock when the trailer before leaves,"dock d5 00:25, 20 min before plan"
+6855.0,d5 00:15,Dispatch,leave,T126-D05,ready (own manifest),loaded 321; on the floor not loaded 0; P d5 00:15; U d5 00:45
+6855.0,d5 00:15,Dispatch,leave,T127-D05,ready (own manifest),loaded 877; on the floor not loaded 0; P d5 00:15; U d5 00:45
+6858.0,d5 00:18,Dispatch,leave,T141-D05,full,loaded 1200; on the floor not loaded 0; P d5 02:15; U d5 02:45
+6885.0,d5 00:45,Dispatch,leave,T128-D05,ready (own manifest),loaded 1109; on the floor not loaded 0; P d5 00:45; U d5 01:28
+6905.0,d5 01:05,Dispatch,leave,T131-D05,full,loaded 1200; on the floor not loaded 0; P d5 02:00; U d5 02:05
+6905.0,d5 01:05,Dispatch,D1,T145-D05,dock when the trailer before leaves,"dock d5 01:15, 60 min before plan"
+6905.0,d5 01:05,Dispatch,leave,T138-D05,full,loaded 1200; on the floor not loaded 0; P d5 02:15; U d5 02:45
+6915.0,d5 01:15,Dispatch,leave,T130-D05,ready (own manifest),loaded 996; on the floor not loaded 0; P d5 01:15; U d5 01:45
+6915.0,d5 01:15,Dispatch,D1,T152-D05,dock when the trailer before leaves,"dock d5 01:25, 50 min before plan"
+6967.0,d5 02:07,Dispatch,D6,T143-D05,move on to station 2 of 2,loader idle 5.0 min; station 1 waits for 53 parcels; 199 parcels of station 2 on the floor
+6975.0,d5 02:15,Dispatch,leave,T133-D05,ready (own manifest),loaded 486; on the floor not loaded 0; P d5 02:15; U d5 02:45
+6975.0,d5 02:15,Dispatch,leave,T134-D05,ready (own manifest),loaded 1037; on the floor not loaded 0; P d5 02:15; U d5 02:45
+6975.0,d5 02:15,Dispatch,leave,T135-D05,ready (own manifest),loaded 804; on the floor not loaded 0; P d5 02:15; U d5 02:45
+6975.0,d5 02:15,Dispatch,leave,T137-D05,ready (own manifest),loaded 971; on the floor not loaded 0; P d5 02:15; U d5 02:45
+6975.0,d5 02:15,Dispatch,leave,T136-D05,ready (own manifest),loaded 827; on the floor not loaded 0; P d5 02:15; U d5 02:45
+6975.0,d5 02:15,Dispatch,D1,T01-D06,dock when the trailer before leaves,"dock d5 02:25, 95 min before plan"
+6975.0,d5 02:15,Dispatch,leave,T139-D05,ready (own manifest),loaded 897; on the floor not loaded 0; P d5 02:15; U d5 02:45
+6975.0,d5 02:15,Dispatch,leave,T140-D05,ready (own manifest),loaded 239; on the floor not loaded 0; P d5 02:15; U d5 02:45
+6975.0,d5 02:15,Dispatch,leave,T132-D05,ready (own manifest),loaded 921; on the floor not loaded 0; P d5 02:15; U d5 02:45
+6979.0,d5 02:19,Dispatch,leave,T148-D05,full,loaded 1200; on the floor not loaded 0; P d5 04:15; U d5 04:45
+7005.0,d5 02:45,Dispatch,leave,T142-D05,ready (own manifest),loaded 1168; on the floor not loaded 0; P d5 02:45; U d5 03:05
+7005.0,d5 02:45,Dispatch,D1,T154-D05,dock when the trailer before leaves,"dock d5 02:55, 20 min before plan"
+7010.0,d5 02:50,Dispatch,leave,T146-D05,full,loaded 1200; on the floor not loaded 0; P d5 04:15; U d5 04:45
+7027.0,d5 03:07,Dispatch,leave,T143-D05,full,loaded 1200; on the floor not loaded 0; P d5 03:45; U d5 04:05
+7027.0,d5 03:07,Dispatch,D1,T02-D06,dock when the trailer before leaves,"dock d5 03:17, 58 min before plan"
+7092.0,d5 04:12,Dispatch,leave,T10-D06,full,loaded 1200; on the floor not loaded 0; P d6 06:15; U d6 06:45
+7095.0,d5 04:15,Dispatch,leave,T145-D05,ready (own manifest),loaded 269; on the floor not loaded 0; P d5 04:15; U d5 04:45
+7095.0,d5 04:15,Dispatch,leave,T149-D05,ready (own manifest),loaded 1144; on the floor not loaded 0; P d5 04:15; U d5 04:35
+7095.0,d5 04:15,Dispatch,leave,T147-D05,ready (own manifest),loaded 927; on the floor not loaded 0; P d5 04:15; U d5 04:45
+7095.0,d5 04:15,Dispatch,leave,T144-D05,ready (own manifest),loaded 904; on the floor not loaded 0; P d5 04:15; U d5 04:45
+7095.0,d5 04:15,Dispatch,leave,T150-D05,ready (own manifest),loaded 1190; on the floor not loaded 0; P d5 04:15; U d5 04:45
+7095.0,d5 04:15,Dispatch,leave,T151-D05,ready (own manifest),loaded 908; on the floor not loaded 0; P d5 04:15; U d5 04:45
+7095.0,d5 04:15,Dispatch,D1,T15-D06,dock when the trailer before leaves,"dock d5 04:25, 50 min before plan"
+7095.0,d5 04:15,Dispatch,leave,T153-D05,ready (own manifest),loaded 1056; on the floor not loaded 0; P d5 04:15; U d5 04:45
+7095.0,d5 04:15,Dispatch,D1,T16-D06,dock when the trailer before leaves,"dock d5 04:25, 50 min before plan"
+7095.0,d5 04:15,Dispatch,leave,T152-D05,ready (own manifest),loaded 524; on the floor not loaded 0; P d5 04:15; U d5 04:35
+7132.0,d5 04:52,Dispatch,D6,T14-D06,move on to station 2 of 2,loader idle 5.3 min; station 1 waits for 183 parcels; 64 parcels of station 2 on the floor
+7136.479,d5 04:56,Dispatch,D6,T11-D06,move on to station 2 of 3,loader idle 5.0 min; station 1 waits for 185 parcels; 412 parcels of station 2 on the floor
+7155.0,d5 05:15,Dispatch,leave,T154-D05,ready (own manifest),loaded 1047; on the floor not loaded 0; P d5 05:15; U d5 05:45
+7185.0,d5 05:45,Dispatch,leave,T155-D05,ready (own manifest),loaded 991; on the floor not loaded 0; P d5 05:45; U d6 06:29
+7215.0,d6 06:15,Dispatch,leave,T02-D06,ready (own manifest),loaded 470; on the floor not loaded 0; P d6 06:15; U d6 06:45
+7215.0,d6 06:15,Dispatch,leave,T04-D06,ready (own manifest),loaded 1162; on the floor not loaded 0; P d6 06:15; U d6 06:45
+7215.0,d6 06:15,Dispatch,D1,T22-D06,dock when the trailer before leaves,"dock d6 06:25, 50 min before plan"
+7215.0,d6 06:15,Dispatch,leave,T05-D06,ready (own manifest),loaded 1075; on the floor not loaded 0; P d6 06:15; U d6 06:45
+7215.0,d6 06:15,Dispatch,leave,T03-D06,ready (own manifest),loaded 624; on the floor not loaded 0; P d6 06:15; U d6 06:45
+7215.0,d6 06:15,Dispatch,leave,T07-D06,ready (own manifest),loaded 1189; on the floor not loaded 0; P d6 06:15; U d6 06:45
+7215.0,d6 06:15,Dispatch,leave,T09-D06,ready (own manifest),loaded 1177; on the floor not loaded 0; P d6 06:15; U d6 06:35
+7215.0,d6 06:15,Dispatch,D1,T18-D06,dock when the trailer before leaves,"dock d6 06:25, 20 min before plan"
+7215.0,d6 06:15,Dispatch,leave,T08-D06,ready (own manifest),loaded 731; on the floor not loaded 0; P d6 06:15; U d6 06:45
+7215.0,d6 06:15,Dispatch,D1,T27-D06,dock when the trailer before leaves,"dock d6 06:25, 50 min before plan"
+7215.0,d6 06:15,Dispatch,leave,T06-D06,ready (own manifest),loaded 989; on the floor not loaded 0; P d6 06:15; U d6 06:45
+7215.0,d6 06:15,Dispatch,D1,T26-D06,dock when the trailer before leaves,"dock d6 06:25, 50 min before plan"
+7230.0,d6 06:30,Dispatch,leave,T01-D06,limit U,loaded 1183; on the floor not loaded 0; P d6 06:00; U d6 06:30
+7245.0,d6 06:45,Dispatch,leave,T12-D06,ready (own manifest),loaded 712; on the floor not loaded 0; P d6 06:45; U d6 07:05
+7245.0,d6 06:45,Dispatch,D1,T28-D06,dock when the trailer before leaves,"dock d6 06:55, 20 min before plan"
+7252.0,d6 06:52,Dispatch,leave,T11-D06,full,loaded 1200; on the floor not loaded 0; P d6 06:45; U d6 07:05
+7252.0,d6 06:52,Dispatch,D1,T25-D06,dock when the trailer before leaves,"dock d6 07:02, 13 min before plan"
+7260.0,d6 07:00,Dispatch,leave,T13-D06,ready (own manifest),loaded 646; on the floor not loaded 0; P d6 07:00; U d6 07:05
+7260.0,d6 07:00,Dispatch,D1,T21-D06,dock when the trailer before leaves,"dock d6 07:10, 5 min before plan"
+7275.0,d6 07:15,Dispatch,leave,T14-D06,ready (own manifest),loaded 460; on the floor not loaded 0; P d6 07:15; U d6 07:58
+7275.0,d6 07:15,Dispatch,leave,T15-D06,ready (own manifest),loaded 600; on the floor not loaded 0; P d6 07:15; U d6 07:45
+7275.0,d6 07:15,Dispatch,leave,T16-D06,ready (own manifest),loaded 714; on the floor not loaded 0; P d6 07:15; U d6 07:45
+7335.0,d6 08:15,Dispatch,leave,T17-D06,ready (own manifest),loaded 346; on the floor not loaded 0; P d6 08:15; U d6 08:45
+7335.0,d6 08:15,Dispatch,D1,T36-D06,dock when the trailer before leaves,"dock d6 08:25, 50 min before plan"
+7365.0,d6 08:45,Dispatch,leave,T18-D06,ready (own manifest),loaded 1024; on the floor not loaded 0; P d6 08:45; U d6 09:05
+7365.0,d6 08:45,Dispatch,D1,T41-D06,dock when the trailer before leaves,"dock d6 08:55, 20 min before plan"
+7380.0,d6 09:00,Dispatch,leave,T19-D06,ready (own manifest),loaded 1050; on the floor not loaded 0; P d6 09:00; U d6 09:05
+7380.0,d6 09:00,Dispatch,D1,T38-D06,dock when the trailer before leaves,"dock d6 09:10, 5 min before plan"
+7395.0,d6 09:15,Dispatch,leave,T20-D06,ready (own manifest),loaded 699; on the floor not loaded 0; P d6 09:15; U d6 09:45
+7395.0,d6 09:15,Dispatch,leave,T22-D06,ready (own manifest),loaded 1173; on the floor not loaded 0; P d6 09:15; U d6 09:45
+7395.0,d6 09:15,Dispatch,leave,T25-D06,ready (own manifest),loaded 894; on the floor not loaded 0; P d6 09:15; U d6 09:45
+7395.0,d6 09:15,Dispatch,leave,T24-D06,ready (own manifest),loaded 1009; on the floor not loaded 0; P d6 09:15; U d6 09:45
+7395.0,d6 09:15,Dispatch,D1,T42-D06,dock when the trailer before leaves,"dock d6 09:25, 50 min before plan"
+7395.0,d6 09:15,Dispatch,leave,T29-D06,ready (own manifest),loaded 829; on the floor not loaded 0; P d6 09:15; U d6 09:45
+7395.0,d6 09:15,Dispatch,leave,T28-D06,ready (own manifest),loaded 1019; on the floor not loaded 0; P d6 09:15; U d6 09:45
+7395.0,d6 09:15,Dispatch,leave,T27-D06,ready (own manifest),loaded 973; on the floor not loaded 0; P d6 09:15; U d6 09:45
+7395.0,d6 09:15,Dispatch,leave,T26-D06,ready (own manifest),loaded 901; on the floor not loaded 0; P d6 09:15; U d6 09:45
+7395.0,d6 09:15,Dispatch,leave,T23-D06,ready (own manifest),loaded 799; on the floor not loaded 0; P d6 09:15; U d6 09:45
+7410.0,d6 09:30,Dispatch,leave,T37-D06,full,loaded 1200; on the floor not loaded 0; P d6 11:15; U d6 11:45
+7417.0,d6 09:37,Dispatch,leave,T35-D06,full,loaded 1200; on the floor not loaded 0; P d6 11:15; U d6 11:45
+7420.0,d6 09:40,Dispatch,leave,T32-D06,full,loaded 1200; on the floor not loaded 0; P d6 11:15; U d6 11:45
+7422.0,d6 09:42,Dispatch,leave,T33-D06,full,loaded 1200; on the floor not loaded 0; P d6 11:15; U d6 11:45
+7425.0,d6 09:45,Dispatch,leave,T21-D06,limit U,loaded 1085; on the floor not loaded 0; P d6 09:15; U d6 09:45
+7425.0,d6 09:45,Dispatch,D1,T44-D06,dock when the trailer before leaves,"dock d6 09:55, 65 min before plan"
+7455.0,d6 10:15,Dispatch,leave,T30-D06,ready (own manifest),loaded 890; on the floor not loaded 0; P d6 10:15; U d6 10:45
+7455.0,d6 10:15,Dispatch,D1,T45-D06,dock when the trailer before leaves,"dock d6 10:25, 50 min before plan"
+7485.0,d6 10:45,Dispatch,leave,T31-D06,ready (own manifest),loaded 1062; on the floor not loaded 0; P d6 10:45; U d6 11:05
+7485.0,d6 10:45,Dispatch,D1,T48-D06,dock when the trailer before leaves,"dock d6 10:55, 20 min before plan"
+7505.0,d6 11:05,Dispatch,leave,T42-D06,full,loaded 1200; on the floor not loaded 0; P d6 12:15; U d6 12:45
+7513.0,d6 11:13,Dispatch,leave,T46-D06,full,loaded 1200; on the floor not loaded 0; P d6 13:15; U d6 13:45
+7515.0,d6 11:15,Dispatch,leave,T34-D06,ready (own manifest),loaded 802; on the floor not loaded 0; P d6 11:15; U d6 11:45
+7515.0,d6 11:15,Dispatch,D1,T56-D06,dock when the trailer before leaves,"dock d6 11:25, 50 min before plan"
+7515.0,d6 11:15,Dispatch,leave,T36-D06,ready (own manifest),loaded 854; on the floor not loaded 0; P d6 11:15; U d6 11:45
+7515.0,d6 11:15,Dispatch,leave,T38-D06,ready (own manifest),loaded 963; on the floor not loaded 0; P d6 11:15; U d6 11:45
+7515.0,d6 11:15,Dispatch,leave,T39-D06,ready (own manifest),loaded 854; on the floor not loaded 0; P d6 11:15; U d6 11:45
+7515.0,d6 11:15,Dispatch,leave,T41-D06,ready (own manifest),loaded 1164; on the floor not loaded 0; P d6 11:15; U d6 11:45
+7515.0,d6 11:15,Dispatch,leave,T40-D06,ready (own manifest),loaded 1156; on the floor not loaded 0; P d6 11:15; U d6 11:45
+7515.0,d6 11:15,Dispatch,D1,T60-D06,dock when the trailer before leaves,"dock d6 11:25, 50 min before plan"
+7521.0,d6 11:21,Dispatch,leave,T50-D06,full,loaded 1200; on the floor not loaded 0; P d6 13:15; U d6 13:45
+7525.0,d6 11:25,Dispatch,leave,T51-D06,full,loaded 1200; on the floor not loaded 0; P d6 13:15; U d6 13:45
+7535.0,d6 11:35,Dispatch,leave,T44-D06,full,loaded 1200; on the floor not loaded 0; P d6 13:00; U d6 13:05
+7565.0,d6 12:05,Dispatch,leave,T45-D06,full,loaded 1200; on the floor not loaded 0; P d6 13:15; U d6 13:45
+7575.0,d6 12:15,Dispatch,leave,T43-D06,ready (own manifest),loaded 862; on the floor not loaded 0; P d6 12:15; U d6 12:45
+7575.0,d6 12:15,Dispatch,D1,T66-D06,dock when the trailer before leaves,"dock d6 12:25, 50 min before plan"
+7628.793,d6 13:08,Dispatch,D6,T61-D06,move on to station 2 of 2,loader idle 5.3 min; station 1 waits for 7 parcels; 566 parcels of station 2 on the floor
+7635.0,d6 13:15,Dispatch,leave,T47-D06,ready (own manifest),loaded 1025; on the floor not loaded 0; P d6 13:15; U d6 13:45
+7635.0,d6 13:15,Dispatch,leave,T48-D06,ready (own manifest),loaded 621; on the floor not loaded 0; P d6 13:15; U d6 13:45
+7635.0,d6 13:15,Dispatch,leave,T49-D06,ready (own manifest),loaded 965; on the floor not loaded 0; P d6 13:15; U d6 13:45
+7635.0,d6 13:15,Dispatch,leave,T53-D06,ready (own manifest),loaded 586; on the floor not loaded 0; P d6 13:15; U d6 13:45
+7635.0,d6 13:15,Dispatch,D1,T72-D06,dock when the trailer before leaves,"dock d6 13:25, 50 min before plan"
+7635.0,d6 13:15,Dispatch,leave,T52-D06,ready (own manifest),loaded 1044; on the floor not loaded 0; P d6 13:15; U d6 13:45
+7635.0,d6 13:15,Dispatch,D1,T71-D06,dock when the trailer before leaves,"dock d6 13:25, 50 min before plan"
+7641.0,d6 13:21,Dispatch,leave,T65-D06,full,loaded 1200; on the floor not loaded 0; P d6 15:15; U d6 15:45
+7643.0,d6 13:23,Dispatch,leave,T54-D06,full,loaded 1200; on the floor not loaded 0; P d6 14:15; U d6 14:45
+7645.0,d6 13:25,Dispatch,leave,T62-D06,full,loaded 1200; on the floor not loaded 0; P d6 15:15; U d6 15:45
+7678.0,d6 13:58,Dispatch,leave,T61-D06,full,loaded 1200; on the floor not loaded 0; P d6 14:45; U d6 15:05
+7678.0,d6 13:58,Dispatch,D1,T74-D06,dock when the trailer before leaves,"dock d6 14:08, 67 min before plan"
+7682.0,d6 14:02,Dispatch,leave,T67-D06,full,loaded 1200; on the floor not loaded 0; P d6 16:15; U d6 16:45
+7695.0,d6 14:15,Dispatch,leave,T56-D06,ready (own manifest),loaded 501; on the floor not loaded 0; P d6 14:15; U d6 14:45
+7695.0,d6 14:15,Dispatch,leave,T55-D06,ready (own manifest),loaded 982; on the floor not loaded 0; P d6 14:15; U d6 14:45
+7695.0,d6 14:15,Dispatch,leave,T57-D06,ready (own manifest),loaded 838; on the floor not loaded 0; P d6 14:15; U d6 14:45
+7695.0,d6 14:15,Dispatch,D1,T80-D06,dock when the trailer before leaves,"dock d6 14:25, 50 min before plan"
+7695.0,d6 14:15,Dispatch,leave,T58-D06,ready (own manifest),loaded 736; on the floor not loaded 0; P d6 14:15; U d6 14:45
+7695.0,d6 14:15,Dispatch,D1,T77-D06,dock when the trailer before leaves,"dock d6 14:25, 50 min before plan"
+7695.0,d6 14:15,Dispatch,leave,T59-D06,ready (own manifest),loaded 977; on the floor not loaded 0; P d6 14:15; U d6 14:45
+7695.0,d6 14:15,Dispatch,D1,T79-D06,dock when the trailer before leaves,"dock d6 14:25, 50 min before plan"
+7695.0,d6 14:15,Dispatch,leave,T60-D06,ready (own manifest),loaded 865; on the floor not loaded 0; P d6 14:15; U d6 14:45
+7695.0,d6 14:15,Dispatch,D1,T78-D06,dock when the trailer before leaves,"dock d6 14:25, 50 min before plan"
+7716.0,d6 14:36,Dispatch,leave,T68-D06,full,loaded 1200; on the floor not loaded 0; P d6 16:15; U d6 16:45
+7718.0,d6 14:38,Dispatch,leave,T70-D06,full,loaded 1200; on the floor not loaded 0; P d6 16:15; U d6 16:45
+7755.0,d6 15:15,Dispatch,leave,T63-D06,ready (own manifest),loaded 954; on the floor not loaded 0; P d6 15:15; U d6 15:45
+7755.0,d6 15:15,Dispatch,D1,T82-D06,dock when the trailer before leaves,"dock d6 15:25, 50 min before plan"
+7755.0,d6 15:15,Dispatch,leave,T64-D06,ready (own manifest),loaded 1084; on the floor not loaded 0; P d6 15:15; U d6 15:45
+7755.0,d6 15:15,Dispatch,D1,T85-D06,dock when the trailer before leaves,"dock d6 15:25, 50 min before plan"
+7755.0,d6 15:15,Dispatch,leave,T66-D06,ready (own manifest),loaded 1127; on the floor not loaded 0; P d6 15:15; U d6 15:45
+7755.0,d6 15:15,Dispatch,D1,T86-D06,dock when the trailer before leaves,"dock d6 15:25, 50 min before plan"
+7771.0,d6 15:31,Dispatch,leave,T75-D06,full,loaded 1200; on the floor not loaded 0; P d6 17:15; U d6 17:45
+7805.0,d6 16:05,Dispatch,leave,T80-D06,full,loaded 1200; on the floor not loaded 0; P d6 17:15; U d6 17:45
+7805.0,d6 16:05,Dispatch,leave,T78-D06,full,loaded 1200; on the floor not loaded 0; P d6 17:15; U d6 17:45
+7815.0,d6 16:15,Dispatch,leave,T69-D06,ready (own manifest),loaded 439; on the floor not loaded 0; P d6 16:15; U d6 16:45
+7815.0,d6 16:15,Dispatch,D1,T89-D06,dock when the trailer before leaves,"dock d6 16:25, 50 min before plan"
+7815.0,d6 16:15,Dispatch,leave,T73-D06,ready (own manifest),loaded 1077; on the floor not loaded 0; P d6 16:15; U d6 16:45
+7815.0,d6 16:15,Dispatch,D1,T91-D06,dock when the trailer before leaves,"dock d6 16:25, 50 min before plan"
+7845.0,d6 16:45,Dispatch,leave,T72-D06,limit U,loaded 1117; on the floor not loaded 0; P d6 16:15; U d6 16:45
+7845.0,d6 16:45,Dispatch,D1,T93-D06,dock when the trailer before leaves,"dock d6 16:55, 20 min before plan"
+7845.0,d6 16:45,Dispatch,leave,T71-D06,limit U,loaded 992; on the floor not loaded 0; P d6 16:15; U d6 16:45
+7845.0,d6 16:45,Dispatch,D1,T92-D06,dock when the trailer before leaves,"dock d6 16:55, 20 min before plan"
+7854.0,d6 16:54,Dispatch,leave,T81-D06,full,loaded 1200; on the floor not loaded 0; P d6 17:45; U d6 17:50
+7854.0,d6 16:54,Dispatch,D1,T94-D06,dock when the trailer before leaves,"dock d6 17:04, 56 min before plan"
+7875.0,d6 17:15,Dispatch,leave,T76-D06,ready (own manifest),loaded 1167; on the floor not loaded 0; P d6 17:15; U d6 17:45
+7875.0,d6 17:15,Dispatch,leave,T74-D06,ready (own manifest),loaded 869; on the floor not loaded 0; P d6 17:15; U d6 17:45
+7875.0,d6 17:15,Dispatch,leave,T79-D06,ready (own manifest),loaded 622; on the floor not loaded 0; P d6 17:15; U d6 17:45
+7892.0,d6 17:32,Dispatch,D6,T100-D06,move on to station 2 of 2,loader idle 5.0 min; station 1 waits for 50 parcels; 352 parcels of station 2 on the floor
+7905.0,d6 17:45,Dispatch,leave,T77-D06,limit U,loaded 1178; on the floor not loaded 0; P d6 17:15; U d6 17:45
+7905.0,d6 17:45,Dispatch,D1,T105-D06,dock when the trailer before leaves,"dock d6 17:55, 80 min before plan"
+7935.0,d6 18:15,Dispatch,leave,T83-D06,ready (own manifest),loaded 453; on the floor not loaded 0; P d6 18:15; U d6 18:45
+7935.0,d6 18:15,Dispatch,D1,T103-D06,dock when the trailer before leaves,"dock d6 18:25, 50 min before plan"
+7935.0,d6 18:15,Dispatch,leave,T85-D06,ready (own manifest),loaded 735; on the floor not loaded 0; P d6 18:15; U d6 18:45
+7935.0,d6 18:15,Dispatch,leave,T84-D06,ready (own manifest),loaded 855; on the floor not loaded 0; P d6 18:15; U d6 18:45
+7935.0,d6 18:15,Dispatch,D1,T106-D06,dock when the trailer before leaves,"dock d6 18:25, 50 min before plan"
+7935.0,d6 18:15,Dispatch,leave,T86-D06,ready (own manifest),loaded 1178; on the floor not loaded 0; P d6 18:15; U d6 18:35
+7935.0,d6 18:15,Dispatch,D1,T101-D06,dock when the trailer before leaves,"dock d6 18:25, 20 min before plan"
+7965.0,d6 18:45,Dispatch,leave,T82-D06,limit U,loaded 756; on the floor not loaded 0; P d6 18:15; U d6 18:45
+7965.0,d6 18:45,Dispatch,D1,T102-D06,dock when the trailer before leaves,"dock d6 18:55, 20 min before plan"
+7995.0,d6 19:15,Dispatch,leave,T87-D06,ready (own manifest),loaded 1065; on the floor not loaded 0; P d6 19:15; U d6 19:45
+7995.0,d6 19:15,Dispatch,leave,T88-D06,ready (own manifest),loaded 990; on the floor not loaded 0; P d6 19:15; U d6 19:45
+7995.0,d6 19:15,Dispatch,leave,T89-D06,ready (own manifest),loaded 799; on the floor not loaded 0; P d6 19:15; U d6 19:45
+7995.0,d6 19:15,Dispatch,D1,T108-D06,dock when the trailer before leaves,"dock d6 19:25, 50 min before plan"
+7995.0,d6 19:15,Dispatch,leave,T90-D06,ready (own manifest),loaded 1017; on the floor not loaded 0; P d6 19:15; U d6 19:45
+7995.0,d6 19:15,Dispatch,leave,T93-D06,ready (own manifest),loaded 1177; on the floor not loaded 0; P d6 19:15; U d6 19:45
+7995.0,d6 19:15,Dispatch,leave,T92-D06,ready (own manifest),loaded 513; on the floor not loaded 0; P d6 19:15; U d6 19:45
+7995.0,d6 19:15,Dispatch,leave,T91-D06,ready (own manifest),loaded 1059; on the floor not loaded 0; P d6 19:15; U d6 19:45
+7995.0,d6 19:15,Dispatch,D1,T110-D06,dock when the trailer before leaves,"dock d6 19:25, 50 min before plan"
+8040.0,d6 20:00,Dispatch,leave,T94-D06,ready (own manifest),loaded 832; on the floor not loaded 0; P d6 20:00; U d6 20:05
+8040.0,d6 20:00,Dispatch,D1,T109-D06,dock when the trailer before leaves,"dock d6 20:10, 5 min before plan"
+8055.0,d6 20:15,Dispatch,leave,T95-D06,ready (own manifest),loaded 661; on the floor not loaded 0; P d6 20:15; U d6 20:45
+8055.0,d6 20:15,Dispatch,leave,T96-D06,ready (own manifest),loaded 703; on the floor not loaded 0; P d6 20:15; U d6 20:45
+8055.0,d6 20:15,Dispatch,leave,T97-D06,ready (own manifest),loaded 731; on the floor not loaded 0; P d6 20:15; U d6 20:45
+8055.0,d6 20:15,Dispatch,leave,T99-D06,ready (own manifest),loaded 684; on the floor not loaded 0; P d6 20:15; U d6 20:45
+8055.0,d6 20:15,Dispatch,leave,T98-D06,ready (own manifest),loaded 741; on the floor not loaded 0; P d6 20:15; U d6 20:45
+8085.0,d6 20:45,Dispatch,leave,T100-D06,ready (own manifest),loaded 711; on the floor not loaded 0; P d6 20:45; U d6 21:05
+8085.0,d6 20:45,Dispatch,D1,T116-D06,dock when the trailer before leaves,"dock d6 20:55, 20 min before plan"
+8105.0,d6 21:05,Dispatch,leave,T101-D06,limit U,loaded 1127; on the floor not loaded 0; P d6 20:45; U d6 21:05
+8114.0,d6 21:14,Dispatch,leave,T118-D06,full,loaded 1200; on the floor not loaded 0; P d6 23:15; U d6 23:45
+8115.0,d6 21:15,Dispatch,leave,T104-D06,ready (own manifest),loaded 952; on the floor not loaded 0; P d6 21:15; U d6 21:45
+8115.0,d6 21:15,Dispatch,D1,T119-D06,dock when the trailer before leaves,"dock d6 21:25, 35 min before plan"
+8115.0,d6 21:15,Dispatch,leave,T103-D06,ready (own manifest),loaded 832; on the floor not loaded 0; P d6 21:15; U d6 21:45
+8115.0,d6 21:15,Dispatch,leave,T102-D06,ready (own manifest),loaded 937; on the floor not loaded 0; P d6 21:15; U d6 21:45
+8115.0,d6 21:15,Dispatch,leave,T105-D06,ready (own manifest),loaded 1135; on the floor not loaded 0; P d6 21:15; U d6 21:45
+8115.0,d6 21:15,Dispatch,D1,T125-D06,dock when the trailer before leaves,"dock d6 21:25, 50 min before plan"
+8115.0,d6 21:15,Dispatch,leave,T106-D06,ready (own manifest),loaded 631; on the floor not loaded 0; P d6 21:15; U d6 21:45
+8117.0,d6 21:17,Dispatch,leave,T115-D06,full,loaded 1200; on the floor not loaded 0; P d6 23:15; U d6 23:45
+8150.0,d6 21:50,Dispatch,leave,T109-D06,full,loaded 1200; on the floor not loaded 0; P d6 22:15; U d6 22:45
+8150.0,d6 21:50,Dispatch,D1,T129-D06,dock when the trailer before leaves,"dock d6 22:00, 75 min before plan"
+8175.0,d6 22:15,Dispatch,leave,T108-D06,ready (own manifest),loaded 1019; on the floor not loaded 0; P d6 22:15; U d6 22:45
+8175.0,d6 22:15,Dispatch,leave,T107-D06,ready (own manifest),loaded 976; on the floor not loaded 0; P d6 22:15; U d6 22:45
+8175.0,d6 22:15,Dispatch,leave,T111-D06,ready (own manifest),loaded 1021; on the floor not loaded 0; P d6 22:15; U d6 22:45
+8175.0,d6 22:15,Dispatch,leave,T110-D06,ready (own manifest),loaded 751; on the floor not loaded 0; P d6 22:15; U d6 22:45
+8179.0,d6 22:19,Dispatch,leave,T124-D06,full,loaded 1200; on the floor not loaded 0; P d6 00:15; U d6 00:45
+8205.0,d6 22:45,Dispatch,leave,T112-D06,ready (own manifest),loaded 879; on the floor not loaded 0; P d6 22:45; U d6 23:05
+8205.0,d6 22:45,Dispatch,D1,T130-D06,dock when the trailer before leaves,"dock d6 22:55, 20 min before plan"
+8235.0,d6 23:15,Dispatch,leave,T113-D06,ready (own manifest),loaded 1033; on the floor not loaded 0; P d6 23:15; U d6 23:45
+8235.0,d6 23:15,Dispatch,D1,T133-D06,dock when the trailer before leaves,"dock d6 23:25, 50 min before plan"
+8235.0,d6 23:15,Dispatch,leave,T114-D06,ready (own manifest),loaded 1124; on the floor not loaded 0; P d6 23:15; U d6 23:45
+8235.0,d6 23:15,Dispatch,D1,T131-D06,dock when the trailer before leaves,"dock d6 23:25, 35 min before plan"
+8235.0,d6 23:15,Dispatch,leave,T116-D06,ready (own manifest),loaded 1058; on the floor not loaded 0; P d6 23:15; U d6 23:45
+8235.0,d6 23:15,Dispatch,leave,T117-D06,ready (own manifest),loaded 865; on the floor not loaded 0; P d6 23:15; U d6 23:45
+8235.0,d6 23:15,Dispatch,D1,T138-D06,dock when the trailer before leaves,"dock d6 23:25, 50 min before plan"
+8260.0,d6 23:40,Dispatch,leave,T129-D06,full,loaded 1200; on the floor not loaded 0; P d6 01:15; U d6 01:45
+8280.0,d6 00:00,Dispatch,leave,T119-D06,ready (own manifest),loaded 566; on the floor not loaded 0; P d6 00:00; U d6 00:05
+8280.0,d6 00:00,Dispatch,D1,T134-D06,dock when the trailer before leaves,"dock d6 00:10, 5 min before plan"
+8287.0,d6 00:07,Dispatch,leave,T137-D06,full,loaded 1200; on the floor not loaded 0; P d6 02:15; U d6 02:45
+8295.0,d6 00:15,Dispatch,leave,T120-D06,ready (own manifest),loaded 1107; on the floor not loaded 0; P d6 00:15; U d6 00:45
+8295.0,d6 00:15,Dispatch,leave,T123-D06,ready (own manifest),loaded 294; on the floor not loaded 0; P d6 00:15; U d6 00:45
+8295.0,d6 00:15,Dispatch,leave,T121-D06,ready (own manifest),loaded 469; on the floor not loaded 0; P d6 00:15; U d6 00:45
+8295.0,d6 00:15,Dispatch,leave,T122-D06,ready (own manifest),loaded 979; on the floor not loaded 0; P d6 00:15; U d6 00:45
+8295.0,d6 00:15,Dispatch,leave,T125-D06,ready (own manifest),loaded 1099; on the floor not loaded 0; P d6 00:15; U d6 00:35
+8295.0,d6 00:15,Dispatch,D1,T142-D06,dock when the trailer before leaves,"dock d6 00:25, 20 min before plan"
+8295.0,d6 00:15,Dispatch,leave,T126-D06,ready (own manifest),loaded 447; on the floor not loaded 0; P d6 00:15; U d6 00:45
+8295.0,d6 00:15,Dispatch,leave,T127-D06,ready (own manifest),loaded 1013; on the floor not loaded 0; P d6 00:15; U d6 00:45
+8296.0,d6 00:16,Dispatch,leave,T141-D06,full,loaded 1200; on the floor not loaded 0; P d6 02:15; U d6 02:45
+8320.0,d6 00:40,Dispatch,leave,T128-D06,full,loaded 1200; on the floor not loaded 0; P d6 00:45; U d6 01:28
+8345.0,d6 01:05,Dispatch,leave,T131-D06,full,loaded 1200; on the floor not loaded 0; P d6 02:00; U d6 02:05
+8345.0,d6 01:05,Dispatch,D1,T145-D06,dock when the trailer before leaves,"dock d6 01:15, 60 min before plan"
+8355.0,d6 01:15,Dispatch,leave,T130-D06,ready (own manifest),loaded 1110; on the floor not loaded 0; P d6 01:15; U d6 01:45
+8355.0,d6 01:15,Dispatch,D1,T152-D06,dock when the trailer before leaves,"dock d6 01:25, 50 min before plan"
+8390.0,d6 01:50,Dispatch,leave,T134-D06,full,loaded 1200; on the floor not loaded 0; P d6 02:15; U d6 02:45
+8409.0,d6 02:09,Dispatch,leave,T149-D06,full,loaded 1200; on the floor not loaded 0; P d6 04:15; U d6 04:35
+8415.0,d6 02:15,Dispatch,leave,T133-D06,ready (own manifest),loaded 704; on the floor not loaded 0; P d6 02:15; U d6 02:45
+8415.0,d6 02:15,Dispatch,leave,T135-D06,ready (own manifest),loaded 1116; on the floor not loaded 0; P d6 02:15; U d6 02:45
+8415.0,d6 02:15,Dispatch,leave,T136-D06,ready (own manifest),loaded 991; on the floor not loaded 0; P d6 02:15; U d6 02:45
+8415.0,d6 02:15,Dispatch,D1,T01-D07,dock when the trailer before leaves,"dock d6 02:25, 95 min before plan"
+8415.0,d6 02:15,Dispatch,leave,T139-D06,ready (own manifest),loaded 1174; on the floor not loaded 0; P d6 02:15; U d6 02:45
+8415.0,d6 02:15,Dispatch,leave,T140-D06,ready (own manifest),loaded 370; on the floor not loaded 0; P d6 02:15; U d6 02:45
+8415.0,d6 02:15,Dispatch,leave,T132-D06,ready (own manifest),loaded 1061; on the floor not loaded 0; P d6 02:15; U d6 02:45
+8445.0,d6 02:45,Dispatch,leave,T138-D06,limit U,loaded 1179; on the floor not loaded 0; P d6 02:15; U d6 02:45
+8445.0,d6 02:45,Dispatch,leave,T142-D06,ready (own manifest),loaded 964; on the floor not loaded 0; P d6 02:45; U d6 03:05
+8445.0,d6 02:45,Dispatch,D1,T154-D06,dock when the trailer before leaves,"dock d6 02:55, 20 min before plan"
+8505.0,d6 03:45,Dispatch,leave,T143-D06,ready (own manifest),loaded 938; on the floor not loaded 0; P d6 03:45; U d6 04:05
+8505.0,d6 03:45,Dispatch,D1,T02-D07,dock when the trailer before leaves,"dock d6 03:55, 20 min before plan"
+8508.0,d6 03:48,Dispatch,D6,T01-D07,move on to station 2 of 2,loader idle 5.7 min; station 1 waits for 2 parcels; 686 parcels of station 2 on the floor
+8535.0,d6 04:15,Dispatch,leave,T145-D06,ready (own manifest),loaded 242; on the floor not loaded 0; P d6 04:15; U d6 04:45
+8535.0,d6 04:15,Dispatch,leave,T148-D06,ready (own manifest),loaded 572; on the floor not loaded 0; P d6 04:15; U d6 04:45
+8535.0,d6 04:15,Dispatch,leave,T147-D06,ready (own manifest),loaded 811; on the floor not loaded 0; P d6 04:15; U d6 04:45
+8535.0,d6 04:15,Dispatch,leave,T144-D06,ready (own manifest),loaded 789; on the floor not loaded 0; P d6 04:15; U d6 04:45
+8535.0,d6 04:15,Dispatch,leave,T150-D06,ready (own manifest),loaded 1030; on the floor not loaded 0; P d6 04:15; U d6 04:45
+8535.0,d6 04:15,Dispatch,leave,T151-D06,ready (own manifest),loaded 780; on the floor not loaded 0; P d6 04:15; U d6 04:45
+8535.0,d6 04:15,Dispatch,D1,T15-D07,dock when the trailer before leaves,"dock d6 04:25, 50 min before plan"
+8535.0,d6 04:15,Dispatch,leave,T153-D06,ready (own manifest),loaded 451; on the floor not loaded 0; P d6 04:15; U d6 04:45
+8535.0,d6 04:15,Dispatch,D1,T16-D07,dock when the trailer before leaves,"dock d6 04:25, 50 min before plan"
+8535.0,d6 04:15,Dispatch,leave,T152-D06,ready (own manifest),loaded 405; on the floor not loaded 0; P d6 04:15; U d6 04:35
+8535.0,d6 04:15,Dispatch,leave,T146-D06,ready (own manifest),loaded 1033; on the floor not loaded 0; P d6 04:15; U d6 04:45
+8538.0,d6 04:18,Dispatch,leave,T10-D07,full,loaded 1200; on the floor not loaded 0; P d7 06:15; U d7 06:45
+8563.0,d6 04:43,Dispatch,leave,T155-D06,full,loaded 1200; on the floor not loaded 0; P d6 05:45; U d7 06:29
+8566.0,d6 04:46,Dispatch,leave,T04-D07,full,loaded 1200; on the floor not loaded 0; P d7 06:15; U d7 06:45
+8595.0,d6 05:15,Dispatch,leave,T154-D06,ready (own manifest),loaded 1062; on the floor not loaded 0; P d6 05:15; U d6 05:45
+8617.0,d6 05:37,Dispatch,D4,T11-D07,loader of door 10 helps,at risk 126; with help 0; window d6 05:40-07:05 (85 min at 1.8 x 12/min)
+8635.0,d6 05:55,Dispatch,D4,T12-D07,no helper free,47 parcels at risk at U; no empty door on arm 2 with a window of 10 min
+8645.0,d7 06:05,Dispatch,leave,T16-D07,full,loaded 1200; on the floor not loaded 0; P d7 07:15; U d7 07:45
+8645.0,d7 06:05,Dispatch,D4,T12-D07,loader of door 17 helps,at risk 47; with help 0; window d7 06:08-07:05 (57 min at 1.8 x 12/min)
+8655.0,d7 06:15,Dispatch,leave,T02-D07,ready (own manifest),loaded 556; on the floor not loaded 0; P d7 06:15; U d7 06:45
+8655.0,d7 06:15,Dispatch,leave,T05-D07,ready (own manifest),loaded 905; on the floor not loaded 0; P d7 06:15; U d7 06:45
+8655.0,d7 06:15,Dispatch,leave,T03-D07,ready (own manifest),loaded 764; on the floor not loaded 0; P d7 06:15; U d7 06:45
+8655.0,d7 06:15,Dispatch,leave,T07-D07,ready (own manifest),loaded 1171; on the floor not loaded 0; P d7 06:15; U d7 06:45
+8655.0,d7 06:15,Dispatch,leave,T09-D07,ready (own manifest),loaded 848; on the floor not loaded 0; P d7 06:15; U d7 06:35
+8655.0,d7 06:15,Dispatch,D1,T18-D07,dock when the trailer before leaves,"dock d7 06:25, 20 min before plan"
+8655.0,d7 06:15,Dispatch,leave,T08-D07,ready (own manifest),loaded 559; on the floor not loaded 0; P d7 06:15; U d7 06:45
+8655.0,d7 06:15,Dispatch,D1,T27-D07,dock when the trailer before leaves,"dock d7 06:25, 50 min before plan"
+8655.0,d7 06:15,Dispatch,leave,T06-D07,ready (own manifest),loaded 1154; on the floor not loaded 0; P d7 06:15; U d7 06:45
+8655.0,d7 06:15,Dispatch,D1,T26-D07,dock when the trailer before leaves,"dock d7 06:25, 50 min before plan"
+8665.0,d7 06:25,Dispatch,D4,T12-D07,help ends: risk cleared,
+8667.0,d7 06:27,Dispatch,D4,T11-D07,help ends: risk cleared,
+8670.0,d7 06:30,Dispatch,leave,T01-D07,limit U,loaded 1199; on the floor not loaded 0; P d7 06:00; U d7 06:30
+8702.0,d7 07:02,Dispatch,leave,T12-D07,full,loaded 1200; on the floor not loaded 0; P d7 06:45; U d7 07:05
+8702.0,d7 07:02,Dispatch,D1,T28-D07,dock when the trailer before leaves,"dock d7 07:12, 3 min before plan"
+8703.0,d7 07:03,Dispatch,leave,T11-D07,full,loaded 1200; on the floor not loaded 0; P d7 06:45; U d7 07:05
+8703.0,d7 07:03,Dispatch,D1,T25-D07,dock when the trailer before leaves,"dock d7 07:13, 2 min before plan"
+8705.0,d7 07:05,Dispatch,leave,T13-D07,limit U,loaded 1196; on the floor not loaded 0; P d7 07:00; U d7 07:05
+8715.0,d7 07:15,Dispatch,leave,T14-D07,ready (own manifest),loaded 1157; on the floor not loaded 0; P d7 07:15; U d7 07:58
+8715.0,d7 07:15,Dispatch,leave,T15-D07,ready (own manifest),loaded 1080; on the floor not loaded 0; P d7 07:15; U d7 07:45
+8765.0,d7 08:05,Dispatch,leave,T18-D07,full,loaded 1200; on the floor not loaded 0; P d7 08:45; U d7 09:05
+8765.0,d7 08:05,Dispatch,D1,T41-D07,dock when the trailer before leaves,"dock d7 08:15, 60 min before plan"
+8775.0,d7 08:15,Dispatch,leave,T17-D07,ready (own manifest),loaded 750; on the floor not loaded 0; P d7 08:15; U d7 08:45
+8775.0,d7 08:15,Dispatch,D1,T36-D07,dock when the trailer before leaves,"dock d7 08:25, 50 min before plan"
+8820.0,d7 09:00,Dispatch,leave,T19-D07,ready (own manifest),loaded 598; on the floor not loaded 0; P d7 09:00; U d7 09:05
+8820.0,d7 09:00,Dispatch,D1,T38-D07,dock when the trailer before leaves,"dock d7 09:10, 5 min before plan"
+8835.0,d7 09:15,Dispatch,leave,T20-D07,ready (own manifest),loaded 581; on the floor not loaded 0; P d7 09:15; U d7 09:45
+8835.0,d7 09:15,Dispatch,leave,T22-D07,ready (own manifest),loaded 682; on the floor not loaded 0; P d7 09:15; U d7 09:45
+8835.0,d7 09:15,Dispatch,leave,T24-D07,ready (own manifest),loaded 384; on the floor not loaded 0; P d7 09:15; U d7 09:45
+8835.0,d7 09:15,Dispatch,D1,T42-D07,dock when the trailer before leaves,"dock d7 09:25, 50 min before plan"
+8835.0,d7 09:15,Dispatch,leave,T29-D07,ready (own manifest),loaded 585; on the floor not loaded 0; P d7 09:15; U d7 09:45
+8835.0,d7 09:15,Dispatch,leave,T26-D07,ready (own manifest),loaded 733; on the floor not loaded 0; P d7 09:15; U d7 09:45
+8835.0,d7 09:15,Dispatch,leave,T23-D07,ready (own manifest),loaded 1051; on the floor not loaded 0; P d7 09:15; U d7 09:45
+8865.0,d7 09:45,Dispatch,leave,T21-D07,limit U,loaded 600; on the floor not loaded 0; P d7 09:15; U d7 09:45
+8865.0,d7 09:45,Dispatch,leave,T25-D07,limit U,loaded 665; on the floor not loaded 0; P d7 09:15; U d7 09:45
+8865.0,d7 09:45,Dispatch,D1,T49-D07,dock when the trailer before leaves,"dock d7 09:55, 80 min before plan"
+8865.0,d7 09:45,Dispatch,leave,T28-D07,limit U,loaded 942; on the floor not loaded 0; P d7 09:15; U d7 09:45
+8865.0,d7 09:45,Dispatch,D1,T52-D07,dock when the trailer before leaves,"dock d7 09:55, 80 min before plan"
+8865.0,d7 09:45,Dispatch,leave,T27-D07,limit U,loaded 698; on the floor not loaded 0; P d7 09:15; U d7 09:45
+8865.0,d7 09:45,Dispatch,D1,T43-D07,dock when the trailer before leaves,"dock d7 09:55, 20 min before plan"
+8880.0,d7 10:00,Dispatch,leave,T35-D07,full,loaded 1200; on the floor not loaded 0; P d7 11:15; U d7 11:45
+8895.0,d7 10:15,Dispatch,leave,T30-D07,ready (own manifest),loaded 879; on the floor not loaded 0; P d7 10:15; U d7 10:45
+8895.0,d7 10:15,Dispatch,D1,T45-D07,dock when the trailer before leaves,"dock d7 10:25, 50 min before plan"
+8925.0,d7 10:45,Dispatch,leave,T31-D07,ready (own manifest),loaded 805; on the floor not loaded 0; P d7 10:45; U d7 11:05
+8925.0,d7 10:45,Dispatch,D1,T48-D07,dock when the trailer before leaves,"dock d7 10:55, 20 min before plan"
+8945.0,d7 11:05,Dispatch,leave,T42-D07,full,loaded 1200; on the floor not loaded 0; P d7 12:15; U d7 12:45
+8953.0,d7 11:13,Dispatch,leave,T46-D07,full,loaded 1200; on the floor not loaded 0; P d7 13:15; U d7 13:45
+8955.0,d7 11:15,Dispatch,leave,T34-D07,ready (own manifest),loaded 853; on the floor not loaded 0; P d7 11:15; U d7 11:45
+8955.0,d7 11:15,Dispatch,D1,T56-D07,dock when the trailer before leaves,"dock d7 11:25, 50 min before plan"
+8955.0,d7 11:15,Dispatch,leave,T33-D07,ready (own manifest),loaded 721; on the floor not loaded 0; P d7 11:15; U d7 11:45
+8955.0,d7 11:15,Dispatch,leave,T32-D07,ready (own manifest),loaded 1071; on the floor not loaded 0; P d7 11:15; U d7 11:45
+8955.0,d7 11:15,Dispatch,leave,T36-D07,ready (own manifest),loaded 704; on the floor not loaded 0; P d7 11:15; U d7 11:45
+8955.0,d7 11:15,Dispatch,D1,T57-D07,dock when the trailer before leaves,"dock d7 11:25, 50 min before plan"
+8955.0,d7 11:15,Dispatch,leave,T37-D07,ready (own manifest),loaded 1035; on the floor not loaded 0; P d7 11:15; U d7 11:45
+8955.0,d7 11:15,Dispatch,leave,T38-D07,ready (own manifest),loaded 880; on the floor not loaded 0; P d7 11:15; U d7 11:45
+8955.0,d7 11:15,Dispatch,leave,T39-D07,ready (own manifest),loaded 1039; on the floor not loaded 0; P d7 11:15; U d7 11:45
+8955.0,d7 11:15,Dispatch,leave,T41-D07,ready (own manifest),loaded 965; on the floor not loaded 0; P d7 11:15; U d7 11:45
+8955.0,d7 11:15,Dispatch,D1,T59-D07,dock when the trailer before leaves,"dock d7 11:25, 50 min before plan"
+8955.0,d7 11:15,Dispatch,leave,T40-D07,ready (own manifest),loaded 1133; on the floor not loaded 0; P d7 11:15; U d7 11:45
+8955.0,d7 11:15,Dispatch,D1,T60-D07,dock when the trailer before leaves,"dock d7 11:25, 50 min before plan"
+9015.0,d7 12:15,Dispatch,leave,T43-D07,ready (own manifest),loaded 814; on the floor not loaded 0; P d7 12:15; U d7 12:45
+9015.0,d7 12:15,Dispatch,D1,T66-D07,dock when the trailer before leaves,"dock d7 12:25, 50 min before plan"
+9060.0,d7 13:00,Dispatch,leave,T44-D07,ready (own manifest),loaded 824; on the floor not loaded 0; P d7 13:00; U d7 13:05
+9060.0,d7 13:00,Dispatch,D1,T62-D07,dock when the trailer before leaves,"dock d7 13:10, 5 min before plan"
+9075.0,d7 13:15,Dispatch,leave,T47-D07,ready (own manifest),loaded 925; on the floor not loaded 0; P d7 13:15; U d7 13:45
+9075.0,d7 13:15,Dispatch,leave,T48-D07,ready (own manifest),loaded 545; on the floor not loaded 0; P d7 13:15; U d7 13:45
+9075.0,d7 13:15,Dispatch,D1,T69-D07,dock when the trailer before leaves,"dock d7 13:25, 50 min before plan"
+9075.0,d7 13:15,Dispatch,leave,T49-D07,ready (own manifest),loaded 973; on the floor not loaded 0; P d7 13:15; U d7 13:45
+9075.0,d7 13:15,Dispatch,leave,T53-D07,ready (own manifest),loaded 803; on the floor not loaded 0; P d7 13:15; U d7 13:45
+9075.0,d7 13:15,Dispatch,D1,T72-D07,dock when the trailer before leaves,"dock d7 13:25, 50 min before plan"
+9075.0,d7 13:15,Dispatch,leave,T52-D07,ready (own manifest),loaded 1167; on the floor not loaded 0; P d7 13:15; U d7 13:45
+9075.0,d7 13:15,Dispatch,D1,T71-D07,dock when the trailer before leaves,"dock d7 13:25, 50 min before plan"
+9075.0,d7 13:15,Dispatch,leave,T51-D07,ready (own manifest),loaded 1115; on the floor not loaded 0; P d7 13:15; U d7 13:45
+9075.0,d7 13:15,Dispatch,D1,T73-D07,dock when the trailer before leaves,"dock d7 13:25, 50 min before plan"
+9075.0,d7 13:15,Dispatch,leave,T50-D07,ready (own manifest),loaded 1006; on the floor not loaded 0; P d7 13:15; U d7 13:45
+9075.0,d7 13:15,Dispatch,D1,T70-D07,dock when the trailer before leaves,"dock d7 13:25, 50 min before plan"
+9105.0,d7 13:45,Dispatch,leave,T45-D07,limit U,loaded 962; on the floor not loaded 0; P d7 13:15; U d7 13:45
+9105.0,d7 13:45,Dispatch,D1,T67-D07,dock when the trailer before leaves,"dock d7 13:55, 20 min before plan"
+9135.0,d7 14:15,Dispatch,leave,T56-D07,ready (own manifest),loaded 377; on the floor not loaded 0; P d7 14:15; U d7 14:45
+9135.0,d7 14:15,Dispatch,leave,T55-D07,ready (own manifest),loaded 848; on the floor not loaded 0; P d7 14:15; U d7 14:45
+9135.0,d7 14:15,Dispatch,leave,T54-D07,ready (own manifest),loaded 860; on the floor not loaded 0; P d7 14:15; U d7 14:45
+9135.0,d7 14:15,Dispatch,D1,T75-D07,dock when the trailer before leaves,"dock d7 14:25, 50 min before plan"
+9135.0,d7 14:15,Dispatch,leave,T57-D07,ready (own manifest),loaded 596; on the floor not loaded 0; P d7 14:15; U d7 14:45
+9135.0,d7 14:15,Dispatch,D1,T80-D07,dock when the trailer before leaves,"dock d7 14:25, 50 min before plan"
+9135.0,d7 14:15,Dispatch,leave,T58-D07,ready (own manifest),loaded 608; on the floor not loaded 0; P d7 14:15; U d7 14:45
+9135.0,d7 14:15,Dispatch,D1,T77-D07,dock when the trailer before leaves,"dock d7 14:25, 50 min before plan"
+9135.0,d7 14:15,Dispatch,leave,T59-D07,ready (own manifest),loaded 824; on the floor not loaded 0; P d7 14:15; U d7 14:45
+9135.0,d7 14:15,Dispatch,D1,T79-D07,dock when the trailer before leaves,"dock d7 14:25, 50 min before plan"
+9135.0,d7 14:15,Dispatch,leave,T60-D07,ready (own manifest),loaded 905; on the floor not loaded 0; P d7 14:15; U d7 14:45
+9135.0,d7 14:15,Dispatch,D1,T78-D07,dock when the trailer before leaves,"dock d7 14:25, 50 min before plan"
+9165.0,d7 14:45,Dispatch,leave,T61-D07,ready (own manifest),loaded 925; on the floor not loaded 0; P d7 14:45; U d7 15:05
+9165.0,d7 14:45,Dispatch,D1,T74-D07,dock when the trailer before leaves,"dock d7 14:55, 20 min before plan"
+9185.0,d7 15:05,Dispatch,leave,T72-D07,full,loaded 1200; on the floor not loaded 0; P d7 16:15; U d7 16:45
+9185.0,d7 15:05,Dispatch,leave,T71-D07,full,loaded 1200; on the floor not loaded 0; P d7 16:15; U d7 16:45
+9195.0,d7 15:15,Dispatch,leave,T62-D07,ready (own manifest),loaded 1108; on the floor not loaded 0; P d7 15:15; U d7 15:45
+9195.0,d7 15:15,Dispatch,leave,T63-D07,ready (own manifest),loaded 935; on the floor not loaded 0; P d7 15:15; U d7 15:45
+9195.0,d7 15:15,Dispatch,D1,T82-D07,dock when the trailer before leaves,"dock d7 15:25, 50 min before plan"
+9195.0,d7 15:15,Dispatch,leave,T64-D07,ready (own manifest),loaded 712; on the floor not loaded 0; P d7 15:15; U d7 15:45
+9195.0,d7 15:15,Dispatch,D1,T85-D07,dock when the trailer before leaves,"dock d7 15:25, 50 min before plan"
+9195.0,d7 15:15,Dispatch,leave,T65-D07,ready (own manifest),loaded 865; on the floor not loaded 0; P d7 15:15; U d7 15:45
+9195.0,d7 15:15,Dispatch,D1,T84-D07,dock when the trailer before leaves,"dock d7 15:25, 50 min before plan"
+9195.0,d7 15:15,Dispatch,leave,T66-D07,ready (own manifest),loaded 716; on the floor not loaded 0; P d7 15:15; U d7 15:45
+9195.0,d7 15:15,Dispatch,D1,T86-D07,dock when the trailer before leaves,"dock d7 15:25, 50 min before plan"
+9215.0,d7 15:35,Dispatch,leave,T67-D07,full,loaded 1200; on the floor not loaded 0; P d7 16:15; U d7 16:45
+9255.0,d7 16:15,Dispatch,leave,T68-D07,ready (own manifest),loaded 1017; on the floor not loaded 0; P d7 16:15; U d7 16:45
+9255.0,d7 16:15,Dispatch,D1,T87-D07,dock when the trailer before leaves,"dock d7 16:25, 50 min before plan"
+9255.0,d7 16:15,Dispatch,leave,T69-D07,ready (own manifest),loaded 522; on the floor not loaded 0; P d7 16:15; U d7 16:45
+9255.0,d7 16:15,Dispatch,D1,T89-D07,dock when the trailer before leaves,"dock d7 16:25, 50 min before plan"
+9255.0,d7 16:15,Dispatch,leave,T73-D07,ready (own manifest),loaded 842; on the floor not loaded 0; P d7 16:15; U d7 16:45
+9255.0,d7 16:15,Dispatch,D1,T91-D07,dock when the trailer before leaves,"dock d7 16:25, 50 min before plan"
+9255.0,d7 16:15,Dispatch,leave,T70-D07,ready (own manifest),loaded 1071; on the floor not loaded 0; P d7 16:15; U d7 16:45
+9305.0,d7 17:05,Dispatch,leave,T82-D07,full,loaded 1200; on the floor not loaded 0; P d7 18:15; U d7 18:45
+9315.0,d7 17:15,Dispatch,leave,T76-D07,ready (own manifest),loaded 460; on the floor not loaded 0; P d7 17:15; U d7 17:45
+9315.0,d7 17:15,Dispatch,leave,T75-D07,ready (own manifest),loaded 994; on the floor not loaded 0; P d7 17:15; U d7 17:45
+9315.0,d7 17:15,Dispatch,D1,T96-D07,dock when the trailer before leaves,"dock d7 17:25, 50 min before plan"
+9315.0,d7 17:15,Dispatch,leave,T74-D07,ready (own manifest),loaded 505; on the floor not loaded 0; P d7 17:15; U d7 17:45
+9315.0,d7 17:15,Dispatch,leave,T80-D07,ready (own manifest),loaded 812; on the floor not loaded 0; P d7 17:15; U d7 17:45
+9315.0,d7 17:15,Dispatch,D1,T97-D07,dock when the trailer before leaves,"dock d7 17:25, 50 min before plan"
+9315.0,d7 17:15,Dispatch,leave,T77-D07,ready (own manifest),loaded 820; on the floor not loaded 0; P d7 17:15; U d7 17:45
+9315.0,d7 17:15,Dispatch,leave,T79-D07,ready (own manifest),loaded 791; on the floor not loaded 0; P d7 17:15; U d7 17:45
+9315.0,d7 17:15,Dispatch,leave,T78-D07,ready (own manifest),loaded 1100; on the floor not loaded 0; P d7 17:15; U d7 17:45
+9315.0,d7 17:15,Dispatch,D1,T99-D07,dock when the trailer before leaves,"dock d7 17:25, 50 min before plan"
+9317.0,d7 17:17,Dispatch,leave,T93-D07,full,loaded 1200; on the floor not loaded 0; P d7 19:15; U d7 19:45
+9345.0,d7 17:45,Dispatch,leave,T81-D07,ready (own manifest),loaded 749; on the floor not loaded 0; P d7 17:45; U d7 17:50
+9345.0,d7 17:45,Dispatch,D1,T94-D07,dock when the trailer before leaves,"dock d7 17:55, 5 min before plan"
+9375.0,d7 18:15,Dispatch,leave,T83-D07,ready (own manifest),loaded 761; on the floor not loaded 0; P d7 18:15; U d7 18:45
+9375.0,d7 18:15,Dispatch,D1,T103-D07,dock when the trailer before leaves,"dock d7 18:25, 50 min before plan"
+9375.0,d7 18:15,Dispatch,leave,T85-D07,ready (own manifest),loaded 706; on the floor not loaded 0; P d7 18:15; U d7 18:45
+9375.0,d7 18:15,Dispatch,leave,T84-D07,ready (own manifest),loaded 958; on the floor not loaded 0; P d7 18:15; U d7 18:45
+9375.0,d7 18:15,Dispatch,D1,T106-D07,dock when the trailer before leaves,"dock d7 18:25, 50 min before plan"
+9375.0,d7 18:15,Dispatch,leave,T86-D07,ready (own manifest),loaded 821; on the floor not loaded 0; P d7 18:15; U d7 18:35
+9375.0,d7 18:15,Dispatch,D1,T101-D07,dock when the trailer before leaves,"dock d7 18:25, 20 min before plan"
+9434.039,d7 19:14,Dispatch,leave,T99-D07,full,loaded 1200; on the floor not loaded 0; P d7 20:15; U d7 20:45
+9435.0,d7 19:15,Dispatch,leave,T87-D07,ready (own manifest),loaded 894; on the floor not loaded 0; P d7 19:15; U d7 19:45
+9435.0,d7 19:15,Dispatch,leave,T88-D07,ready (own manifest),loaded 977; on the floor not loaded 0; P d7 19:15; U d7 19:45
+9435.0,d7 19:15,Dispatch,leave,T89-D07,ready (own manifest),loaded 1106; on the floor not loaded 0; P d7 19:15; U d7 19:45
+9435.0,d7 19:15,Dispatch,D1,T108-D07,dock when the trailer before leaves,"dock d7 19:25, 50 min before plan"
+9435.0,d7 19:15,Dispatch,leave,T90-D07,ready (own manifest),loaded 931; on the floor not loaded 0; P d7 19:15; U d7 19:45
+9435.0,d7 19:15,Dispatch,leave,T92-D07,ready (own manifest),loaded 1126; on the floor not loaded 0; P d7 19:15; U d7 19:45
+9435.0,d7 19:15,Dispatch,leave,T91-D07,ready (own manifest),loaded 1132; on the floor not loaded 0; P d7 19:15; U d7 19:45
+9435.0,d7 19:15,Dispatch,D1,T110-D07,dock when the trailer before leaves,"dock d7 19:25, 50 min before plan"
+9436.0,d7 19:16,Dispatch,leave,T98-D07,full,loaded 1200; on the floor not loaded 0; P d7 20:15; U d7 20:45
+9448.0,d7 19:28,Dispatch,leave,T105-D07,full,loaded 1200; on the floor not loaded 0; P d7 21:15; U d7 21:45
+9453.0,d7 19:33,Dispatch,leave,T102-D07,full,loaded 1200; on the floor not loaded 0; P d7 21:15; U d7 21:45
+9480.0,d7 20:00,Dispatch,leave,T94-D07,ready (own manifest),loaded 1093; on the floor not loaded 0; P d7 20:00; U d7 20:05
+9480.0,d7 20:00,Dispatch,D1,T109-D07,dock when the trailer before leaves,"dock d7 20:10, 5 min before plan"
+9494.0,d7 20:14,Dispatch,leave,T100-D07,full,loaded 1200; on the floor not loaded 0; P d7 20:45; U d7 21:05
+9495.0,d7 20:15,Dispatch,leave,T95-D07,ready (own manifest),loaded 756; on the floor not loaded 0; P d7 20:15; U d7 20:45
+9495.0,d7 20:15,Dispatch,leave,T96-D07,ready (own manifest),loaded 991; on the floor not loaded 0; P d7 20:15; U d7 20:45
+9495.0,d7 20:15,Dispatch,leave,T97-D07,ready (own manifest),loaded 957; on the floor not loaded 0; P d7 20:15; U d7 20:45
+9507.0,d7 20:27,Dispatch,leave,T111-D07,full,loaded 1200; on the floor not loaded 0; P d7 22:15; U d7 22:45
+9545.0,d7 21:05,Dispatch,leave,T101-D07,limit U,loaded 1147; on the floor not loaded 0; P d7 20:45; U d7 21:05
+9555.0,d7 21:15,Dispatch,leave,T104-D07,ready (own manifest),loaded 1033; on the floor not loaded 0; P d7 21:15; U d7 21:45
+9555.0,d7 21:15,Dispatch,D1,T119-D07,dock when the trailer before leaves,"dock d7 21:25, 35 min before plan"
+9555.0,d7 21:15,Dispatch,leave,T103-D07,ready (own manifest),loaded 968; on the floor not loaded 0; P d7 21:15; U d7 21:45
+9555.0,d7 21:15,Dispatch,leave,T106-D07,ready (own manifest),loaded 1166; on the floor not loaded 0; P d7 21:15; U d7 21:45
+9555.0,d7 21:15,Dispatch,leave,T118-D07,full,loaded 1200; on the floor not loaded 0; P d7 23:15; U d7 23:45
+9563.0,d7 21:23,Dispatch,leave,T115-D07,full,loaded 1200; on the floor not loaded 0; P d7 23:15; U d7 23:45
+9583.016,d7 21:43,Dispatch,leave,T112-D07,full,loaded 1200; on the floor not loaded 0; P d7 22:45; U d7 23:05
+9591.0,d7 21:51,Dispatch,D6,T128-D07,move on to station 2 of 2,loader idle 5.0 min; station 1 waits for 60 parcels; 263 parcels of station 2 on the floor
+9604.0,d7 22:04,Dispatch,leave,T116-D07,full,loaded 1200; on the floor not loaded 0; P d7 23:15; U d7 23:45
+9615.0,d7 22:15,Dispatch,leave,T108-D07,ready (own manifest),loaded 886; on the floor not loaded 0; P d7 22:15; U d7 22:45
+9615.0,d7 22:15,Dispatch,leave,T107-D07,ready (own manifest),loaded 1130; on the floor not loaded 0; P d7 22:15; U d7 22:45
+9615.0,d7 22:15,Dispatch,leave,T110-D07,ready (own manifest),loaded 1131; on the floor not loaded 0; P d7 22:15; U d7 22:45
+9620.0,d7 22:20,Dispatch,leave,T125-D07,full,loaded 1200; on the floor not loaded 0; P d7 00:15; U d7 00:35
+9645.0,d7 22:45,Dispatch,leave,T109-D07,limit U,loaded 1049; on the floor not loaded 0; P d7 22:15; U d7 22:45
+9645.0,d7 22:45,Dispatch,D1,T129-D07,dock when the trailer before leaves,"dock d7 22:55, 20 min before plan"
+9675.0,d7 23:15,Dispatch,leave,T113-D07,ready (own manifest),loaded 1172; on the floor not loaded 0; P d7 23:15; U d7 23:45
+9675.0,d7 23:15,Dispatch,leave,T114-D07,ready (own manifest),loaded 1190; on the floor not loaded 0; P d7 23:15; U d7 23:45
+9675.0,d7 23:15,Dispatch,D1,T131-D07,dock when the trailer before leaves,"dock d7 23:25, 35 min before plan"
+9675.0,d7 23:15,Dispatch,leave,T117-D07,ready (own manifest),loaded 871; on the floor not loaded 0; P d7 23:15; U d7 23:45
+9675.0,d7 23:15,Dispatch,D1,T138-D07,dock when the trailer before leaves,"dock d7 23:25, 50 min before plan"
+9720.0,d7 00:00,Dispatch,leave,T119-D07,ready (own manifest),loaded 1055; on the floor not loaded 0; P d7 00:00; U d7 00:05
+9720.0,d7 00:00,Dispatch,D1,T134-D07,dock when the trailer before leaves,"dock d7 00:10, 5 min before plan"
+9735.0,d7 00:15,Dispatch,leave,T120-D07,ready (own manifest),loaded 1178; on the floor not loaded 0; P d7 00:15; U d7 00:45
+9735.0,d7 00:15,Dispatch,leave,T123-D07,ready (own manifest),loaded 1166; on the floor not loaded 0; P d7 00:15; U d7 00:45
+9735.0,d7 00:15,Dispatch,leave,T121-D07,ready (own manifest),loaded 696; on the floor not loaded 0; P d7 00:15; U d7 00:45
+9735.0,d7 00:15,Dispatch,leave,T122-D07,ready (own manifest),loaded 1166; on the floor not loaded 0; P d7 00:15; U d7 00:45
+9735.0,d7 00:15,Dispatch,leave,T124-D07,ready (own manifest),loaded 1177; on the floor not loaded 0; P d7 00:15; U d7 00:45
+9735.0,d7 00:15,Dispatch,leave,T126-D07,ready (own manifest),loaded 463; on the floor not loaded 0; P d7 00:15; U d7 00:45
+9735.0,d7 00:15,Dispatch,leave,T127-D07,ready (own manifest),loaded 975; on the floor not loaded 0; P d7 00:15; U d7 00:45
+9754.0,d7 00:34,Dispatch,leave,T137-D07,full,loaded 1200; on the floor not loaded 0; P d7 02:15; U d7 02:45
+9765.0,d7 00:45,Dispatch,leave,T128-D07,ready (own manifest),loaded 580; on the floor not loaded 0; P d7 00:45; U d7 01:28
+9795.0,d7 01:15,Dispatch,leave,T130-D07,ready (own manifest),loaded 830; on the floor not loaded 0; P d7 01:15; U d7 01:45
+9795.0,d7 01:15,Dispatch,D1,T152-D07,dock when the trailer before leaves,"dock d7 01:25, 50 min before plan"
+9825.0,d7 01:45,Dispatch,leave,T129-D07,limit U,loaded 1092; on the floor not loaded 0; P d7 01:15; U d7 01:45
+9825.0,d7 01:45,Dispatch,D1,T149-D07,dock when the trailer before leaves,"dock d7 01:55, 20 min before plan"
+9840.0,d7 02:00,Dispatch,leave,T131-D07,ready (own manifest),loaded 1087; on the floor not loaded 0; P d7 02:00; U d7 02:05
+9840.0,d7 02:00,Dispatch,D1,T145-D07,dock when the trailer before leaves,"dock d7 02:10, 5 min before plan"
+9855.0,d7 02:15,Dispatch,leave,T133-D07,ready (own manifest),loaded 508; on the floor not loaded 0; P d7 02:15; U d7 02:45
+9855.0,d7 02:15,Dispatch,D1,T155-D07,dock when the trailer before leaves,"dock d7 02:25, 80 min before plan"
+9855.0,d7 02:15,Dispatch,leave,T134-D07,ready (own manifest),loaded 1121; on the floor not loaded 0; P d7 02:15; U d7 02:45
+9855.0,d7 02:15,Dispatch,leave,T135-D07,ready (own manifest),loaded 748; on the floor not loaded 0; P d7 02:15; U d7 02:45
+9855.0,d7 02:15,Dispatch,leave,T136-D07,ready (own manifest),loaded 952; on the floor not loaded 0; P d7 02:15; U d7 02:45
+9855.0,d7 02:15,Dispatch,leave,T139-D07,ready (own manifest),loaded 1087; on the floor not loaded 0; P d7 02:15; U d7 02:45
+9855.0,d7 02:15,Dispatch,leave,T140-D07,ready (own manifest),loaded 536; on the floor not loaded 0; P d7 02:15; U d7 02:45
+9855.0,d7 02:15,Dispatch,leave,T141-D07,ready (own manifest),loaded 1191; on the floor not loaded 0; P d7 02:15; U d7 02:45
+9855.0,d7 02:15,Dispatch,leave,T138-D07,ready (own manifest),loaded 1117; on the floor not loaded 0; P d7 02:15; U d7 02:45
+9855.0,d7 02:15,Dispatch,leave,T132-D07,ready (own manifest),loaded 891; on the floor not loaded 0; P d7 02:15; U d7 02:45
+9885.0,d7 02:45,Dispatch,leave,T142-D07,ready (own manifest),loaded 1121; on the floor not loaded 0; P d7 02:45; U d7 03:05
+9885.0,d7 02:45,Dispatch,D1,T154-D07,dock when the trailer before leaves,"dock d7 02:55, 20 min before plan"
+9945.0,d7 03:45,Dispatch,leave,T143-D07,ready (own manifest),loaded 890; on the floor not loaded 0; P d7 03:45; U d7 04:05
+9945.0,d7 03:45,Dispatch,D1,T02-D08,dock when the trailer before leaves,"dock d7 03:55, 20 min before plan"
+9972.0,d7 04:12,Dispatch,leave,T01-D08,full,loaded 1200; on the floor not loaded 0; P d8 06:00; U d8 06:30
+9975.0,d7 04:15,Dispatch,leave,T145-D07,ready (own manifest),loaded 99; on the floor not loaded 0; P d7 04:15; U d7 04:45
+9975.0,d7 04:15,Dispatch,D1,T13-D08,dock when the trailer before leaves,"dock d7 04:25, 35 min before plan"
+9975.0,d7 04:15,Dispatch,leave,T148-D07,ready (own manifest),loaded 610; on the floor not loaded 0; P d7 04:15; U d7 04:45
+9975.0,d7 04:15,Dispatch,D1,T14-D08,dock when the trailer before leaves,"dock d7 04:25, 50 min before plan"
+9975.0,d7 04:15,Dispatch,leave,T149-D07,ready (own manifest),loaded 644; on the floor not loaded 0; P d7 04:15; U d7 04:35
+9975.0,d7 04:15,Dispatch,D1,T11-D08,dock when the trailer before leaves,"dock d7 04:25, 20 min before plan"
+9975.0,d7 04:15,Dispatch,leave,T147-D07,ready (own manifest),loaded 537; on the floor not loaded 0; P d7 04:15; U d7 04:45
+9975.0,d7 04:15,Dispatch,leave,T144-D07,ready (own manifest),loaded 620; on the floor not loaded 0; P d7 04:15; U d7 04:45
+9975.0,d7 04:15,Dispatch,leave,T150-D07,ready (own manifest),loaded 587; on the floor not loaded 0; P d7 04:15; U d7 04:45
+9975.0,d7 04:15,Dispatch,D1,T17-D08,dock when the trailer before leaves,"dock d7 04:25, 110 min before plan"
+9975.0,d7 04:15,Dispatch,leave,T151-D07,ready (own manifest),loaded 722; on the floor not loaded 0; P d7 04:15; U d7 04:45
+9975.0,d7 04:15,Dispatch,D1,T15-D08,dock when the trailer before leaves,"dock d7 04:25, 50 min before plan"
+9975.0,d7 04:15,Dispatch,leave,T153-D07,ready (own manifest),loaded 736; on the floor not loaded 0; P d7 04:15; U d7 04:45
+9975.0,d7 04:15,Dispatch,D1,T16-D08,dock when the trailer before leaves,"dock d7 04:25, 50 min before plan"
+9975.0,d7 04:15,Dispatch,leave,T152-D07,ready (own manifest),loaded 532; on the floor not loaded 0; P d7 04:15; U d7 04:35
+9975.0,d7 04:15,Dispatch,D1,T12-D08,dock when the trailer before leaves,"dock d7 04:25, 20 min before plan"
+9975.0,d7 04:15,Dispatch,leave,T146-D07,ready (own manifest),loaded 709; on the floor not loaded 0; P d7 04:15; U d7 04:45
+9977.0,d7 04:17,Dispatch,leave,T10-D08,full,loaded 1200; on the floor not loaded 0; P d8 06:15; U d8 06:45
+10065.0,d7 05:45,Dispatch,leave,T154-D07,limit U,loaded 946; on the floor not loaded 0; P d7 05:15; U d7 05:45
+10065.0,d7 05:45,Dispatch,D1,T19-D08,dock when the trailer before leaves,"dock d7 05:55, 65 min before plan"
+10065.0,d7 05:45,Dispatch,leave,T155-D07,ready (own manifest),loaded 993; on the floor not loaded 0; P d7 05:45; U d8 06:29
+10065.0,d7 05:45,Dispatch,D1,T20-D08,dock when the trailer before leaves,"dock d7 05:55, 80 min before plan"
+10095.0,d8 06:15,Dispatch,leave,T02-D08,ready (own manifest),loaded 319; on the floor not loaded 0; P d8 06:15; U d8 06:45
+10095.0,d8 06:15,Dispatch,leave,T04-D08,ready (own manifest),loaded 1017; on the floor not loaded 0; P d8 06:15; U d8 06:45
+10095.0,d8 06:15,Dispatch,D1,T22-D08,dock when the trailer before leaves,"dock d8 06:25, 50 min before plan"
+10095.0,d8 06:15,Dispatch,leave,T05-D08,ready (own manifest),loaded 671; on the floor not loaded 0; P d8 06:15; U d8 06:45
+10095.0,d8 06:15,Dispatch,leave,T03-D08,ready (own manifest),loaded 573; on the floor not loaded 0; P d8 06:15; U d8 06:45
+10095.0,d8 06:15,Dispatch,leave,T07-D08,ready (own manifest),loaded 980; on the floor not loaded 0; P d8 06:15; U d8 06:45
+10095.0,d8 06:15,Dispatch,leave,T09-D08,ready (own manifest),loaded 434; on the floor not loaded 0; P d8 06:15; U d8 06:35
+10095.0,d8 06:15,Dispatch,D1,T18-D08,dock when the trailer before leaves,"dock d8 06:25, 20 min before plan"
+10095.0,d8 06:15,Dispatch,leave,T08-D08,ready (own manifest),loaded 570; on the floor not loaded 0; P d8 06:15; U d8 06:45
+10095.0,d8 06:15,Dispatch,D1,T27-D08,dock when the trailer before leaves,"dock d8 06:25, 50 min before plan"
+10095.0,d8 06:15,Dispatch,leave,T06-D08,ready (own manifest),loaded 1100; on the floor not loaded 0; P d8 06:15; U d8 06:45
+10095.0,d8 06:15,Dispatch,D1,T26-D08,dock when the trailer before leaves,"dock d8 06:25, 50 min before plan"
+10125.0,d8 06:45,Dispatch,leave,T11-D08,ready (own manifest),loaded 1171; on the floor not loaded 0; P d8 06:45; U d8 07:05
+10125.0,d8 06:45,Dispatch,D1,T25-D08,dock when the trailer before leaves,"dock d8 06:55, 20 min before plan"
+10125.0,d8 06:45,Dispatch,leave,T12-D08,ready (own manifest),loaded 951; on the floor not loaded 0; P d8 06:45; U d8 07:05
+10125.0,d8 06:45,Dispatch,D1,T28-D08,dock when the trailer before leaves,"dock d8 06:55, 20 min before plan"
+10140.0,d8 07:00,Dispatch,leave,T13-D08,ready (own manifest),loaded 646; on the floor not loaded 0; P d8 07:00; U d8 07:05
+10140.0,d8 07:00,Dispatch,D1,T21-D08,dock when the trailer before leaves,"dock d8 07:10, 5 min before plan"
+10155.0,d8 07:15,Dispatch,leave,T14-D08,ready (own manifest),loaded 597; on the floor not loaded 0; P d8 07:15; U d8 07:58
+10155.0,d8 07:15,Dispatch,leave,T15-D08,ready (own manifest),loaded 827; on the floor not loaded 0; P d8 07:15; U d8 07:45
+10155.0,d8 07:15,Dispatch,leave,T16-D08,ready (own manifest),loaded 725; on the floor not loaded 0; P d8 07:15; U d8 07:45
+10215.0,d8 08:15,Dispatch,leave,T17-D08,ready (own manifest),loaded 440; on the floor not loaded 0; P d8 08:15; U d8 08:45
+10245.0,d8 08:45,Dispatch,leave,T18-D08,ready (own manifest),loaded 658; on the floor not loaded 0; P d8 08:45; U d8 09:23
+10260.0,d8 09:00,Dispatch,leave,T19-D08,ready (own manifest),loaded 346; on the floor not loaded 0; P d8 09:00; U d8 09:45
+10275.0,d8 09:15,Dispatch,leave,T20-D08,ready (own manifest),loaded 493; on the floor not loaded 0; P d8 09:15; U d8 09:45
+10275.0,d8 09:15,Dispatch,leave,T21-D08,ready (own manifest),loaded 572; on the floor not loaded 0; P d8 09:15; U d8 09:45
+10275.0,d8 09:15,Dispatch,leave,T22-D08,ready (own manifest),loaded 860; on the floor not loaded 0; P d8 09:15; U d8 09:45
+10275.0,d8 09:15,Dispatch,leave,T25-D08,ready (own manifest),loaded 560; on the floor not loaded 0; P d8 09:15; U d8 09:45
+10275.0,d8 09:15,Dispatch,leave,T24-D08,ready (own manifest),loaded 838; on the floor not loaded 0; P d8 09:15; U d8 09:45
+10275.0,d8 09:15,Dispatch,leave,T29-D08,ready (own manifest),loaded 593; on the floor not loaded 0; P d8 09:15; U d8 09:45
+10275.0,d8 09:15,Dispatch,leave,T28-D08,ready (own manifest),loaded 837; on the floor not loaded 0; P d8 09:15; U d8 09:45
+10275.0,d8 09:15,Dispatch,leave,T27-D08,ready (own manifest),loaded 394; on the floor not loaded 0; P d8 09:15; U d8 09:45
+10275.0,d8 09:15,Dispatch,leave,T26-D08,ready (own manifest),loaded 519; on the floor not loaded 0; P d8 09:15; U d8 09:45
+10275.0,d8 09:15,Dispatch,leave,T23-D08,ready (own manifest),loaded 530; on the floor not loaded 0; P d8 09:15; U d8 09:45

@@ -1,0 +1,24 @@
+check,passed
+Every parcel reaches an outbound bay,True
+No parcel reaches its bay earlier than the delay-free time,True
+Loop never holds more than its capacity,True
+Parcels per outbound trailer = planned load + re-routed in - re-routed out + parcels from staging,True
+No trailer holds more than its capacity (1200) after re-routing and staging: parcels actually loaded (left-behind and cut-stop parcels take no room),True
+Every re-routed parcel went to a trip of its own freight group that serves its destination,True
+Every trailer leaves between P and U (a full trailer may leave before P: Dispatch's rule 3),True
+Sorting never makes a trailer leave earlier than without it (unless it leaves more parcels behind; 5 min allowed for the shared floor worker),True
+Parcels in = parcels out (parcels staged and sent again are not counted twice),True
+No parcel is loaded before it is at the bay,True
+No parcel is on the bay floor before it reaches the bay,True
+The staging passes settled (the same parcels staged on the same trips twice in a row),True
+"Every missed parcel is placed, or counted as not placed (box full / no trip)",True
+Staging boxes: above the capacity (1000 each) only through counted overflow parcels,True
+A staged parcel leaves its box only after the trailer Dispatch gave it has docked,True
+D5: staged parcels go only to trips that stop at their destination and dock after the parcel is in the staging box (same day allowed),True
+"Staged parcels per trailer stay within the room Dispatch counts on (parcels the trip really carries + staged <= 1140, unless it already carries more)",True
+No outbound trailer docks at a bay while it is closed (a trailer already docked finishes),True
+"No outbound trailer docks before its planned dock time; plan values (P, L, U) are unchanged (U follows Dispatch's rule 2)",True
+"The inbound bay model (with the unloading pauses) gives the same starts, ends and bays as the bays run inside the sorting loop",True
+"Rule 2: every holding limit U = min(L, next dock at the door - 10 min), never below P (no 30-min cap)",True
+"No messages between functions (no trip asked from Load, no late parcels re-routed at Dispatch's request)",True
+"Rule 6: last stop loaded first on every trailer, except where the loader moved on after 5 idle min (185 parcels)",True

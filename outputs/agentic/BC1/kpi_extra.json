@@ -1,0 +1,57 @@
+{
+ "late_parcel_min": 549888.5,
+ "late_parcels": 3152,
+ "late_parcel_min_by_day": [
+  3582.0,
+  15280.0,
+  144.0,
+  10467.5,
+  213948.0,
+  265841.0,
+  40626.0,
+  0.0
+ ],
+ "door_floor_overflow": 7099,
+ "extra_laps_floor_full": 12583,
+ "missed": 1611,
+ "trailers_late_past_P": 8,
+ "minutes_late_past_P": 169.7,
+ "decisions": {
+  "held_past_U": 2,
+  "minutes_held_past_U": 16.3,
+  "parcels_caught_by_holding": 196,
+  "D3_decisions": 2,
+  "help_windows": 1,
+  "help_minutes": 50.0,
+  "early_docks": 1093,
+  "early_dock_minutes": 89672.2,
+  "handovers": 452,
+  "left_full": 191,
+  "D6_move_on": 12,
+  "left_ready": 450,
+  "left_at_limit": 4
+ },
+ "requests": {
+  "SDR3": {
+   "sent": 1097,
+   "yes": 1050,
+   "partly": 44,
+   "no": 3
+  },
+  "DSR4": {
+   "sent": 12,
+   "yes": 0,
+   "partly": 0,
+   "no": 12
+  },
+  "LDR7_hold": {
+   "sent": 2,
+   "yes": 2,
+   "partly": 0,
+   "no": 0
+  }
+ },
+ "preset": "agentic",
+ "switches_off": [],
+ "engine": "live"
+}

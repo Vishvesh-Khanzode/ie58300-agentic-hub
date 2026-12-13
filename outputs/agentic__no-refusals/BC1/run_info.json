@@ -1,0 +1,42 @@
+{
+  "case": "BC1",
+  "folder": "agentic__no-refusals",
+  "preset": "agentic__no-refusals",
+  "engine": "live",
+  "text": "Agentic: one live play, every report, request and decision on",
+  "switches_off": [
+    "SIR1_refuse",
+    "DSR4_refuse",
+    "SLR8_refuse"
+  ],
+  "changed": [],
+  "forced_off": [],
+  "weights": {
+    "overflow_weight": 4.0,
+    "help_factor": 1.8,
+    "walk_min": 3.0,
+    "help_min": 10.0,
+    "move_on_idle_min": 5.0,
+    "dock_trigger_share": 0.4,
+    "d4_check_min": 5.0,
+    "d3_recompute_min": 1.0,
+    "d3_window_min": 60.0,
+    "d3_search_min": 240.0,
+    "ride_min": 3.2,
+    "overdue_default_min": 30.0,
+    "loop_soft_cap_share": 0.9
+  },
+  "seeds": {
+    "parcel_order": 1,
+    "delay": 583,
+    "closure": 583,
+    "demand": 583,
+    "road": 583
+  },
+  "code_version": "live-agentic hub 2.0 (two models, refusal rules, 2026-12-12) (git 3b4f343)",
+  "finished": "2026-12-12 14:03:46",
+  "seconds": 46.7,
+  "checks_passed": 26,
+  "checks_total": 26,
+  "checks_failed": []
+}

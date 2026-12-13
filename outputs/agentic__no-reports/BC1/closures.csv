@@ -1,0 +1,11 @@
+side,bay,from_min,to_min,length_min,bay_name
+inbound,5,2513.5,2827.5,314.0,B6
+inbound,2,3006.8,3196.8,190.0,B3
+inbound,1,3960.8,4083.8,123.0,B2
+outbound,8,4315.9,4671.9,356.0,OB9
+inbound,8,5261.0,5497.0,236.0,B9
+outbound,6,5985.3,6216.3,231.0,OB7
+outbound,18,7203.4,7350.4,147.0,OB19
+outbound,4,8664.5,8967.5,303.0,OB5
+inbound,1,9720.4,10029.4,309.0,B2
+inbound,2,11039.5,11249.5,210.0,B3

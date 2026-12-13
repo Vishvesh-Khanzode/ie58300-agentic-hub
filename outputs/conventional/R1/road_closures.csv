@@ -1,0 +1,2 @@
+day,slot,road,a,b,from_min,to_min,from,to,u_road,u_hour
+3,1,F-G,F,G,3900.0,4020.0,23:00,01:00,0.091885,0.713012

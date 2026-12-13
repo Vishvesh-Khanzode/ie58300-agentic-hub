@@ -1,0 +1,22 @@
+{
+ "late_parcel_min": 250912.1,
+ "late_parcels": 3814,
+ "late_parcel_min_by_day": [
+  7089.0,
+  31677.0,
+  171916.0,
+  11187.0,
+  2384.0,
+  18909.0,
+  7750.1,
+  0.0
+ ],
+ "door_floor_overflow": 337240,
+ "extra_laps_floor_full": 346453,
+ "missed": 412,
+ "trailers_late_past_P": 4,
+ "minutes_late_past_P": 31.7,
+ "preset": "conventional",
+ "switches_off": [],
+ "engine": "conventional"
+}

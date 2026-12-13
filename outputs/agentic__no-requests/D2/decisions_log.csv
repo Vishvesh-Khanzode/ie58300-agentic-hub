@@ -1,0 +1,1133 @@
+time_min,time,agent,decision,subject,choice,numbers
+165.0,d1 08:45,Dispatch,leave,T18-D01,ready (reports),loaded 140; on the floor not loaded 0; P d1 08:45; U d1 09:05
+180.0,d1 09:00,Dispatch,leave,T19-D01,ready (reports),loaded 127; on the floor not loaded 0; P d1 09:00; U d1 09:05
+195.0,d1 09:15,Dispatch,leave,T20-D01,ready (reports),loaded 172; on the floor not loaded 0; P d1 09:15; U d1 09:45
+195.0,d1 09:15,Dispatch,leave,T21-D01,ready (reports),loaded 121; on the floor not loaded 0; P d1 09:15; U d1 09:45
+195.0,d1 09:15,Dispatch,leave,T22-D01,ready (reports),loaded 165; on the floor not loaded 0; P d1 09:15; U d1 09:45
+195.0,d1 09:15,Dispatch,leave,T25-D01,ready (reports),loaded 146; on the floor not loaded 0; P d1 09:15; U d1 09:45
+195.0,d1 09:15,Dispatch,leave,T24-D01,ready (reports),loaded 65; on the floor not loaded 0; P d1 09:15; U d1 09:45
+195.0,d1 09:15,Dispatch,leave,T29-D01,ready (reports),loaded 86; on the floor not loaded 0; P d1 09:15; U d1 09:45
+195.0,d1 09:15,Dispatch,leave,T28-D01,ready (reports),loaded 234; on the floor not loaded 0; P d1 09:15; U d1 09:45
+195.0,d1 09:15,Dispatch,leave,T27-D01,ready (reports),loaded 46; on the floor not loaded 0; P d1 09:15; U d1 09:45
+195.0,d1 09:15,Dispatch,leave,T26-D01,ready (reports),loaded 130; on the floor not loaded 0; P d1 09:15; U d1 09:45
+195.0,d1 09:15,Dispatch,leave,T23-D01,ready (reports),loaded 122; on the floor not loaded 0; P d1 09:15; U d1 09:45
+255.0,d1 10:15,Dispatch,leave,T30-D01,ready (reports),loaded 876; on the floor not loaded 0; P d1 10:15; U d1 10:45
+285.0,d1 10:45,Dispatch,leave,T31-D01,ready (reports),loaded 1031; on the floor not loaded 0; P d1 10:45; U d1 11:05
+295.0,d1 10:55,Dispatch,leave,T37-D01,full,loaded 1200; on the floor not loaded 0; P d1 11:15; U d1 11:45
+315.0,d1 11:15,Dispatch,leave,T34-D01,ready (reports),loaded 839; on the floor not loaded 0; P d1 11:15; U d1 11:45
+315.0,d1 11:15,Dispatch,leave,T33-D01,ready (reports),loaded 809; on the floor not loaded 0; P d1 11:15; U d1 11:45
+315.0,d1 11:15,Dispatch,leave,T35-D01,ready (reports),loaded 1104; on the floor not loaded 0; P d1 11:15; U d1 11:45
+315.0,d1 11:15,Dispatch,leave,T32-D01,ready (reports),loaded 1088; on the floor not loaded 0; P d1 11:15; U d1 11:45
+315.0,d1 11:15,Dispatch,leave,T36-D01,ready (reports),loaded 905; on the floor not loaded 0; P d1 11:15; U d1 11:45
+315.0,d1 11:15,Dispatch,leave,T38-D01,ready (reports),loaded 1174; on the floor not loaded 0; P d1 11:15; U d1 11:45
+315.0,d1 11:15,Dispatch,leave,T39-D01,ready (reports),loaded 1059; on the floor not loaded 0; P d1 11:15; U d1 11:45
+315.0,d1 11:15,Dispatch,leave,T41-D01,ready (reports),loaded 1177; on the floor not loaded 0; P d1 11:15; U d1 11:45
+315.0,d1 11:15,Dispatch,leave,T40-D01,ready (reports),loaded 1024; on the floor not loaded 0; P d1 11:15; U d1 11:45
+355.0,d1 11:55,Dispatch,leave,T42-D01,full,loaded 1200; on the floor not loaded 0; P d1 12:15; U d1 12:45
+375.0,d1 12:15,Dispatch,leave,T43-D01,ready (reports),loaded 895; on the floor not loaded 0; P d1 12:15; U d1 12:45
+415.0,d1 12:55,Dispatch,leave,T45-D01,full,loaded 1200; on the floor not loaded 0; P d1 13:15; U d1 13:45
+415.0,d1 12:55,Dispatch,leave,T46-D01,full,loaded 1200; on the floor not loaded 0; P d1 13:15; U d1 13:45
+415.0,d1 12:55,Dispatch,leave,T49-D01,full,loaded 1200; on the floor not loaded 0; P d1 13:15; U d1 13:45
+415.0,d1 12:55,Dispatch,leave,T51-D01,full,loaded 1200; on the floor not loaded 0; P d1 13:15; U d1 13:45
+415.0,d1 12:55,Dispatch,leave,T50-D01,full,loaded 1200; on the floor not loaded 0; P d1 13:15; U d1 13:45
+420.0,d1 13:00,Dispatch,leave,T44-D01,ready (reports),loaded 982; on the floor not loaded 0; P d1 13:00; U d1 13:05
+435.0,d1 13:15,Dispatch,leave,T47-D01,ready (reports),loaded 873; on the floor not loaded 0; P d1 13:15; U d1 13:45
+435.0,d1 13:15,Dispatch,leave,T48-D01,ready (reports),loaded 535; on the floor not loaded 0; P d1 13:15; U d1 13:45
+435.0,d1 13:15,Dispatch,leave,T53-D01,ready (reports),loaded 765; on the floor not loaded 0; P d1 13:15; U d1 13:45
+435.0,d1 13:15,Dispatch,leave,T52-D01,ready (reports),loaded 846; on the floor not loaded 0; P d1 13:15; U d1 13:45
+495.0,d1 14:15,Dispatch,leave,T56-D01,ready (reports),loaded 504; on the floor not loaded 0; P d1 14:15; U d1 14:45
+495.0,d1 14:15,Dispatch,leave,T55-D01,ready (reports),loaded 798; on the floor not loaded 0; P d1 14:15; U d1 14:45
+495.0,d1 14:15,Dispatch,leave,T54-D01,ready (reports),loaded 1116; on the floor not loaded 0; P d1 14:15; U d1 14:45
+495.0,d1 14:15,Dispatch,leave,T57-D01,ready (reports),loaded 757; on the floor not loaded 0; P d1 14:15; U d1 14:45
+495.0,d1 14:15,Dispatch,leave,T58-D01,ready (reports),loaded 475; on the floor not loaded 0; P d1 14:15; U d1 14:45
+495.0,d1 14:15,Dispatch,leave,T59-D01,ready (reports),loaded 594; on the floor not loaded 0; P d1 14:15; U d1 14:45
+495.0,d1 14:15,Dispatch,leave,T60-D01,ready (reports),loaded 590; on the floor not loaded 0; P d1 14:15; U d1 14:45
+525.0,d1 14:45,Dispatch,leave,T61-D01,ready (reports),loaded 888; on the floor not loaded 0; P d1 14:45; U d1 15:05
+555.0,d1 15:15,Dispatch,leave,T62-D01,ready (reports),loaded 770; on the floor not loaded 0; P d1 15:15; U d1 15:45
+555.0,d1 15:15,Dispatch,leave,T63-D01,ready (reports),loaded 752; on the floor not loaded 0; P d1 15:15; U d1 15:45
+555.0,d1 15:15,Dispatch,leave,T64-D01,ready (reports),loaded 1158; on the floor not loaded 0; P d1 15:15; U d1 15:45
+555.0,d1 15:15,Dispatch,leave,T65-D01,ready (reports),loaded 886; on the floor not loaded 0; P d1 15:15; U d1 15:45
+555.0,d1 15:15,Dispatch,leave,T66-D01,ready (reports),loaded 400; on the floor not loaded 0; P d1 15:15; U d1 15:45
+615.0,d1 16:15,Dispatch,leave,T67-D01,ready (reports),loaded 1099; on the floor not loaded 0; P d1 16:15; U d1 16:45
+615.0,d1 16:15,Dispatch,leave,T68-D01,ready (reports),loaded 838; on the floor not loaded 0; P d1 16:15; U d1 16:45
+615.0,d1 16:15,Dispatch,leave,T69-D01,ready (reports),loaded 621; on the floor not loaded 0; P d1 16:15; U d1 16:45
+615.0,d1 16:15,Dispatch,leave,T72-D01,ready (reports),loaded 1010; on the floor not loaded 0; P d1 16:15; U d1 16:45
+615.0,d1 16:15,Dispatch,leave,T71-D01,ready (reports),loaded 887; on the floor not loaded 0; P d1 16:15; U d1 16:45
+615.0,d1 16:15,Dispatch,leave,T73-D01,ready (reports),loaded 661; on the floor not loaded 0; P d1 16:15; U d1 16:45
+615.0,d1 16:15,Dispatch,leave,T70-D01,ready (reports),loaded 623; on the floor not loaded 0; P d1 16:15; U d1 16:45
+655.0,d1 16:55,Dispatch,leave,T75-D01,full,loaded 1200; on the floor not loaded 0; P d1 17:15; U d1 17:45
+655.0,d1 16:55,Dispatch,leave,T80-D01,full,loaded 1200; on the floor not loaded 0; P d1 17:15; U d1 17:45
+675.0,d1 17:15,Dispatch,leave,T76-D01,ready (reports),loaded 934; on the floor not loaded 0; P d1 17:15; U d1 17:45
+675.0,d1 17:15,Dispatch,leave,T74-D01,ready (reports),loaded 583; on the floor not loaded 0; P d1 17:15; U d1 17:45
+675.0,d1 17:15,Dispatch,leave,T77-D01,ready (reports),loaded 767; on the floor not loaded 0; P d1 17:15; U d1 17:45
+675.0,d1 17:15,Dispatch,leave,T79-D01,ready (reports),loaded 1004; on the floor not loaded 0; P d1 17:15; U d1 17:45
+675.0,d1 17:15,Dispatch,leave,T78-D01,ready (reports),loaded 934; on the floor not loaded 0; P d1 17:15; U d1 17:45
+705.0,d1 17:45,Dispatch,leave,T81-D01,ready (reports),loaded 1102; on the floor not loaded 0; P d1 17:45; U d1 17:50
+715.0,d1 17:55,Dispatch,leave,T82-D01,full,loaded 1200; on the floor not loaded 0; P d1 18:15; U d1 18:45
+735.0,d1 18:15,Dispatch,leave,T83-D01,ready (reports),loaded 884; on the floor not loaded 0; P d1 18:15; U d1 18:45
+735.0,d1 18:15,Dispatch,leave,T85-D01,ready (reports),loaded 611; on the floor not loaded 0; P d1 18:15; U d1 18:45
+735.0,d1 18:15,Dispatch,leave,T84-D01,ready (reports),loaded 1005; on the floor not loaded 0; P d1 18:15; U d1 18:45
+735.0,d1 18:15,Dispatch,leave,T86-D01,ready (reports),loaded 882; on the floor not loaded 0; P d1 18:15; U d1 18:35
+775.0,d1 18:55,Dispatch,leave,T90-D01,full,loaded 1200; on the floor not loaded 0; P d1 19:15; U d1 19:45
+795.0,d1 19:15,Dispatch,leave,T87-D01,ready (reports),loaded 450; on the floor not loaded 0; P d1 19:15; U d1 19:45
+795.0,d1 19:15,Dispatch,leave,T88-D01,ready (reports),loaded 856; on the floor not loaded 0; P d1 19:15; U d1 19:45
+795.0,d1 19:15,Dispatch,leave,T89-D01,ready (reports),loaded 450; on the floor not loaded 0; P d1 19:15; U d1 19:45
+795.0,d1 19:15,Dispatch,leave,T93-D01,ready (reports),loaded 870; on the floor not loaded 0; P d1 19:15; U d1 19:45
+795.0,d1 19:15,Dispatch,leave,T92-D01,ready (reports),loaded 726; on the floor not loaded 0; P d1 19:15; U d1 19:45
+795.0,d1 19:15,Dispatch,leave,T91-D01,ready (reports),loaded 644; on the floor not loaded 0; P d1 19:15; U d1 19:45
+840.0,d1 20:00,Dispatch,leave,T94-D01,ready (reports),loaded 723; on the floor not loaded 0; P d1 20:00; U d1 20:05
+855.0,d1 20:15,Dispatch,leave,T95-D01,ready (reports),loaded 740; on the floor not loaded 0; P d1 20:15; U d1 20:45
+855.0,d1 20:15,Dispatch,leave,T96-D01,ready (reports),loaded 527; on the floor not loaded 0; P d1 20:15; U d1 20:45
+855.0,d1 20:15,Dispatch,leave,T97-D01,ready (reports),loaded 573; on the floor not loaded 0; P d1 20:15; U d1 20:45
+855.0,d1 20:15,Dispatch,leave,T99-D01,ready (reports),loaded 531; on the floor not loaded 0; P d1 20:15; U d1 20:45
+855.0,d1 20:15,Dispatch,leave,T98-D01,ready (reports),loaded 774; on the floor not loaded 0; P d1 20:15; U d1 20:45
+865.0,d1 20:25,Dispatch,leave,T100-D01,full,loaded 1200; on the floor not loaded 0; P d1 20:45; U d1 21:05
+885.0,d1 20:45,Dispatch,leave,T101-D01,ready (reports),loaded 1013; on the floor not loaded 0; P d1 20:45; U d1 21:05
+895.0,d1 20:55,Dispatch,leave,T106-D01,full,loaded 1200; on the floor not loaded 0; P d1 21:15; U d1 21:45
+915.0,d1 21:15,Dispatch,leave,T104-D01,ready (reports),loaded 1142; on the floor not loaded 0; P d1 21:15; U d1 21:45
+915.0,d1 21:15,Dispatch,leave,T103-D01,ready (reports),loaded 1143; on the floor not loaded 0; P d1 21:15; U d1 21:45
+915.0,d1 21:15,Dispatch,leave,T102-D01,ready (reports),loaded 1004; on the floor not loaded 0; P d1 21:15; U d1 21:45
+915.0,d1 21:15,Dispatch,leave,T105-D01,ready (reports),loaded 1102; on the floor not loaded 0; P d1 21:15; U d1 21:45
+955.0,d1 21:55,Dispatch,leave,T108-D01,full,loaded 1200; on the floor not loaded 0; P d1 22:15; U d1 22:45
+955.0,d1 21:55,Dispatch,leave,T109-D01,full,loaded 1200; on the floor not loaded 0; P d1 22:15; U d1 22:45
+955.0,d1 21:55,Dispatch,leave,T107-D01,full,loaded 1200; on the floor not loaded 0; P d1 22:15; U d1 22:45
+975.0,d1 22:15,Dispatch,leave,T111-D01,ready (reports),loaded 1156; on the floor not loaded 0; P d1 22:15; U d1 22:45
+975.0,d1 22:15,Dispatch,leave,T110-D01,ready (reports),loaded 1153; on the floor not loaded 0; P d1 22:15; U d1 22:45
+1005.0,d1 22:45,Dispatch,leave,T112-D01,ready (reports),loaded 736; on the floor not loaded 0; P d1 22:45; U d1 23:05
+1015.0,d1 22:55,Dispatch,leave,T115-D01,full,loaded 1200; on the floor not loaded 0; P d1 23:15; U d1 23:45
+1015.0,d1 22:55,Dispatch,leave,T116-D01,full,loaded 1200; on the floor not loaded 0; P d1 23:15; U d1 23:45
+1035.0,d1 23:15,Dispatch,leave,T113-D01,ready (reports),loaded 906; on the floor not loaded 0; P d1 23:15; U d1 23:45
+1035.0,d1 23:15,Dispatch,leave,T114-D01,ready (reports),loaded 1159; on the floor not loaded 0; P d1 23:15; U d1 23:45
+1035.0,d1 23:15,Dispatch,leave,T118-D01,ready (reports),loaded 813; on the floor not loaded 0; P d1 23:15; U d1 23:45
+1035.0,d1 23:15,Dispatch,leave,T117-D01,ready (reports),loaded 971; on the floor not loaded 0; P d1 23:15; U d1 23:45
+1080.0,d1 00:00,Dispatch,leave,T119-D01,ready (reports),loaded 232; on the floor not loaded 0; P d1 00:00; U d1 00:05
+1095.0,d1 00:15,Dispatch,leave,T120-D01,ready (reports),loaded 1080; on the floor not loaded 0; P d1 00:15; U d1 00:45
+1095.0,d1 00:15,Dispatch,leave,T123-D01,ready (reports),loaded 830; on the floor not loaded 0; P d1 00:15; U d1 00:45
+1095.0,d1 00:15,Dispatch,leave,T121-D01,ready (reports),loaded 343; on the floor not loaded 0; P d1 00:15; U d1 00:45
+1095.0,d1 00:15,Dispatch,leave,T122-D01,ready (reports),loaded 766; on the floor not loaded 0; P d1 00:15; U d1 00:45
+1095.0,d1 00:15,Dispatch,leave,T124-D01,ready (reports),loaded 1151; on the floor not loaded 0; P d1 00:15; U d1 00:45
+1095.0,d1 00:15,Dispatch,leave,T125-D01,ready (reports),loaded 1121; on the floor not loaded 0; P d1 00:15; U d1 00:35
+1095.0,d1 00:15,Dispatch,leave,T126-D01,ready (reports),loaded 600; on the floor not loaded 0; P d1 00:15; U d1 00:45
+1095.0,d1 00:15,Dispatch,leave,T127-D01,ready (reports),loaded 1058; on the floor not loaded 0; P d1 00:15; U d1 00:45
+1125.0,d1 00:45,Dispatch,leave,T128-D01,ready (reports),loaded 676; on the floor not loaded 0; P d1 00:45; U d1 01:28
+1135.0,d1 00:55,Dispatch,leave,T129-D01,full,loaded 1200; on the floor not loaded 0; P d1 01:15; U d1 01:45
+1155.0,d1 01:15,Dispatch,leave,T130-D01,ready (reports),loaded 530; on the floor not loaded 0; P d1 01:15; U d1 01:45
+1195.0,d1 01:55,Dispatch,leave,T137-D01,full,loaded 1200; on the floor not loaded 0; P d1 02:15; U d1 02:45
+1200.0,d1 02:00,Dispatch,leave,T131-D01,ready (reports),loaded 955; on the floor not loaded 0; P d1 02:00; U d1 02:05
+1215.0,d1 02:15,Dispatch,leave,T133-D01,ready (reports),loaded 583; on the floor not loaded 0; P d1 02:15; U d1 02:45
+1215.0,d1 02:15,Dispatch,leave,T134-D01,ready (reports),loaded 864; on the floor not loaded 0; P d1 02:15; U d1 02:45
+1215.0,d1 02:15,Dispatch,leave,T135-D01,ready (reports),loaded 707; on the floor not loaded 0; P d1 02:15; U d1 02:45
+1215.0,d1 02:15,Dispatch,leave,T136-D01,ready (reports),loaded 601; on the floor not loaded 0; P d1 02:15; U d1 02:45
+1215.0,d1 02:15,Dispatch,leave,T139-D01,ready (reports),loaded 961; on the floor not loaded 0; P d1 02:15; U d1 02:45
+1215.0,d1 02:15,Dispatch,leave,T140-D01,ready (reports),loaded 300; on the floor not loaded 0; P d1 02:15; U d1 02:45
+1215.0,d1 02:15,Dispatch,leave,T141-D01,ready (reports),loaded 936; on the floor not loaded 0; P d1 02:15; U d1 02:45
+1215.0,d1 02:15,Dispatch,leave,T138-D01,ready (reports),loaded 902; on the floor not loaded 0; P d1 02:15; U d1 02:45
+1215.0,d1 02:15,Dispatch,leave,T132-D01,ready (reports),loaded 687; on the floor not loaded 0; P d1 02:15; U d1 02:45
+1225.0,d1 02:25,Dispatch,leave,T142-D01,full,loaded 1200; on the floor not loaded 0; P d1 02:45; U d1 03:05
+1305.0,d1 03:45,Dispatch,leave,T143-D01,ready (reports),loaded 1135; on the floor not loaded 0; P d1 03:45; U d1 04:05
+1335.0,d1 04:15,Dispatch,leave,T145-D01,ready (reports),loaded 117; on the floor not loaded 0; P d1 04:15; U d1 04:45
+1335.0,d1 04:15,Dispatch,leave,T148-D01,ready (reports),loaded 668; on the floor not loaded 0; P d1 04:15; U d1 04:45
+1335.0,d1 04:15,Dispatch,leave,T149-D01,ready (reports),loaded 1110; on the floor not loaded 0; P d1 04:15; U d1 04:35
+1335.0,d1 04:15,Dispatch,leave,T147-D01,ready (reports),loaded 762; on the floor not loaded 0; P d1 04:15; U d1 04:45
+1335.0,d1 04:15,Dispatch,leave,T144-D01,ready (reports),loaded 927; on the floor not loaded 0; P d1 04:15; U d1 04:45
+1335.0,d1 04:15,Dispatch,leave,T150-D01,ready (reports),loaded 685; on the floor not loaded 0; P d1 04:15; U d1 04:45
+1335.0,d1 04:15,Dispatch,leave,T151-D01,ready (reports),loaded 1128; on the floor not loaded 0; P d1 04:15; U d1 04:45
+1335.0,d1 04:15,Dispatch,leave,T153-D01,ready (reports),loaded 667; on the floor not loaded 0; P d1 04:15; U d1 04:45
+1335.0,d1 04:15,Dispatch,leave,T152-D01,ready (reports),loaded 649; on the floor not loaded 0; P d1 04:15; U d1 04:35
+1335.0,d1 04:15,Dispatch,leave,T146-D01,ready (reports),loaded 1154; on the floor not loaded 0; P d1 04:15; U d1 04:45
+1395.0,d1 05:15,Dispatch,leave,T154-D01,ready (reports),loaded 626; on the floor not loaded 0; P d1 05:15; U d1 05:45
+1420.0,d1 05:40,Dispatch,leave,T01-D02,full,loaded 1200; on the floor not loaded 0; P d2 06:00; U d2 06:30
+1425.0,d1 05:45,Dispatch,leave,T155-D01,ready (reports),loaded 1060; on the floor not loaded 0; P d1 05:45; U d2 06:29
+1435.0,d1 05:55,Dispatch,leave,T04-D02,full,loaded 1200; on the floor not loaded 0; P d2 06:15; U d2 06:45
+1435.0,d1 05:55,Dispatch,leave,T10-D02,full,loaded 1200; on the floor not loaded 0; P d2 06:15; U d2 06:45
+1435.0,d1 05:55,Dispatch,leave,T06-D02,full,loaded 1200; on the floor not loaded 0; P d2 06:15; U d2 06:45
+1455.0,d2 06:15,Dispatch,leave,T02-D02,ready (reports),loaded 508; on the floor not loaded 0; P d2 06:15; U d2 06:45
+1455.0,d2 06:15,Dispatch,leave,T05-D02,ready (reports),loaded 1143; on the floor not loaded 0; P d2 06:15; U d2 06:45
+1455.0,d2 06:15,Dispatch,leave,T03-D02,ready (reports),loaded 677; on the floor not loaded 0; P d2 06:15; U d2 06:45
+1455.0,d2 06:15,Dispatch,leave,T07-D02,ready (reports),loaded 911; on the floor not loaded 0; P d2 06:15; U d2 06:45
+1455.0,d2 06:15,Dispatch,leave,T09-D02,ready (reports),loaded 843; on the floor not loaded 0; P d2 06:15; U d2 06:35
+1455.0,d2 06:15,Dispatch,leave,T08-D02,ready (reports),loaded 696; on the floor not loaded 0; P d2 06:15; U d2 06:45
+1485.0,d2 06:45,Dispatch,leave,T11-D02,ready (reports),loaded 951; on the floor not loaded 0; P d2 06:45; U d2 07:05
+1485.0,d2 06:45,Dispatch,leave,T12-D02,ready (reports),loaded 1185; on the floor not loaded 0; P d2 06:45; U d2 07:05
+1500.0,d2 07:00,Dispatch,leave,T13-D02,ready (reports),loaded 752; on the floor not loaded 0; P d2 07:00; U d2 07:05
+1515.0,d2 07:15,Dispatch,leave,T14-D02,ready (reports),loaded 606; on the floor not loaded 0; P d2 07:15; U d2 07:58
+1515.0,d2 07:15,Dispatch,leave,T15-D02,ready (reports),loaded 1108; on the floor not loaded 0; P d2 07:15; U d2 07:45
+1515.0,d2 07:15,Dispatch,leave,T16-D02,ready (reports),loaded 1077; on the floor not loaded 0; P d2 07:15; U d2 07:45
+1575.0,d2 08:15,Dispatch,leave,T17-D02,ready (reports),loaded 438; on the floor not loaded 0; P d2 08:15; U d2 08:45
+1605.0,d2 08:45,Dispatch,leave,T18-D02,ready (reports),loaded 623; on the floor not loaded 0; P d2 08:45; U d2 09:05
+1620.0,d2 09:00,Dispatch,leave,T19-D02,ready (reports),loaded 575; on the floor not loaded 0; P d2 09:00; U d2 09:05
+1635.0,d2 09:15,Dispatch,leave,T20-D02,ready (reports),loaded 553; on the floor not loaded 0; P d2 09:15; U d2 09:45
+1635.0,d2 09:15,Dispatch,leave,T21-D02,ready (reports),loaded 600; on the floor not loaded 0; P d2 09:15; U d2 09:45
+1635.0,d2 09:15,Dispatch,leave,T22-D02,ready (reports),loaded 707; on the floor not loaded 0; P d2 09:15; U d2 09:45
+1635.0,d2 09:15,Dispatch,leave,T25-D02,ready (reports),loaded 653; on the floor not loaded 0; P d2 09:15; U d2 09:45
+1635.0,d2 09:15,Dispatch,leave,T24-D02,ready (reports),loaded 1067; on the floor not loaded 0; P d2 09:15; U d2 09:45
+1635.0,d2 09:15,Dispatch,leave,T29-D02,ready (reports),loaded 638; on the floor not loaded 0; P d2 09:15; U d2 09:45
+1635.0,d2 09:15,Dispatch,leave,T28-D02,ready (reports),loaded 596; on the floor not loaded 0; P d2 09:15; U d2 09:45
+1635.0,d2 09:15,Dispatch,leave,T27-D02,ready (reports),loaded 612; on the floor not loaded 0; P d2 09:15; U d2 09:45
+1635.0,d2 09:15,Dispatch,leave,T26-D02,ready (reports),loaded 808; on the floor not loaded 0; P d2 09:15; U d2 09:45
+1635.0,d2 09:15,Dispatch,leave,T23-D02,ready (reports),loaded 986; on the floor not loaded 0; P d2 09:15; U d2 09:45
+1695.0,d2 10:15,Dispatch,leave,T30-D02,ready (reports),loaded 848; on the floor not loaded 0; P d2 10:15; U d2 10:45
+1725.0,d2 10:45,Dispatch,leave,T31-D02,ready (reports),loaded 970; on the floor not loaded 0; P d2 10:45; U d2 11:05
+1755.0,d2 11:15,Dispatch,leave,T34-D02,ready (reports),loaded 431; on the floor not loaded 0; P d2 11:15; U d2 11:45
+1755.0,d2 11:15,Dispatch,leave,T33-D02,ready (reports),loaded 880; on the floor not loaded 0; P d2 11:15; U d2 11:45
+1755.0,d2 11:15,Dispatch,leave,T35-D02,ready (reports),loaded 823; on the floor not loaded 0; P d2 11:15; U d2 11:45
+1755.0,d2 11:15,Dispatch,leave,T32-D02,ready (reports),loaded 886; on the floor not loaded 0; P d2 11:15; U d2 11:45
+1755.0,d2 11:15,Dispatch,leave,T36-D02,ready (reports),loaded 449; on the floor not loaded 0; P d2 11:15; U d2 11:45
+1755.0,d2 11:15,Dispatch,leave,T37-D02,ready (reports),loaded 678; on the floor not loaded 0; P d2 11:15; U d2 11:45
+1755.0,d2 11:15,Dispatch,leave,T38-D02,ready (reports),loaded 766; on the floor not loaded 0; P d2 11:15; U d2 11:45
+1755.0,d2 11:15,Dispatch,leave,T39-D02,ready (reports),loaded 897; on the floor not loaded 0; P d2 11:15; U d2 11:45
+1755.0,d2 11:15,Dispatch,leave,T41-D02,ready (reports),loaded 918; on the floor not loaded 0; P d2 11:15; U d2 11:45
+1755.0,d2 11:15,Dispatch,leave,T40-D02,ready (reports),loaded 685; on the floor not loaded 0; P d2 11:15; U d2 11:45
+1795.0,d2 11:55,Dispatch,leave,T42-D02,full,loaded 1200; on the floor not loaded 0; P d2 12:15; U d2 12:45
+1815.0,d2 12:15,Dispatch,leave,T43-D02,ready (reports),loaded 546; on the floor not loaded 0; P d2 12:15; U d2 12:45
+1860.0,d2 13:00,Dispatch,leave,T44-D02,ready (reports),loaded 671; on the floor not loaded 0; P d2 13:00; U d2 13:05
+1875.0,d2 13:15,Dispatch,leave,T45-D02,ready (reports),loaded 706; on the floor not loaded 0; P d2 13:15; U d2 13:45
+1875.0,d2 13:15,Dispatch,leave,T46-D02,ready (reports),loaded 836; on the floor not loaded 0; P d2 13:15; U d2 13:45
+1875.0,d2 13:15,Dispatch,leave,T47-D02,ready (reports),loaded 758; on the floor not loaded 0; P d2 13:15; U d2 13:45
+1875.0,d2 13:15,Dispatch,leave,T48-D02,ready (reports),loaded 580; on the floor not loaded 0; P d2 13:15; U d2 13:45
+1875.0,d2 13:15,Dispatch,leave,T49-D02,ready (reports),loaded 971; on the floor not loaded 0; P d2 13:15; U d2 13:45
+1875.0,d2 13:15,Dispatch,leave,T53-D02,ready (reports),loaded 531; on the floor not loaded 0; P d2 13:15; U d2 13:45
+1875.0,d2 13:15,Dispatch,leave,T52-D02,ready (reports),loaded 743; on the floor not loaded 0; P d2 13:15; U d2 13:45
+1875.0,d2 13:15,Dispatch,leave,T51-D02,ready (reports),loaded 1066; on the floor not loaded 0; P d2 13:15; U d2 13:45
+1875.0,d2 13:15,Dispatch,leave,T50-D02,ready (reports),loaded 539; on the floor not loaded 0; P d2 13:15; U d2 13:45
+1935.0,d2 14:15,Dispatch,leave,T56-D02,ready (reports),loaded 296; on the floor not loaded 0; P d2 14:15; U d2 14:45
+1935.0,d2 14:15,Dispatch,leave,T55-D02,ready (reports),loaded 655; on the floor not loaded 0; P d2 14:15; U d2 14:45
+1935.0,d2 14:15,Dispatch,leave,T54-D02,ready (reports),loaded 870; on the floor not loaded 0; P d2 14:15; U d2 14:45
+1935.0,d2 14:15,Dispatch,leave,T57-D02,ready (reports),loaded 609; on the floor not loaded 0; P d2 14:15; U d2 14:45
+1935.0,d2 14:15,Dispatch,leave,T58-D02,ready (reports),loaded 579; on the floor not loaded 0; P d2 14:15; U d2 14:45
+1935.0,d2 14:15,Dispatch,leave,T59-D02,ready (reports),loaded 877; on the floor not loaded 0; P d2 14:15; U d2 14:45
+1935.0,d2 14:15,Dispatch,leave,T60-D02,ready (reports),loaded 682; on the floor not loaded 0; P d2 14:15; U d2 14:45
+1945.0,d2 14:25,Dispatch,leave,T61-D02,full,loaded 1200; on the floor not loaded 0; P d2 14:45; U d2 15:05
+1995.0,d2 15:15,Dispatch,leave,T62-D02,ready (reports),loaded 1059; on the floor not loaded 0; P d2 15:15; U d2 15:45
+1995.0,d2 15:15,Dispatch,leave,T63-D02,ready (reports),loaded 930; on the floor not loaded 0; P d2 15:15; U d2 15:45
+1995.0,d2 15:15,Dispatch,leave,T64-D02,ready (reports),loaded 1026; on the floor not loaded 0; P d2 15:15; U d2 15:45
+1995.0,d2 15:15,Dispatch,leave,T65-D02,ready (reports),loaded 1070; on the floor not loaded 0; P d2 15:15; U d2 15:45
+1995.0,d2 15:15,Dispatch,leave,T66-D02,ready (reports),loaded 819; on the floor not loaded 0; P d2 15:15; U d2 15:45
+2035.0,d2 15:55,Dispatch,leave,T67-D02,full,loaded 1200; on the floor not loaded 0; P d2 16:15; U d2 16:45
+2035.0,d2 15:55,Dispatch,leave,T68-D02,full,loaded 1200; on the floor not loaded 0; P d2 16:15; U d2 16:45
+2035.0,d2 15:55,Dispatch,leave,T72-D02,full,loaded 1200; on the floor not loaded 0; P d2 16:15; U d2 16:45
+2035.0,d2 15:55,Dispatch,leave,T71-D02,full,loaded 1200; on the floor not loaded 0; P d2 16:15; U d2 16:45
+2035.0,d2 15:55,Dispatch,leave,T73-D02,full,loaded 1200; on the floor not loaded 0; P d2 16:15; U d2 16:45
+2035.0,d2 15:55,Dispatch,leave,T70-D02,full,loaded 1200; on the floor not loaded 0; P d2 16:15; U d2 16:45
+2055.0,d2 16:15,Dispatch,leave,T69-D02,ready (reports),loaded 727; on the floor not loaded 0; P d2 16:15; U d2 16:45
+2115.0,d2 17:15,Dispatch,leave,T76-D02,ready (reports),loaded 962; on the floor not loaded 0; P d2 17:15; U d2 17:45
+2115.0,d2 17:15,Dispatch,leave,T75-D02,ready (reports),loaded 1096; on the floor not loaded 0; P d2 17:15; U d2 17:45
+2115.0,d2 17:15,Dispatch,leave,T74-D02,ready (reports),loaded 920; on the floor not loaded 0; P d2 17:15; U d2 17:45
+2115.0,d2 17:15,Dispatch,leave,T80-D02,ready (reports),loaded 1061; on the floor not loaded 0; P d2 17:15; U d2 17:45
+2115.0,d2 17:15,Dispatch,leave,T77-D02,ready (reports),loaded 606; on the floor not loaded 0; P d2 17:15; U d2 17:45
+2115.0,d2 17:15,Dispatch,leave,T79-D02,ready (reports),loaded 793; on the floor not loaded 0; P d2 17:15; U d2 17:45
+2115.0,d2 17:15,Dispatch,leave,T78-D02,ready (reports),loaded 1061; on the floor not loaded 0; P d2 17:15; U d2 17:45
+2125.0,d2 17:25,Dispatch,leave,T81-D02,full,loaded 1200; on the floor not loaded 0; P d2 17:45; U d2 17:50
+2155.0,d2 17:55,Dispatch,leave,T82-D02,full,loaded 1200; on the floor not loaded 0; P d2 18:15; U d2 18:45
+2175.0,d2 18:15,Dispatch,leave,T83-D02,ready (reports),loaded 666; on the floor not loaded 0; P d2 18:15; U d2 18:45
+2175.0,d2 18:15,Dispatch,leave,T85-D02,ready (reports),loaded 606; on the floor not loaded 0; P d2 18:15; U d2 18:45
+2175.0,d2 18:15,Dispatch,leave,T84-D02,ready (reports),loaded 1043; on the floor not loaded 0; P d2 18:15; U d2 18:45
+2175.0,d2 18:15,Dispatch,leave,T86-D02,ready (reports),loaded 748; on the floor not loaded 0; P d2 18:15; U d2 18:35
+2235.0,d2 19:15,Dispatch,leave,T87-D02,ready (reports),loaded 663; on the floor not loaded 0; P d2 19:15; U d2 19:45
+2235.0,d2 19:15,Dispatch,leave,T88-D02,ready (reports),loaded 963; on the floor not loaded 0; P d2 19:15; U d2 19:45
+2235.0,d2 19:15,Dispatch,leave,T89-D02,ready (reports),loaded 991; on the floor not loaded 0; P d2 19:15; U d2 19:45
+2235.0,d2 19:15,Dispatch,leave,T90-D02,ready (reports),loaded 664; on the floor not loaded 0; P d2 19:15; U d2 19:45
+2235.0,d2 19:15,Dispatch,leave,T93-D02,ready (reports),loaded 1054; on the floor not loaded 0; P d2 19:15; U d2 19:45
+2235.0,d2 19:15,Dispatch,leave,T92-D02,ready (reports),loaded 904; on the floor not loaded 0; P d2 19:15; U d2 19:45
+2235.0,d2 19:15,Dispatch,leave,T91-D02,ready (reports),loaded 839; on the floor not loaded 0; P d2 19:15; U d2 19:45
+2280.0,d2 20:00,Dispatch,leave,T94-D02,ready (reports),loaded 539; on the floor not loaded 0; P d2 20:00; U d2 20:05
+2295.0,d2 20:15,Dispatch,leave,T95-D02,ready (reports),loaded 865; on the floor not loaded 0; P d2 20:15; U d2 20:45
+2295.0,d2 20:15,Dispatch,leave,T96-D02,ready (reports),loaded 1072; on the floor not loaded 0; P d2 20:15; U d2 20:45
+2295.0,d2 20:15,Dispatch,leave,T97-D02,ready (reports),loaded 718; on the floor not loaded 0; P d2 20:15; U d2 20:45
+2295.0,d2 20:15,Dispatch,leave,T99-D02,ready (reports),loaded 458; on the floor not loaded 0; P d2 20:15; U d2 20:45
+2295.0,d2 20:15,Dispatch,leave,T98-D02,ready (reports),loaded 1035; on the floor not loaded 0; P d2 20:15; U d2 20:45
+2325.0,d2 20:45,Dispatch,leave,T100-D02,ready (reports),loaded 835; on the floor not loaded 0; P d2 20:45; U d2 21:05
+2325.0,d2 20:45,Dispatch,leave,T101-D02,ready (reports),loaded 832; on the floor not loaded 0; P d2 20:45; U d2 21:05
+2355.0,d2 21:15,Dispatch,leave,T104-D02,ready (reports),loaded 801; on the floor not loaded 0; P d2 21:15; U d2 21:45
+2355.0,d2 21:15,Dispatch,leave,T103-D02,ready (reports),loaded 621; on the floor not loaded 0; P d2 21:15; U d2 21:45
+2355.0,d2 21:15,Dispatch,leave,T102-D02,ready (reports),loaded 615; on the floor not loaded 0; P d2 21:15; U d2 21:45
+2355.0,d2 21:15,Dispatch,leave,T105-D02,ready (reports),loaded 627; on the floor not loaded 0; P d2 21:15; U d2 21:45
+2355.0,d2 21:15,Dispatch,leave,T106-D02,ready (reports),loaded 653; on the floor not loaded 0; P d2 21:15; U d2 21:45
+2395.0,d2 21:55,Dispatch,leave,T109-D02,full,loaded 1200; on the floor not loaded 0; P d2 22:15; U d2 22:45
+2395.0,d2 21:55,Dispatch,leave,T107-D02,full,loaded 1200; on the floor not loaded 0; P d2 22:15; U d2 22:45
+2415.0,d2 22:15,Dispatch,leave,T108-D02,ready (reports),loaded 787; on the floor not loaded 0; P d2 22:15; U d2 22:45
+2415.0,d2 22:15,Dispatch,leave,T111-D02,ready (reports),loaded 1157; on the floor not loaded 0; P d2 22:15; U d2 22:45
+2415.0,d2 22:15,Dispatch,leave,T110-D02,ready (reports),loaded 1134; on the floor not loaded 0; P d2 22:15; U d2 22:45
+2445.0,d2 22:45,Dispatch,leave,T112-D02,ready (reports),loaded 1080; on the floor not loaded 0; P d2 22:45; U d2 23:05
+2455.0,d2 22:55,Dispatch,leave,T113-D02,full,loaded 1200; on the floor not loaded 0; P d2 23:15; U d2 23:45
+2455.0,d2 22:55,Dispatch,leave,T114-D02,full,loaded 1200; on the floor not loaded 0; P d2 23:15; U d2 23:45
+2455.0,d2 22:55,Dispatch,leave,T115-D02,full,loaded 1200; on the floor not loaded 0; P d2 23:15; U d2 23:45
+2455.0,d2 22:55,Dispatch,leave,T116-D02,full,loaded 1200; on the floor not loaded 0; P d2 23:15; U d2 23:45
+2475.0,d2 23:15,Dispatch,leave,T118-D02,ready (reports),loaded 1123; on the floor not loaded 0; P d2 23:15; U d2 23:45
+2475.0,d2 23:15,Dispatch,leave,T117-D02,ready (reports),loaded 1199; on the floor not loaded 0; P d2 23:15; U d2 23:45
+2515.0,d2 23:55,Dispatch,leave,T120-D02,full,loaded 1200; on the floor not loaded 0; P d2 00:15; U d2 00:45
+2520.0,d2 00:00,Dispatch,leave,T119-D02,ready (reports),loaded 1020; on the floor not loaded 0; P d2 00:00; U d2 00:05
+2535.0,d2 00:15,Dispatch,leave,T123-D02,ready (reports),loaded 517; on the floor not loaded 0; P d2 00:15; U d2 00:45
+2535.0,d2 00:15,Dispatch,leave,T121-D02,ready (reports),loaded 917; on the floor not loaded 0; P d2 00:15; U d2 00:45
+2535.0,d2 00:15,Dispatch,leave,T122-D02,ready (reports),loaded 1062; on the floor not loaded 0; P d2 00:15; U d2 00:45
+2535.0,d2 00:15,Dispatch,leave,T124-D02,ready (reports),loaded 1112; on the floor not loaded 0; P d2 00:15; U d2 00:45
+2535.0,d2 00:15,Dispatch,leave,T125-D02,ready (reports),loaded 1109; on the floor not loaded 0; P d2 00:15; U d2 00:35
+2535.0,d2 00:15,Dispatch,leave,T126-D02,ready (reports),loaded 515; on the floor not loaded 0; P d2 00:15; U d2 00:45
+2535.0,d2 00:15,Dispatch,leave,T127-D02,ready (reports),loaded 1111; on the floor not loaded 0; P d2 00:15; U d2 00:45
+2565.0,d2 00:45,Dispatch,leave,T128-D02,ready (reports),loaded 821; on the floor not loaded 0; P d2 00:45; U d2 01:28
+2575.0,d2 00:55,Dispatch,leave,T129-D02,full,loaded 1200; on the floor not loaded 0; P d2 01:15; U d2 01:45
+2595.0,d2 01:15,Dispatch,leave,T130-D02,ready (reports),loaded 669; on the floor not loaded 0; P d2 01:15; U d2 01:45
+2640.0,d2 02:00,Dispatch,leave,T131-D02,ready (reports),loaded 1100; on the floor not loaded 0; P d2 02:00; U d2 02:05
+2655.0,d2 02:15,Dispatch,leave,T133-D02,ready (reports),loaded 758; on the floor not loaded 0; P d2 02:15; U d2 02:45
+2655.0,d2 02:15,Dispatch,leave,T134-D02,ready (reports),loaded 866; on the floor not loaded 0; P d2 02:15; U d2 02:45
+2655.0,d2 02:15,Dispatch,leave,T135-D02,ready (reports),loaded 371; on the floor not loaded 0; P d2 02:15; U d2 02:45
+2655.0,d2 02:15,Dispatch,leave,T137-D02,ready (reports),loaded 1046; on the floor not loaded 0; P d2 02:15; U d2 02:45
+2655.0,d2 02:15,Dispatch,leave,T136-D02,ready (reports),loaded 774; on the floor not loaded 0; P d2 02:15; U d2 02:45
+2655.0,d2 02:15,Dispatch,leave,T139-D02,ready (reports),loaded 720; on the floor not loaded 0; P d2 02:15; U d2 02:45
+2655.0,d2 02:15,Dispatch,leave,T140-D02,ready (reports),loaded 400; on the floor not loaded 0; P d2 02:15; U d2 02:45
+2655.0,d2 02:15,Dispatch,leave,T141-D02,ready (reports),loaded 862; on the floor not loaded 0; P d2 02:15; U d2 02:45
+2655.0,d2 02:15,Dispatch,leave,T138-D02,ready (reports),loaded 1018; on the floor not loaded 0; P d2 02:15; U d2 02:45
+2655.0,d2 02:15,Dispatch,leave,T132-D02,ready (reports),loaded 867; on the floor not loaded 0; P d2 02:15; U d2 02:45
+2685.0,d2 02:45,Dispatch,leave,T142-D02,ready (reports),loaded 1196; on the floor not loaded 0; P d2 02:45; U d2 03:05
+2745.0,d2 03:45,Dispatch,leave,T143-D02,ready (reports),loaded 1062; on the floor not loaded 0; P d2 03:45; U d2 04:05
+2755.0,d2 03:55,Dispatch,leave,T149-D02,full,loaded 1200; on the floor not loaded 0; P d2 04:15; U d2 04:35
+2775.0,d2 04:15,Dispatch,leave,T145-D02,ready (reports),loaded 225; on the floor not loaded 0; P d2 04:15; U d2 04:45
+2775.0,d2 04:15,Dispatch,leave,T148-D02,ready (reports),loaded 745; on the floor not loaded 0; P d2 04:15; U d2 04:45
+2775.0,d2 04:15,Dispatch,leave,T147-D02,ready (reports),loaded 927; on the floor not loaded 0; P d2 04:15; U d2 04:45
+2775.0,d2 04:15,Dispatch,leave,T144-D02,ready (reports),loaded 943; on the floor not loaded 0; P d2 04:15; U d2 04:45
+2775.0,d2 04:15,Dispatch,leave,T150-D02,ready (reports),loaded 975; on the floor not loaded 0; P d2 04:15; U d2 04:45
+2775.0,d2 04:15,Dispatch,leave,T151-D02,ready (reports),loaded 780; on the floor not loaded 0; P d2 04:15; U d2 04:45
+2775.0,d2 04:15,Dispatch,leave,T153-D02,ready (reports),loaded 642; on the floor not loaded 0; P d2 04:15; U d2 04:45
+2775.0,d2 04:15,Dispatch,leave,T152-D02,ready (reports),loaded 422; on the floor not loaded 0; P d2 04:15; U d2 04:35
+2775.0,d2 04:15,Dispatch,leave,T146-D02,ready (reports),loaded 1169; on the floor not loaded 0; P d2 04:15; U d2 04:45
+2835.0,d2 05:15,Dispatch,leave,T154-D02,ready (reports),loaded 758; on the floor not loaded 0; P d2 05:15; U d2 05:45
+2865.0,d2 05:45,Dispatch,leave,T155-D02,ready (reports),loaded 779; on the floor not loaded 0; P d2 05:45; U d3 06:29
+2875.0,d2 05:55,Dispatch,leave,T10-D03,full,loaded 1200; on the floor not loaded 0; P d3 06:15; U d3 06:45
+2880.0,d3 06:00,Dispatch,leave,T01-D03,ready (reports),loaded 1077; on the floor not loaded 0; P d3 06:00; U d3 06:30
+2895.0,d3 06:15,Dispatch,leave,T02-D03,ready (reports),loaded 368; on the floor not loaded 0; P d3 06:15; U d3 06:45
+2895.0,d3 06:15,Dispatch,leave,T04-D03,ready (reports),loaded 909; on the floor not loaded 0; P d3 06:15; U d3 06:45
+2895.0,d3 06:15,Dispatch,leave,T05-D03,ready (reports),loaded 883; on the floor not loaded 0; P d3 06:15; U d3 06:45
+2895.0,d3 06:15,Dispatch,leave,T03-D03,ready (reports),loaded 538; on the floor not loaded 0; P d3 06:15; U d3 06:45
+2895.0,d3 06:15,Dispatch,leave,T07-D03,ready (reports),loaded 803; on the floor not loaded 0; P d3 06:15; U d3 06:45
+2895.0,d3 06:15,Dispatch,leave,T09-D03,ready (reports),loaded 496; on the floor not loaded 0; P d3 06:15; U d3 06:35
+2895.0,d3 06:15,Dispatch,leave,T08-D03,ready (reports),loaded 814; on the floor not loaded 0; P d3 06:15; U d3 06:45
+2895.0,d3 06:15,Dispatch,leave,T06-D03,ready (reports),loaded 979; on the floor not loaded 0; P d3 06:15; U d3 06:45
+2921.0,d3 06:41,Dispatch,leave,T12-D03,full,loaded 1200; on the floor not loaded 0; P d3 06:45; U d3 07:05
+2925.0,d3 06:45,Dispatch,leave,T11-D03,ready (reports),loaded 1000; on the floor not loaded 0; P d3 06:45; U d3 07:05
+2940.0,d3 07:00,Dispatch,leave,T13-D03,ready (reports),loaded 885; on the floor not loaded 0; P d3 07:00; U d3 07:05
+2955.0,d3 07:15,Dispatch,leave,T14-D03,ready (reports),loaded 564; on the floor not loaded 0; P d3 07:15; U d3 07:58
+2955.0,d3 07:15,Dispatch,leave,T15-D03,ready (reports),loaded 862; on the floor not loaded 0; P d3 07:15; U d3 07:45
+2955.0,d3 07:15,Dispatch,leave,T16-D03,ready (reports),loaded 1183; on the floor not loaded 0; P d3 07:15; U d3 07:45
+3015.0,d3 08:15,Dispatch,leave,T17-D03,ready (reports),loaded 376; on the floor not loaded 0; P d3 08:15; U d3 08:45
+3045.0,d3 08:45,Dispatch,leave,T18-D03,ready (reports),loaded 1175; on the floor not loaded 0; P d3 08:45; U d3 09:05
+3060.0,d3 09:00,Dispatch,leave,T19-D03,ready (reports),loaded 591; on the floor not loaded 0; P d3 09:00; U d3 09:05
+3075.0,d3 09:15,Dispatch,leave,T20-D03,ready (reports),loaded 492; on the floor not loaded 0; P d3 09:15; U d3 09:45
+3075.0,d3 09:15,Dispatch,leave,T21-D03,ready (reports),loaded 600; on the floor not loaded 0; P d3 09:15; U d3 09:45
+3075.0,d3 09:15,Dispatch,leave,T22-D03,ready (reports),loaded 646; on the floor not loaded 0; P d3 09:15; U d3 09:45
+3075.0,d3 09:15,Dispatch,leave,T25-D03,ready (reports),loaded 617; on the floor not loaded 0; P d3 09:15; U d3 09:45
+3075.0,d3 09:15,Dispatch,leave,T24-D03,ready (reports),loaded 756; on the floor not loaded 0; P d3 09:15; U d3 09:45
+3075.0,d3 09:15,Dispatch,leave,T29-D03,ready (reports),loaded 373; on the floor not loaded 0; P d3 09:15; U d3 09:45
+3075.0,d3 09:15,Dispatch,leave,T28-D03,ready (reports),loaded 824; on the floor not loaded 0; P d3 09:15; U d3 09:45
+3075.0,d3 09:15,Dispatch,leave,T27-D03,ready (reports),loaded 610; on the floor not loaded 0; P d3 09:15; U d3 09:45
+3075.0,d3 09:15,Dispatch,leave,T26-D03,ready (reports),loaded 656; on the floor not loaded 0; P d3 09:15; U d3 09:45
+3075.0,d3 09:15,Dispatch,leave,T23-D03,ready (reports),loaded 811; on the floor not loaded 0; P d3 09:15; U d3 09:45
+3135.0,d3 10:15,Dispatch,leave,T30-D03,ready (reports),loaded 838; on the floor not loaded 0; P d3 10:15; U d3 10:45
+3165.0,d3 10:45,Dispatch,leave,T31-D03,ready (reports),loaded 1197; on the floor not loaded 0; P d3 10:45; U d3 11:05
+3175.0,d3 10:55,Dispatch,leave,T37-D03,full,loaded 1200; on the floor not loaded 0; P d3 11:15; U d3 11:45
+3195.0,d3 11:15,Dispatch,leave,T34-D03,ready (reports),loaded 564; on the floor not loaded 0; P d3 11:15; U d3 11:45
+3195.0,d3 11:15,Dispatch,leave,T33-D03,ready (reports),loaded 885; on the floor not loaded 0; P d3 11:15; U d3 11:45
+3195.0,d3 11:15,Dispatch,leave,T35-D03,ready (reports),loaded 1057; on the floor not loaded 0; P d3 11:15; U d3 11:45
+3195.0,d3 11:15,Dispatch,leave,T32-D03,ready (reports),loaded 944; on the floor not loaded 0; P d3 11:15; U d3 11:45
+3195.0,d3 11:15,Dispatch,leave,T36-D03,ready (reports),loaded 745; on the floor not loaded 0; P d3 11:15; U d3 11:45
+3195.0,d3 11:15,Dispatch,leave,T38-D03,ready (reports),loaded 1123; on the floor not loaded 0; P d3 11:15; U d3 11:45
+3195.0,d3 11:15,Dispatch,leave,T39-D03,ready (reports),loaded 1108; on the floor not loaded 0; P d3 11:15; U d3 11:45
+3195.0,d3 11:15,Dispatch,leave,T41-D03,ready (reports),loaded 1090; on the floor not loaded 0; P d3 11:15; U d3 11:45
+3195.0,d3 11:15,Dispatch,leave,T40-D03,ready (reports),loaded 991; on the floor not loaded 0; P d3 11:15; U d3 11:45
+3235.0,d3 11:55,Dispatch,leave,T42-D03,full,loaded 1200; on the floor not loaded 0; P d3 12:15; U d3 12:45
+3255.0,d3 12:15,Dispatch,leave,T43-D03,ready (reports),loaded 881; on the floor not loaded 0; P d3 12:15; U d3 12:45
+3280.0,d3 12:40,Dispatch,leave,T44-D03,full,loaded 1200; on the floor not loaded 0; P d3 13:00; U d3 13:05
+3295.0,d3 12:55,Dispatch,leave,T45-D03,full,loaded 1200; on the floor not loaded 0; P d3 13:15; U d3 13:45
+3295.0,d3 12:55,Dispatch,leave,T46-D03,full,loaded 1200; on the floor not loaded 0; P d3 13:15; U d3 13:45
+3295.0,d3 12:55,Dispatch,leave,T49-D03,full,loaded 1200; on the floor not loaded 0; P d3 13:15; U d3 13:45
+3295.0,d3 12:55,Dispatch,leave,T51-D03,full,loaded 1200; on the floor not loaded 0; P d3 13:15; U d3 13:45
+3315.0,d3 13:15,Dispatch,leave,T47-D03,ready (reports),loaded 1076; on the floor not loaded 0; P d3 13:15; U d3 13:45
+3315.0,d3 13:15,Dispatch,leave,T48-D03,ready (reports),loaded 602; on the floor not loaded 0; P d3 13:15; U d3 13:45
+3315.0,d3 13:15,Dispatch,leave,T53-D03,ready (reports),loaded 881; on the floor not loaded 0; P d3 13:15; U d3 13:45
+3315.0,d3 13:15,Dispatch,leave,T52-D03,ready (reports),loaded 926; on the floor not loaded 0; P d3 13:15; U d3 13:45
+3315.0,d3 13:15,Dispatch,leave,T50-D03,ready (reports),loaded 1099; on the floor not loaded 0; P d3 13:15; U d3 13:45
+3375.0,d3 14:15,Dispatch,leave,T56-D03,ready (reports),loaded 455; on the floor not loaded 0; P d3 14:15; U d3 14:45
+3375.0,d3 14:15,Dispatch,leave,T55-D03,ready (reports),loaded 814; on the floor not loaded 0; P d3 14:15; U d3 14:45
+3375.0,d3 14:15,Dispatch,leave,T54-D03,ready (reports),loaded 1152; on the floor not loaded 0; P d3 14:15; U d3 14:45
+3375.0,d3 14:15,Dispatch,leave,T57-D03,ready (reports),loaded 691; on the floor not loaded 0; P d3 14:15; U d3 14:45
+3375.0,d3 14:15,Dispatch,leave,T58-D03,ready (reports),loaded 889; on the floor not loaded 0; P d3 14:15; U d3 14:45
+3375.0,d3 14:15,Dispatch,leave,T59-D03,ready (reports),loaded 953; on the floor not loaded 0; P d3 14:15; U d3 14:45
+3375.0,d3 14:15,Dispatch,leave,T60-D03,ready (reports),loaded 937; on the floor not loaded 0; P d3 14:15; U d3 14:45
+3405.0,d3 14:45,Dispatch,leave,T61-D03,ready (reports),loaded 943; on the floor not loaded 0; P d3 14:45; U d3 15:05
+3415.0,d3 14:55,Dispatch,leave,T65-D03,full,loaded 1200; on the floor not loaded 0; P d3 15:15; U d3 15:45
+3435.0,d3 15:15,Dispatch,leave,T62-D03,ready (reports),loaded 1187; on the floor not loaded 0; P d3 15:15; U d3 15:45
+3435.0,d3 15:15,Dispatch,leave,T63-D03,ready (reports),loaded 817; on the floor not loaded 0; P d3 15:15; U d3 15:45
+3435.0,d3 15:15,Dispatch,leave,T64-D03,ready (reports),loaded 665; on the floor not loaded 0; P d3 15:15; U d3 15:45
+3435.0,d3 15:15,Dispatch,leave,T66-D03,ready (reports),loaded 790; on the floor not loaded 0; P d3 15:15; U d3 15:45
+3495.0,d3 16:15,Dispatch,leave,T67-D03,ready (reports),loaded 1061; on the floor not loaded 0; P d3 16:15; U d3 16:45
+3495.0,d3 16:15,Dispatch,leave,T68-D03,ready (reports),loaded 1004; on the floor not loaded 0; P d3 16:15; U d3 16:45
+3495.0,d3 16:15,Dispatch,leave,T69-D03,ready (reports),loaded 500; on the floor not loaded 0; P d3 16:15; U d3 16:45
+3495.0,d3 16:15,Dispatch,leave,T72-D03,ready (reports),loaded 943; on the floor not loaded 0; P d3 16:15; U d3 16:45
+3495.0,d3 16:15,Dispatch,leave,T71-D03,ready (reports),loaded 989; on the floor not loaded 0; P d3 16:15; U d3 16:45
+3495.0,d3 16:15,Dispatch,leave,T73-D03,ready (reports),loaded 980; on the floor not loaded 0; P d3 16:15; U d3 16:45
+3495.0,d3 16:15,Dispatch,leave,T70-D03,ready (reports),loaded 965; on the floor not loaded 0; P d3 16:15; U d3 16:45
+3555.0,d3 17:15,Dispatch,leave,T76-D03,ready (reports),loaded 796; on the floor not loaded 0; P d3 17:15; U d3 17:45
+3555.0,d3 17:15,Dispatch,leave,T75-D03,ready (reports),loaded 879; on the floor not loaded 0; P d3 17:15; U d3 17:45
+3555.0,d3 17:15,Dispatch,leave,T74-D03,ready (reports),loaded 321; on the floor not loaded 0; P d3 17:15; U d3 17:45
+3555.0,d3 17:15,Dispatch,leave,T80-D03,ready (reports),loaded 472; on the floor not loaded 0; P d3 17:15; U d3 17:45
+3555.0,d3 17:15,Dispatch,leave,T77-D03,ready (reports),loaded 433; on the floor not loaded 0; P d3 17:15; U d3 17:45
+3555.0,d3 17:15,Dispatch,leave,T79-D03,ready (reports),loaded 613; on the floor not loaded 0; P d3 17:15; U d3 17:45
+3555.0,d3 17:15,Dispatch,leave,T78-D03,ready (reports),loaded 951; on the floor not loaded 0; P d3 17:15; U d3 17:45
+3585.0,d3 17:45,Dispatch,leave,T81-D03,ready (reports),loaded 1088; on the floor not loaded 0; P d3 17:45; U d3 17:50
+3595.0,d3 17:55,Dispatch,leave,T82-D03,full,loaded 1200; on the floor not loaded 0; P d3 18:15; U d3 18:45
+3615.0,d3 18:15,Dispatch,leave,T83-D03,ready (reports),loaded 513; on the floor not loaded 0; P d3 18:15; U d3 18:45
+3615.0,d3 18:15,Dispatch,leave,T85-D03,ready (reports),loaded 731; on the floor not loaded 0; P d3 18:15; U d3 18:45
+3615.0,d3 18:15,Dispatch,leave,T84-D03,ready (reports),loaded 736; on the floor not loaded 0; P d3 18:15; U d3 18:45
+3615.0,d3 18:15,Dispatch,leave,T86-D03,ready (reports),loaded 669; on the floor not loaded 0; P d3 18:15; U d3 18:35
+3655.0,d3 18:55,Dispatch,leave,T88-D03,full,loaded 1200; on the floor not loaded 0; P d3 19:15; U d3 19:45
+3655.0,d3 18:55,Dispatch,leave,T93-D03,full,loaded 1200; on the floor not loaded 0; P d3 19:15; U d3 19:45
+3655.0,d3 18:55,Dispatch,leave,T92-D03,full,loaded 1200; on the floor not loaded 0; P d3 19:15; U d3 19:45
+3655.0,d3 18:55,Dispatch,leave,T91-D03,full,loaded 1200; on the floor not loaded 0; P d3 19:15; U d3 19:45
+3675.0,d3 19:15,Dispatch,leave,T87-D03,ready (reports),loaded 820; on the floor not loaded 0; P d3 19:15; U d3 19:45
+3675.0,d3 19:15,Dispatch,leave,T89-D03,ready (reports),loaded 1005; on the floor not loaded 0; P d3 19:15; U d3 19:45
+3675.0,d3 19:15,Dispatch,leave,T90-D03,ready (reports),loaded 1120; on the floor not loaded 0; P d3 19:15; U d3 19:45
+3720.0,d3 20:00,Dispatch,leave,T94-D03,ready (reports),loaded 890; on the floor not loaded 0; P d3 20:00; U d3 20:05
+3735.0,d3 20:15,Dispatch,leave,T95-D03,ready (reports),loaded 777; on the floor not loaded 0; P d3 20:15; U d3 20:45
+3735.0,d3 20:15,Dispatch,leave,T96-D03,ready (reports),loaded 1114; on the floor not loaded 0; P d3 20:15; U d3 20:45
+3735.0,d3 20:15,Dispatch,leave,T97-D03,ready (reports),loaded 964; on the floor not loaded 0; P d3 20:15; U d3 20:45
+3735.0,d3 20:15,Dispatch,leave,T99-D03,ready (reports),loaded 951; on the floor not loaded 0; P d3 20:15; U d3 20:45
+3735.0,d3 20:15,Dispatch,leave,T98-D03,ready (reports),loaded 847; on the floor not loaded 0; P d3 20:15; U d3 20:45
+3745.0,d3 20:25,Dispatch,leave,T101-D03,full,loaded 1200; on the floor not loaded 0; P d3 20:45; U d3 21:05
+3765.0,d3 20:45,Dispatch,leave,T100-D03,ready (reports),loaded 1189; on the floor not loaded 0; P d3 20:45; U d3 21:05
+3795.0,d3 21:15,Dispatch,leave,T104-D03,ready (reports),loaded 978; on the floor not loaded 0; P d3 21:15; U d3 21:45
+3795.0,d3 21:15,Dispatch,leave,T103-D03,ready (reports),loaded 1047; on the floor not loaded 0; P d3 21:15; U d3 21:45
+3795.0,d3 21:15,Dispatch,leave,T102-D03,ready (reports),loaded 997; on the floor not loaded 0; P d3 21:15; U d3 21:45
+3795.0,d3 21:15,Dispatch,leave,T105-D03,ready (reports),loaded 989; on the floor not loaded 0; P d3 21:15; U d3 21:45
+3795.0,d3 21:15,Dispatch,leave,T106-D03,ready (reports),loaded 884; on the floor not loaded 0; P d3 21:15; U d3 21:45
+3855.0,d3 22:15,Dispatch,leave,T108-D03,ready (reports),loaded 817; on the floor not loaded 0; P d3 22:15; U d3 22:45
+3855.0,d3 22:15,Dispatch,leave,T109-D03,ready (reports),loaded 1001; on the floor not loaded 0; P d3 22:15; U d3 22:45
+3855.0,d3 22:15,Dispatch,leave,T107-D03,ready (reports),loaded 977; on the floor not loaded 0; P d3 22:15; U d3 22:45
+3855.0,d3 22:15,Dispatch,leave,T111-D03,ready (reports),loaded 881; on the floor not loaded 0; P d3 22:15; U d3 22:45
+3855.0,d3 22:15,Dispatch,leave,T110-D03,ready (reports),loaded 1056; on the floor not loaded 0; P d3 22:15; U d3 22:45
+3885.0,d3 22:45,Dispatch,leave,T112-D03,ready (reports),loaded 622; on the floor not loaded 0; P d3 22:45; U d3 23:05
+3915.0,d3 23:15,Dispatch,leave,T113-D03,ready (reports),loaded 780; on the floor not loaded 0; P d3 23:15; U d3 23:45
+3915.0,d3 23:15,Dispatch,leave,T114-D03,ready (reports),loaded 991; on the floor not loaded 0; P d3 23:15; U d3 23:45
+3915.0,d3 23:15,Dispatch,leave,T115-D03,ready (reports),loaded 806; on the floor not loaded 0; P d3 23:15; U d3 23:45
+3915.0,d3 23:15,Dispatch,leave,T116-D03,ready (reports),loaded 346; on the floor not loaded 0; P d3 23:15; U d3 23:45
+3915.0,d3 23:15,Dispatch,leave,T118-D03,ready (reports),loaded 787; on the floor not loaded 0; P d3 23:15; U d3 23:45
+3915.0,d3 23:15,Dispatch,leave,T117-D03,ready (reports),loaded 485; on the floor not loaded 0; P d3 23:15; U d3 23:45
+3960.0,d3 00:00,Dispatch,leave,T119-D03,ready (reports),loaded 887; on the floor not loaded 0; P d3 00:00; U d3 00:05
+3975.0,d3 00:15,Dispatch,leave,T120-D03,ready (reports),loaded 954; on the floor not loaded 0; P d3 00:15; U d3 00:45
+3975.0,d3 00:15,Dispatch,leave,T123-D03,ready (reports),loaded 562; on the floor not loaded 0; P d3 00:15; U d3 00:45
+3975.0,d3 00:15,Dispatch,leave,T121-D03,ready (reports),loaded 831; on the floor not loaded 0; P d3 00:15; U d3 00:45
+3975.0,d3 00:15,Dispatch,leave,T122-D03,ready (reports),loaded 523; on the floor not loaded 0; P d3 00:15; U d3 00:45
+3975.0,d3 00:15,Dispatch,leave,T124-D03,ready (reports),loaded 754; on the floor not loaded 0; P d3 00:15; U d3 00:45
+3975.0,d3 00:15,Dispatch,leave,T125-D03,ready (reports),loaded 785; on the floor not loaded 0; P d3 00:15; U d3 00:35
+3975.0,d3 00:15,Dispatch,leave,T126-D03,ready (reports),loaded 431; on the floor not loaded 0; P d3 00:15; U d3 00:45
+3975.0,d3 00:15,Dispatch,leave,T127-D03,ready (reports),loaded 1143; on the floor not loaded 0; P d3 00:15; U d3 00:45
+4005.0,d3 00:45,Dispatch,leave,T128-D03,ready (reports),loaded 727; on the floor not loaded 0; P d3 00:45; U d3 01:28
+4015.0,d3 00:55,Dispatch,leave,T129-D03,full,loaded 1200; on the floor not loaded 0; P d3 01:15; U d3 01:45
+4035.0,d3 01:15,Dispatch,leave,T130-D03,ready (reports),loaded 986; on the floor not loaded 0; P d3 01:15; U d3 01:45
+4075.0,d3 01:55,Dispatch,leave,T137-D03,full,loaded 1200; on the floor not loaded 0; P d3 02:15; U d3 02:45
+4080.0,d3 02:00,Dispatch,leave,T131-D03,ready (reports),loaded 932; on the floor not loaded 0; P d3 02:00; U d3 02:05
+4095.0,d3 02:15,Dispatch,leave,T133-D03,ready (reports),loaded 369; on the floor not loaded 0; P d3 02:15; U d3 02:45
+4095.0,d3 02:15,Dispatch,leave,T134-D03,ready (reports),loaded 920; on the floor not loaded 0; P d3 02:15; U d3 02:45
+4095.0,d3 02:15,Dispatch,leave,T135-D03,ready (reports),loaded 747; on the floor not loaded 0; P d3 02:15; U d3 02:45
+4095.0,d3 02:15,Dispatch,leave,T136-D03,ready (reports),loaded 489; on the floor not loaded 0; P d3 02:15; U d3 02:45
+4095.0,d3 02:15,Dispatch,leave,T139-D03,ready (reports),loaded 947; on the floor not loaded 0; P d3 02:15; U d3 02:45
+4095.0,d3 02:15,Dispatch,leave,T140-D03,ready (reports),loaded 435; on the floor not loaded 0; P d3 02:15; U d3 02:45
+4095.0,d3 02:15,Dispatch,leave,T141-D03,ready (reports),loaded 898; on the floor not loaded 0; P d3 02:15; U d3 02:45
+4095.0,d3 02:15,Dispatch,leave,T138-D03,ready (reports),loaded 1132; on the floor not loaded 0; P d3 02:15; U d3 02:45
+4095.0,d3 02:15,Dispatch,leave,T132-D03,ready (reports),loaded 660; on the floor not loaded 0; P d3 02:15; U d3 02:45
+4125.0,d3 02:45,Dispatch,leave,T142-D03,ready (reports),loaded 1176; on the floor not loaded 0; P d3 02:45; U d3 03:05
+4185.0,d3 03:45,Dispatch,leave,T143-D03,ready (reports),loaded 925; on the floor not loaded 0; P d3 03:45; U d3 04:05
+4215.0,d3 04:15,Dispatch,leave,T145-D03,ready (reports),loaded 285; on the floor not loaded 0; P d3 04:15; U d3 04:45
+4215.0,d3 04:15,Dispatch,leave,T148-D03,ready (reports),loaded 524; on the floor not loaded 0; P d3 04:15; U d3 04:45
+4215.0,d3 04:15,Dispatch,leave,T149-D03,ready (reports),loaded 1185; on the floor not loaded 0; P d3 04:15; U d3 04:35
+4215.0,d3 04:15,Dispatch,leave,T147-D03,ready (reports),loaded 1093; on the floor not loaded 0; P d3 04:15; U d3 04:45
+4215.0,d3 04:15,Dispatch,leave,T144-D03,ready (reports),loaded 1059; on the floor not loaded 0; P d3 04:15; U d3 04:45
+4215.0,d3 04:15,Dispatch,leave,T150-D03,ready (reports),loaded 1106; on the floor not loaded 0; P d3 04:15; U d3 04:45
+4215.0,d3 04:15,Dispatch,leave,T151-D03,ready (reports),loaded 1065; on the floor not loaded 0; P d3 04:15; U d3 04:45
+4215.0,d3 04:15,Dispatch,leave,T153-D03,ready (reports),loaded 983; on the floor not loaded 0; P d3 04:15; U d3 04:45
+4215.0,d3 04:15,Dispatch,leave,T152-D03,ready (reports),loaded 673; on the floor not loaded 0; P d3 04:15; U d3 04:35
+4215.0,d3 04:15,Dispatch,leave,T146-D03,ready (reports),loaded 925; on the floor not loaded 0; P d3 04:15; U d3 04:45
+4275.0,d3 05:15,Dispatch,leave,T154-D03,ready (reports),loaded 853; on the floor not loaded 0; P d3 05:15; U d3 05:45
+4285.0,d3 05:25,Dispatch,leave,T155-D03,full,loaded 1200; on the floor not loaded 0; P d3 05:45; U d4 06:29
+4315.0,d3 05:55,Dispatch,leave,T04-D04,full,loaded 1200; on the floor not loaded 0; P d4 06:15; U d4 06:45
+4315.0,d3 05:55,Dispatch,leave,T10-D04,full,loaded 1200; on the floor not loaded 0; P d4 06:15; U d4 06:45
+4315.0,d3 05:55,Dispatch,leave,T06-D04,full,loaded 1200; on the floor not loaded 0; P d4 06:15; U d4 06:45
+4320.0,d4 06:00,Dispatch,leave,T01-D04,ready (reports),loaded 1109; on the floor not loaded 0; P d4 06:00; U d4 06:30
+4335.0,d4 06:15,Dispatch,leave,T02-D04,ready (reports),loaded 678; on the floor not loaded 0; P d4 06:15; U d4 06:45
+4335.0,d4 06:15,Dispatch,leave,T05-D04,ready (reports),loaded 1171; on the floor not loaded 0; P d4 06:15; U d4 06:45
+4335.0,d4 06:15,Dispatch,leave,T03-D04,ready (reports),loaded 765; on the floor not loaded 0; P d4 06:15; U d4 06:45
+4335.0,d4 06:15,Dispatch,leave,T07-D04,ready (reports),loaded 1142; on the floor not loaded 0; P d4 06:15; U d4 06:45
+4335.0,d4 06:15,Dispatch,leave,T09-D04,ready (reports),loaded 1043; on the floor not loaded 0; P d4 06:15; U d4 06:35
+4335.0,d4 06:15,Dispatch,leave,T08-D04,ready (reports),loaded 869; on the floor not loaded 0; P d4 06:15; U d4 06:45
+4365.0,d4 06:45,Dispatch,leave,T11-D04,ready (reports),loaded 816; on the floor not loaded 0; P d4 06:45; U d4 07:05
+4365.0,d4 06:45,Dispatch,leave,T12-D04,ready (reports),loaded 917; on the floor not loaded 0; P d4 06:45; U d4 07:05
+4375.0,d4 06:55,Dispatch,leave,T16-D04,full,loaded 1200; on the floor not loaded 0; P d4 07:15; U d4 07:45
+4380.0,d4 07:00,Dispatch,leave,T13-D04,ready (reports),loaded 754; on the floor not loaded 0; P d4 07:00; U d4 07:05
+4395.0,d4 07:15,Dispatch,leave,T14-D04,ready (reports),loaded 296; on the floor not loaded 0; P d4 07:15; U d4 07:58
+4395.0,d4 07:15,Dispatch,leave,T15-D04,ready (reports),loaded 1053; on the floor not loaded 0; P d4 07:15; U d4 07:45
+4455.0,d4 08:15,Dispatch,leave,T17-D04,ready (reports),loaded 534; on the floor not loaded 0; P d4 08:15; U d4 08:45
+4485.0,d4 08:45,Dispatch,leave,T18-D04,ready (reports),loaded 991; on the floor not loaded 0; P d4 08:45; U d4 09:05
+4500.0,d4 09:00,Dispatch,leave,T19-D04,ready (reports),loaded 1063; on the floor not loaded 0; P d4 09:00; U d4 09:05
+4515.0,d4 09:15,Dispatch,leave,T20-D04,ready (reports),loaded 880; on the floor not loaded 0; P d4 09:15; U d4 09:45
+4515.0,d4 09:15,Dispatch,leave,T21-D04,ready (reports),loaded 1062; on the floor not loaded 0; P d4 09:15; U d4 09:45
+4515.0,d4 09:15,Dispatch,leave,T22-D04,ready (reports),loaded 1163; on the floor not loaded 0; P d4 09:15; U d4 09:45
+4515.0,d4 09:15,Dispatch,leave,T25-D04,ready (reports),loaded 757; on the floor not loaded 0; P d4 09:15; U d4 09:45
+4515.0,d4 09:15,Dispatch,leave,T24-D04,ready (reports),loaded 1085; on the floor not loaded 0; P d4 09:15; U d4 09:45
+4515.0,d4 09:15,Dispatch,leave,T29-D04,ready (reports),loaded 951; on the floor not loaded 0; P d4 09:15; U d4 09:45
+4515.0,d4 09:15,Dispatch,leave,T28-D04,ready (reports),loaded 1194; on the floor not loaded 0; P d4 09:15; U d4 09:45
+4515.0,d4 09:15,Dispatch,leave,T27-D04,ready (reports),loaded 705; on the floor not loaded 0; P d4 09:15; U d4 09:45
+4515.0,d4 09:15,Dispatch,leave,T26-D04,ready (reports),loaded 1094; on the floor not loaded 0; P d4 09:15; U d4 09:45
+4515.0,d4 09:15,Dispatch,leave,T23-D04,ready (reports),loaded 829; on the floor not loaded 0; P d4 09:15; U d4 09:45
+4575.0,d4 10:15,Dispatch,leave,T30-D04,ready (reports),loaded 916; on the floor not loaded 0; P d4 10:15; U d4 10:45
+4585.0,d4 10:25,Dispatch,leave,T31-D04,full,loaded 1200; on the floor not loaded 0; P d4 10:45; U d4 11:05
+4615.0,d4 10:55,Dispatch,leave,T33-D04,full,loaded 1200; on the floor not loaded 0; P d4 11:15; U d4 11:45
+4615.0,d4 10:55,Dispatch,leave,T32-D04,full,loaded 1200; on the floor not loaded 0; P d4 11:15; U d4 11:45
+4615.0,d4 10:55,Dispatch,leave,T36-D04,full,loaded 1200; on the floor not loaded 0; P d4 11:15; U d4 11:45
+4615.0,d4 10:55,Dispatch,leave,T37-D04,full,loaded 1200; on the floor not loaded 0; P d4 11:15; U d4 11:45
+4615.0,d4 10:55,Dispatch,leave,T38-D04,full,loaded 1200; on the floor not loaded 0; P d4 11:15; U d4 11:45
+4615.0,d4 10:55,Dispatch,leave,T41-D04,full,loaded 1200; on the floor not loaded 0; P d4 11:15; U d4 11:45
+4615.0,d4 10:55,Dispatch,leave,T40-D04,full,loaded 1200; on the floor not loaded 0; P d4 11:15; U d4 11:45
+4635.0,d4 11:15,Dispatch,leave,T34-D04,ready (reports),loaded 1165; on the floor not loaded 0; P d4 11:15; U d4 11:45
+4635.0,d4 11:15,Dispatch,leave,T35-D04,ready (reports),loaded 1026; on the floor not loaded 0; P d4 11:15; U d4 11:45
+4635.0,d4 11:15,Dispatch,leave,T39-D04,ready (reports),loaded 870; on the floor not loaded 0; P d4 11:15; U d4 11:45
+4675.0,d4 11:55,Dispatch,leave,T42-D04,full,loaded 1200; on the floor not loaded 0; P d4 12:15; U d4 12:45
+4695.0,d4 12:15,Dispatch,leave,T43-D04,ready (reports),loaded 967; on the floor not loaded 0; P d4 12:15; U d4 12:45
+4720.0,d4 12:40,Dispatch,leave,T44-D04,full,loaded 1200; on the floor not loaded 0; P d4 13:00; U d4 13:05
+4735.0,d4 12:55,Dispatch,leave,T45-D04,full,loaded 1200; on the floor not loaded 0; P d4 13:15; U d4 13:45
+4735.0,d4 12:55,Dispatch,leave,T46-D04,full,loaded 1200; on the floor not loaded 0; P d4 13:15; U d4 13:45
+4735.0,d4 12:55,Dispatch,leave,T47-D04,full,loaded 1200; on the floor not loaded 0; P d4 13:15; U d4 13:45
+4735.0,d4 12:55,Dispatch,leave,T48-D04,full,loaded 1200; on the floor not loaded 0; P d4 13:15; U d4 13:45
+4735.0,d4 12:55,Dispatch,leave,T53-D04,full,loaded 1200; on the floor not loaded 0; P d4 13:15; U d4 13:45
+4735.0,d4 12:55,Dispatch,leave,T51-D04,full,loaded 1200; on the floor not loaded 0; P d4 13:15; U d4 13:45
+4735.0,d4 12:55,Dispatch,leave,T50-D04,full,loaded 1200; on the floor not loaded 0; P d4 13:15; U d4 13:45
+4755.0,d4 13:15,Dispatch,leave,T49-D04,ready (reports),loaded 1052; on the floor not loaded 0; P d4 13:15; U d4 13:45
+4770.0,d4 13:30,Dispatch,leave,T52-D04,ready (reports),loaded 1192; on the floor not loaded 0; P d4 13:15; U d4 13:45
+4795.0,d4 13:55,Dispatch,D4,T61-D04,loader of door 7 helps,at risk 148; with help 0; window d4 13:58-15:05 (67 min at 1.8 x 12/min)
+4795.0,d4 13:55,Dispatch,leave,T58-D04,full,loaded 1200; on the floor not loaded 0; P d4 14:15; U d4 14:45
+4799.0,d4 13:59,Dispatch,leave,T57-D04,full,loaded 1200; on the floor not loaded 0; P d4 14:15; U d4 14:45
+4803.0,d4 14:03,Dispatch,leave,T55-D04,full,loaded 1200; on the floor not loaded 0; P d4 14:15; U d4 14:45
+4815.0,d4 14:15,Dispatch,leave,T56-D04,ready (reports),loaded 786; on the floor not loaded 0; P d4 14:15; U d4 14:45
+4815.0,d4 14:15,Dispatch,leave,T59-D04,ready (reports),loaded 1187; on the floor not loaded 0; P d4 14:15; U d4 14:45
+4815.0,d4 14:15,Dispatch,leave,T60-D04,ready (reports),loaded 1185; on the floor not loaded 0; P d4 14:15; U d4 14:45
+4820.0,d4 14:20,Dispatch,D4,T61-D04,help ends: risk cleared,
+4845.0,d4 14:45,Dispatch,leave,T54-D04,limit U,loaded 726; on the floor not loaded 37; P d4 14:15; U d4 14:45
+4855.0,d4 14:55,Dispatch,leave,T62-D04,full,loaded 1200; on the floor not loaded 0; P d4 15:15; U d4 15:45
+4855.0,d4 14:55,Dispatch,leave,T63-D04,full,loaded 1200; on the floor not loaded 0; P d4 15:15; U d4 15:45
+4855.0,d4 14:55,Dispatch,leave,T64-D04,full,loaded 1200; on the floor not loaded 0; P d4 15:15; U d4 15:45
+4855.0,d4 14:55,Dispatch,leave,T66-D04,full,loaded 1200; on the floor not loaded 0; P d4 15:15; U d4 15:45
+4862.0,d4 15:02,Dispatch,leave,T61-D04,full,loaded 1200; on the floor not loaded 0; P d4 14:45; U d4 15:05
+4890.0,d4 15:30,Dispatch,leave,T65-D04,ready (reports),loaded 1116; on the floor not loaded 0; P d4 15:15; U d4 15:45
+4915.0,d4 15:55,Dispatch,leave,T68-D04,full,loaded 1200; on the floor not loaded 0; P d4 16:15; U d4 16:45
+4915.0,d4 15:55,Dispatch,leave,T71-D04,full,loaded 1200; on the floor not loaded 0; P d4 16:15; U d4 16:45
+4915.0,d4 15:55,Dispatch,leave,T70-D04,full,loaded 1200; on the floor not loaded 0; P d4 16:15; U d4 16:45
+4920.0,d4 16:00,Dispatch,D4,T81-D04,loader of door 2 helps,at risk 78; with help 78; window d4 16:03-17:12 (69 min at 1.8 x 12/min)
+4949.0,d4 16:29,Dispatch,leave,T67-D04,full,loaded 1200; on the floor not loaded 0; P d4 16:15; U d4 16:45
+4949.0,d4 16:29,Dispatch,leave,T73-D04,ready (reports),loaded 925; on the floor not loaded 0; P d4 16:15; U d4 16:45
+4950.0,d4 16:30,Dispatch,leave,T72-D04,ready (reports),loaded 1175; on the floor not loaded 0; P d4 16:15; U d4 16:45
+4954.0,d4 16:34,Dispatch,leave,T69-D04,ready (reports),loaded 1086; on the floor not loaded 0; P d4 16:15; U d4 16:45
+4975.0,d4 16:55,Dispatch,leave,T76-D04,full,loaded 1200; on the floor not loaded 0; P d4 17:15; U d4 17:45
+4975.0,d4 16:55,Dispatch,leave,T75-D04,full,loaded 1200; on the floor not loaded 0; P d4 17:15; U d4 17:45
+4975.0,d4 16:55,Dispatch,leave,T77-D04,full,loaded 1200; on the floor not loaded 0; P d4 17:15; U d4 17:45
+4995.0,d4 17:15,Dispatch,D4,T81-D04,loader of door 4 helps,at risk 76; with help 0; window d4 17:18-17:50 (32 min at 1.8 x 12/min)
+4995.0,d4 17:15,Dispatch,leave,T74-D04,ready (reports),loaded 331; on the floor not loaded 0; P d4 17:15; U d4 17:45
+5010.0,d4 17:30,Dispatch,leave,T79-D04,ready (reports),loaded 935; on the floor not loaded 0; P d4 17:15; U d4 17:45
+5010.0,d4 17:30,Dispatch,leave,T78-D04,ready (reports),loaded 1044; on the floor not loaded 0; P d4 17:15; U d4 17:45
+5018.0,d4 17:38,Dispatch,leave,T80-D04,ready (reports),loaded 1181; on the floor not loaded 0; P d4 17:15; U d4 17:45
+5025.0,d4 17:45,Dispatch,D4,T81-D04,help ends: risk cleared,
+5030.0,d4 17:50,Dispatch,leave,T81-D04,limit U,loaded 705; on the floor not loaded 97; P d4 17:45; U d4 17:50
+5035.0,d4 17:55,Dispatch,leave,T82-D04,full,loaded 1200; on the floor not loaded 0; P d4 18:15; U d4 18:45
+5035.0,d4 17:55,Dispatch,leave,T85-D04,full,loaded 1200; on the floor not loaded 0; P d4 18:15; U d4 18:45
+5035.0,d4 17:55,Dispatch,leave,T84-D04,full,loaded 1200; on the floor not loaded 0; P d4 18:15; U d4 18:45
+5075.0,d4 18:35,Dispatch,leave,T86-D04,limit U,loaded 413; on the floor not loaded 99; P d4 18:15; U d4 18:35
+5085.0,d4 18:45,Dispatch,leave,T83-D04,limit U,loaded 874; on the floor not loaded 237; P d4 18:15; U d4 18:45
+5095.0,d4 18:55,Dispatch,leave,T87-D04,full,loaded 1200; on the floor not loaded 0; P d4 19:15; U d4 19:45
+5095.0,d4 18:55,Dispatch,leave,T88-D04,full,loaded 1200; on the floor not loaded 0; P d4 19:15; U d4 19:45
+5095.0,d4 18:55,Dispatch,leave,T90-D04,full,loaded 1200; on the floor not loaded 0; P d4 19:15; U d4 19:45
+5095.0,d4 18:55,Dispatch,leave,T93-D04,full,loaded 1200; on the floor not loaded 0; P d4 19:15; U d4 19:45
+5105.0,d4 19:05,Dispatch,leave,T89-D04,full,loaded 1200; on the floor not loaded 0; P d4 19:15; U d4 19:45
+5130.0,d4 19:30,Dispatch,D4,T100-D04,loader of door 18 helps,at risk 217; with help 72; window d4 19:33-21:05 (92 min at 1.8 x 12/min)
+5133.0,d4 19:33,Dispatch,leave,T91-D04,ready (reports),loaded 723; on the floor not loaded 0; P d4 19:15; U d4 19:45
+5145.0,d4 19:45,Dispatch,leave,T92-D04,limit U,loaded 588; on the floor not loaded 25; P d4 19:15; U d4 19:45
+5155.0,d4 19:55,Dispatch,leave,T97-D04,full,loaded 1200; on the floor not loaded 0; P d4 20:15; U d4 20:45
+5155.0,d4 19:55,Dispatch,leave,T98-D04,full,loaded 1200; on the floor not loaded 0; P d4 20:15; U d4 20:45
+5165.0,d4 20:05,Dispatch,leave,T94-D04,limit U,loaded 975; on the floor not loaded 94; P d4 20:00; U d4 20:05
+5188.0,d4 20:28,Dispatch,leave,T99-D04,ready (reports),loaded 785; on the floor not loaded 0; P d4 20:15; U d4 20:45
+5191.0,d4 20:31,Dispatch,leave,T95-D04,ready (reports),loaded 612; on the floor not loaded 0; P d4 20:15; U d4 20:45
+5205.0,d4 20:45,Dispatch,leave,T96-D04,limit U,loaded 1138; on the floor not loaded 9; P d4 20:15; U d4 20:45
+5210.0,d4 20:50,Dispatch,D6,T112-D04,move on to station 2 of 2,loader idle 5.0 min; station 1 waits for 289 parcels; 121 parcels of station 2 on the floor
+5215.0,d4 20:55,Dispatch,leave,T104-D04,full,loaded 1200; on the floor not loaded 0; P d4 21:15; U d4 21:45
+5215.0,d4 20:55,Dispatch,leave,T103-D04,full,loaded 1200; on the floor not loaded 0; P d4 21:15; U d4 21:45
+5215.0,d4 20:55,Dispatch,leave,T105-D04,full,loaded 1200; on the floor not loaded 0; P d4 21:15; U d4 21:45
+5223.0,d4 21:03,Dispatch,leave,T101-D04,ready (reports),loaded 1147; on the floor not loaded 0; P d4 20:45; U d4 21:05
+5225.0,d4 21:05,Dispatch,leave,T100-D04,limit U,loaded 1024; on the floor not loaded 84; P d4 20:45; U d4 21:05
+5248.0,d4 21:28,Dispatch,leave,T102-D04,full,loaded 1200; on the floor not loaded 0; P d4 21:15; U d4 21:45
+5259.0,d4 21:39,Dispatch,leave,T106-D04,ready (reports),loaded 1085; on the floor not loaded 0; P d4 21:15; U d4 21:45
+5275.0,d4 21:55,Dispatch,leave,T111-D04,full,loaded 1200; on the floor not loaded 0; P d4 22:15; U d4 22:45
+5275.0,d4 21:55,Dispatch,leave,T110-D04,full,loaded 1200; on the floor not loaded 0; P d4 22:15; U d4 22:45
+5308.0,d4 22:28,Dispatch,leave,T108-D04,ready (reports),loaded 995; on the floor not loaded 0; P d4 22:15; U d4 22:45
+5325.0,d4 22:45,Dispatch,leave,T109-D04,limit U,loaded 551; on the floor not loaded 271; P d4 22:15; U d4 22:45
+5325.0,d4 22:45,Dispatch,leave,T107-D04,limit U,loaded 679; on the floor not loaded 16; P d4 22:15; U d4 22:45
+5335.0,d4 22:55,Dispatch,leave,T113-D04,full,loaded 1200; on the floor not loaded 0; P d4 23:15; U d4 23:45
+5335.0,d4 22:55,Dispatch,leave,T114-D04,full,loaded 1200; on the floor not loaded 0; P d4 23:15; U d4 23:45
+5335.0,d4 22:55,Dispatch,leave,T115-D04,full,loaded 1200; on the floor not loaded 0; P d4 23:15; U d4 23:45
+5335.0,d4 22:55,Dispatch,leave,T118-D04,full,loaded 1200; on the floor not loaded 0; P d4 23:15; U d4 23:45
+5335.0,d4 22:55,Dispatch,leave,T117-D04,full,loaded 1200; on the floor not loaded 0; P d4 23:15; U d4 23:45
+5345.0,d4 23:05,Dispatch,leave,T112-D04,limit U,loaded 886; on the floor not loaded 10; P d4 22:45; U d4 23:05
+5367.0,d4 23:27,Dispatch,leave,T116-D04,ready (reports),loaded 97; on the floor not loaded 0; P d4 23:15; U d4 23:45
+5389.189,d4 23:49,Dispatch,D6,T128-D04,move on to station 2 of 2,loader idle 64.2 min; station 1 waits for 104 parcels; 1 parcels of station 2 on the floor
+5395.0,d4 23:55,Dispatch,leave,T121-D04,full,loaded 1200; on the floor not loaded 0; P d4 00:15; U d4 00:45
+5395.0,d4 23:55,Dispatch,leave,T124-D04,full,loaded 1200; on the floor not loaded 0; P d4 00:15; U d4 00:45
+5395.0,d4 23:55,Dispatch,leave,T127-D04,full,loaded 1200; on the floor not loaded 0; P d4 00:15; U d4 00:45
+5403.0,d4 00:03,Dispatch,leave,T119-D04,ready (reports),loaded 1177; on the floor not loaded 0; P d4 00:00; U d4 00:05
+5429.0,d4 00:29,Dispatch,leave,T125-D04,ready (reports),loaded 1147; on the floor not loaded 0; P d4 00:15; U d4 00:35
+5434.0,d4 00:34,Dispatch,leave,T123-D04,ready (reports),loaded 617; on the floor not loaded 0; P d4 00:15; U d4 00:45
+5445.0,d4 00:45,Dispatch,leave,T120-D04,limit U,loaded 337; on the floor not loaded 14; P d4 00:15; U d4 00:45
+5445.0,d4 00:45,Dispatch,leave,T122-D04,limit U,loaded 1080; on the floor not loaded 50; P d4 00:15; U d4 00:45
+5445.0,d4 00:45,Dispatch,leave,T126-D04,limit U,loaded 311; on the floor not loaded 38; P d4 00:15; U d4 00:45
+5455.0,d4 00:55,Dispatch,leave,T130-D04,full,loaded 1200; on the floor not loaded 0; P d4 01:15; U d4 01:45
+5488.9,d4 01:28,Dispatch,leave,T128-D04,limit U,loaded 238; on the floor not loaded 119; P d4 00:45; U d4 01:28
+5493.0,d4 01:33,Dispatch,leave,T129-D04,ready (reports),loaded 47; on the floor not loaded 0; P d4 01:15; U d4 01:45
+5500.0,d4 01:40,Dispatch,leave,T131-D04,full,loaded 1200; on the floor not loaded 0; P d4 02:00; U d4 02:05
+5515.0,d4 01:55,Dispatch,leave,T133-D04,full,loaded 1200; on the floor not loaded 0; P d4 02:15; U d4 02:45
+5515.0,d4 01:55,Dispatch,leave,T134-D04,full,loaded 1200; on the floor not loaded 0; P d4 02:15; U d4 02:45
+5515.0,d4 01:55,Dispatch,leave,T139-D04,full,loaded 1200; on the floor not loaded 0; P d4 02:15; U d4 02:45
+5515.0,d4 01:55,Dispatch,leave,T141-D04,full,loaded 1200; on the floor not loaded 0; P d4 02:15; U d4 02:45
+5515.0,d4 01:55,Dispatch,leave,T138-D04,full,loaded 1200; on the floor not loaded 0; P d4 02:15; U d4 02:45
+5535.0,d4 02:15,Dispatch,leave,T140-D04,ready (reports),loaded 60; on the floor not loaded 0; P d4 02:15; U d4 02:45
+5545.0,d4 02:25,Dispatch,leave,T142-D04,full,loaded 1200; on the floor not loaded 0; P d4 02:45; U d4 03:05
+5550.0,d4 02:30,Dispatch,leave,T137-D04,ready (reports),loaded 138; on the floor not loaded 0; P d4 02:15; U d4 02:45
+5557.0,d4 02:37,Dispatch,leave,T135-D04,ready (reports),loaded 1182; on the floor not loaded 0; P d4 02:15; U d4 02:45
+5565.0,d4 02:45,Dispatch,leave,T136-D04,limit U,loaded 539; on the floor not loaded 40; P d4 02:15; U d4 02:45
+5565.0,d4 02:45,Dispatch,leave,T132-D04,limit U,loaded 74; on the floor not loaded 69; P d4 02:15; U d4 02:45
+5631.0,d4 03:51,Dispatch,leave,T143-D04,ready (reports),loaded 1; on the floor not loaded 0; P d4 03:45; U d4 04:05
+5635.0,d4 03:55,Dispatch,leave,T145-D04,full,loaded 1200; on the floor not loaded 0; P d4 04:15; U d4 04:45
+5635.0,d4 03:55,Dispatch,leave,T150-D04,full,loaded 1200; on the floor not loaded 0; P d4 04:15; U d4 04:45
+5635.0,d4 03:55,Dispatch,leave,T151-D04,full,loaded 1200; on the floor not loaded 0; P d4 04:15; U d4 04:45
+5635.0,d4 03:55,Dispatch,leave,T153-D04,full,loaded 1200; on the floor not loaded 0; P d4 04:15; U d4 04:45
+5635.0,d4 03:55,Dispatch,leave,T146-D04,full,loaded 1200; on the floor not loaded 0; P d4 04:15; U d4 04:45
+5664.043,d4 04:24,Dispatch,leave,T147-D04,full,loaded 1200; on the floor not loaded 0; P d4 04:15; U d4 04:45
+5672.0,d4 04:32,Dispatch,leave,T144-D04,ready (reports),loaded 1176; on the floor not loaded 0; P d4 04:15; U d4 04:45
+5675.0,d4 04:35,Dispatch,leave,T149-D04,limit U,loaded 350; on the floor not loaded 89; P d4 04:15; U d4 04:35
+5675.0,d4 04:35,Dispatch,leave,T152-D04,limit U,loaded 73; on the floor not loaded 21; P d4 04:15; U d4 04:35
+5675.26,d4 04:35,Dispatch,D6,T01-D05,move on to station 2 of 2,loader idle 35.3 min; station 1 waits for 879 parcels; 1 parcels of station 2 on the floor
+5685.0,d4 04:45,Dispatch,leave,T148-D04,limit U,loaded 230; on the floor not loaded 108; P d4 04:15; U d4 04:45
+5685.0,d4 04:45,Dispatch,D4,T11-D05,loader of door 10 helps,at risk 14; with help 0; window d4 04:48-07:05 (137 min at 1.8 x 12/min)
+5695.0,d4 04:55,Dispatch,leave,T154-D04,full,loaded 1200; on the floor not loaded 0; P d4 05:15; U d4 05:45
+5705.0,d4 05:05,Dispatch,D4,T11-D05,help ends: risk cleared,
+5725.0,d4 05:25,Dispatch,leave,T155-D04,full,loaded 1200; on the floor not loaded 0; P d4 05:45; U d5 06:29
+5755.0,d4 05:55,Dispatch,leave,T04-D05,full,loaded 1200; on the floor not loaded 0; P d5 06:15; U d5 06:45
+5755.0,d4 05:55,Dispatch,leave,T05-D05,full,loaded 1200; on the floor not loaded 0; P d5 06:15; U d5 06:45
+5755.0,d4 05:55,Dispatch,leave,T03-D05,full,loaded 1200; on the floor not loaded 0; P d5 06:15; U d5 06:45
+5755.0,d4 05:55,Dispatch,leave,T07-D05,full,loaded 1200; on the floor not loaded 0; P d5 06:15; U d5 06:45
+5755.0,d4 05:55,Dispatch,leave,T06-D05,full,loaded 1200; on the floor not loaded 0; P d5 06:15; U d5 06:45
+5777.0,d5 06:17,Dispatch,leave,T09-D05,ready (reports),loaded 3; on the floor not loaded 0; P d5 06:15; U d5 06:35
+5785.0,d5 06:25,Dispatch,leave,T12-D05,full,loaded 1200; on the floor not loaded 0; P d5 06:45; U d5 07:05
+5790.0,d5 06:30,Dispatch,leave,T01-D05,limit U,loaded 833; on the floor not loaded 372; P d5 06:00; U d5 06:30
+5790.0,d5 06:30,Dispatch,leave,T02-D05,ready (reports),loaded 9; on the floor not loaded 0; P d5 06:15; U d5 06:45
+5800.0,d5 06:40,Dispatch,leave,T13-D05,full,loaded 1200; on the floor not loaded 0; P d5 07:00; U d5 07:05
+5805.0,d5 06:45,Dispatch,leave,T10-D05,limit U,loaded 38; on the floor not loaded 24; P d5 06:15; U d5 06:45
+5805.0,d5 06:45,Dispatch,leave,T08-D05,limit U,loaded 255; on the floor not loaded 16; P d5 06:15; U d5 06:45
+5815.0,d5 06:55,Dispatch,leave,T15-D05,full,loaded 1200; on the floor not loaded 0; P d5 07:15; U d5 07:45
+5825.0,d5 07:05,Dispatch,leave,T11-D05,limit U,loaded 336; on the floor not loaded 1387; P d5 06:45; U d5 07:05
+5865.0,d5 07:45,Dispatch,leave,T16-D05,limit U,loaded 434; on the floor not loaded 248; P d5 07:15; U d5 07:45
+5875.0,d5 07:55,Dispatch,leave,T17-D05,full,loaded 1200; on the floor not loaded 0; P d5 08:15; U d5 08:45
+5878.3,d5 07:58,Dispatch,leave,T14-D05,limit U,loaded 1176; on the floor not loaded 1; P d5 07:15; U d5 07:58
+5890.656,d5 08:10,Dispatch,D6,T18-D05,move on to station 2 of 2,loader idle 7.5 min; station 1 waits for 785 parcels; 1 parcels of station 2 on the floor
+5920.0,d5 08:40,Dispatch,leave,T19-D05,full,loaded 1200; on the floor not loaded 0; P d5 09:00; U d5 09:05
+5927.0,d5 08:47,Dispatch,leave,T18-D05,ready (reports),loaded 14; on the floor not loaded 0; P d5 08:45; U d5 09:05
+5935.0,d5 08:55,Dispatch,leave,T20-D05,full,loaded 1200; on the floor not loaded 0; P d5 09:15; U d5 09:45
+5935.0,d5 08:55,Dispatch,leave,T21-D05,full,loaded 1200; on the floor not loaded 0; P d5 09:15; U d5 09:45
+5935.0,d5 08:55,Dispatch,leave,T22-D05,full,loaded 1200; on the floor not loaded 0; P d5 09:15; U d5 09:45
+5935.0,d5 08:55,Dispatch,leave,T29-D05,full,loaded 1200; on the floor not loaded 0; P d5 09:15; U d5 09:45
+5935.0,d5 08:55,Dispatch,leave,T26-D05,full,loaded 1200; on the floor not loaded 0; P d5 09:15; U d5 09:45
+5946.006,d5 09:06,Dispatch,leave,T27-D05,full,loaded 1200; on the floor not loaded 0; P d5 09:15; U d5 09:45
+5965.86,d5 09:25,Dispatch,D6,T31-D05,move on to station 2 of 2,loader idle 5.0 min; station 1 waits for 213 parcels; 777 parcels of station 2 on the floor
+5985.0,d5 09:45,Dispatch,leave,T25-D05,limit U,loaded 0; on the floor not loaded 9; P d5 09:15; U d5 09:45
+5985.0,d5 09:45,Dispatch,leave,T24-D05,limit U,loaded 1137; on the floor not loaded 573; P d5 09:15; U d5 09:45
+5985.0,d5 09:45,Dispatch,leave,T28-D05,limit U,loaded 541; on the floor not loaded 638; P d5 09:15; U d5 09:45
+5985.0,d5 09:45,Dispatch,leave,T23-D05,limit U,loaded 965; on the floor not loaded 155; P d5 09:15; U d5 09:45
+6028.0,d5 10:28,Dispatch,leave,T30-D05,ready (reports),loaded 222; on the floor not loaded 0; P d5 10:15; U d5 10:45
+6055.0,d5 10:55,Dispatch,leave,T34-D05,full,loaded 1200; on the floor not loaded 0; P d5 11:15; U d5 11:45
+6055.0,d5 10:55,Dispatch,leave,T33-D05,full,loaded 1200; on the floor not loaded 0; P d5 11:15; U d5 11:45
+6055.0,d5 10:55,Dispatch,leave,T32-D05,full,loaded 1200; on the floor not loaded 0; P d5 11:15; U d5 11:45
+6055.0,d5 10:55,Dispatch,leave,T36-D05,full,loaded 1200; on the floor not loaded 0; P d5 11:15; U d5 11:45
+6055.0,d5 10:55,Dispatch,leave,T37-D05,full,loaded 1200; on the floor not loaded 0; P d5 11:15; U d5 11:45
+6055.0,d5 10:55,Dispatch,leave,T38-D05,full,loaded 1200; on the floor not loaded 0; P d5 11:15; U d5 11:45
+6055.0,d5 10:55,Dispatch,leave,T41-D05,full,loaded 1200; on the floor not loaded 0; P d5 11:15; U d5 11:45
+6065.0,d5 11:05,Dispatch,leave,T31-D05,limit U,loaded 1140; on the floor not loaded 235; P d5 10:45; U d5 11:05
+6075.0,d5 11:15,Dispatch,leave,T35-D05,ready (reports),loaded 593; on the floor not loaded 0; P d5 11:15; U d5 11:45
+6105.0,d5 11:45,Dispatch,leave,T39-D05,limit U,loaded 682; on the floor not loaded 12; P d5 11:15; U d5 11:45
+6105.0,d5 11:45,Dispatch,leave,T40-D05,limit U,loaded 849; on the floor not loaded 144; P d5 11:15; U d5 11:45
+6135.0,d5 12:15,Dispatch,leave,T43-D05,ready (reports),loaded 215; on the floor not loaded 0; P d5 12:15; U d5 12:45
+6160.0,d5 12:40,Dispatch,leave,T44-D05,full,loaded 1200; on the floor not loaded 0; P d5 13:00; U d5 13:05
+6165.0,d5 12:45,Dispatch,leave,T42-D05,limit U,loaded 145; on the floor not loaded 3; P d5 12:15; U d5 12:45
+6175.0,d5 12:55,Dispatch,leave,T46-D05,full,loaded 1200; on the floor not loaded 0; P d5 13:15; U d5 13:45
+6175.0,d5 12:55,Dispatch,leave,T47-D05,full,loaded 1200; on the floor not loaded 0; P d5 13:15; U d5 13:45
+6175.0,d5 12:55,Dispatch,leave,T53-D05,full,loaded 1200; on the floor not loaded 0; P d5 13:15; U d5 13:45
+6175.0,d5 12:55,Dispatch,leave,T51-D05,full,loaded 1200; on the floor not loaded 0; P d5 13:15; U d5 13:45
+6175.0,d5 12:55,Dispatch,leave,T50-D05,full,loaded 1200; on the floor not loaded 0; P d5 13:15; U d5 13:45
+6207.0,d5 13:27,Dispatch,leave,T49-D05,ready (reports),loaded 850; on the floor not loaded 0; P d5 13:15; U d5 13:45
+6208.0,d5 13:28,Dispatch,leave,T48-D05,full,loaded 1200; on the floor not loaded 0; P d5 13:15; U d5 13:45
+6225.0,d5 13:45,Dispatch,leave,T45-D05,limit U,loaded 195; on the floor not loaded 413; P d5 13:15; U d5 13:45
+6225.0,d5 13:45,Dispatch,leave,T52-D05,limit U,loaded 231; on the floor not loaded 1108; P d5 13:15; U d5 13:45
+6235.0,d5 13:55,Dispatch,leave,T56-D05,full,loaded 1200; on the floor not loaded 0; P d5 14:15; U d5 14:45
+6235.0,d5 13:55,Dispatch,leave,T57-D05,full,loaded 1200; on the floor not loaded 0; P d5 14:15; U d5 14:45
+6235.0,d5 13:55,Dispatch,leave,T58-D05,full,loaded 1200; on the floor not loaded 0; P d5 14:15; U d5 14:45
+6255.0,d5 14:15,Dispatch,leave,T60-D05,ready (reports),loaded 303; on the floor not loaded 0; P d5 14:15; U d5 14:45
+6274.0,d5 14:34,Dispatch,leave,T55-D05,ready (reports),loaded 1167; on the floor not loaded 0; P d5 14:15; U d5 14:45
+6285.0,d5 14:45,Dispatch,leave,T54-D05,limit U,loaded 129; on the floor not loaded 317; P d5 14:15; U d5 14:45
+6285.0,d5 14:45,Dispatch,leave,T59-D05,limit U,loaded 500; on the floor not loaded 220; P d5 14:15; U d5 14:45
+6292.0,d5 14:52,Dispatch,leave,T61-D05,ready (reports),loaded 1181; on the floor not loaded 0; P d5 14:45; U d5 15:05
+6295.0,d5 14:55,Dispatch,leave,T62-D05,full,loaded 1200; on the floor not loaded 0; P d5 15:15; U d5 15:45
+6295.0,d5 14:55,Dispatch,leave,T63-D05,full,loaded 1200; on the floor not loaded 0; P d5 15:15; U d5 15:45
+6295.0,d5 14:55,Dispatch,leave,T64-D05,full,loaded 1200; on the floor not loaded 0; P d5 15:15; U d5 15:45
+6295.0,d5 14:55,Dispatch,leave,T66-D05,full,loaded 1200; on the floor not loaded 0; P d5 15:15; U d5 15:45
+6345.0,d5 15:45,Dispatch,leave,T65-D05,limit U,loaded 337; on the floor not loaded 188; P d5 15:15; U d5 15:45
+6345.0,d5 15:45,Dispatch,D4,T81-D05,loader of door 3 helps,at risk 47; with help 47; window d5 15:48-17:12 (84 min at 1.8 x 12/min)
+6355.0,d5 15:55,Dispatch,leave,T69-D05,full,loaded 1200; on the floor not loaded 0; P d5 16:15; U d5 16:45
+6355.0,d5 15:55,Dispatch,leave,T71-D05,full,loaded 1200; on the floor not loaded 0; P d5 16:15; U d5 16:45
+6355.0,d5 15:55,Dispatch,leave,T70-D05,full,loaded 1200; on the floor not loaded 0; P d5 16:15; U d5 16:45
+6391.0,d5 16:31,Dispatch,leave,T68-D05,ready (reports),loaded 1199; on the floor not loaded 0; P d5 16:15; U d5 16:45
+6405.0,d5 16:45,Dispatch,leave,T67-D05,limit U,loaded 0; on the floor not loaded 788; P d5 16:15; U d5 16:45
+6405.0,d5 16:45,Dispatch,leave,T72-D05,limit U,loaded 169; on the floor not loaded 79; P d5 16:15; U d5 16:45
+6405.0,d5 16:45,Dispatch,leave,T73-D05,limit U,loaded 50; on the floor not loaded 96; P d5 16:15; U d5 16:45
+6415.0,d5 16:55,Dispatch,leave,T76-D05,full,loaded 1200; on the floor not loaded 0; P d5 17:15; U d5 17:45
+6415.0,d5 16:55,Dispatch,leave,T75-D05,full,loaded 1200; on the floor not loaded 0; P d5 17:15; U d5 17:45
+6415.0,d5 16:55,Dispatch,leave,T80-D05,full,loaded 1200; on the floor not loaded 0; P d5 17:15; U d5 17:45
+6415.0,d5 16:55,Dispatch,leave,T77-D05,full,loaded 1200; on the floor not loaded 0; P d5 17:15; U d5 17:45
+6435.0,d5 17:15,Dispatch,D4,T81-D05,loader of door 4 helps,at risk 34; with help 0; window d5 17:18-17:50 (32 min at 1.8 x 12/min)
+6435.0,d5 17:15,Dispatch,leave,T79-D05,ready (reports),loaded 0; on the floor not loaded 0; P d5 17:15; U d5 17:45
+6460.0,d5 17:40,Dispatch,D4,T81-D05,help ends: risk cleared,
+6465.0,d5 17:45,Dispatch,leave,T74-D05,limit U,loaded 98; on the floor not loaded 78; P d5 17:15; U d5 17:45
+6465.0,d5 17:45,Dispatch,leave,T78-D05,limit U,loaded 241; on the floor not loaded 24; P d5 17:15; U d5 17:45
+6470.0,d5 17:50,Dispatch,leave,T81-D05,limit U,loaded 1061; on the floor not loaded 66; P d5 17:45; U d5 17:50
+6475.0,d5 17:55,Dispatch,leave,T85-D05,full,loaded 1200; on the floor not loaded 0; P d5 18:15; U d5 18:45
+6475.0,d5 17:55,Dispatch,leave,T84-D05,full,loaded 1200; on the floor not loaded 0; P d5 18:15; U d5 18:45
+6485.0,d5 18:05,Dispatch,D6,T94-D05,move on to station 2 of 2,loader idle 5.0 min; station 1 waits for 518 parcels; 290 parcels of station 2 on the floor
+6505.0,d5 18:25,Dispatch,leave,T82-D05,full,loaded 1200; on the floor not loaded 0; P d5 18:15; U d5 18:45
+6515.0,d5 18:35,Dispatch,leave,T86-D05,limit U,loaded 0; on the floor not loaded 151; P d5 18:15; U d5 18:35
+6525.0,d5 18:45,Dispatch,leave,T83-D05,limit U,loaded 909; on the floor not loaded 85; P d5 18:15; U d5 18:45
+6530.0,d5 18:50,Dispatch,D6,T101-D05,move on to station 2 of 2,loader idle 5.0 min; station 1 waits for 310 parcels; 681 parcels of station 2 on the floor
+6535.0,d5 18:55,Dispatch,leave,T88-D05,full,loaded 1200; on the floor not loaded 0; P d5 19:15; U d5 19:45
+6535.0,d5 18:55,Dispatch,leave,T89-D05,full,loaded 1200; on the floor not loaded 0; P d5 19:15; U d5 19:45
+6535.0,d5 18:55,Dispatch,leave,T90-D05,full,loaded 1200; on the floor not loaded 0; P d5 19:15; U d5 19:45
+6579.0,d5 19:39,Dispatch,leave,T93-D05,ready (reports),loaded 1185; on the floor not loaded 0; P d5 19:15; U d5 19:45
+6585.0,d5 19:45,Dispatch,leave,T87-D05,limit U,loaded 739; on the floor not loaded 176; P d5 19:15; U d5 19:45
+6585.0,d5 19:45,Dispatch,leave,T92-D05,limit U,loaded 241; on the floor not loaded 151; P d5 19:15; U d5 19:45
+6585.0,d5 19:45,Dispatch,leave,T91-D05,limit U,loaded 0; on the floor not loaded 750; P d5 19:15; U d5 19:45
+6595.0,d5 19:55,Dispatch,leave,T97-D05,full,loaded 1200; on the floor not loaded 0; P d5 20:15; U d5 20:45
+6595.0,d5 19:55,Dispatch,leave,T98-D05,full,loaded 1200; on the floor not loaded 0; P d5 20:15; U d5 20:45
+6605.0,d5 20:05,Dispatch,leave,T94-D05,limit U,loaded 1049; on the floor not loaded 124; P d5 20:00; U d5 20:05
+6645.0,d5 20:45,Dispatch,leave,T95-D05,limit U,loaded 0; on the floor not loaded 360; P d5 20:15; U d5 20:45
+6645.0,d5 20:45,Dispatch,leave,T96-D05,limit U,loaded 923; on the floor not loaded 327; P d5 20:15; U d5 20:45
+6645.0,d5 20:45,Dispatch,leave,T99-D05,limit U,loaded 0; on the floor not loaded 531; P d5 20:15; U d5 20:45
+6655.0,d5 20:55,Dispatch,leave,T104-D05,full,loaded 1200; on the floor not loaded 0; P d5 21:15; U d5 21:45
+6655.0,d5 20:55,Dispatch,leave,T103-D05,full,loaded 1200; on the floor not loaded 0; P d5 21:15; U d5 21:45
+6655.0,d5 20:55,Dispatch,leave,T105-D05,full,loaded 1200; on the floor not loaded 0; P d5 21:15; U d5 21:45
+6665.0,d5 21:05,Dispatch,leave,T100-D05,limit U,loaded 772; on the floor not loaded 241; P d5 20:45; U d5 21:05
+6665.0,d5 21:05,Dispatch,leave,T101-D05,limit U,loaded 756; on the floor not loaded 384; P d5 20:45; U d5 21:05
+6678.256,d5 21:18,Dispatch,D6,T112-D05,move on to station 2 of 2,loader idle 33.3 min; station 1 waits for 995 parcels; 1 parcels of station 2 on the floor
+6705.0,d5 21:45,Dispatch,leave,T102-D05,limit U,loaded 520; on the floor not loaded 377; P d5 21:15; U d5 21:45
+6705.0,d5 21:45,Dispatch,leave,T106-D05,limit U,loaded 275; on the floor not loaded 349; P d5 21:15; U d5 21:45
+6715.0,d5 21:55,Dispatch,leave,T111-D05,full,loaded 1200; on the floor not loaded 0; P d5 22:15; U d5 22:45
+6715.0,d5 21:55,Dispatch,leave,T110-D05,full,loaded 1200; on the floor not loaded 0; P d5 22:15; U d5 22:45
+6765.0,d5 22:45,Dispatch,leave,T108-D05,limit U,loaded 885; on the floor not loaded 51; P d5 22:15; U d5 22:45
+6765.0,d5 22:45,Dispatch,leave,T109-D05,limit U,loaded 537; on the floor not loaded 126; P d5 22:15; U d5 22:45
+6765.0,d5 22:45,Dispatch,leave,T107-D05,limit U,loaded 336; on the floor not loaded 47; P d5 22:15; U d5 22:45
+6775.0,d5 22:55,Dispatch,leave,T114-D05,full,loaded 1200; on the floor not loaded 0; P d5 23:15; U d5 23:45
+6775.0,d5 22:55,Dispatch,leave,T115-D05,full,loaded 1200; on the floor not loaded 0; P d5 23:15; U d5 23:45
+6775.0,d5 22:55,Dispatch,leave,T118-D05,full,loaded 1200; on the floor not loaded 0; P d5 23:15; U d5 23:45
+6775.0,d5 22:55,Dispatch,leave,T117-D05,full,loaded 1200; on the floor not loaded 0; P d5 23:15; U d5 23:45
+6785.0,d5 23:05,Dispatch,leave,T112-D05,limit U,loaded 482; on the floor not loaded 18; P d5 22:45; U d5 23:05
+6820.0,d5 23:40,Dispatch,leave,T119-D05,full,loaded 1200; on the floor not loaded 0; P d5 00:00; U d5 00:05
+6825.0,d5 23:45,Dispatch,leave,T113-D05,limit U,loaded 906; on the floor not loaded 251; P d5 23:15; U d5 23:45
+6825.0,d5 23:45,Dispatch,leave,T116-D05,limit U,loaded 0; on the floor not loaded 955; P d5 23:15; U d5 23:45
+6827.856,d5 23:47,Dispatch,D6,T128-D05,move on to station 2 of 2,loader idle 62.9 min; station 1 waits for 564 parcels; 1 parcels of station 2 on the floor
+6835.0,d5 23:55,Dispatch,leave,T121-D05,full,loaded 1200; on the floor not loaded 0; P d5 00:15; U d5 00:45
+6835.0,d5 23:55,Dispatch,leave,T124-D05,full,loaded 1200; on the floor not loaded 0; P d5 00:15; U d5 00:45
+6839.0,d5 23:59,Dispatch,leave,T125-D05,full,loaded 1200; on the floor not loaded 0; P d5 00:15; U d5 00:35
+6885.0,d5 00:45,Dispatch,leave,T120-D05,limit U,loaded 197; on the floor not loaded 734; P d5 00:15; U d5 00:45
+6885.0,d5 00:45,Dispatch,leave,T123-D05,limit U,loaded 532; on the floor not loaded 161; P d5 00:15; U d5 00:45
+6885.0,d5 00:45,Dispatch,leave,T122-D05,limit U,loaded 1066; on the floor not loaded 8; P d5 00:15; U d5 00:45
+6885.0,d5 00:45,Dispatch,leave,T126-D05,limit U,loaded 213; on the floor not loaded 6; P d5 00:15; U d5 00:45
+6885.0,d5 00:45,Dispatch,leave,T127-D05,limit U,loaded 1076; on the floor not loaded 48; P d5 00:15; U d5 00:45
+6895.0,d5 00:55,Dispatch,leave,T130-D05,full,loaded 1200; on the floor not loaded 0; P d5 01:15; U d5 01:45
+6928.9,d5 01:28,Dispatch,leave,T128-D05,limit U,loaded 232; on the floor not loaded 445; P d5 00:45; U d5 01:28
+6940.0,d5 01:40,Dispatch,leave,T131-D05,full,loaded 1200; on the floor not loaded 0; P d5 02:00; U d5 02:05
+6945.0,d5 01:45,Dispatch,leave,T129-D05,limit U,loaded 631; on the floor not loaded 419; P d5 01:15; U d5 01:45
+6950.0,d5 01:50,Dispatch,D6,T143-D05,move on to station 2 of 2,loader idle 5.0 min; station 1 waits for 1006 parcels; 57 parcels of station 2 on the floor
+6955.0,d5 01:55,Dispatch,leave,T134-D05,full,loaded 1200; on the floor not loaded 0; P d5 02:15; U d5 02:45
+6955.0,d5 01:55,Dispatch,leave,T139-D05,full,loaded 1200; on the floor not loaded 0; P d5 02:15; U d5 02:45
+6955.0,d5 01:55,Dispatch,leave,T138-D05,full,loaded 1200; on the floor not loaded 0; P d5 02:15; U d5 02:45
+6966.0,d5 02:06,Dispatch,leave,T141-D05,full,loaded 1200; on the floor not loaded 0; P d5 02:15; U d5 02:45
+6985.0,d5 02:25,Dispatch,leave,T142-D05,full,loaded 1200; on the floor not loaded 0; P d5 02:45; U d5 03:05
+6992.0,d5 02:32,Dispatch,leave,T133-D05,ready (reports),loaded 288; on the floor not loaded 0; P d5 02:15; U d5 02:45
+7004.0,d5 02:44,Dispatch,leave,T140-D05,ready (reports),loaded 2; on the floor not loaded 0; P d5 02:15; U d5 02:45
+7005.0,d5 02:45,Dispatch,leave,T135-D05,limit U,loaded 1003; on the floor not loaded 9; P d5 02:15; U d5 02:45
+7005.0,d5 02:45,Dispatch,leave,T137-D05,limit U,loaded 549; on the floor not loaded 342; P d5 02:15; U d5 02:45
+7005.0,d5 02:45,Dispatch,leave,T136-D05,limit U,loaded 612; on the floor not loaded 10; P d5 02:15; U d5 02:45
+7005.0,d5 02:45,Dispatch,leave,T132-D05,limit U,loaded 950; on the floor not loaded 779; P d5 02:15; U d5 02:45
+7075.0,d5 03:55,Dispatch,leave,T145-D05,full,loaded 1200; on the floor not loaded 0; P d5 04:15; U d5 04:45
+7075.0,d5 03:55,Dispatch,leave,T150-D05,full,loaded 1200; on the floor not loaded 0; P d5 04:15; U d5 04:45
+7075.0,d5 03:55,Dispatch,leave,T146-D05,full,loaded 1200; on the floor not loaded 0; P d5 04:15; U d5 04:45
+7085.0,d5 04:05,Dispatch,leave,T143-D05,limit U,loaded 922; on the floor not loaded 942; P d5 03:45; U d5 04:05
+7085.0,d5 04:05,Dispatch,D6,T01-D06,move on to station 2 of 2,loader idle 5.0 min; station 1 waits for 928 parcels; 49 parcels of station 2 on the floor
+7115.0,d5 04:35,Dispatch,leave,T149-D05,limit U,loaded 975; on the floor not loaded 12; P d5 04:15; U d5 04:35
+7115.0,d5 04:35,Dispatch,leave,T152-D05,limit U,loaded 592; on the floor not loaded 4; P d5 04:15; U d5 04:35
+7118.0,d5 04:38,Dispatch,leave,T147-D05,ready (reports),loaded 949; on the floor not loaded 0; P d5 04:15; U d5 04:45
+7120.0,d5 04:40,Dispatch,leave,T151-D05,ready (reports),loaded 1102; on the floor not loaded 0; P d5 04:15; U d5 04:45
+7125.0,d5 04:45,Dispatch,leave,T148-D05,limit U,loaded 678; on the floor not loaded 428; P d5 04:15; U d5 04:45
+7125.0,d5 04:45,Dispatch,leave,T144-D05,limit U,loaded 963; on the floor not loaded 1; P d5 04:15; U d5 04:45
+7125.0,d5 04:45,Dispatch,leave,T153-D05,limit U,loaded 1176; on the floor not loaded 10; P d5 04:15; U d5 04:45
+7135.0,d5 04:55,Dispatch,leave,T154-D05,full,loaded 1200; on the floor not loaded 0; P d5 05:15; U d5 05:45
+7145.0,d5 05:05,Dispatch,D6,T13-D06,move on to station 2 of 3,loader idle 5.0 min; station 1 waits for 249 parcels; 103 parcels of station 2 on the floor
+7145.0,d5 05:05,Dispatch,D4,T12-D06,loader of door 22 helps,at risk 87; with help 0; window d5 05:08-07:05 (117 min at 1.8 x 12/min)
+7159.0,d5 05:19,Dispatch,D6,T13-D06,move on to station 3 of 3,loader idle 5.0 min; station 2 waits for 63 parcels; 261 parcels of station 3 on the floor
+7175.422,d5 05:35,Dispatch,D6,T11-D06,move on to station 2 of 3,loader idle 50.4 min; station 1 waits for 380 parcels; 1 parcels of station 2 on the floor
+7176.0,d5 05:36,Dispatch,leave,T155-D05,full,loaded 1200; on the floor not loaded 0; P d5 05:45; U d6 06:29
+7195.0,d5 05:55,Dispatch,leave,T04-D06,full,loaded 1200; on the floor not loaded 0; P d6 06:15; U d6 06:45
+7195.0,d5 05:55,Dispatch,leave,T07-D06,full,loaded 1200; on the floor not loaded 0; P d6 06:15; U d6 06:45
+7195.0,d5 05:55,Dispatch,leave,T06-D06,full,loaded 1200; on the floor not loaded 0; P d6 06:15; U d6 06:45
+7204.0,d6 06:04,Dispatch,leave,T03-D06,full,loaded 1200; on the floor not loaded 0; P d6 06:15; U d6 06:45
+7219.0,d6 06:19,Dispatch,leave,T05-D06,ready (reports),loaded 1195; on the floor not loaded 0; P d6 06:15; U d6 06:45
+7220.0,d6 06:20,Dispatch,leave,T09-D06,ready (reports),loaded 1155; on the floor not loaded 0; P d6 06:15; U d6 06:35
+7220.0,d6 06:20,Dispatch,leave,T08-D06,ready (reports),loaded 1195; on the floor not loaded 0; P d6 06:15; U d6 06:45
+7226.0,d6 06:26,Dispatch,leave,T10-D06,full,loaded 1200; on the floor not loaded 0; P d6 06:15; U d6 06:45
+7229.0,d6 06:29,Dispatch,leave,T01-D06,ready (reports),loaded 1145; on the floor not loaded 0; P d6 06:00; U d6 06:30
+7245.0,d6 06:45,Dispatch,leave,T02-D06,limit U,loaded 336; on the floor not loaded 1078; P d6 06:15; U d6 06:45
+7245.0,d6 06:45,Dispatch,D4,T18-D06,loader of door 13 helps,at risk 607; with help 462; window d6 06:48-09:05 (137 min at 1.8 x 12/min)
+7255.0,d6 06:55,Dispatch,leave,T14-D06,full,loaded 1200; on the floor not loaded 0; P d6 07:15; U d6 07:58
+7255.0,d6 06:55,Dispatch,leave,T15-D06,full,loaded 1200; on the floor not loaded 0; P d6 07:15; U d6 07:45
+7260.0,d6 07:00,Dispatch,leave,T13-D06,ready (reports),loaded 1151; on the floor not loaded 0; P d6 07:00; U d6 07:05
+7260.0,d6 07:00,Dispatch,D4,T12-D06,help ends: risk cleared,
+7265.0,d6 07:05,Dispatch,leave,T11-D06,limit U,loaded 649; on the floor not loaded 902; P d6 06:45; U d6 07:05
+7265.0,d6 07:05,Dispatch,leave,T12-D06,limit U,loaded 1140; on the floor not loaded 47; P d6 06:45; U d6 07:05
+7275.0,d6 07:15,Dispatch,leave,T16-D06,ready (reports),loaded 1140; on the floor not loaded 0; P d6 07:15; U d6 07:45
+7315.0,d6 07:55,Dispatch,leave,T17-D06,full,loaded 1200; on the floor not loaded 0; P d6 08:15; U d6 08:45
+7360.0,d6 08:40,Dispatch,leave,T19-D06,full,loaded 1200; on the floor not loaded 0; P d6 09:00; U d6 09:05
+7375.0,d6 08:55,Dispatch,leave,T22-D06,full,loaded 1200; on the floor not loaded 0; P d6 09:15; U d6 09:45
+7375.0,d6 08:55,Dispatch,leave,T26-D06,full,loaded 1200; on the floor not loaded 0; P d6 09:15; U d6 09:45
+7385.0,d6 09:05,Dispatch,leave,T18-D06,limit U,loaded 849; on the floor not loaded 527; P d6 08:45; U d6 09:05
+7395.0,d6 09:15,Dispatch,leave,T20-D06,ready (reports),loaded 688; on the floor not loaded 0; P d6 09:15; U d6 09:45
+7395.0,d6 09:15,Dispatch,leave,T21-D06,ready (reports),loaded 1173; on the floor not loaded 0; P d6 09:15; U d6 09:45
+7395.0,d6 09:15,Dispatch,leave,T24-D06,ready (reports),loaded 1149; on the floor not loaded 0; P d6 09:15; U d6 09:45
+7395.0,d6 09:15,Dispatch,leave,T29-D06,ready (reports),loaded 927; on the floor not loaded 0; P d6 09:15; U d6 09:45
+7395.0,d6 09:15,Dispatch,leave,T27-D06,ready (reports),loaded 1070; on the floor not loaded 0; P d6 09:15; U d6 09:45
+7413.0,d6 09:33,Dispatch,leave,T28-D06,ready (reports),loaded 1140; on the floor not loaded 0; P d6 09:15; U d6 09:45
+7421.0,d6 09:41,Dispatch,leave,T23-D06,ready (reports),loaded 1088; on the floor not loaded 0; P d6 09:15; U d6 09:45
+7425.0,d6 09:45,Dispatch,leave,T25-D06,limit U,loaded 548; on the floor not loaded 716; P d6 09:15; U d6 09:45
+7467.0,d6 10:27,Dispatch,leave,T30-D06,ready (reports),loaded 1140; on the floor not loaded 0; P d6 10:15; U d6 10:45
+7495.0,d6 10:55,Dispatch,leave,T34-D06,full,loaded 1200; on the floor not loaded 0; P d6 11:15; U d6 11:45
+7495.0,d6 10:55,Dispatch,leave,T35-D06,full,loaded 1200; on the floor not loaded 0; P d6 11:15; U d6 11:45
+7495.0,d6 10:55,Dispatch,leave,T32-D06,full,loaded 1200; on the floor not loaded 0; P d6 11:15; U d6 11:45
+7495.0,d6 10:55,Dispatch,leave,T36-D06,full,loaded 1200; on the floor not loaded 0; P d6 11:15; U d6 11:45
+7495.0,d6 10:55,Dispatch,leave,T37-D06,full,loaded 1200; on the floor not loaded 0; P d6 11:15; U d6 11:45
+7495.0,d6 10:55,Dispatch,leave,T38-D06,full,loaded 1200; on the floor not loaded 0; P d6 11:15; U d6 11:45
+7495.0,d6 10:55,Dispatch,leave,T40-D06,full,loaded 1200; on the floor not loaded 0; P d6 11:15; U d6 11:45
+7496.0,d6 10:56,Dispatch,leave,T31-D06,ready (reports),loaded 1157; on the floor not loaded 0; P d6 10:45; U d6 11:05
+7515.0,d6 11:15,Dispatch,leave,T33-D06,ready (reports),loaded 1187; on the floor not loaded 0; P d6 11:15; U d6 11:45
+7545.0,d6 11:45,Dispatch,leave,T39-D06,limit U,loaded 1161; on the floor not loaded 53; P d6 11:15; U d6 11:45
+7545.0,d6 11:45,Dispatch,leave,T41-D06,limit U,loaded 748; on the floor not loaded 206; P d6 11:15; U d6 11:45
+7555.0,d6 11:55,Dispatch,leave,T42-D06,full,loaded 1200; on the floor not loaded 0; P d6 12:15; U d6 12:45
+7575.0,d6 12:15,Dispatch,leave,T43-D06,ready (reports),loaded 1140; on the floor not loaded 0; P d6 12:15; U d6 12:45
+7600.0,d6 12:40,Dispatch,leave,T44-D06,full,loaded 1200; on the floor not loaded 0; P d6 13:00; U d6 13:05
+7615.0,d6 12:55,Dispatch,leave,T45-D06,full,loaded 1200; on the floor not loaded 0; P d6 13:15; U d6 13:45
+7615.0,d6 12:55,Dispatch,leave,T46-D06,full,loaded 1200; on the floor not loaded 0; P d6 13:15; U d6 13:45
+7615.0,d6 12:55,Dispatch,leave,T47-D06,full,loaded 1200; on the floor not loaded 0; P d6 13:15; U d6 13:45
+7615.0,d6 12:55,Dispatch,leave,T51-D06,full,loaded 1200; on the floor not loaded 0; P d6 13:15; U d6 13:45
+7615.0,d6 12:55,Dispatch,leave,T50-D06,full,loaded 1200; on the floor not loaded 0; P d6 13:15; U d6 13:45
+7635.0,d6 13:15,Dispatch,leave,T48-D06,ready (reports),loaded 1140; on the floor not loaded 0; P d6 13:15; U d6 13:45
+7635.0,d6 13:15,Dispatch,leave,T49-D06,ready (reports),loaded 1140; on the floor not loaded 0; P d6 13:15; U d6 13:45
+7635.0,d6 13:15,Dispatch,leave,T53-D06,ready (reports),loaded 733; on the floor not loaded 0; P d6 13:15; U d6 13:45
+7665.0,d6 13:45,Dispatch,leave,T52-D06,limit U,loaded 972; on the floor not loaded 180; P d6 13:15; U d6 13:45
+7675.0,d6 13:55,Dispatch,leave,T54-D06,full,loaded 1200; on the floor not loaded 0; P d6 14:15; U d6 14:45
+7675.0,d6 13:55,Dispatch,leave,T57-D06,full,loaded 1200; on the floor not loaded 0; P d6 14:15; U d6 14:45
+7675.0,d6 13:55,Dispatch,leave,T58-D06,full,loaded 1200; on the floor not loaded 0; P d6 14:15; U d6 14:45
+7695.0,d6 14:15,Dispatch,leave,T56-D06,ready (reports),loaded 1140; on the floor not loaded 0; P d6 14:15; U d6 14:45
+7695.0,d6 14:15,Dispatch,leave,T59-D06,ready (reports),loaded 1140; on the floor not loaded 0; P d6 14:15; U d6 14:45
+7695.0,d6 14:15,Dispatch,leave,T60-D06,ready (reports),loaded 1140; on the floor not loaded 0; P d6 14:15; U d6 14:45
+7710.0,d6 14:30,Dispatch,leave,T55-D06,ready (reports),loaded 1140; on the floor not loaded 0; P d6 14:15; U d6 14:45
+7729.0,d6 14:49,Dispatch,leave,T61-D06,full,loaded 1200; on the floor not loaded 0; P d6 14:45; U d6 15:05
+7735.0,d6 14:55,Dispatch,leave,T62-D06,full,loaded 1200; on the floor not loaded 0; P d6 15:15; U d6 15:45
+7735.0,d6 14:55,Dispatch,leave,T63-D06,full,loaded 1200; on the floor not loaded 0; P d6 15:15; U d6 15:45
+7735.0,d6 14:55,Dispatch,leave,T65-D06,full,loaded 1200; on the floor not loaded 0; P d6 15:15; U d6 15:45
+7755.0,d6 15:15,Dispatch,leave,T64-D06,ready (reports),loaded 1143; on the floor not loaded 0; P d6 15:15; U d6 15:45
+7755.0,d6 15:15,Dispatch,leave,T66-D06,ready (reports),loaded 1140; on the floor not loaded 0; P d6 15:15; U d6 15:45
+7785.0,d6 15:45,Dispatch,D4,T81-D06,loader of door 3 helps,at risk 477; with help 477; window d6 15:48-17:12 (84 min at 1.8 x 12/min)
+7795.0,d6 15:55,Dispatch,leave,T67-D06,full,loaded 1200; on the floor not loaded 0; P d6 16:15; U d6 16:45
+7795.0,d6 15:55,Dispatch,leave,T68-D06,full,loaded 1200; on the floor not loaded 0; P d6 16:15; U d6 16:45
+7795.0,d6 15:55,Dispatch,leave,T72-D06,full,loaded 1200; on the floor not loaded 0; P d6 16:15; U d6 16:45
+7795.0,d6 15:55,Dispatch,leave,T71-D06,full,loaded 1200; on the floor not loaded 0; P d6 16:15; U d6 16:45
+7795.0,d6 15:55,Dispatch,leave,T70-D06,full,loaded 1200; on the floor not loaded 0; P d6 16:15; U d6 16:45
+7815.0,d6 16:15,Dispatch,leave,T69-D06,ready (reports),loaded 1140; on the floor not loaded 0; P d6 16:15; U d6 16:45
+7815.0,d6 16:15,Dispatch,leave,T73-D06,ready (reports),loaded 1140; on the floor not loaded 0; P d6 16:15; U d6 16:45
+7855.0,d6 16:55,Dispatch,leave,T76-D06,full,loaded 1200; on the floor not loaded 0; P d6 17:15; U d6 17:45
+7855.0,d6 16:55,Dispatch,leave,T80-D06,full,loaded 1200; on the floor not loaded 0; P d6 17:15; U d6 17:45
+7855.0,d6 16:55,Dispatch,leave,T77-D06,full,loaded 1200; on the floor not loaded 0; P d6 17:15; U d6 17:45
+7855.0,d6 16:55,Dispatch,leave,T78-D06,full,loaded 1200; on the floor not loaded 0; P d6 17:15; U d6 17:45
+7875.0,d6 17:15,Dispatch,D4,T81-D06,loader of door 4 helps,at risk 492; with help 348; window d6 17:18-17:50 (32 min at 1.8 x 12/min)
+7875.0,d6 17:15,Dispatch,leave,T75-D06,ready (reports),loaded 1141; on the floor not loaded 0; P d6 17:15; U d6 17:45
+7875.0,d6 17:15,Dispatch,leave,T74-D06,ready (reports),loaded 1140; on the floor not loaded 0; P d6 17:15; U d6 17:45
+7875.0,d6 17:15,Dispatch,leave,T79-D06,ready (reports),loaded 1140; on the floor not loaded 0; P d6 17:15; U d6 17:45
+7910.0,d6 17:50,Dispatch,leave,T81-D06,limit U,loaded 1024; on the floor not loaded 363; P d6 17:45; U d6 17:50
+7915.0,d6 17:55,Dispatch,leave,T84-D06,full,loaded 1200; on the floor not loaded 0; P d6 18:15; U d6 18:45
+7935.0,d6 18:15,Dispatch,leave,T83-D06,ready (reports),loaded 879; on the floor not loaded 0; P d6 18:15; U d6 18:45
+7935.0,d6 18:15,Dispatch,leave,T82-D06,ready (reports),loaded 1140; on the floor not loaded 0; P d6 18:15; U d6 18:45
+7935.0,d6 18:15,Dispatch,leave,T85-D06,ready (reports),loaded 735; on the floor not loaded 0; P d6 18:15; U d6 18:45
+7955.0,d6 18:35,Dispatch,leave,T86-D06,limit U,loaded 1140; on the floor not loaded 66; P d6 18:15; U d6 18:35
+7970.0,d6 18:50,Dispatch,D6,T101-D06,move on to station 2 of 2,loader idle 5.0 min; station 1 waits for 132 parcels; 828 parcels of station 2 on the floor
+7975.0,d6 18:55,Dispatch,leave,T90-D06,full,loaded 1200; on the floor not loaded 0; P d6 19:15; U d6 19:45
+7995.0,d6 19:15,Dispatch,leave,T87-D06,ready (reports),loaded 1140; on the floor not loaded 0; P d6 19:15; U d6 19:45
+7995.0,d6 19:15,Dispatch,leave,T88-D06,ready (reports),loaded 1102; on the floor not loaded 0; P d6 19:15; U d6 19:45
+7995.0,d6 19:15,Dispatch,leave,T89-D06,ready (reports),loaded 802; on the floor not loaded 0; P d6 19:15; U d6 19:45
+7995.0,d6 19:15,Dispatch,leave,T93-D06,ready (reports),loaded 1140; on the floor not loaded 0; P d6 19:15; U d6 19:45
+7995.0,d6 19:15,Dispatch,leave,T91-D06,ready (reports),loaded 1140; on the floor not loaded 0; P d6 19:15; U d6 19:45
+8025.0,d6 19:45,Dispatch,leave,T92-D06,limit U,loaded 1062; on the floor not loaded 39; P d6 19:15; U d6 19:45
+8035.0,d6 19:55,Dispatch,leave,T97-D06,full,loaded 1200; on the floor not loaded 0; P d6 20:15; U d6 20:45
+8040.0,d6 20:00,Dispatch,leave,T94-D06,ready (reports),loaded 1140; on the floor not loaded 0; P d6 20:00; U d6 20:05
+8055.0,d6 20:15,Dispatch,leave,T95-D06,ready (reports),loaded 1140; on the floor not loaded 0; P d6 20:15; U d6 20:45
+8055.0,d6 20:15,Dispatch,leave,T96-D06,ready (reports),loaded 1140; on the floor not loaded 0; P d6 20:15; U d6 20:45
+8055.0,d6 20:15,Dispatch,leave,T99-D06,ready (reports),loaded 1140; on the floor not loaded 0; P d6 20:15; U d6 20:45
+8055.0,d6 20:15,Dispatch,leave,T98-D06,ready (reports),loaded 755; on the floor not loaded 0; P d6 20:15; U d6 20:45
+8085.0,d6 20:45,Dispatch,leave,T100-D06,ready (reports),loaded 1140; on the floor not loaded 0; P d6 20:45; U d6 21:05
+8095.0,d6 20:55,Dispatch,leave,T105-D06,full,loaded 1200; on the floor not loaded 0; P d6 21:15; U d6 21:45
+8105.0,d6 21:05,Dispatch,leave,T101-D06,limit U,loaded 1008; on the floor not loaded 191; P d6 20:45; U d6 21:05
+8115.0,d6 21:15,Dispatch,leave,T104-D06,ready (reports),loaded 916; on the floor not loaded 0; P d6 21:15; U d6 21:45
+8115.0,d6 21:15,Dispatch,leave,T103-D06,ready (reports),loaded 841; on the floor not loaded 0; P d6 21:15; U d6 21:45
+8115.0,d6 21:15,Dispatch,leave,T102-D06,ready (reports),loaded 1140; on the floor not loaded 0; P d6 21:15; U d6 21:45
+8115.0,d6 21:15,Dispatch,leave,T106-D06,ready (reports),loaded 1140; on the floor not loaded 0; P d6 21:15; U d6 21:45
+8149.0,d6 21:49,Dispatch,D6,T112-D06,move on to station 2 of 2,loader idle 5.6 min; station 1 waits for 161 parcels; 496 parcels of station 2 on the floor
+8155.0,d6 21:55,Dispatch,leave,T109-D06,full,loaded 1200; on the floor not loaded 0; P d6 22:15; U d6 22:45
+8155.0,d6 21:55,Dispatch,leave,T110-D06,full,loaded 1200; on the floor not loaded 0; P d6 22:15; U d6 22:45
+8175.0,d6 22:15,Dispatch,leave,T108-D06,ready (reports),loaded 1140; on the floor not loaded 0; P d6 22:15; U d6 22:45
+8175.0,d6 22:15,Dispatch,leave,T107-D06,ready (reports),loaded 1140; on the floor not loaded 0; P d6 22:15; U d6 22:45
+8175.0,d6 22:15,Dispatch,leave,T111-D06,ready (reports),loaded 1033; on the floor not loaded 0; P d6 22:15; U d6 22:45
+8205.0,d6 22:45,Dispatch,leave,T112-D06,ready (reports),loaded 887; on the floor not loaded 0; P d6 22:45; U d6 23:05
+8215.0,d6 22:55,Dispatch,leave,T115-D06,full,loaded 1200; on the floor not loaded 0; P d6 23:15; U d6 23:45
+8215.0,d6 22:55,Dispatch,leave,T117-D06,full,loaded 1200; on the floor not loaded 0; P d6 23:15; U d6 23:45
+8235.0,d6 23:15,Dispatch,leave,T113-D06,ready (reports),loaded 1140; on the floor not loaded 0; P d6 23:15; U d6 23:45
+8235.0,d6 23:15,Dispatch,leave,T114-D06,ready (reports),loaded 1138; on the floor not loaded 0; P d6 23:15; U d6 23:45
+8235.0,d6 23:15,Dispatch,leave,T116-D06,ready (reports),loaded 1140; on the floor not loaded 0; P d6 23:15; U d6 23:45
+8265.0,d6 23:45,Dispatch,leave,T118-D06,limit U,loaded 1005; on the floor not loaded 56; P d6 23:15; U d6 23:45
+8275.0,d6 23:55,Dispatch,leave,T124-D06,full,loaded 1200; on the floor not loaded 0; P d6 00:15; U d6 00:45
+8275.0,d6 23:55,Dispatch,leave,T127-D06,full,loaded 1200; on the floor not loaded 0; P d6 00:15; U d6 00:45
+8280.0,d6 00:00,Dispatch,leave,T119-D06,ready (reports),loaded 501; on the floor not loaded 0; P d6 00:00; U d6 00:05
+8295.0,d6 00:15,Dispatch,leave,T120-D06,ready (reports),loaded 1140; on the floor not loaded 0; P d6 00:15; U d6 00:45
+8295.0,d6 00:15,Dispatch,leave,T123-D06,ready (reports),loaded 1140; on the floor not loaded 0; P d6 00:15; U d6 00:45
+8295.0,d6 00:15,Dispatch,leave,T121-D06,ready (reports),loaded 469; on the floor not loaded 0; P d6 00:15; U d6 00:45
+8295.0,d6 00:15,Dispatch,leave,T122-D06,ready (reports),loaded 1140; on the floor not loaded 0; P d6 00:15; U d6 00:45
+8315.0,d6 00:35,Dispatch,leave,T125-D06,limit U,loaded 1116; on the floor not loaded 24; P d6 00:15; U d6 00:35
+8325.0,d6 00:45,Dispatch,leave,T126-D06,limit U,loaded 1003; on the floor not loaded 5; P d6 00:15; U d6 00:45
+8325.0,d6 00:45,Dispatch,leave,T128-D06,full,loaded 1200; on the floor not loaded 0; P d6 00:45; U d6 01:28
+8335.0,d6 00:55,Dispatch,leave,T129-D06,full,loaded 1200; on the floor not loaded 0; P d6 01:15; U d6 01:45
+8335.0,d6 00:55,Dispatch,leave,T130-D06,full,loaded 1200; on the floor not loaded 0; P d6 01:15; U d6 01:45
+8380.0,d6 01:40,Dispatch,leave,T131-D06,full,loaded 1200; on the floor not loaded 0; P d6 02:00; U d6 02:05
+8395.0,d6 01:55,Dispatch,leave,T137-D06,full,loaded 1200; on the floor not loaded 0; P d6 02:15; U d6 02:45
+8395.0,d6 01:55,Dispatch,leave,T138-D06,full,loaded 1200; on the floor not loaded 0; P d6 02:15; U d6 02:45
+8415.0,d6 02:15,Dispatch,leave,T133-D06,ready (reports),loaded 1140; on the floor not loaded 0; P d6 02:15; U d6 02:45
+8415.0,d6 02:15,Dispatch,leave,T134-D06,ready (reports),loaded 1087; on the floor not loaded 0; P d6 02:15; U d6 02:45
+8415.0,d6 02:15,Dispatch,leave,T135-D06,ready (reports),loaded 1140; on the floor not loaded 0; P d6 02:15; U d6 02:45
+8415.0,d6 02:15,Dispatch,leave,T136-D06,ready (reports),loaded 1140; on the floor not loaded 0; P d6 02:15; U d6 02:45
+8415.0,d6 02:15,Dispatch,leave,T139-D06,ready (reports),loaded 1195; on the floor not loaded 0; P d6 02:15; U d6 02:45
+8415.0,d6 02:15,Dispatch,leave,T140-D06,ready (reports),loaded 1140; on the floor not loaded 0; P d6 02:15; U d6 02:45
+8415.0,d6 02:15,Dispatch,leave,T141-D06,ready (reports),loaded 1151; on the floor not loaded 0; P d6 02:15; U d6 02:45
+8415.0,d6 02:15,Dispatch,leave,T132-D06,ready (reports),loaded 1140; on the floor not loaded 0; P d6 02:15; U d6 02:45
+8425.0,d6 02:25,Dispatch,leave,T142-D06,full,loaded 1200; on the floor not loaded 0; P d6 02:45; U d6 03:05
+8505.0,d6 03:45,Dispatch,leave,T143-D06,ready (reports),loaded 1140; on the floor not loaded 0; P d6 03:45; U d6 04:05
+8515.0,d6 03:55,Dispatch,leave,T149-D06,full,loaded 1200; on the floor not loaded 0; P d6 04:15; U d6 04:35
+8515.0,d6 03:55,Dispatch,leave,T150-D06,full,loaded 1200; on the floor not loaded 0; P d6 04:15; U d6 04:45
+8535.0,d6 04:15,Dispatch,leave,T145-D06,ready (reports),loaded 264; on the floor not loaded 0; P d6 04:15; U d6 04:45
+8535.0,d6 04:15,Dispatch,leave,T148-D06,ready (reports),loaded 1140; on the floor not loaded 0; P d6 04:15; U d6 04:45
+8535.0,d6 04:15,Dispatch,leave,T147-D06,ready (reports),loaded 1140; on the floor not loaded 0; P d6 04:15; U d6 04:45
+8535.0,d6 04:15,Dispatch,leave,T144-D06,ready (reports),loaded 832; on the floor not loaded 0; P d6 04:15; U d6 04:45
+8535.0,d6 04:15,Dispatch,leave,T151-D06,ready (reports),loaded 821; on the floor not loaded 0; P d6 04:15; U d6 04:45
+8535.0,d6 04:15,Dispatch,leave,T153-D06,ready (reports),loaded 446; on the floor not loaded 0; P d6 04:15; U d6 04:45
+8535.0,d6 04:15,Dispatch,leave,T152-D06,ready (reports),loaded 1140; on the floor not loaded 0; P d6 04:15; U d6 04:35
+8535.0,d6 04:15,Dispatch,leave,T146-D06,ready (reports),loaded 1069; on the floor not loaded 0; P d6 04:15; U d6 04:45
+8575.0,d6 04:55,Dispatch,leave,T154-D06,full,loaded 1200; on the floor not loaded 0; P d6 05:15; U d6 05:45
+8620.0,d6 05:40,Dispatch,leave,T01-D07,full,loaded 1200; on the floor not loaded 0; P d7 06:00; U d7 06:30
+8625.0,d6 05:45,Dispatch,leave,T155-D06,ready (reports),loaded 1181; on the floor not loaded 0; P d6 05:45; U d7 06:29
+8635.0,d6 05:55,Dispatch,leave,T10-D07,full,loaded 1200; on the floor not loaded 0; P d7 06:15; U d7 06:45
+8635.0,d6 05:55,Dispatch,leave,T06-D07,full,loaded 1200; on the floor not loaded 0; P d7 06:15; U d7 06:45
+8655.0,d7 06:15,Dispatch,leave,T02-D07,ready (reports),loaded 1140; on the floor not loaded 0; P d7 06:15; U d7 06:45
+8655.0,d7 06:15,Dispatch,leave,T04-D07,ready (reports),loaded 1155; on the floor not loaded 0; P d7 06:15; U d7 06:45
+8655.0,d7 06:15,Dispatch,leave,T05-D07,ready (reports),loaded 1140; on the floor not loaded 0; P d7 06:15; U d7 06:45
+8655.0,d7 06:15,Dispatch,leave,T03-D07,ready (reports),loaded 785; on the floor not loaded 0; P d7 06:15; U d7 06:45
+8655.0,d7 06:15,Dispatch,leave,T07-D07,ready (reports),loaded 1187; on the floor not loaded 0; P d7 06:15; U d7 06:45
+8655.0,d7 06:15,Dispatch,leave,T09-D07,ready (reports),loaded 1140; on the floor not loaded 0; P d7 06:15; U d7 06:35
+8655.0,d7 06:15,Dispatch,leave,T08-D07,ready (reports),loaded 1140; on the floor not loaded 0; P d7 06:15; U d7 06:45
+8685.0,d7 06:45,Dispatch,leave,T13-D07,full,loaded 1200; on the floor not loaded 0; P d7 07:00; U d7 07:05
+8693.0,d7 06:53,Dispatch,leave,T11-D07,full,loaded 1200; on the floor not loaded 0; P d7 06:45; U d7 07:05
+8695.0,d7 06:55,Dispatch,leave,T15-D07,full,loaded 1200; on the floor not loaded 0; P d7 07:15; U d7 07:45
+8695.0,d7 06:55,Dispatch,leave,T16-D07,full,loaded 1200; on the floor not loaded 0; P d7 07:15; U d7 07:45
+8697.0,d7 06:57,Dispatch,leave,T12-D07,full,loaded 1200; on the floor not loaded 0; P d7 06:45; U d7 07:05
+8715.0,d7 07:15,Dispatch,leave,T14-D07,ready (reports),loaded 1140; on the floor not loaded 0; P d7 07:15; U d7 07:58
+8755.0,d7 07:55,Dispatch,leave,T17-D07,full,loaded 1200; on the floor not loaded 0; P d7 08:15; U d7 08:45
+8785.0,d7 08:25,Dispatch,leave,T18-D07,full,loaded 1200; on the floor not loaded 0; P d7 08:45; U d7 09:05
+8800.0,d7 08:40,Dispatch,leave,T19-D07,full,loaded 1200; on the floor not loaded 0; P d7 09:00; U d7 09:05
+8815.0,d7 08:55,Dispatch,leave,T28-D07,full,loaded 1200; on the floor not loaded 0; P d7 09:15; U d7 09:45
+8815.0,d7 08:55,Dispatch,leave,T26-D07,full,loaded 1200; on the floor not loaded 0; P d7 09:15; U d7 09:45
+8835.0,d7 09:15,Dispatch,leave,T20-D07,ready (reports),loaded 567; on the floor not loaded 0; P d7 09:15; U d7 09:45
+8835.0,d7 09:15,Dispatch,leave,T21-D07,ready (reports),loaded 600; on the floor not loaded 0; P d7 09:15; U d7 09:45
+8835.0,d7 09:15,Dispatch,leave,T22-D07,ready (reports),loaded 634; on the floor not loaded 0; P d7 09:15; U d7 09:45
+8835.0,d7 09:15,Dispatch,leave,T25-D07,ready (reports),loaded 1140; on the floor not loaded 0; P d7 09:15; U d7 09:45
+8835.0,d7 09:15,Dispatch,leave,T29-D07,ready (reports),loaded 1134; on the floor not loaded 0; P d7 09:15; U d7 09:45
+8835.0,d7 09:15,Dispatch,leave,T27-D07,ready (reports),loaded 615; on the floor not loaded 0; P d7 09:15; U d7 09:45
+8865.0,d7 09:45,Dispatch,leave,T24-D07,limit U,loaded 953; on the floor not loaded 136; P d7 09:15; U d7 09:45
+8865.0,d7 09:45,Dispatch,leave,T23-D07,limit U,loaded 963; on the floor not loaded 120; P d7 09:15; U d7 09:45
+8895.0,d7 10:15,Dispatch,leave,T30-D07,ready (reports),loaded 1140; on the floor not loaded 0; P d7 10:15; U d7 10:45
+8925.0,d7 10:45,Dispatch,leave,T31-D07,ready (reports),loaded 1140; on the floor not loaded 0; P d7 10:45; U d7 11:05
+8935.0,d7 10:55,Dispatch,leave,T36-D07,full,loaded 1200; on the floor not loaded 0; P d7 11:15; U d7 11:45
+8935.0,d7 10:55,Dispatch,leave,T37-D07,full,loaded 1200; on the floor not loaded 0; P d7 11:15; U d7 11:45
+8935.0,d7 10:55,Dispatch,leave,T38-D07,full,loaded 1200; on the floor not loaded 0; P d7 11:15; U d7 11:45
+8955.0,d7 11:15,Dispatch,leave,T34-D07,ready (reports),loaded 859; on the floor not loaded 0; P d7 11:15; U d7 11:45
+8955.0,d7 11:15,Dispatch,leave,T33-D07,ready (reports),loaded 775; on the floor not loaded 0; P d7 11:15; U d7 11:45
+8955.0,d7 11:15,Dispatch,leave,T35-D07,ready (reports),loaded 1197; on the floor not loaded 0; P d7 11:15; U d7 11:45
+8955.0,d7 11:15,Dispatch,leave,T32-D07,ready (reports),loaded 1107; on the floor not loaded 0; P d7 11:15; U d7 11:45
+8955.0,d7 11:15,Dispatch,leave,T39-D07,ready (reports),loaded 1140; on the floor not loaded 0; P d7 11:15; U d7 11:45
+8955.0,d7 11:15,Dispatch,leave,T41-D07,ready (reports),loaded 925; on the floor not loaded 0; P d7 11:15; U d7 11:45
+8955.0,d7 11:15,Dispatch,leave,T40-D07,ready (reports),loaded 1140; on the floor not loaded 0; P d7 11:15; U d7 11:45
+8995.0,d7 11:55,Dispatch,leave,T42-D07,full,loaded 1200; on the floor not loaded 0; P d7 12:15; U d7 12:45
+9015.0,d7 12:15,Dispatch,leave,T43-D07,ready (reports),loaded 1140; on the floor not loaded 0; P d7 12:15; U d7 12:45
+9055.0,d7 12:55,Dispatch,leave,T46-D07,full,loaded 1200; on the floor not loaded 0; P d7 13:15; U d7 13:45
+9060.0,d7 13:00,Dispatch,leave,T44-D07,ready (reports),loaded 844; on the floor not loaded 0; P d7 13:00; U d7 13:05
+9075.0,d7 13:15,Dispatch,leave,T45-D07,ready (reports),loaded 1140; on the floor not loaded 0; P d7 13:15; U d7 13:45
+9075.0,d7 13:15,Dispatch,leave,T47-D07,ready (reports),loaded 933; on the floor not loaded 0; P d7 13:15; U d7 13:45
+9075.0,d7 13:15,Dispatch,leave,T48-D07,ready (reports),loaded 569; on the floor not loaded 0; P d7 13:15; U d7 13:45
+9075.0,d7 13:15,Dispatch,leave,T49-D07,ready (reports),loaded 1140; on the floor not loaded 0; P d7 13:15; U d7 13:45
+9075.0,d7 13:15,Dispatch,leave,T53-D07,ready (reports),loaded 771; on the floor not loaded 0; P d7 13:15; U d7 13:45
+9075.0,d7 13:15,Dispatch,leave,T52-D07,ready (reports),loaded 1140; on the floor not loaded 0; P d7 13:15; U d7 13:45
+9075.0,d7 13:15,Dispatch,leave,T51-D07,ready (reports),loaded 1051; on the floor not loaded 0; P d7 13:15; U d7 13:45
+9075.0,d7 13:15,Dispatch,leave,T50-D07,ready (reports),loaded 1057; on the floor not loaded 0; P d7 13:15; U d7 13:45
+9115.0,d7 13:55,Dispatch,leave,T57-D07,full,loaded 1200; on the floor not loaded 0; P d7 14:15; U d7 14:45
+9135.0,d7 14:15,Dispatch,leave,T55-D07,ready (reports),loaded 911; on the floor not loaded 0; P d7 14:15; U d7 14:45
+9135.0,d7 14:15,Dispatch,leave,T54-D07,ready (reports),loaded 1140; on the floor not loaded 0; P d7 14:15; U d7 14:45
+9135.0,d7 14:15,Dispatch,leave,T58-D07,ready (reports),loaded 639; on the floor not loaded 0; P d7 14:15; U d7 14:45
+9135.0,d7 14:15,Dispatch,leave,T59-D07,ready (reports),loaded 1140; on the floor not loaded 0; P d7 14:15; U d7 14:45
+9135.0,d7 14:15,Dispatch,leave,T60-D07,ready (reports),loaded 1140; on the floor not loaded 0; P d7 14:15; U d7 14:45
+9165.0,d7 14:45,Dispatch,leave,T56-D07,limit U,loaded 1020; on the floor not loaded 14; P d7 14:15; U d7 14:45
+9165.0,d7 14:45,Dispatch,leave,T61-D07,ready (reports),loaded 1140; on the floor not loaded 0; P d7 14:45; U d7 15:05
+9195.0,d7 15:15,Dispatch,leave,T62-D07,ready (reports),loaded 1138; on the floor not loaded 0; P d7 15:15; U d7 15:45
+9195.0,d7 15:15,Dispatch,leave,T63-D07,ready (reports),loaded 964; on the floor not loaded 0; P d7 15:15; U d7 15:45
+9195.0,d7 15:15,Dispatch,leave,T64-D07,ready (reports),loaded 746; on the floor not loaded 0; P d7 15:15; U d7 15:45
+9195.0,d7 15:15,Dispatch,leave,T65-D07,ready (reports),loaded 1140; on the floor not loaded 0; P d7 15:15; U d7 15:45
+9195.0,d7 15:15,Dispatch,leave,T66-D07,ready (reports),loaded 826; on the floor not loaded 0; P d7 15:15; U d7 15:45
+9235.0,d7 15:55,Dispatch,leave,T67-D07,full,loaded 1200; on the floor not loaded 0; P d7 16:15; U d7 16:45
+9235.0,d7 15:55,Dispatch,leave,T72-D07,full,loaded 1200; on the floor not loaded 0; P d7 16:15; U d7 16:45
+9255.0,d7 16:15,Dispatch,leave,T68-D07,ready (reports),loaded 1071; on the floor not loaded 0; P d7 16:15; U d7 16:45
+9255.0,d7 16:15,Dispatch,leave,T69-D07,ready (reports),loaded 983; on the floor not loaded 0; P d7 16:15; U d7 16:45
+9255.0,d7 16:15,Dispatch,leave,T71-D07,ready (reports),loaded 1182; on the floor not loaded 0; P d7 16:15; U d7 16:45
+9255.0,d7 16:15,Dispatch,leave,T73-D07,ready (reports),loaded 1140; on the floor not loaded 0; P d7 16:15; U d7 16:45
+9255.0,d7 16:15,Dispatch,leave,T70-D07,ready (reports),loaded 1171; on the floor not loaded 0; P d7 16:15; U d7 16:45
+9256.856,d7 16:16,Dispatch,D6,T81-D07,move on to station 2 of 2,loader idle 5.0 min; station 1 waits for 39 parcels; 631 parcels of station 2 on the floor
+9315.0,d7 17:15,Dispatch,leave,T76-D07,ready (reports),loaded 466; on the floor not loaded 0; P d7 17:15; U d7 17:45
+9315.0,d7 17:15,Dispatch,leave,T75-D07,ready (reports),loaded 1028; on the floor not loaded 0; P d7 17:15; U d7 17:45
+9315.0,d7 17:15,Dispatch,leave,T74-D07,ready (reports),loaded 1140; on the floor not loaded 0; P d7 17:15; U d7 17:45
+9315.0,d7 17:15,Dispatch,leave,T80-D07,ready (reports),loaded 772; on the floor not loaded 0; P d7 17:15; U d7 17:45
+9315.0,d7 17:15,Dispatch,leave,T77-D07,ready (reports),loaded 605; on the floor not loaded 0; P d7 17:15; U d7 17:45
+9315.0,d7 17:15,Dispatch,leave,T79-D07,ready (reports),loaded 1140; on the floor not loaded 0; P d7 17:15; U d7 17:45
+9315.0,d7 17:15,Dispatch,leave,T78-D07,ready (reports),loaded 1140; on the floor not loaded 0; P d7 17:15; U d7 17:45
+9345.0,d7 17:45,Dispatch,leave,T81-D07,ready (reports),loaded 1140; on the floor not loaded 0; P d7 17:45; U d7 17:50
+9355.0,d7 17:55,Dispatch,leave,T82-D07,full,loaded 1200; on the floor not loaded 0; P d7 18:15; U d7 18:45
+9375.0,d7 18:15,Dispatch,leave,T83-D07,ready (reports),loaded 737; on the floor not loaded 0; P d7 18:15; U d7 18:45
+9375.0,d7 18:15,Dispatch,leave,T85-D07,ready (reports),loaded 706; on the floor not loaded 0; P d7 18:15; U d7 18:45
+9375.0,d7 18:15,Dispatch,leave,T84-D07,ready (reports),loaded 1019; on the floor not loaded 0; P d7 18:15; U d7 18:45
+9375.0,d7 18:15,Dispatch,leave,T86-D07,ready (reports),loaded 1140; on the floor not loaded 0; P d7 18:15; U d7 18:35
+9415.0,d7 18:55,Dispatch,leave,T93-D07,full,loaded 1200; on the floor not loaded 0; P d7 19:15; U d7 19:45
+9435.0,d7 19:15,Dispatch,leave,T87-D07,ready (reports),loaded 1010; on the floor not loaded 0; P d7 19:15; U d7 19:45
+9435.0,d7 19:15,Dispatch,leave,T88-D07,ready (reports),loaded 1002; on the floor not loaded 0; P d7 19:15; U d7 19:45
+9435.0,d7 19:15,Dispatch,leave,T89-D07,ready (reports),loaded 1113; on the floor not loaded 0; P d7 19:15; U d7 19:45
+9435.0,d7 19:15,Dispatch,leave,T90-D07,ready (reports),loaded 1000; on the floor not loaded 0; P d7 19:15; U d7 19:45
+9435.0,d7 19:15,Dispatch,leave,T92-D07,ready (reports),loaded 1140; on the floor not loaded 0; P d7 19:15; U d7 19:45
+9435.0,d7 19:15,Dispatch,leave,T91-D07,ready (reports),loaded 1140; on the floor not loaded 0; P d7 19:15; U d7 19:45
+9475.0,d7 19:55,Dispatch,leave,T98-D07,full,loaded 1200; on the floor not loaded 0; P d7 20:15; U d7 20:45
+9480.0,d7 20:00,Dispatch,leave,T94-D07,ready (reports),loaded 1140; on the floor not loaded 0; P d7 20:00; U d7 20:05
+9495.0,d7 20:15,Dispatch,leave,T95-D07,ready (reports),loaded 1140; on the floor not loaded 0; P d7 20:15; U d7 20:45
+9495.0,d7 20:15,Dispatch,leave,T96-D07,ready (reports),loaded 1013; on the floor not loaded 0; P d7 20:15; U d7 20:45
+9495.0,d7 20:15,Dispatch,leave,T97-D07,ready (reports),loaded 990; on the floor not loaded 0; P d7 20:15; U d7 20:45
+9495.0,d7 20:15,Dispatch,leave,T99-D07,ready (reports),loaded 1149; on the floor not loaded 0; P d7 20:15; U d7 20:45
+9505.0,d7 20:25,Dispatch,leave,T100-D07,full,loaded 1200; on the floor not loaded 0; P d7 20:45; U d7 21:05
+9508.0,d7 20:28,Dispatch,leave,T101-D07,full,loaded 1200; on the floor not loaded 0; P d7 20:45; U d7 21:05
+9535.0,d7 20:55,Dispatch,leave,T102-D07,full,loaded 1200; on the floor not loaded 0; P d7 21:15; U d7 21:45
+9535.0,d7 20:55,Dispatch,leave,T105-D07,full,loaded 1200; on the floor not loaded 0; P d7 21:15; U d7 21:45
+9555.0,d7 21:15,Dispatch,leave,T104-D07,ready (reports),loaded 1042; on the floor not loaded 0; P d7 21:15; U d7 21:45
+9555.0,d7 21:15,Dispatch,leave,T103-D07,ready (reports),loaded 999; on the floor not loaded 0; P d7 21:15; U d7 21:45
+9555.0,d7 21:15,Dispatch,leave,T106-D07,ready (reports),loaded 1140; on the floor not loaded 0; P d7 21:15; U d7 21:45
+9595.0,d7 21:55,Dispatch,leave,T109-D07,full,loaded 1200; on the floor not loaded 0; P d7 22:15; U d7 22:45
+9595.0,d7 21:55,Dispatch,leave,T107-D07,full,loaded 1200; on the floor not loaded 0; P d7 22:15; U d7 22:45
+9595.0,d7 21:55,Dispatch,leave,T111-D07,full,loaded 1200; on the floor not loaded 0; P d7 22:15; U d7 22:45
+9615.0,d7 22:15,Dispatch,leave,T108-D07,ready (reports),loaded 925; on the floor not loaded 0; P d7 22:15; U d7 22:45
+9615.0,d7 22:15,Dispatch,leave,T110-D07,ready (reports),loaded 1180; on the floor not loaded 0; P d7 22:15; U d7 22:45
+9625.0,d7 22:25,Dispatch,leave,T112-D07,full,loaded 1200; on the floor not loaded 0; P d7 22:45; U d7 23:05
+9655.0,d7 22:55,Dispatch,leave,T113-D07,full,loaded 1200; on the floor not loaded 0; P d7 23:15; U d7 23:45
+9655.0,d7 22:55,Dispatch,leave,T115-D07,full,loaded 1200; on the floor not loaded 0; P d7 23:15; U d7 23:45
+9655.111,d7 22:55,Dispatch,D6,T128-D07,move on to station 2 of 2,loader idle 5.0 min; station 1 waits for 266 parcels; 504 parcels of station 2 on the floor
+9675.0,d7 23:15,Dispatch,leave,T114-D07,ready (reports),loaded 1129; on the floor not loaded 0; P d7 23:15; U d7 23:45
+9675.0,d7 23:15,Dispatch,leave,T116-D07,ready (reports),loaded 1187; on the floor not loaded 0; P d7 23:15; U d7 23:45
+9675.0,d7 23:15,Dispatch,leave,T118-D07,ready (reports),loaded 1048; on the floor not loaded 0; P d7 23:15; U d7 23:45
+9675.0,d7 23:15,Dispatch,leave,T117-D07,ready (reports),loaded 760; on the floor not loaded 0; P d7 23:15; U d7 23:45
+9715.0,d7 23:55,Dispatch,leave,T122-D07,full,loaded 1200; on the floor not loaded 0; P d7 00:15; U d7 00:45
+9715.0,d7 23:55,Dispatch,leave,T124-D07,full,loaded 1200; on the floor not loaded 0; P d7 00:15; U d7 00:45
+9715.0,d7 23:55,Dispatch,leave,T125-D07,full,loaded 1200; on the floor not loaded 0; P d7 00:15; U d7 00:35
+9720.0,d7 00:00,Dispatch,leave,T119-D07,ready (reports),loaded 1068; on the floor not loaded 0; P d7 00:00; U d7 00:05
+9735.0,d7 00:15,Dispatch,leave,T120-D07,ready (reports),loaded 1159; on the floor not loaded 0; P d7 00:15; U d7 00:45
+9735.0,d7 00:15,Dispatch,leave,T123-D07,ready (reports),loaded 1006; on the floor not loaded 0; P d7 00:15; U d7 00:45
+9735.0,d7 00:15,Dispatch,leave,T121-D07,ready (reports),loaded 788; on the floor not loaded 0; P d7 00:15; U d7 00:45
+9735.0,d7 00:15,Dispatch,leave,T126-D07,ready (reports),loaded 1140; on the floor not loaded 0; P d7 00:15; U d7 00:45
+9735.0,d7 00:15,Dispatch,leave,T127-D07,ready (reports),loaded 1178; on the floor not loaded 0; P d7 00:15; U d7 00:45
+9765.0,d7 00:45,Dispatch,leave,T128-D07,ready (reports),loaded 1140; on the floor not loaded 0; P d7 00:45; U d7 01:28
+9775.0,d7 00:55,Dispatch,leave,T129-D07,full,loaded 1200; on the floor not loaded 0; P d7 01:15; U d7 01:45
+9795.0,d7 01:15,Dispatch,leave,T130-D07,ready (reports),loaded 788; on the floor not loaded 0; P d7 01:15; U d7 01:45
+9835.0,d7 01:55,Dispatch,leave,T139-D07,full,loaded 1200; on the floor not loaded 0; P d7 02:15; U d7 02:45
+9840.0,d7 02:00,Dispatch,leave,T131-D07,ready (reports),loaded 1122; on the floor not loaded 0; P d7 02:00; U d7 02:05
+9855.0,d7 02:15,Dispatch,leave,T133-D07,ready (reports),loaded 592; on the floor not loaded 0; P d7 02:15; U d7 02:45
+9855.0,d7 02:15,Dispatch,leave,T134-D07,ready (reports),loaded 1131; on the floor not loaded 0; P d7 02:15; U d7 02:45
+9855.0,d7 02:15,Dispatch,leave,T135-D07,ready (reports),loaded 789; on the floor not loaded 0; P d7 02:15; U d7 02:45
+9855.0,d7 02:15,Dispatch,leave,T137-D07,ready (reports),loaded 1140; on the floor not loaded 0; P d7 02:15; U d7 02:45
+9855.0,d7 02:15,Dispatch,leave,T136-D07,ready (reports),loaded 1057; on the floor not loaded 0; P d7 02:15; U d7 02:45
+9855.0,d7 02:15,Dispatch,leave,T140-D07,ready (reports),loaded 1140; on the floor not loaded 0; P d7 02:15; U d7 02:45
+9855.0,d7 02:15,Dispatch,leave,T141-D07,ready (reports),loaded 1129; on the floor not loaded 0; P d7 02:15; U d7 02:45
+9855.0,d7 02:15,Dispatch,leave,T138-D07,ready (reports),loaded 1171; on the floor not loaded 0; P d7 02:15; U d7 02:45
+9855.0,d7 02:15,Dispatch,leave,T132-D07,ready (reports),loaded 1140; on the floor not loaded 0; P d7 02:15; U d7 02:45
+9885.0,d7 02:45,Dispatch,leave,T142-D07,ready (reports),loaded 1140; on the floor not loaded 0; P d7 02:45; U d7 03:05
+9945.0,d7 03:45,Dispatch,leave,T143-D07,ready (reports),loaded 1140; on the floor not loaded 0; P d7 03:45; U d7 04:05
+9975.0,d7 04:15,Dispatch,leave,T145-D07,ready (reports),loaded 127; on the floor not loaded 0; P d7 04:15; U d7 04:45
+9975.0,d7 04:15,Dispatch,leave,T148-D07,ready (reports),loaded 587; on the floor not loaded 0; P d7 04:15; U d7 04:45
+9975.0,d7 04:15,Dispatch,leave,T149-D07,ready (reports),loaded 1140; on the floor not loaded 0; P d7 04:15; U d7 04:35
+9975.0,d7 04:15,Dispatch,leave,T147-D07,ready (reports),loaded 569; on the floor not loaded 0; P d7 04:15; U d7 04:45
+9975.0,d7 04:15,Dispatch,leave,T144-D07,ready (reports),loaded 647; on the floor not loaded 0; P d7 04:15; U d7 04:45
+9975.0,d7 04:15,Dispatch,leave,T150-D07,ready (reports),loaded 653; on the floor not loaded 0; P d7 04:15; U d7 04:45
+9975.0,d7 04:15,Dispatch,leave,T151-D07,ready (reports),loaded 957; on the floor not loaded 0; P d7 04:15; U d7 04:45
+9975.0,d7 04:15,Dispatch,leave,T153-D07,ready (reports),loaded 698; on the floor not loaded 0; P d7 04:15; U d7 04:45
+9975.0,d7 04:15,Dispatch,leave,T152-D07,ready (reports),loaded 1140; on the floor not loaded 0; P d7 04:15; U d7 04:35
+9975.0,d7 04:15,Dispatch,leave,T146-D07,ready (reports),loaded 717; on the floor not loaded 0; P d7 04:15; U d7 04:45
+10035.0,d7 05:15,Dispatch,leave,T154-D07,ready (reports),loaded 917; on the floor not loaded 0; P d7 05:15; U d7 05:45
+10060.0,d7 05:40,Dispatch,leave,T01-D08,full,loaded 1200; on the floor not loaded 0; P d8 06:00; U d8 06:30
+10064.361,d7 05:44,Dispatch,D6,T12-D08,move on to station 3 of 3,loader idle 5.0 min; station 2 waits for 198 parcels; 273 parcels of station 3 on the floor
+10065.0,d7 05:45,Dispatch,leave,T155-D07,ready (reports),loaded 999; on the floor not loaded 0; P d7 05:45; U d8 06:29
+10075.0,d7 05:55,Dispatch,leave,T10-D08,full,loaded 1200; on the floor not loaded 0; P d8 06:15; U d8 06:45
+10095.0,d8 06:15,Dispatch,leave,T02-D08,ready (reports),loaded 1140; on the floor not loaded 0; P d8 06:15; U d8 06:45
+10095.0,d8 06:15,Dispatch,leave,T04-D08,ready (reports),loaded 1026; on the floor not loaded 0; P d8 06:15; U d8 06:45
+10095.0,d8 06:15,Dispatch,leave,T05-D08,ready (reports),loaded 875; on the floor not loaded 0; P d8 06:15; U d8 06:45
+10095.0,d8 06:15,Dispatch,leave,T03-D08,ready (reports),loaded 578; on the floor not loaded 0; P d8 06:15; U d8 06:45
+10095.0,d8 06:15,Dispatch,leave,T07-D08,ready (reports),loaded 1043; on the floor not loaded 0; P d8 06:15; U d8 06:45
+10095.0,d8 06:15,Dispatch,leave,T09-D08,ready (reports),loaded 740; on the floor not loaded 0; P d8 06:15; U d8 06:35
+10095.0,d8 06:15,Dispatch,leave,T08-D08,ready (reports),loaded 1140; on the floor not loaded 0; P d8 06:15; U d8 06:45
+10095.0,d8 06:15,Dispatch,leave,T06-D08,ready (reports),loaded 1143; on the floor not loaded 0; P d8 06:15; U d8 06:45
+10125.0,d8 06:45,Dispatch,leave,T11-D08,ready (reports),loaded 1140; on the floor not loaded 0; P d8 06:45; U d8 07:05
+10125.0,d8 06:45,Dispatch,leave,T12-D08,ready (reports),loaded 1140; on the floor not loaded 0; P d8 06:45; U d8 07:05
+10140.0,d8 07:00,Dispatch,leave,T13-D08,ready (reports),loaded 683; on the floor not loaded 0; P d8 07:00; U d8 07:05
+10155.0,d8 07:15,Dispatch,leave,T14-D08,ready (reports),loaded 1140; on the floor not loaded 0; P d8 07:15; U d8 07:58
+10155.0,d8 07:15,Dispatch,leave,T15-D08,ready (reports),loaded 779; on the floor not loaded 0; P d8 07:15; U d8 07:45
+10155.0,d8 07:15,Dispatch,leave,T16-D08,ready (reports),loaded 1140; on the floor not loaded 0; P d8 07:15; U d8 07:45
+10215.0,d8 08:15,Dispatch,leave,T17-D08,ready (reports),loaded 484; on the floor not loaded 0; P d8 08:15; U d8 08:45
+10245.0,d8 08:45,Dispatch,leave,T18-D08,ready (reports),loaded 1140; on the floor not loaded 0; P d8 08:45; U d8 09:23
+10260.0,d8 09:00,Dispatch,leave,T19-D08,ready (reports),loaded 321; on the floor not loaded 0; P d8 09:00; U d8 09:45
+10275.0,d8 09:15,Dispatch,leave,T20-D08,ready (reports),loaded 520; on the floor not loaded 0; P d8 09:15; U d8 09:45
+10275.0,d8 09:15,Dispatch,leave,T21-D08,ready (reports),loaded 591; on the floor not loaded 0; P d8 09:15; U d8 09:45
+10275.0,d8 09:15,Dispatch,leave,T22-D08,ready (reports),loaded 868; on the floor not loaded 0; P d8 09:15; U d8 09:45
+10275.0,d8 09:15,Dispatch,leave,T25-D08,ready (reports),loaded 1140; on the floor not loaded 0; P d8 09:15; U d8 09:45
+10275.0,d8 09:15,Dispatch,leave,T24-D08,ready (reports),loaded 939; on the floor not loaded 0; P d8 09:15; U d8 09:45
+10275.0,d8 09:15,Dispatch,leave,T29-D08,ready (reports),loaded 563; on the floor not loaded 0; P d8 09:15; U d8 09:45
+10275.0,d8 09:15,Dispatch,leave,T28-D08,ready (reports),loaded 1140; on the floor not loaded 0; P d8 09:15; U d8 09:45
+10275.0,d8 09:15,Dispatch,leave,T27-D08,ready (reports),loaded 418; on the floor not loaded 0; P d8 09:15; U d8 09:45
+10275.0,d8 09:15,Dispatch,leave,T26-D08,ready (reports),loaded 545; on the floor not loaded 0; P d8 09:15; U d8 09:45
+10275.0,d8 09:15,Dispatch,leave,T23-D08,ready (reports),loaded 682; on the floor not loaded 0; P d8 09:15; U d8 09:45

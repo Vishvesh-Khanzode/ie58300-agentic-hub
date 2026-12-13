@@ -1,0 +1,61 @@
+{
+ "late_parcel_min": 549851.5,
+ "late_parcels": 3115,
+ "late_parcel_min_by_day": [
+  3582.0,
+  15280.0,
+  107.0,
+  10467.5,
+  213948.0,
+  265841.0,
+  40626.0,
+  0.0
+ ],
+ "door_floor_overflow": 7169,
+ "extra_laps_floor_full": 12752,
+ "missed": 1611,
+ "trailers_late_past_P": 8,
+ "minutes_late_past_P": 169.7,
+ "decisions": {
+  "held_past_U": 2,
+  "minutes_held_past_U": 16.3,
+  "parcels_caught_by_holding": 196,
+  "D3_decisions": 2,
+  "help_windows": 1,
+  "help_minutes": 50.0,
+  "early_docks": 1093,
+  "early_dock_minutes": 89666.2,
+  "handovers": 454,
+  "left_full": 189,
+  "D6_move_on": 11,
+  "left_ready": 450,
+  "left_at_limit": 4
+ },
+ "requests": {
+  "SDR3": {
+   "sent": 1097,
+   "yes": 1050,
+   "partly": 44,
+   "no": 3
+  },
+  "DSR4": {
+   "sent": 11,
+   "yes": 0,
+   "partly": 7,
+   "no": 4
+  },
+  "LDR7_hold": {
+   "sent": 2,
+   "yes": 2,
+   "partly": 0,
+   "no": 0
+  }
+ },
+ "preset": "agentic__no-refusals",
+ "switches_off": [
+  "SIR1_refuse",
+  "DSR4_refuse",
+  "SLR8_refuse"
+ ],
+ "engine": "live"
+}

@@ -1,0 +1,1203 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<script>const HUBRUNS = {"BASE":{"conv":"conventional/BASE/hub_data.js","ag":"agentic/BASE/hub_data.js"},"BC1":{"conv":"conventional/BC1/hub_data.js","ag":"agentic/BC1/hub_data.js"},"C1":{"conv":"conventional/C1/hub_data.js","ag":"agentic/C1/hub_data.js"},"C2":{"conv":"conventional/C2/hub_data.js","ag":"agentic/C2/hub_data.js"},"D1":{"conv":"conventional/D1/hub_data.js","ag":"agentic/D1/hub_data.js"},"D2":{"conv":"conventional/D2/hub_data.js","ag":"agentic/D2/hub_data.js"},"D3":{"conv":"conventional/D3/hub_data.js","ag":"agentic/D3/hub_data.js"},"R1":{"conv":"conventional/R1/hub_data.js","ag":"agentic/R1/hub_data.js"},"R2":{"conv":"conventional/R2/hub_data.js","ag":"agentic/R2/hub_data.js"},"R3":{"conv":"conventional/R3/hub_data.js","ag":"agentic/R3/hub_data.js"}}; const HUBLAST = "";</script>
+<title>Hub playback</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap">
+<style>
+/* Layout: control room. Top bar (clock, scrubber, controls), KPI strip, the X-legs drawing with the sorting loop beside six
+   outbound bay cards, the four inbound bays, then the outbound trailer board. Colours are tokens below. */
+:root {
+  --bg: #edf0f3; --panel: #ffffff; --ink: #15212c; --ink2: #4a5a68; --ink3: #77858f; --line: #dbe2e8; --line2: #c3ced7;
+  --accent: #1c5cc4; --accent-soft: #e2ecfa; --good: #0b7a43; --good-soft: #def3e7; --warn: #8f5200; --warn-soft: #fcefd3;
+  --bad: #b3261e; --bad-soft: #fbe4e1;
+  --floor: #f5f7f9; --arm: #d3dbe2; --arm-out: #dfe5ea; --belt: #8798a6; --door: #9aa8b4; --trailer: #fafbfc; --halo: #ffffff; --ring: #cfd8df;
+  --t0: #257de0; --t1: #f47230; --t2: #00b894; --t3: #f2a600; --t4: #ee7fac; --t5: #008a17; --t6: #8c564b; --t7: #17a2b8; --t8: #9467bd; --t9: #637939; --t10: #3f51b5; --t11: #ad1457; --t12: #5b9bd5; --t13: #a5a61c; --sh1: #15212c; --sh2: #7c3aed; --sh3: #6b7b88;
+  --aI: #2563c9; --aI-bg: #e4eefc; --aS: #0b8a76; --aS-bg: #dff4ef; --aL: #7b4fd0; --aL-bg: #eee8fa; --aD: #b36b00; --aD-bg: #fdf0d8;
+  --font: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0d141b; --panel: #151f29; --ink: #e8eef3; --ink2: #a6b4c0; --ink3: #7a8995; --line: #26333f; --line2: #354655;
+    --accent: #6aa3f5; --accent-soft: #1a2c44; --good: #52d18a; --good-soft: #14301f; --warn: #f0b24a; --warn-soft: #3a2b10;
+    --bad: #ff8f86; --bad-soft: #3f1c19;
+    --floor: #111a23; --arm: #2a3846; --arm-out: #243240; --belt: #5f7386; --door: #566676; --trailer: #1d2b37; --halo: #151f29; --ring: #314252;
+    --t0: #338ced; --t1: #e76624; --t2: #00a888; --t3: #d28e05; --t4: #e24d8b; --t5: #0aac23; --t6: #b98a7f; --t7: #3cc4d8; --t8: #b391dd; --t9: #93ad5e; --t10: #8693d6; --t11: #e2669a; --t12: #8cc0ea; --t13: #cfd040; --sh1: #e8eef3; --sh2: #b79cff; --sh3: #9aa8b4;
+    --aI: #6aa3f5; --aI-bg: #1a2c44; --aS: #3fd0b6; --aS-bg: #123a33; --aL: #b79cff; --aL-bg: #2a2144; --aD: #f0b24a; --aD-bg: #3a2b10;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0d141b; --panel: #151f29; --ink: #e8eef3; --ink2: #a6b4c0; --ink3: #7a8995; --line: #26333f; --line2: #354655;
+  --accent: #6aa3f5; --accent-soft: #1a2c44; --good: #52d18a; --good-soft: #14301f; --warn: #f0b24a; --warn-soft: #3a2b10;
+  --bad: #ff8f86; --bad-soft: #3f1c19;
+  --floor: #111a23; --arm: #2a3846; --arm-out: #243240; --belt: #5f7386; --door: #566676; --trailer: #1d2b37; --halo: #151f29; --ring: #314252;
+  --t0: #338ced; --t1: #e76624; --t2: #00a888; --t3: #d28e05; --t4: #e24d8b; --t5: #0aac23; --t6: #b98a7f; --t7: #3cc4d8; --t8: #b391dd; --t9: #93ad5e; --t10: #8693d6; --t11: #e2669a; --t12: #8cc0ea; --t13: #cfd040; --sh1: #e8eef3; --sh2: #b79cff; --sh3: #9aa8b4;
+  --aI: #6aa3f5; --aI-bg: #1a2c44; --aS: #3fd0b6; --aS-bg: #123a33; --aL: #b79cff; --aL-bg: #2a2144; --aD: #f0b24a; --aD-bg: #3a2b10;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 14px/1.45 var(--font); }
+.wrap { max-width: 1480px; margin: 0 auto; padding-block: 16px 40px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); display: flex; flex-direction: column; gap: 14px; }
+.mono, .num { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+h2 { font-size: 12px; font-weight: 600; margin: 0; text-transform: uppercase; letter-spacing: .08em; color: var(--ink2); }
+.sub { color: var(--ink3); font-size: 12px; }
+.panel { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; }
+.scen { padding: 10px 16px; display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; font: 13px var(--font); color: var(--ink2); }
+.scen b { font: 600 11px var(--font); letter-spacing: .08em; text-transform: uppercase; color: var(--ink3); }
+.scen .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.scen .chip { padding: 4px 11px; border-radius: 99px; border: 1px solid var(--line2); color: var(--ink2); text-decoration: none; font-weight: 600; white-space: nowrap; }
+.scen a.chip:hover { border-color: var(--accent); color: var(--accent); }
+.scen .chip.on { background: var(--accent-soft); color: var(--accent); border-color: var(--accent); }
+.scen .chips.sub { padding-left: 12px; border-left: 2px solid var(--line2); }
+.scen .sd { flex: 1 1 100%; color: var(--ink2); }
+
+a { color: var(--accent); }
+
+/* top bar */
+.bar { display: grid; grid-template-columns: auto minmax(0,1fr) auto; gap: 14px 22px; align-items: center; padding: 12px 16px; }
+.clock { display: flex; flex-direction: column; min-width: 170px; }
+.clock .ttl { font-size: 11px; text-transform: uppercase; letter-spacing: .08em; color: var(--ink3); font-weight: 600; }
+.clock .big { font: 600 26px/1.15 var(--mono); font-variant-numeric: tabular-nums; letter-spacing: -.01em; }
+.clock .small { font-size: 12px; color: var(--ink2); }
+.scrub { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.scrub input[type=range] { width: 100%; accent-color: var(--accent); margin: 0; }
+.ticks { display: flex; justify-content: space-between; font: 11px var(--mono); color: var(--ink3); }
+.ctrls { display: flex; flex-wrap: wrap; gap: 8px; align-items: flex-end; justify-content: flex-end; }
+button, select { font: 500 13px var(--font); color: var(--ink); background: var(--panel); border: 1px solid var(--line2); border-radius: 7px; padding: 7px 11px; min-height: 34px; }
+button { cursor: pointer; }
+button:hover, select:hover { border-color: var(--ink3); }
+button.primary { background: var(--accent); border-color: var(--accent); color: #fff; min-width: 84px; font-weight: 600; }
+:root[data-theme="dark"] button.primary { color: #0b1620; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) button.primary { color: #0b1620; } }
+button:focus-visible, select:focus-visible, input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+label.f { display: flex; flex-direction: column; gap: 2px; font-size: 11px; color: var(--ink3); text-transform: uppercase; letter-spacing: .06em; }
+
+/* KPI strip */
+.kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
+.pbanner { font-size: 13px; color: var(--ink2); padding: 8px 14px; border-left: 4px solid var(--accent); }
+.pbanner .live { color: var(--good); }
+.pbanner .plinks { float: right; font-weight: 600; margin-left: 12px; white-space: nowrap; }
+.pbanner .plinks a { color: var(--accent); }
+.kl { display: inline-block; min-width: 16px; padding: 0 4px; margin-right: 4px; border-radius: 4px; background: var(--accent-soft); color: var(--accent); font-weight: 700; letter-spacing: 0; text-align: center; }
+.kpi { padding: 11px 14px; display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.kpi .k { font-size: 11px; text-transform: uppercase; letter-spacing: .07em; color: var(--ink3); }
+.kpi .v { font: 600 24px/1.15 var(--mono); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.kpi .v small { font-size: 14px; color: var(--ink3); font-weight: 500; }
+.kpi .u { font-size: 12px; color: var(--ink2); }
+.kpi.warn .v { color: var(--warn); } .kpi.bad .v { color: var(--bad); }
+
+/* main */
+.main { display: grid; grid-template-columns: minmax(0,1fr) 400px; gap: 14px; align-items: start; }
+.left { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+.hubhead { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; padding: 12px 16px 0; flex-wrap: wrap; }
+.legend { display: flex; gap: 10px; flex-wrap: wrap; font: 12px var(--font); color: var(--ink2); align-items: center; }
+.legend i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 5px; vertical-align: -1px; }
+svg { display: block; width: 100%; height: auto; }
+#hub { padding: 4px 8px 8px; }
+.floor { fill: var(--floor); stroke: var(--line); stroke-width: .3; }
+.arm { stroke-width: 3.6; stroke-linecap: butt; }
+.arm.i { stroke: var(--arm); } .arm.o { stroke: var(--arm-out); }
+.ring { fill: none; stroke: var(--arm); stroke-width: 4.6; }
+.belt { stroke: var(--belt); stroke-width: .38; stroke-dasharray: 1.6 1.6; fill: none; opacity: .85; }
+.running .belt { animation: flow 1.1s linear infinite; }
+@keyframes flow { to { stroke-dashoffset: -3.2; } }
+.chev { fill: var(--belt); opacity: .8; }
+.junc { stroke: var(--panel); stroke-width: .5; }
+.junc.i { fill: var(--accent); } .junc.o { fill: var(--warn); }
+.door { fill: var(--door); transition: fill .3s; }
+.door.on { fill: var(--good); }
+.door.co { fill: var(--warn); }
+.door.cl { fill: var(--bad); }
+.yardbox { fill: none; stroke: var(--line2); stroke-width: .4; stroke-dasharray: 2 1.2; }
+.yslot { fill: none; stroke: var(--line2); stroke-width: .3; stroke-dasharray: 1 1; }
+.yslot.on { fill: var(--accent-soft); stroke: var(--accent); stroke-dasharray: none; }
+.yslot.on.late { fill: var(--bad-soft); stroke: var(--bad); }
+.yardshut .yardbox { stroke: var(--bad); }
+.mixtag { color: var(--warn); }
+.door.pa { fill: var(--warn); }
+.svgtxt { font: 600 2.9px var(--font); fill: var(--ink2); }
+.svgtxt.lg { font-size: 3.3px; letter-spacing: .08em; }
+.svgtxt.dim { fill: var(--ink3); font-weight: 500; }
+.loopnum { font: 600 7.5px var(--mono); fill: var(--ink); }
+.tl.sm { font-size: 2.2px; stroke-width: .45px; }   /* HUB_140K_SORT: floor count beside narrow outbound trailers */
+.tl { font: 600 3.0px var(--mono); fill: var(--ink); paint-order: stroke; stroke: var(--halo); stroke-width: .6px; stroke-linejoin: round; }
+.tl.dim { fill: var(--ink3); font-weight: 500; font-family: var(--font); }
+.tl.warn { fill: var(--warn); } .tl.bad { fill: var(--bad); } .tl.good { fill: var(--good); }
+.shell { fill: var(--trailer); stroke: var(--line2); stroke-width: .3; }
+.shell.warn { stroke: var(--warn); stroke-width: .55; } .shell.good { stroke: var(--good); stroke-width: .5; } .shell.bad { stroke: var(--bad); stroke-width: .6; }
+.ghost { fill: none; stroke: var(--line2); stroke-width: .3; stroke-dasharray: 1 1; }
+.tfill { fill: var(--accent); opacity: .85; }
+.tfill.warn { fill: var(--warn); } .tfill.good { fill: var(--good); } .tfill.in { fill: var(--t2); }
+.tseg { opacity: .92; }
+.ftrack { fill: none; stroke: var(--line2); stroke-width: .3; } .ftrack.bad { stroke: var(--bad); stroke-width: .5; }
+.fseg { opacity: .92; }
+.ffill { fill: var(--ink3); opacity: .7; } .ffill.bad { fill: var(--bad); opacity: .9; }
+.dot { stroke: var(--panel); stroke-width: .22; }
+.sbox { fill: var(--panel); stroke: var(--line2); stroke-width: .35; }
+.cell0 { fill: none; stroke: var(--line); stroke-width: .15; }
+.cell { stroke-width: .5; }
+.sb1 { stroke: var(--sh1); } .sb2 { stroke: var(--sh2); } .sb3 { stroke: var(--sh3); }
+.sarr { stroke: var(--good); stroke-width: .8; fill: none; } .sarrh { fill: var(--good); }
+.junc.s { fill: var(--good); }
+.dot.lap { stroke: var(--bad); stroke-width: .5; }
+.c0 { fill: var(--t0); } .c1 { fill: var(--t1); } .c2 { fill: var(--t2); } .c3 { fill: var(--t3); } .c4 { fill: var(--t4); } .c5 { fill: var(--t5); }
+.c6 { fill: var(--t6); } .c7 { fill: var(--t7); } .c8 { fill: var(--t8); } .c9 { fill: var(--t9); } .c10 { fill: var(--t10); } .c11 { fill: var(--t11); } .c12 { fill: var(--t12); } .c13 { fill: var(--t13); }   /* HUB_140K_SORT: 14 destinations (was 6) */
+.b0 { background: var(--t0); } .b1 { background: var(--t1); } .b2 { background: var(--t2); } .b3 { background: var(--t3); } .b4 { background: var(--t4); } .b5 { background: var(--t5); }
+.b6 { background: var(--t6); } .b7 { background: var(--t7); } .b8 { background: var(--t8); } .b9 { background: var(--t9); } .b10 { background: var(--t10); } .b11 { background: var(--t11); } .b12 { background: var(--t12); } .b13 { background: var(--t13); }
+
+/* cards */
+.bays { display: flex; flex-direction: column; gap: 10px; }
+.bays.many { max-height: calc(100vh - 24px); overflow-y: auto; position: sticky; top: 12px; padding-right: 4px; overscroll-behavior: contain; }   /* HUB_140K_SORT: 22 bay cards scroll beside the drawing */
+.bay { padding: 11px 14px; display: flex; flex-direction: column; gap: 8px; }
+.bayh { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+.bayh .nm { font-weight: 600; }
+.bayh .nm span { color: var(--ink3); font-weight: 400; margin-left: 6px; font-size: 12px; }
+.pills { display: flex; gap: 5px; flex-wrap: wrap; justify-content: flex-end; }
+.pill { font: 600 11px var(--font); letter-spacing: .03em; padding: 2px 8px; border-radius: 99px; background: var(--line); color: var(--ink2); white-space: nowrap; }
+.pill.good { background: var(--good-soft); color: var(--good); }
+.pill.warn { background: var(--warn-soft); color: var(--warn); }
+.pill.bad { background: var(--bad-soft); color: var(--bad); }
+.pill.acc { background: var(--accent-soft); color: var(--accent); }
+.pill.co { background: var(--warn-soft); color: var(--warn); border: 1px dashed var(--warn); }
+.pill.sch { background: transparent; border: 1px solid var(--line2); color: var(--ink3); }
+.route { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 13px; }
+.route .id { font: 600 13px var(--mono); }
+.chip { display: inline-flex; align-items: center; gap: 4px; font: 600 12.5px var(--mono); }
+.chip i { width: 9px; height: 9px; border-radius: 2px; display: inline-block; }
+.arrow { color: var(--ink3); margin: 0 3px; }
+.baymain { display: flex; justify-content: space-between; align-items: flex-end; gap: 10px; }
+.baymain .cum { font: 600 24px/1.1 var(--mono); font-variant-numeric: tabular-nums; }
+.baymain .cum small { font-size: 13px; color: var(--ink3); font-weight: 500; white-space: nowrap; }
+.baymain .cap { font-size: 11px; color: var(--ink3); }
+.baymain .cur { text-align: right; font: 12px/1.5 var(--mono); color: var(--ink2); white-space: nowrap; }
+.baymain .cur b { color: var(--ink); font-weight: 600; }
+.prog { height: 5px; background: var(--line); border-radius: 3px; overflow: hidden; }
+.prog > div { height: 100%; background: var(--accent); width: 0; }
+.prog > div.warn { background: var(--warn); } .prog > div.good { background: var(--good); } .prog > div.in { background: var(--t2); }
+.note { font-size: 12px; color: var(--ink2); }
+.note b { color: var(--ink); font-weight: 600; }
+.note.warn { color: var(--warn); } .note.bad { color: var(--bad); }
+.ibays { display: grid; grid-template-columns: repeat(var(--bpi, 4), minmax(0,1fr));   /* HUB_140K_SORT: one row per inbound arm (was 4 columns) */ gap: 10px; padding: 0 14px 14px; }
+.ib { border: 1px solid var(--line); border-radius: 8px; padding: 9px 11px; display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.ib .cum { font: 600 17px/1.1 var(--mono); font-variant-numeric: tabular-nums; }
+.ib.co { border-color: var(--warn); background-image: repeating-linear-gradient(135deg, transparent 0 9px, var(--warn-soft) 9px 18px); }
+.ib .cum small { font-size: 12px; color: var(--ink3); font-weight: 500; }
+
+.prog.seg { display: flex; }
+.prog.seg > div { height: 100%; flex: none; }
+.lord { display: flex; flex-wrap: wrap; align-items: center; gap: 5px 6px; font-size: 12px; }
+.lchip { display: inline-flex; align-items: center; gap: 5px; font: 600 11.5px var(--mono); padding: 1px 8px; border-radius: 99px; border: 1px solid var(--line2); color: var(--ink3); white-space: nowrap; }
+.lchip i { width: 8px; height: 8px; border-radius: 2px; display: inline-block; }
+.lchip.cur { border-color: var(--accent); background: var(--accent-soft); color: var(--ink); }
+.lchip.done { color: var(--good); border-color: var(--good); }
+
+/* tables */
+.tblhead { display: flex; justify-content: space-between; align-items: baseline; padding: 12px 16px 8px; flex-wrap: wrap; gap: 8px; }
+.scroll { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: 13px; }
+th { font: 600 10.5px var(--font); text-transform: uppercase; letter-spacing: .05em; color: var(--ink3); text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+td { padding: 6px 8px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+td.stops { white-space: normal; min-width: 128px; }
+#board td .pill { margin-right: 4px; }
+tr:last-child td { border-bottom: 0; }
+th.r, td.r { text-align: right; }
+td.num { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+tr.sch td { color: var(--ink3); }
+tr.late td { background: var(--warn-soft); }
+td.over { color: var(--bad); font-weight: 600; }
+.empty { padding: 18px 16px; color: var(--ink3); }
+.foot { font-size: 12px; color: var(--ink3); max-width: 120ch; }
+.foot b { color: var(--ink2); font-weight: 600; }
+.err { padding: 30px; text-align: center; color: var(--ink2); }
+.loading { padding: 40px; text-align: center; color: var(--ink2); }
+
+/* agent network switch, agents panel, crews, legend */
+button.agsw { display: inline-flex; align-items: center; gap: 9px; font: 600 13px var(--font); padding: 6px 12px 6px 14px; border: 1.5px solid var(--accent); border-radius: 99px; color: var(--accent); background: var(--accent-soft); min-height: 36px; }
+button.agsw .trk { position: relative; width: 36px; height: 20px; border-radius: 99px; background: var(--line2); transition: background .2s; flex: none; }
+button.agsw .knb { position: absolute; top: 2px; left: 2px; width: 16px; height: 16px; border-radius: 50%; background: #fff; box-shadow: 0 1px 2px rgba(0,0,0,.35); transition: left .2s; }
+button.agsw .st { font: 700 12px var(--mono); min-width: 2.4em; text-align: left; }
+button.agsw[aria-checked="true"] { border-color: var(--good); color: var(--good); background: var(--good-soft); }
+button.agsw[aria-checked="true"] .trk { background: var(--good); }
+button.agsw[aria-checked="true"] .knb { left: 18px; }
+button.agsw:disabled { opacity: .55; cursor: not-allowed; }
+@media (prefers-reduced-motion: reduce) { button.agsw .trk, button.agsw .knb { transition: none; } }
+.wfsw { display: inline-flex; border: 1px solid var(--line2); border-radius: 9px; padding: 2px; gap: 2px; background: var(--bg); }
+.wfsw a, .wfsw span { font: 600 13px var(--font); padding: 4px 12px; border-radius: 7px; text-decoration: none; color: var(--ink2); white-space: nowrap; }
+.wfsw .on { background: var(--panel); color: var(--ink); box-shadow: 0 0 0 1px var(--line2); }
+.wfsw a:hover { color: var(--accent); }
+.crew { fill: var(--ink2); stroke: var(--panel); stroke-width: .3; }
+.crew.help { fill: var(--good); }
+svg.csw { display: inline-block; width: 22px; height: 10px; vertical-align: -1px; margin-right: 4px; }
+.agp { padding: 12px 14px; display: flex; flex-direction: column; gap: 8px; }
+.agp .hd { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+.agnet .nd rect { stroke-width: 1.2; } .agnet .nd text { font: 600 10.5px var(--font); fill: var(--ink); }
+.agnet line { stroke-linecap: round; transition: opacity .25s; }
+.agnet .cnt { font: 600 9px var(--mono); fill: var(--ink2); }
+.feed { display: flex; flex-direction: column; gap: 5px; max-height: 330px; overflow-y: auto; }
+.fi { display: grid; grid-template-columns: 42px auto minmax(0,1fr); gap: 2px 7px; font-size: 12px; align-items: baseline; border-top: 1px solid var(--line); padding-top: 5px; }
+.fi:first-child { border-top: 0; padding-top: 0; }
+.fi .tm { font: 500 11px var(--mono); color: var(--ink3); }
+.fi .tx { color: var(--ink2); min-width: 0; overflow-wrap: anywhere; }
+.fi .an { grid-column: 3; font-size: 11.5px; } .fi .an.A { color: var(--good); } .fi .an.X { color: var(--bad); } .fi .an.P { color: var(--ink3); }
+.aid { display: inline-block; font: 600 11px var(--mono); padding: 0 6px; border-radius: 5px; border: 1px solid; white-space: nowrap; }
+.aid.I { color: var(--aI); border-color: var(--aI); } .aid.S { color: var(--aS); border-color: var(--aS); } .aid.L { color: var(--aL); border-color: var(--aL); } .aid.D { color: var(--aD); border-color: var(--aD); }
+.aid.R { background: var(--accent-soft); } .aid.dec { border-style: dashed; }
+.agsum { display: flex; flex-wrap: wrap; gap: 4px 12px; font-size: 12px; color: var(--ink2); }
+.agsum b { font: 600 12px var(--mono); color: var(--ink); }
+.fchips { display: flex; gap: 4px; flex-wrap: wrap; }
+.fchips button { font: 600 11.5px var(--font); padding: 2px 9px; border-radius: 99px; min-height: 0; }
+.fchips button.on { background: var(--accent-soft); color: var(--accent); border-color: var(--accent); }
+details.howto { padding: 12px 16px; }
+details.howto summary { font: 600 12px var(--font); text-transform: uppercase; letter-spacing: .08em; color: var(--ink2); cursor: pointer; }
+.howto dl { display: grid; grid-template-columns: max-content minmax(0,1fr); gap: 6px 14px; margin: 12px 0 0; font-size: 13px; max-width: 150ch; }
+.howto dt { font-weight: 600; color: var(--ink); } .howto dd { margin: 0; color: var(--ink2); }
+.howto dd i.sw { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin: 0 4px 0 8px; vertical-align: -1px; }
+.howto dd i.sw:first-child { margin-left: 0; }
+@media (max-width: 640px) { .howto dl { grid-template-columns: minmax(0,1fr); } .howto dd { margin-bottom: 6px; } }
+
+@media (max-width: 1100px) {
+  .main { grid-template-columns: minmax(0,1fr); }
+  .bar { grid-template-columns: minmax(0,1fr); }
+  .ctrls { justify-content: flex-start; }
+  .ibays { grid-template-columns: repeat(2, minmax(0,1fr)); }
+}
+@media (max-width: 560px) {
+  .kpis { grid-template-columns: repeat(2, minmax(0,1fr)); }
+  .kpi .v { font-size: 20px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .door { transition: none; }
+  .running .belt { animation: none; }
+}
+</style>
+
+<div class="wrap" id="app">
+  <div class="panel loading">Loading the run ...</div>
+</div>
+
+<script>
+// ONE PAGE, BOTH WORKFLOWS. The run data sit in two JSON blocks at the top of this file: hubdata-conv (conventional, today's rules) and
+// hubdata-ag (agentic: the four agents decide). The "Agent network" switch in the top bar re-draws the page with the other run at the same clock time.
+// ONE DASHBOARD FOR EVERY RUN (outputs/hub_dashboard.html): HUBRUNS lists the runs; each run's data file (hub_data.js in its run folder)
+// is loaded when its case is picked. The address ends in #C2 (conventional) or #C2/agentic. A page written with --out has its data inside instead.
+const SHELL = typeof HUBRUNS !== 'undefined';
+const PAGE = SHELL ? { conv: null, ag: null } : (() => { const rd = (id) => { const e = document.getElementById(id); try { return e ? JSON.parse(e.textContent) : null; } catch (x) { return null; } };
+  return { conv: rd('hubdata-conv'), ag: rd('hubdata-ag') }; })();
+let CASE = null, KEEP = null;
+const HAS = (c, wf) => SHELL ? !!(HUBRUNS[c] && HUBRUNS[c][wf]) : !!PAGE[wf];
+let GEN = 0;                                                                      // the page that is drawn now (an older animation loop stops itself)
+
+function boot(WF, keep) {
+  const myGen = ++GEN;
+  const D = PAGE[WF];
+  const $ = (id) => document.getElementById(id);
+  const app = $('app');
+  app.innerHTML = '<div class="panel loading">Loading the run ...</div>';
+  if (!D) { app.innerHTML = '<div class="panel err">This page has no data yet. Run <b>python code/hub.py --case BASE --preset conventional</b>: each run adds its data to <b>outputs/hub_dashboard.html</b>.</div>'; return; }
+
+  // =============================================================================================
+  // 1. DATA: constants, trailers, and every parcel rebuilt from the model data
+  // =============================================================================================
+  const TY = D.types, NT = TY.length;
+  const LEN = D.loop.length, R = LEN / (2 * Math.PI), AN = D.loop.angle * Math.PI / 180;
+  const vArm = D.armSpeed * 60, vLoop = D.loop.speed * 60, LAP = LEN / vLoop;          // metres per minute
+  const MU = D.mergeUnit || 0;                                                         // minutes per 1/16 belt slot of waiting to merge onto the loop
+  const U = D.U, CLOSE = D.closeMin, DAY = D.dayMinutes, CO = D.changeover || 0;      // CO: minutes an inbound bay is blocked after its trailer has left
+  const DIN = D.inBay, DOUT = D.outBay, BPI = DIN.length, BPO = DOUT.length;
+  const N_IB = 2 * BPI, N_OB = 2 * BPO;
+  const SIN = [0, Math.PI * R, R * AN, R * (Math.PI + AN)], SOUT = [R * (Math.PI + 2 * AN), R * 2 * AN];            // positions of the junctions along the loop (counter-clockwise)
+  const PATH = SIN.map((si) => SOUT.map((so) => (((so - si) % LEN) + LEN) % LEN));       // metres on the loop from an inbound arm to an outbound arm
+  const NI = D.inT.length, NO = D.outT.length;
+  const ARM_I = ['north-west', 'south-east'], ARM_O = ['north-east', 'south-west'];
+  const SRATE = D.stageRate || 10, SCAP = D.stageBoxCap || 200, SON = !!D.stageOn;
+
+  const IID = new Array(NI), IARR = new Float64Array(NI), IST = new Float64Array(NI), IEN = new Float64Array(NI), IBAY = new Int32Array(NI), ILOAD = new Int32Array(NI), IOFF = new Int32Array(NI + 1);
+  for (let i = 0; i < NI; i++) { const r = D.inT[i]; IID[i] = r[0]; IARR[i] = r[1]; IST[i] = r[2]; IEN[i] = r[3]; IBAY[i] = r[4]; ILOAD[i] = r[5]; IOFF[i + 1] = IOFF[i] + r[5]; }
+  const N = IOFF[NI];
+  // inbound trailers 0..NIR-1 are real; the rest are 'pseudo trailers': one run of parcels coming out of a staging box (box = bay - N_IB: 0 west, 1 east), no arm to ride
+  const NIR = D.nInReal != null ? D.nInReal : NI;
+  const IA = new Int32Array(NI), IDI = new Float64Array(NI), IRATE = new Float64Array(NI);
+  for (let i = 0; i < NI; i++) { if (IBAY[i] >= N_IB) { IA[i] = 2 + (IBAY[i] - N_IB); IDI[i] = 0; IRATE[i] = SRATE; } else { IA[i] = Math.floor(IBAY[i] / BPI); IDI[i] = DIN[IBAY[i] % BPI]; IRATE[i] = U; } }
+  // inbound arm clocks: while an arm is backed up (the loop is full) its bays pause; act(t) = unloading minutes elapsed at clock t, clk(y) = earliest clock at which y unloading minutes have elapsed (same rule as the model)
+  const PAUSES = D.pauses || {}, CLOSURES = D.closures || [];
+  function lbd(a, y) { let lo = 0, hi = a.length; while (lo < hi) { const m = (lo + hi) >> 1; if (a[m] < y) lo = m + 1; else hi = m; } return lo; }
+  function ubd(a, y) { let lo = 0, hi = a.length; while (lo < hi) { const m = (lo + hi) >> 1; if (a[m] <= y) lo = m + 1; else hi = m; } return lo; }
+  function mkClock(ws) {
+    const w = ws.map((x) => [+x[0], +x[1]]).filter((x) => x[1] > x[0]).sort((a, b) => a[0] - b[0]), m = [];
+    for (const x of w) { if (m.length && x[0] <= m[m.length - 1][1] + 1e-9) m[m.length - 1][1] = Math.max(m[m.length - 1][1], x[1]); else m.push([x[0], x[1]]); }
+    const w0 = m.map((x) => x[0]), w1 = m.map((x) => x[1]), cum = [0]; for (let i = 0; i < m.length; i++) cum.push(cum[i] + w1[i] - w0[i]);
+    const A = w0.map((x, i) => x - cum[i]);
+    return { w0, w1, n: m.length,
+      act(t) { const i = ubd(w0, t); if (!i) return t; const j = i - 1; return t - (cum[j] + Math.min(t - w0[j], w1[j] - w0[j])); },
+      clk(y) { return y + cum[lbd(A, y)]; } };
+  }
+  const CLKA = [0, 1].map((a) => mkClock(PAUSES[a] || PAUSES[String(a)] || []));
+  const ILATE = Float64Array.from(D.inT, (r) => r[6] || 0);
+  const OCL = D.outClosures || [];
+  const outShut = (b, t) => { for (const c of OCL) if (c[0] === b && t >= c[1] && t < c[2]) return c[2]; return null; };
+  const closedAt = (b, t) => { for (const c of CLOSURES) if (c[0] === b && t >= c[1] && t < c[2]) return c; return null; };
+  const pausedAt = (arm, t) => { const w = CLKA[arm]; const i = ubd(w.w0, t) - 1; return i >= 0 && t < w.w1[i] ? w.w1[i] : null; };
+  const EMIT = new Float64Array(IOFF[NI]);
+  for (let i = 0; i < NI; i++) {
+    const s0 = IST[i], rt = IRATE[i], base = IOFF[i], L = ILOAD[i], ck = i < NIR ? CLKA[IA[i]] : null;
+    if (ck && ck.n) { const y0 = ck.act(s0); for (let k = 0; k < L; k++) EMIT[base + k] = ck.clk(y0 + (k + 1) / rt); }
+    else for (let k = 0; k < L; k++) EMIT[base + k] = s0 + (k + 1) / rt;
+  }
+  // AGENTIC run: the agents' layer. Crew help (I3) changes the unloading speed, so the exact release times come with the data (minutes after the trailer's start)
+  const AGX = D.agents || null;
+  const f32 = (b64) => { const bs = atob(b64), u = new Uint8Array(bs.length); for (let i = 0; i < bs.length; i++) u[i] = bs.charCodeAt(i); return new Float32Array(u.buffer); };
+  if (AGX && AGX.emitX) { const e = f32(AGX.emitX); for (let i = 0; i < NI; i++) for (let x = IOFF[i]; x < IOFF[i + 1]; x++) EMIT[x] = IST[i] + e[x]; }
+  // inbound trailers in the order they started (Prio, I1, starts them out of arrival order)
+  const ORD = Array.from({ length: NIR }, (_, i) => i).sort((a, b) => IST[a] - IST[b] || a - b), ISTS = Float64Array.from(ORD, (i) => IST[i]);
+  const OID = new Array(NO), OROUTE = new Array(NO), OSTOPS = new Array(NO), OSTART = new Array(NO);
+  const ODOCKP = new Float64Array(NO), ONODOCK = new Uint8Array(NO), OBAY = new Int32Array(NO), ODOCK = new Float64Array(NO), ONEED = new Float64Array(NO), OP = new Float64Array(NO), OL = new Float64Array(NO), OU = new Float64Array(NO),
+    OPLAN = new Int32Array(NO), ODEP = new Float64Array(NO), OLEFT = new Int32Array(NO), OOFF = new Int32Array(NO + 1);
+  for (let k = 0; k < NO; k++) {
+    const r = D.outT[k];
+    OID[k] = r[0]; OROUTE[k] = r[1]; OBAY[k] = r[2]; ODOCK[k] = r[3]; ONEED[k] = r[4]; OP[k] = r[5]; OL[k] = r[6]; OU[k] = r[7]; ODOCKP[k] = r[13] != null ? r[13] : r[3]; ONODOCK[k] = !!r[14]; OPLAN[k] = r[8]; ODEP[k] = r[9]; OLEFT[k] = r[10]; OSTOPS[k] = r[11]; OSTART[k] = r[12];
+    OOFF[k + 1] = OOFF[k] + r[8];
+  }
+  const bin = atob(D.parcels), u8 = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) u8[i] = bin.charCodeAt(i);
+  const W = new Uint32Array(u8.buffer, 0, u8.length >> 2);                              // one number per parcel: piece id (14 bits) + laps ridden (8 bits) + merge wait (10 bits)
+  const PK = Int32Array.from(D.pieces, (p) => p[0]), PC = Uint8Array.from(D.pieces, (p) => p[1]);
+  const MWA = new Float64Array(W.length);                                                // wait of every parcel to merge onto the loop: whole 1/16 belt slots packed in the number, the rest in a short list
+  for (let x = 0; x < W.length; x++) MWA[x] = (W[x] >>> 22) * (D.mergeUnit || 0);
+  for (const [x, v] of (D.mergeX || [])) MWA[x] = v;
+  // LIFO load order: stage 0 = the LAST stop of the route (loaded first) ... last stage = the FIRST stop (loaded last)
+  const LIFO = !!D.lifo, RATE = D.loadRate || 0, FRATE = D.floorRate || 0;
+  let MS = 1; if (LIFO) for (let k = 0; k < NO; k++) MS = Math.max(MS, OROUTE[k].length);
+  const NSTG = (k) => (LIFO ? OROUTE[k].length : 1);
+  const PST = Uint8Array.from(D.pieces, (p) => { if (!LIFO) return 0; const r = OROUTE[p[0]]; return r.length - 1 - r.indexOf(TY[p[1]]); });
+  // ROAD CLOSURE (procedure 5): a stop cut from a trailer by a closed road. Its parcels reach the bay and wait on the floor but are never loaded (same rule as the model)
+  const ROAD = (D.scenario && D.scenario.road) || null, RCL = ROAD ? ROAD.closures : [], RCUT = ROAD ? ROAD.cut : {};
+  const CUTP = Uint8Array.from(D.pieces, (p) => { const c = RCUT[OID[p[0]]]; return c && c[0].split(' ').indexOf(TY[p[1]]) >= 0 ? 1 : 0; });
+  const SC = new Int32Array(NO * MS), SOFF = new Int32Array(NO * MS + 1);
+  for (let x = 0; x < N; x++) { const pc = W[x] & 16383; if (!CUTP[pc]) SC[PK[pc] * MS + PST[pc]]++; }
+  for (let j = 0; j < NO * MS; j++) SOFF[j + 1] = SOFF[j] + SC[j];
+  if (W.length !== N) console.warn('parcel count mismatch', W.length, N);
+
+  let maxPath = 0; for (const row of PATH) for (const v of row) if (v > maxPath) maxPath = v;
+  let MAXMW = 0; for (let x = 0; x < MWA.length; x++) if (MWA[x] > MAXMW) MAXMW = MWA[x];
+  const TMAX = MAXMW + Math.max(...DIN) / vArm + maxPath / vLoop + Math.max(D.maxRecirc, D.maxLaps || 0) * LAP + Math.max(...DOUT) / vArm + 0.1;   // longest time a parcel can be in the sorting system
+  let maxEnd = 0, maxDep = 0;
+  for (let i = 0; i < NI; i++) if (IEN[i] > maxEnd) maxEnd = IEN[i];
+  for (let k = 0; k < NO; k++) if (ODEP[k] > maxDep) maxDep = ODEP[k];
+  const HZ0 = Math.max(maxEnd + TMAX, maxDep);                 // end of the replay, before the floor queues are known (see HZ below)
+
+  // arrival time of every parcel at its outbound bay, grouped by outbound trailer; minute bins for the running counters
+  const TB = new Float64Array(OOFF[NO]), fillc = new Int32Array(NO), TK = new Float64Array(OOFF[NO]), TBS = new Float64Array(N), sfc = new Int32Array(NO * MS);
+  // conveyor end -> bay floor: one worker per outbound bay, FRATE parcels/min, first come first served (same rule as the model)
+  const FL = new Float64Array(N);
+  { const RAW = new Float64Array(N), OBX = new Uint8Array(N);
+    for (let i = 0; i < NI; i++) {
+      const s0 = IST[i], L = ILOAD[i], ia = IA[i], dI = IDI[i] / vArm, rt = IRATE[i], base = IOFF[i];
+      for (let k = 0; k < L; k++) {
+        const w = W[base + k], pc = w & 16383, ps = (w >>> 14) & 255, mw = MWA[base + k], ob = OBAY[PK[pc]], oa = ob >= BPO ? 1 : 0;
+        RAW[base + k] = EMIT[base + k] + dI + mw + PATH[ia][oa] / vLoop + ps * LAP + DOUT[ob % BPO] / vArm; OBX[base + k] = ob;
+      }
+    }
+    if (FRATE > 0) {
+      const per = Array.from({ length: Math.max(N_OB, 1) }, () => []);
+      for (let x = 0; x < N; x++) per[OBX[x]].push(x);
+      for (const ix of per) { ix.sort((a, b) => Math.round(RAW[a] * 1e7) - Math.round(RAW[b] * 1e7) || a - b); let run = -Infinity;
+        for (let j = 0; j < ix.length; j++) { run = Math.max(run, RAW[ix[j]] - j / FRATE); FL[ix[j]] = (j + 1) / FRATE + run; } }
+    } else FL.set(RAW);
+  }
+  // end of the replay: also after the last parcel reaches its outbound bay floor (a long floor queue can take a parcel past HZ0)
+  let maxFL = 0; for (let x = 0; x < N; x++) if (FL[x] > maxFL) maxFL = FL[x];
+  const HZ = Math.ceil(Math.max(HZ0, maxFL)) + 2;
+  const bN = new Float64Array(HZ + 3), bD = new Float64Array(HZ + 3), bL = new Float64Array(HZ + 3);
+  for (let i = 0; i < NI; i++) {
+    const s0 = IST[i], L = ILOAD[i], ia = IA[i], dI = IDI[i] / vArm, rt = IRATE[i], base = IOFF[i];
+    for (let k = 0; k < L; k++) {
+      const w = W[base + k], pc = w & 16383, ps = (w >>> 14) & 255, mw = MWA[base + k], kt = PK[pc], ob = OBAY[kt], oa = ob >= BPO ? 1 : 0;
+      const tB = EMIT[base + k] + dI + mw + PATH[ia][oa] / vLoop + ps * LAP + DOUT[ob % BPO] / vArm;
+      const tF = FL[base + k];
+      TK[OOFF[kt] + fillc[kt]] = Math.floor(tF * 1e6) * 16 + PC[pc];       // HUB_140K_SORT (was * 8, 3 bits): 4 bits for up to 16 destinations            // sorted copy that keeps the destination of each parcel (floor colours)
+      TB[OOFF[kt] + fillc[kt]++] = tF;
+      if (!CUTP[pc]) { const si = kt * MS + PST[pc]; TBS[SOFF[si] + sfc[si]++] = tF; }
+      const bi = Math.floor(tB);
+      bN[bi]++; if (ps) { bD[bi] += ps * LAP; bL[bi]++; }
+    }
+  }
+  for (let k = 0; k < NO; k++) { if (fillc[k] !== OPLAN[k]) console.warn('trailer', OID[k], 'has', fillc[k], 'parcels, plan says', OPLAN[k]); TB.subarray(OOFF[k], OOFF[k + 1]).sort(); TK.subarray(OOFF[k], OOFF[k + 1]).sort(); }
+  for (let j = 0; j < NO * MS; j++) TBS.subarray(SOFF[j], SOFF[j + 1]).sort();
+  const CN = new Float64Array(HZ + 4), CD = new Float64Array(HZ + 4), CL = new Float64Array(HZ + 4);
+  for (let j = 0; j <= HZ + 2; j++) { CN[j + 1] = CN[j] + bN[j]; CD[j + 1] = CD[j] + bD[j]; CL[j + 1] = CL[j] + bL[j]; }
+  const MW = D.mergeWaitMean || 0;                                                      // mean wait to merge onto the loop (minutes), from the model
+  const cum = (C, B, t) => { const j = Math.min(HZ + 2, Math.max(0, Math.floor(t))); return C[j] + (t - j) * B[j]; };
+
+  const ubr = (a, lo, hi, x) => { while (lo < hi) { const m = (lo + hi) >> 1; if (a[m] <= x) lo = m + 1; else hi = m; } return lo; };
+  const arrivedBy = (k, t) => ubr(TB, OOFF[k], OOFF[k + 1], t) - OOFF[k];
+  // when every parcel is loaded: a stage starts at OSTART (open and the previous stage loaded), one loader loads RATE parcels/min; parcels after U - CLOSE are never loaded
+  const CMP = new Float64Array(N), SOK = new Int32Array(NO * MS), OOK = new Int32Array(NO);
+  for (let k = 0; k < NO; k++) for (let s = 0; s < MS; s++) {
+    const j0 = k * MS + s, a = SOFF[j0], b = SOFF[j0 + 1], st0 = s < NSTG(k) ? OSTART[k][s] : null;
+    const nOk = st0 === null || st0 === undefined ? 0 : ubr(TBS, a, b, OU[k] - CLOSE) - a;
+    SOK[j0] = nOk; OOK[k] += nOk; let run = -Infinity;
+    for (let j = 0; j < nOk; j++) {
+      const av = Math.max(TBS[a + j], st0);
+      if (RATE > 0) { run = Math.max(run, av - j / RATE); CMP[a + j] = (j + 1) / RATE + run; } else CMP[a + j] = av;
+    }
+    for (let j = nOk; j < b - a; j++) CMP[a + j] = Infinity;
+  }
+  const CMPX = (AGX && AGX.cmpX) || D.cmpX || null;
+  if (CMPX) {                                                                           // exact loading times from the model: Dispatch's rule 6 (baseline) and D6 / D4 (agentic) change when parcels are loaded
+    const c = f32(CMPX), seg = Array.from({ length: NO * MS }, () => []);
+    for (let x = 0; x < N; x++) { const pc = W[x] & 16383; if (CUTP[pc] || c[x] < -0.5) continue; const kt = PK[pc]; seg[kt * MS + PST[pc]].push(ODOCK[kt] + c[x]); }
+    OOK.fill(0);
+    for (let k = 0; k < NO; k++) for (let s = 0; s < MS; s++) {
+      const j0 = k * MS + s, a = SOFF[j0], b = SOFF[j0 + 1], l = seg[j0].sort((x, y) => x - y);
+      SOK[j0] = l.length; OOK[k] += l.length;
+      for (let j = 0; j < b - a; j++) CMP[a + j] = j < l.length ? l[j] : Infinity;
+    }
+  }
+
+  const PEND = new Float64Array(NI); { let m = 0; for (let q = 0; q < NIR; q++) { const i = ORD[q]; if (IEN[i] > m) m = IEN[i]; PEND[q] = m; } }   // by start order
+  const IBYB = Array.from({ length: N_IB }, () => []);
+  for (let q = 0; q < NIR; q++) IBYB[IBAY[ORD[q]]].push(ORD[q]);
+  const ISTB = IBYB.map((l) => Float64Array.from(l, (i) => IST[i]));
+  const TRB = Array.from({ length: N_OB }, () => []);
+  for (let k = 0; k < NO; k++) TRB[OBAY[k]].push(k);
+  TRB.forEach((l) => l.sort((a, b) => ODOCK[a] - ODOCK[b]));
+  const DOCKB = TRB.map((l) => Float64Array.from(l, (k) => ODOCK[k]));
+  const LATE = []; for (let k = 0; k < NO; k++) if (ODEP[k] - OP[k] > 1e-6) LATE.push(k);
+  LATE.sort((a, b) => OP[a] - OP[b]);
+  const LATE_DEP = Float64Array.from(LATE, (k) => ODEP[k]).sort(), ALL_DEP = Float64Array.from(ODEP).sort();
+  const LBK = []; for (let k = 0; k < NO; k++) if (OLEFT[k] > 0) LBK.push(k);
+
+  // =============================================================================================
+  // 2. SMALL HELPERS
+  // =============================================================================================
+  const fmt = (n) => Math.round(n).toLocaleString('en-US');
+  const pad2 = (n) => String(n).padStart(2, '0');
+  const dayOf = (m) => Math.floor(m / DAY) + 1;
+  const hhmm = (m) => { const x = ((Math.round(m + D.startHour * 60) % 1440) + 1440) % 1440; return pad2(Math.floor(x / 60)) + ':' + pad2(x % 60); };
+  const hhmmD = (m, ref) => (dayOf(m) === dayOf(ref) ? hhmm(m) : 'D' + dayOf(m) + ' ' + hhmm(m));
+  const lateText = (min) => (min < 1 ? Math.round(min * 60) + ' s' : min.toFixed(1) + ' min');
+  const pill = (cls, text) => '<span class="pill ' + cls + '">' + text + '</span>';
+  const chips = (route) => route.map((c) => { const i = TY.indexOf(c); return '<span class="chip"><i class="b' + (i < 0 ? 0 : i) + '"></i>' + c + '</span>'; }).join('<span class="arrow">›</span>');
+  const routeTxt = (route) => route.join(' › ');
+  const esc = (x) => String(x).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
+
+  // =============================================================================================
+  // 3. LIVE STATE OF ONE OUTBOUND TRAILER
+  // =============================================================================================
+  // ph: 0 scheduled (not docked), 1 loading (before planned departure P), 2 late (past P, still at the bay), 3 departed
+  function ostate(k, t) {
+    const lim = OU[k] - CLOSE, a0 = OOFF[k], a1 = OOFF[k + 1], nS = NSTG(k), tt = Math.min(t, ODEP[k] > OU[k] ? ODEP[k] + 0.01 : OU[k]);   // loading stops at U; a departure rounded to 0.01 min can sit a hair past U, then loading runs to it
+    const arrived = ubr(TB, a0, a1, t) - a0, arrOk = ubr(TB, a0, a1, Math.min(t, lim)) - a0;
+    const ld = []; let loaded = 0, cs = 0;
+    for (let q = 0; q < nS; q++) {
+      const j0 = k * MS + q, x = ubr(CMP, SOFF[j0], SOFF[j0 + 1], tt) - SOFF[j0];
+      ld.push(x); loaded += x;
+      if (OSTART[k][q] != null && t >= OSTART[k][q]) cs = q;
+    }
+    const ph = t < ODOCK[k] ? 0 : t >= ODEP[k] ? 3 : t < OP[k] ? 1 : 2;       // 0 not docked, 1 loading, 2 past P and still here, 3 left (a full trailer may leave before P)
+    const left = t >= ODEP[k] ? Math.max(0, arrived - loaded) : arrived - Math.max(arrOk, Math.min(loaded, arrived));   // after it left: every parcel that came and was not loaded; before: parcels past the cut-off not yet loaded
+    let arrLd = arrOk;                                                                         // parcels at the bay that will be loaded (a stop cut by a closed road is not)
+    if (RCUT[OID[k]]) { arrLd = 0; for (let q = 0; q < nS; q++) { const j0 = k * MS + q; arrLd += ubr(TBS, SOFF[j0], SOFF[j0 + 1], Math.min(t, lim)) - SOFF[j0]; } }
+    const held = ph >= 1 && ph <= 2 ? Math.max(0, arrLd - loaded) : 0;                      // at the bay, waiting for its stop's turn or for the loader
+    const cutWait = ph >= 1 && ph <= 2 ? arrOk - arrLd : 0;                                   // parcels of a cut stop waiting on the floor (they go to the staging box)
+    return { k, t, ph, arrived, arrOk, loaded, ld, cs, held, cutWait, left, lateNow: ph === 2 ? t - OP[k] : 0, lateFinal: ODEP[k] - OP[k] };
+  }
+  function pillsFor(s) {
+    const k = s.k; let h = '';
+    if (s.ph === 0) h = (ODOCK[k] > ODOCKP[k] + 1e-6 && s.t >= ODOCKP[k]) ? pill('bad', 'In yard · bay closed') : pill('sch', 'Scheduled');
+    else if (s.ph === 1) h = pill('acc', 'Loading');
+    else if (s.ph === 2) h = pill('warn', '▲ Late +' + lateText(s.lateNow));
+    else h = s.lateFinal > 1e-6 ? pill('warn', '▲ Left ' + lateText(s.lateFinal) + ' late') : s.lateFinal < -1e-6 ? pill('good', '✓ Left ' + lateText(-s.lateFinal) + ' early (full)') : pill('good', '✓ Left on time');
+    if (s.left > 0) h += pill('bad', '✕ ' + s.left + ' left behind');
+    return h;
+  }
+  function whyLate(s) {
+    const k = s.k;
+    if (s.loaded >= OOK[k]) return 'all parcels loaded, closing the trailer (' + CLOSE + ' min after the last parcel)';
+    if (s.arrOk >= OOK[k]) return 'all parcels at the bay, loading the last ' + (OOK[k] - s.loaded) + (RATE ? ' (' + RATE + ' parcels/min)' : '');
+    for (let q = 0; q < NSTG(k); q++) {
+      const j0 = k * MS + q, got = ubr(TBS, SOFF[j0], SOFF[j0 + 1], Math.min(s.t, OU[k] - CLOSE)) - SOFF[j0], rem = SOK[j0] - got;
+      if (rem > 0) return 'waiting for ' + rem + ' ' + stageLetter(k, q) + ' parcel' + (rem > 1 ? 's' : '') + ' to reach the bay' + (LIFO && q < NSTG(k) - 1 ? ' (the other stops load after it)' : '');
+    }
+    return 'waiting for parcels to reach the bay';
+  }
+  const stageLetter = (k, q) => OROUTE[k][OROUTE[k].length - 1 - q];
+  const multi = (k) => LIFO && OROUTE[k].length > 1;
+  const loadOrderChips = (k) => (multi(k) ? chips(OROUTE[k].slice().reverse()) : '<span class="sub">single stop</span>');
+  function stopsText(k, s, t) {
+    const shift = s.ph === 3 ? ODEP[k] - OP[k] : s.ph === 2 ? Math.max(0, t - OP[k]) : 0;
+    return OSTOPS[k].map((st) => { const arr = st[1] + shift; return '<span' + (arr > st[2] ? ' class="over"' : '') + '>' + st[0] + ' ' + hhmmD(arr, t) + '</span>'; }).join(' · ');
+  }
+
+  // =============================================================================================
+  // 4. PAGE SKELETON
+  // =============================================================================================
+  app.innerHTML = `
+  <div class="panel bar">
+    <div class="clock"><div class="ttl">Playback · ${WF === 'ag' ? '<span style="color:var(--good)">Agentic</span>' : 'Conventional baseline'}</div><div class="big" id="clk">Day 1 · 06:00</div><div class="small" id="clksub"></div></div>
+    <div class="scrub"><input type="range" id="scrub" min="0" max="${HZ}" step="1" value="0" aria-label="Simulation time"><div class="ticks"><span>Day 1 06:00</span><span id="endlab"></span></div></div>
+    <div class="ctrls">
+      <button id="agsw" class="agsw" type="button" role="switch" aria-checked="${WF === 'ag'}"${HAS(CASE, 'conv') && HAS(CASE, 'ag') ? '' : ' disabled'} title="${HAS(CASE, 'conv') && HAS(CASE, 'ag') ? (WF === 'ag' ? 'Switch the agent network off: the same case in the Conventional baseline' : 'Switch the agent network on: the same case with the four agents deciding (agentic)') : 'Only one workflow has been run for this case: run python code/hub.py --case ' + ((D.scenario || {}).case || '') + (WF === 'ag' ? ' --preset conventional' : ' --preset agentic')}"><span class="lbl">Agent network</span><span class="trk" aria-hidden="true"><span class="knb"></span></span><span class="st">${WF === 'ag' ? 'ON' : 'OFF'}</span></button>
+      <button id="play" class="primary" type="button">Pause</button>
+      <label class="f">Speed<select id="speed" aria-label="Playback speed"><option value="10">10×</option><option value="30">30× (½ min per s)</option><option value="60" selected>60× (1 min per s)</option><option value="120">120×</option><option value="300">300×</option><option value="1200">1200× (20 min per s)</option><option value="3600">3600× (1 h per s)</option><option value="14400">14400× (4 h per s)</option></select></label>
+      <label class="f">Jump to day<select id="day" aria-label="Jump to day"></select></label>
+      <button id="nextlate" type="button" title="Jump to the next trailer that leaves after its planned departure">Next late trailer ▸</button>
+      <button id="restart" type="button">Restart</button>
+    </div>
+  </div>
+  <div class="panel pbanner"><b>Playback of a finished run.</b> Nothing is decided while you watch: the page replays what the run recorded, minute by minute.
+    ${WF === 'ag' ? '<b class="live">Agentic: every decision and request shown was taken live during the run</b>, at its clock time, from what the agents knew at that minute (no look-ahead, no replay of the week).' : '<b>Conventional baseline: fixed rules</b>, each function on its own, no messages between them.'}
+    ${(D.scenario || {}).links === false ? '' : '<span class="plinks"><a href="index.html">All results</a> · <a href="kpi_dashboard.html#' + CASE + '/' + (WF === 'ag' ? 'cmp' : 'conv') + '">KPI page</a></span>'}</div>
+  <div class="kpis">
+    <div class="panel kpi"><div class="k">On the sorting loop</div><div class="v" id="k_loop">0</div><div class="u" id="k_loopu"></div></div>
+    <div class="panel kpi" id="kc_late"><div class="k"><span class="kl">L</span> Late departures</div><div class="v" id="k_late">0</div><div class="u" id="k_lateu">left after planned departure</div></div>
+    <div class="panel kpi" id="kc_yard"><div class="k"><span class="kl">H</span> Yard hold</div><div class="v" id="k_yard">0</div><div class="u" id="k_yardu">mean minutes an inbound truck waited</div></div>
+    <div class="panel kpi" id="kc_left"><div class="k"><span class="kl">M</span> Missed, outstanding</div><div class="v" id="k_left">0</div><div class="u" id="k_leftu">${SON ? 'missed parcels not yet loaded on a later trailer' : 'parcels missed'}</div></div>
+    ${SON ? '<div class="panel kpi" id="kc_stg"><div class="k"><span class="kl">O</span> In staging boxes</div><div class="v" id="k_stg">0</div><div class="u" id="k_stgu"></div></div>' : ''}
+  </div>
+  <div class="main">
+    <div class="left">
+      <div class="panel">
+        <div class="hubhead"><h2>X-legs hub · inbound bays → sorting loop → outbound bays</h2><div class="legend" id="legend"></div></div>
+        <svg id="hub" viewBox="-132 -94 264 188" role="img" aria-label="Plan view of the hub. Inbound arms north-west and south-east bring parcels to the sorting loop in the centre; outbound arms north-east and south-west take them to the outbound bays with trailers, the bay floor lying beside each trailer. Two missed-parcel staging boxes, west and east of the loop, put parcels back onto the loop."></svg>
+      </div>
+      <div class="panel">
+        <div class="tblhead"><h2>Inbound bays</h2><span class="sub" id="inq"></span></div>
+        <div class="ibays" id="ibays"></div>
+      </div>
+      <div class="panel">
+        <div class="tblhead"><h2>Outbound trailer board</h2><span class="sub">trailers at the bays, arriving soon, or just gone · route, planned vs actual departure, late or not</span></div>
+        <div class="scroll"><table id="board"></table></div>
+      </div>
+    </div>
+    <div class="bays"><div id="agpanel"></div><div class="bays" id="obays"></div></div>
+  </div>
+  <details class="panel howto" id="howto"><summary>Legend and how to read this page</summary><dl id="howdl"></dl></details>`;
+  function scenBar(page) {
+    const sc = D.scenario; if (!sc) return;
+    const p = document.createElement('div'); p.className = 'panel scen';
+    const href = (c) => SHELL ? '#' + c + (WF === 'ag' && HAS(c, 'ag') ? '/agentic' : '') : '../' + c + '/' + page + (WF === 'ag' ? '#agentic' : ''), esc = (x) => x.replace(/"/g, '&quot;');
+    const LK = SHELL || sc.links, RUN = (c) => !SHELL || HAS(c, 'conv') || HAS(c, 'ag');
+    const cur = sc.groups.find((g) => g.cases.some((c) => c[0] === sc.case));
+    const baseOn = sc.case === 'BASE', baseTag = baseOn || !LK || !RUN('BASE') ? 'span' : 'a';
+    let h = '<b>Scenario</b><span class="chips"><' + baseTag + ' class="chip' + (baseOn ? ' on' : '') + '" title="No scenario selected: the baseline hub, no event"' + (baseTag === 'a' ? ' href="' + href('BASE') + '"' : '') + '>No scenario</' + baseTag + '>' + sc.groups.map((g) => {
+      const on = g === cur, tag = on || !LK || !RUN(g.cases[0][0]) ? 'span' : 'a';
+      return '<' + tag + ' class="chip' + (on ? ' on' : '') + '"' + (tag === 'a' ? ' href="' + href(g.cases[0][0]) + '"' : '') + '>' + g.name + '</' + tag + '>';
+    }).join('') + '</span>';
+    if (cur) h += '<span class="chips sub">' + cur.cases.map((c) => {
+      const on = c[0] === sc.case, tag = on || !LK || !RUN(c[0]) ? 'span' : 'a';
+      return '<' + tag + ' class="chip' + (on ? ' on' : '') + '" title="' + esc(c[2]) + (RUN(c[0]) ? '' : ' (not run yet)') + '"' + (tag === 'a' ? ' href="' + href(c[0]) + '"' : '') + '>' + c[0] + ' · ' + c[1] + '</' + tag + '>';
+    }).join('') + '</span>';
+    const agOn = WF === 'ag';
+    h += '<span class="sd">' + sc.text + '. Every case is a finished run: pick a case to play it back.' + (agOn ? ' <b>Agent network ON</b>: the Agentic run, whose decisions were taken live during the run (Agents panel on the right).' : HAS(sc.case, 'ag') ? ' Agent network OFF: the Conventional baseline. Use the <b>Agent network</b> switch at the top to see the same case with the agents.' : '') + '</span>';
+    p.innerHTML = h; app.insertBefore(p, app.children[1]);
+  }
+  scenBar('hub_dashboard.html');
+  // Demand variation (D cases): inbound trailers whose destination mix differs from the plan, and outbound trailers whose load the procedure
+  // ASSIGN AT ARRIVAL changed (plan load vs load now). Both are inputs of the run (no replay formula needed).
+  const MIX = (D.scenario && D.scenario.mix) || {}, PLANLOAD = (D.scenario && D.scenario.plan_load) || {};
+  const NMIX = Object.keys(MIX).length, NPL = Object.keys(PLANLOAD).length;
+
+  $('legend').innerHTML = TY.map((c, i) => '<span><i class="b' + i + '"></i>' + c + '</span>').join('') + '<span class="sub">parcel colour = destination</span>' + (CO > 0 ? '<span><i style="background:var(--warn)"></i>inbound bay in changeover (' + CO + ' min)</span>' : '') +
+    (CLOSURES.length || OCL.length ? '<span><i style="background:var(--bad)"></i>bay closed (unavailable)</span>' : '') +
+    (RCL.length ? '<span><i style="background:var(--bad);height:3px;vertical-align:3px"></i>road closure: ' + RCL.length + ' closure' + (RCL.length > 1 ? 's' : '') + ' of 2 h (' + RCL.map((c) => 'day ' + dayOf(c[1]) + ' ' + c[0] + ' ' + hhmm(c[1])).join(', ') + '); ' + Object.keys(RCUT).length + ' trailers hit</span>' : '') +
+    (NMIX ? '<span><i style="background:transparent;border:2px dashed var(--warn)"></i>demand variation: ' + NMIX + ' inbound trailers new or with changed parcels, ' + NPL + ' outbound trailers loaded differently from the plan (assign at arrival)</span>' : '') + (Object.keys(PAUSES).length ? '<span><i style="background:var(--warn);opacity:.5"></i>unloading paused (loop full)</span>' : '') +
+    (SON ? '<span class="sub">staging border = shift missed in</span><span><i style="background:transparent;border:2px solid var(--sh1)"></i>1</span><span><i style="background:transparent;border:2px solid var(--sh2)"></i>2</span><span><i style="background:transparent;border:2px solid var(--sh3)"></i>3</span>' : '') +
+    '<span><svg class="csw" viewBox="0 0 22 10" aria-hidden="true"><circle cx="5" cy="5" r="3.6" fill="var(--ink2)"/><circle cx="15" cy="5" r="3.6" fill="var(--good)"/></svg>crew at a bay · second crew helping</span>';
+  $('endlab').textContent = 'Day ' + dayOf(HZ) + ' ' + hhmm(HZ);
+  $('day').innerHTML = Array.from({ length: D.nDays }, (_, d) => '<option value="' + d + '">Day ' + (d + 1) + '</option>').join('');
+  // LEGEND AND HOW TO READ: one definition per item (the agentic items only on an agentic run)
+  const SWAPS = new Set((AGX && AGX.swaps) || []);
+  { const sw = (v) => '<i class="sw" style="background:' + v + '"></i>', H = [];
+    H.push(['Parcels', TY.map((c, i) => sw('var(--t' + i + ')') + c).join(' ') + ' — colour = destination. A dot with a red ring is riding an extra lap of the loop. The drawing is schematic, not to scale.']);
+    H.push(['Inbound bays', 'Parcels leave each inbound trailer at <b>U = ' + U + ' parcels/min</b> per bay. ' + sw('var(--good)') + 'door unloading ' + sw('var(--warn)') + 'changeover (' + CO + ' min after a trailer leaves) or unloading paused (loop full)' + (CLOSURES.length || OCL.length ? ' ' + sw('var(--bad)') + 'bay closed' : '') + '.']);
+    H.push(['Truck yard', 'Inbound trailers that have arrived and wait for a bay, in the order they will start: ' + '<b>Prio</b>, the baseline rule in both workflows (Agent network ON or OFF): re-ranked every time a bay frees up by the needed-by score of the trailer’s parcels from the plan (U − 15 of their planned outbound trailers, 5-min bands), then the load stage (last stop first), then arrival time and trailer id; the bay is the free bay with the fewest parcels so far. (Runs with --inbound-rule fcfs: first come, first served.)' + ' Red slot = a trailer that arrived late.']);
+    H.push(['Crews', '<svg class="csw" viewBox="0 0 22 10" aria-hidden="true"><circle cx="5" cy="5" r="3.6" fill="var(--ink2)"/><circle cx="15" cy="5" r="3.6" fill="var(--good)"/></svg> One unloading crew per inbound bay and one loader per outbound bay (dark dot beside the door). ' + (AGX ? 'A crew whose bay is empty may walk (3 min) to another bay <b>of its own arm</b> and help: a green dot, 1.8 × the speed (I3 inbound, D4 outbound). Crews are never added and never leave their arm.' : 'In the Conventional baseline every crew stays at its own bay.')]);
+    H.push(['Sorting loop', LEN + ' m at ' + D.loop.speed + ' m/s (fixed), room for ' + D.loop.capacity + ' parcels. Parcels ride the inbound arm (' + D.armSpeed + ' m/s) to the loop, leave it at the diverter of their outbound arm and ride that arm to their bay. If the bay floor is full (' + D.floorCap + ' parcels) a parcel rides another lap.' + (Object.keys(PAUSES).length ? ' When the inbound arm backs up (' + (D.armBuffer || 38) + ' parcels at its junction), unloading on that arm pauses.' : '')]);
+    H.push(['Outbound bays', 'One worker takes parcels off the arm onto the floor at ' + (FRATE ? FRATE + ' parcels/min' : 'instant speed') + ' (the grey bar beside the trailer is the floor, coloured by destination); one loader moves them into the trailer at ' + (RATE ? RATE + ' parcels/min' : 'instant speed') + '. A parcel counts as at the bay once it is on the floor.' +
+      (LIFO ? ' <b>Load order (LIFO)</b>: last stop first (route A › B › C: C, then B, then A); a later stop waits on the floor until the earlier one is loaded. The trailer fills from the far end, one colour per stop. <b>D6</b>: when the loader has stood idle 5 min because its stop waits for late parcels, it starts the next stop' + (AGX ? ' and Dispatch asks Sorting (DSR4) to send the late parcels to a backup trip; Sorting keeps those that reach their own trailer in time at no cost to it.' : ' (Dispatch’s rule 6); the late parcels are loaded when they arrive.') : ' Parcels are loaded as they arrive (LIFO switched off).')]);
+    H.push(['Departure', (AGX ? 'A trailer leaves at the first moment after P when its floor is empty, its loader is idle and no report shows a parcel still coming before its cut-off; it never leaves after its limit U unless D3 holds it. A full trailer (1,200 parcels) leaves as soon as it is full, and D1 may release a complete trailer early to free its door. ' : 'A trailer leaves when it is ready (its last parcel loaded; the conventional rule, which takes that moment from the run) and never after its limit U. A full trailer (1,200 parcels) leaves as soon as it is full (Dispatch’s rule 3). ') +
+      'Limit <b>U = min(L, next dock at the door − 10)</b>, no P + 30 cap (' + (AGX ? 'switch U_no_cap' : 'Dispatch’s rule 2') + '). <b>Late</b> = it leaves after P. <b>Left behind</b> = parcels that reach the bay after U − ' + CLOSE + ' min, or are not loaded by U. Due slack = L − departure.']);
+    if (SON) H.push(['Staging boxes', 'Two boxes of ' + SCAP + ' parcels, west and east of the loop. A parcel left behind goes into the box beside its arm when its trailer leaves. ' + (AGX ? '<b>D5</b>: Load asks Dispatch (LDR7 take n) and Dispatch books the earliest same-day trip that stops at its destination, has room (counted from what is booked at that moment) and that the box can still feed 10 min before its cut-off.' : 'Dispatch’s rule 1: the earliest same-day trip that stops at its destination, has room and that the box can still feed 10 min before its cut-off.') + ' A box puts parcels back on the loop at ' + SRATE + ' parcels/min once that trailer has docked; cell border = shift missed in ' + sw('var(--sh1)') + '1 ' + sw('var(--sh2)') + '2 ' + sw('var(--sh3)') + '3; above ' + SCAP + ' = overflow (red).']);
+    if (AGX) {
+      H.push(['Agentic workflow', 'The same hub, case and random draws as the Conventional baseline. The four agents decide inside one live play of the week: every decision and request is taken at its clock time, from the reports available at that minute. Inbound: crew help (I3), answers SIR1. Sorting: backup trips (S1), answers DSR4 and keeps late parcels that make their own trailer at no cost. Load: another trip (L1), answers SLR8. Dispatch: early dock or hand-over (D1), hold past the limit (D3), loader help (D4), missed-parcel trips (D5), the loader moves on (D6).']);
+      H.push(['Early docks (D1)', 'Sorting asks (SDR3) when 40% of a trailer’s parcels are sorted. Dispatch docks it now if its door is free; if the trailer before it is still working, it docks the moment that one leaves; if that trailer is complete and Inbound, Sorting and Load confirm nothing more is coming, Dispatch releases it and docks 10 min later. The card says how many minutes early.']);
+      H.push(['Agents panel', 'Top right. The four agents (' + ['I', 'S', 'L', 'D'].map((a) => sw('var(--a' + a + ')') + AGX.agents[a]).join(' ') + '): an arrow lights up when its sender sent something in the last 30 minutes (thicker = more). Below, the latest items up to the clock: <span class="aid I">ISM1</span> message, <span class="aid R S">SDR3</span> request with its answer (✓ yes or partly, ✕ no), <span class="aid dec D">D6</span> decision. IDs: &lt;From&gt;&lt;To&gt;M&lt;n&gt; message, &lt;From&gt;&lt;To&gt;R&lt;n&gt; request (I Inbound, S Sorting, L Load, D Dispatch). Every request and decision of this run, with its reason and numbers, is on the run’s page (results home → the run).']);
+    }
+    $('howdl').innerHTML = H.map((x) => '<dt>' + x[0] + '</dt><dd>' + x[1] + '</dd>').join(''); }
+
+  // =============================================================================================
+  // 5. THE HUB DRAWING (SVG)
+  // =============================================================================================
+  const SVGNS = 'http://www.w3.org/2000/svg';
+  const hub = $('hub');
+  const el = (tag, attrs, parent) => { const e = document.createElementNS(SVGNS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e; };
+  const r2 = (x) => Math.round(x * 100) / 100;
+  const TH = { i: [Math.PI - AN, -AN], o: [AN, Math.PI + AN] };                         // directions of the four arms (north-west, south-east / north-east, south-west)
+  const armPt = (kind, arm, d) => { const th = TH[kind][arm], r = R + d; return [r * Math.cos(th), -r * Math.sin(th)]; };
+  const loopPt = (s) => { const th = TH.i[0] + s / R; return [R * Math.cos(th), -R * Math.sin(th)]; };
+  const ARMLEN = { i: Math.max(...DIN) + 8, o: Math.max(...DOUT) + 8 };
+
+  const floorR = el('rect', { class: 'floor', x: -132, y: -94, width: 264, height: 188, rx: 2 }, hub);   // HUB_140K_SORT: resized to the drawing below
+  const gArm = el('g', {}, hub);
+  for (const kind of ['i', 'o']) for (let a = 0; a < 2; a++) {
+    const far = armPt(kind, a, ARMLEN[kind]), near = armPt(kind, a, 0), from = kind === 'i' ? far : near, to = kind === 'i' ? near : far;
+    const at = { x1: r2(from[0]), y1: r2(from[1]), x2: r2(to[0]), y2: r2(to[1]) };
+    el('line', Object.assign({ class: 'arm ' + kind }, at), gArm);
+    el('line', Object.assign({ class: 'belt' }, at), gArm);
+    const lp = armPt(kind, a, ARMLEN[kind] + 5), th = TH[kind][a], right = Math.cos(th) >= 0;
+    const t1 = el('text', { class: 'svgtxt', x: r2(lp[0]), y: r2(lp[1] + 0.8), 'text-anchor': right ? 'start' : 'end' }, gArm);
+    t1.textContent = (kind === 'i' ? 'INBOUND ARM ' : 'OUTBOUND ARM ') + (a + 1);
+    const t2 = el('text', { class: 'svgtxt dim', x: r2(lp[0]), y: r2(lp[1] + 3.6), 'text-anchor': right ? 'start' : 'end' }, gArm);
+    t2.textContent = (kind === 'i' ? ARM_I : ARM_O)[a] + (kind === 'i' ? ' · bays ' + (a * BPI + 1) + '–' + (a * BPI + BPI) : ' · bays ' + (a * BPO + 1) + '–' + (a * BPO + BPO));
+  }
+  el('circle', { class: 'ring', cx: 0, cy: 0, r: r2(R) }, hub);
+  { const p0 = loopPt(0), p1 = loopPt(LEN / 2);
+    el('path', { class: 'belt', d: 'M' + r2(p0[0]) + ',' + r2(p0[1]) + ' A' + r2(R) + ',' + r2(R) + ' 0 0 0 ' + r2(p1[0]) + ',' + r2(p1[1]) + ' A' + r2(R) + ',' + r2(R) + ' 0 0 0 ' + r2(p0[0]) + ',' + r2(p0[1]) }, hub); }
+  for (let i = 0; i < 8; i++) {                                                         // direction chevrons (counter-clockwise)
+    const s = (i + 0.5) * LEN / 8, p = loopPt(s), th = TH.i[0] + s / R, ang = Math.atan2(-Math.cos(th), -Math.sin(th)) * 180 / Math.PI;
+    el('polygon', { class: 'chev', points: '-1.3,-1.1 1.4,0 -1.3,1.1', transform: 'translate(' + r2(p[0]) + ',' + r2(p[1]) + ') rotate(' + r2(ang) + ')' }, hub);
+  }
+  for (const kind of ['i', 'o']) for (let a = 0; a < 2; a++) {                          // merge points (IN) and diverters (OUT)
+    const s = (kind === 'i' ? SIN : SOUT)[a], p = loopPt(s), th = TH[kind][a];
+    el('circle', { class: 'junc ' + kind, cx: r2(p[0]), cy: r2(p[1]), r: 2.3 }, hub);
+    const q = [(R - 7.2) * Math.cos(th), -(R - 7.2) * Math.sin(th)];
+    const tx = el('text', { class: 'svgtxt', x: r2(q[0]), y: r2(q[1] + 0.8), 'text-anchor': 'middle' }, hub);
+    tx.textContent = (kind === 'i' ? 'IN ' : 'OUT ') + (a + 1);
+  }
+  { const t1 = el('text', { class: 'svgtxt lg', x: 0, y: -7, 'text-anchor': 'middle' }, hub); t1.textContent = 'SORTING LOOP';
+    el('text', { class: 'loopnum', id: 'loopN', x: 0, y: 2.2, 'text-anchor': 'middle' }, hub).textContent = '0';
+    const t3 = el('text', { class: 'svgtxt dim', x: 0, y: 7, 'text-anchor': 'middle' }, hub); t3.textContent = 'of ' + D.loop.capacity + ' parcels';
+    const t4 = el('text', { class: 'svgtxt dim', x: 0, y: 10.6, 'text-anchor': 'middle' }, hub); t4.textContent = D.loop.speed + ' m/s · fixed'; }
+
+  // bays: door mark, trailer outline, loading bar, label (and, for outbound bays, the floor gauge on the other side of the arm)
+  const TX0 = 2.5, TLEN = 15, TWID = 6;
+  // HUB_140K_SORT: outbound doors 12 m apart (was 25 m) -> the outbound trailers and floor gauges are drawn narrower so neighbours do not overlap
+  const OCMP = DOUT.length > 1 && Math.min(...DOUT.slice(1).map((d, i) => d - DOUT[i])) < 20;
+  function mkBay(kind, bay) {
+    const TWID = kind === 'o' && OCMP ? 4.2 : 6;
+    const per = kind === 'i' ? BPI : BPO, arm = Math.floor(bay / per), j = bay % per, d = (kind === 'i' ? DIN : DOUT)[j];
+    const th = TH[kind][arm], nth = th + (kind === 'i' ? -Math.PI / 2 : Math.PI / 2), p = armPt(kind, arm, d);
+    const nx = Math.cos(nth), ny = -Math.sin(nth);
+    const g = el('g', { transform: 'translate(' + r2(p[0]) + ',' + r2(p[1]) + ') rotate(' + r2(-nth * 180 / Math.PI) + ')' }, hub);
+    const o = { door: el('rect', { class: 'door', x: 0.5, y: -2.4, width: 2, height: 4.8, rx: .4 }, g),
+      ghost: el('rect', { class: 'ghost', x: TX0, y: -TWID / 2, width: TLEN, height: TWID, rx: .7 }, g),
+      shell: el('rect', { class: 'shell', x: TX0, y: -TWID / 2, width: TLEN, height: TWID, rx: .7 }, g),
+      fill: el('rect', { class: 'tfill', x: TX0 + .4, y: -TWID / 2 + .4, width: 0, height: TWID - .8, rx: .4 }, g) };
+    o.shell.style.display = 'none'; o.fill.style.display = 'none';
+    o.crew = el('circle', { class: 'crew', cx: 1.5, cy: TWID / 2 + 1.9, r: 1.05 }, g); el('title', {}, o.crew).textContent = (kind === 'i' ? 'unloading crew of bay ' : 'loader of bay ') + (bay + 1);
+    o.help = el('circle', { class: 'crew help', cx: 4.0, cy: TWID / 2 + 1.9, r: 1.05 }, g); o.help.style.display = 'none'; o.helpT = el('title', {}, o.help);
+    if (kind === 'o') o.segs = Array.from({ length: MS }, () => { const e = el('rect', { class: 'tseg c0', x: TX0 + .4, y: -TWID / 2 + .4, width: 0, height: TWID - .8, rx: .4 }, g); e.style.display = 'none'; return e; });
+    const lx = p[0] + nx * (TX0 + TLEN + 1.6), ly = p[1] + ny * (TX0 + TLEN + 1.6), anchor = nx >= 0 ? 'start' : 'end';
+    o.l1 = el('text', { class: 'tl', x: r2(lx), y: r2(ly + (ny < 0 ? -3.0 : 1.4)), 'text-anchor': anchor }, hub);
+    o.l2 = el('text', { class: 'tl dim', x: r2(lx), y: r2(ly + (ny < 0 ? 0.2 : 4.6)), 'text-anchor': anchor }, hub);
+    if (kind === 'o') {
+      const FH = OCMP ? 2.0 : 2.8, fy0 = -TWID / 2 - (OCMP ? 0.7 : 1.2) - FH;                                          // the bay floor lies beside the trailer, parallel to it, on the loop side
+      o.ftrack = el('rect', { class: 'ftrack', x: TX0, y: fy0, width: TLEN, height: FH, rx: .5 }, g);
+      o.fsegs = Array.from({ length: NT }, (_, q) => { const e = el('rect', { class: 'fseg c' + q, x: TX0, y: fy0, width: 0, height: FH }, g); e.style.display = 'none'; return e; });
+      o.ftxt = el('text', { class: OCMP ? 'tl sm' : 'tl', transform: 'translate(' + r2(TX0 + TLEN / 2) + ',' + r2(fy0 - 0.9) + ') rotate(' + r2(nth * 180 / Math.PI) + ')', 'text-anchor': 'middle' }, g);
+    }
+    return o;
+  }
+  const IBV = Array.from({ length: N_IB }, (_, b) => mkBay('i', b)), OBV = Array.from({ length: N_OB }, (_, b) => mkBay('o', b));
+
+  // TRUCK YARD: inbound trailers that have arrived and wait for a free (or open) bay, first come first served; late trailers are marked
+  const YX = -128, YY = -90, YW = 60, YH = 39, YCOLS = 6, YN = 12;
+  const yardG = el('g', {}, hub);
+  el('rect', { class: 'yardbox', x: YX, y: YY, width: YW, height: YH, rx: 1.4 }, yardG);
+  const yTitle = el('text', { class: 'svgtxt lg', x: YX + 2.5, y: YY + 5 }, yardG); yTitle.textContent = 'TRUCK YARD';
+  const yCnt = el('text', { class: 'svgtxt', x: YX + YW - 2.5, y: YY + 5, 'text-anchor': 'end' }, yardG);
+  const ySlots = Array.from({ length: YN }, (_, q) => { const c = q % YCOLS, r = Math.floor(q / YCOLS);
+    const g = el('g', {}, yardG), rc = el('rect', { class: 'yslot', x: YX + 2.5 + c * 9.2, y: YY + 8.5 + r * 6.4, width: 8, height: 4.6, rx: .8 }, g), tt = el('title', {}, g);
+    return { rc, tt }; });
+  const yMore = el('text', { class: 'svgtxt dim', x: YX + 2.5, y: YY + 25.4 }, yardG);
+  const yLate = el('text', { class: 'svgtxt dim', x: YX + 2.5, y: YY + 29.6 }, yardG);
+  const yOut = el('text', { class: 'svgtxt dim', x: YX + 2.5, y: YY + 33.4 }, yardG);
+  const yShut = el('text', { class: 'svgtxt dim', x: YX + 2.5, y: YY + 37.2 }, yardG);
+  function updateYard(t) {
+    const wait = []; for (let i = 0; i < NIR && IARR[i] <= t; i++) if (IST[i] > t) wait.push(i);
+    wait.sort((a, b) => IST[a] - IST[b] || a - b);                                       // the order they will leave the yard (first come first served, or Prio in the agentic run)
+    const q = wait.length;
+    let onRoad = 0; for (let i = 0; i < NIR; i++) { if (ILATE[i] > 0 && IARR[i] - ILATE[i] <= t && t < IARR[i]) onRoad++; }
+    yCnt.textContent = AGX ? q + ' waiting · Prio order' : q + (q === 1 ? ' trailer waiting' : ' trailers waiting');
+    for (let k = 0; k < YN; k++) {
+      const sl = ySlots[k], i = wait[k];
+      if (k < q) { const late = ILATE[i] > 0; sl.rc.setAttribute('class', 'yslot on' + (late ? ' late' : '')); sl.tt.textContent = IID[i] + ' · waiting ' + Math.round(t - IARR[i]) + ' min · ' + ILOAD[i] + ' parcels' + (late ? ' · arrived ' + Math.round(ILATE[i]) + ' min late' : '') + (MIX[IID[i]] ? ' · mix ' + MIX[IID[i]] : ''); }
+      else { sl.rc.setAttribute('class', 'yslot'); sl.tt.textContent = ''; }
+    }
+    yMore.textContent = q > YN ? '+' + (q - YN) + ' more in the yard' : '';
+    const shut = CLOSURES.filter((c) => t >= c[1] && t < c[2]);
+    yLate.textContent = onRoad ? onRoad + ' late trailer' + (onRoad === 1 ? '' : 's') + ' on the road' : '';
+    let ow = 0; for (let k = 0; k < NO; k++) if (ODOCK[k] > ODOCKP[k] + 1e-6 && t >= ODOCKP[k] && t < ODOCK[k]) ow++;
+    const oshut = OCL.filter((c) => t >= c[1] && t < c[2]);
+    yOut.textContent = ow ? ow + ' outbound trailer' + (ow === 1 ? '' : 's') + ' waiting for a bay' : '';
+    yShut.textContent = (shut.length || oshut.length) ? 'closed: ' + [...shut.map((c) => 'inbound B' + (c[0] + 1)), ...oshut.map((c) => 'outbound ' + (c[0] + 1))].join(', ') : '';
+    yardG.setAttribute('class', shut.length || oshut.length ? 'yardshut' : '');
+  }
+  // missed-parcel staging boxes: west and east of the loop, arrows inwards; cells filled column by column from the loop side, in release order (shift 1 first)
+  const SCOLS = SCAP > 400 ? 40 : 20, SROWS = Math.ceil(SCAP / SCOLS), CELL = SCAP > 400 ? 1.5 : 2.2,   // HUB_140K_SORT: 1,000-parcel boxes drawn 40 x 25 (was 20 x 10)
+      BW = SCOLS * CELL + 1.6, BH = SROWS * CELL + 1.6, SCELL = [[], []], SBCLS = [[], []], SBTXT = [], SBSUB = [];
+  if (SON) for (let b = 0; b < 2; b++) {
+    const sg = b === 0 ? -1 : 1, xin = sg * (R + 9), xo = xin + sg * BW, jx = sg * R;
+    el('rect', { class: 'sbox', x: Math.min(xin, xo), y: -BH / 2, width: BW, height: BH, rx: .8 }, hub);
+    for (let c = 0; c < SCOLS; c++) for (let r = 0; r < SROWS; r++) {
+      const cx = xin + sg * (0.8 + (c + 0.5) * CELL), cy = -BH / 2 + 0.8 + (r + 0.5) * CELL;
+      if (c * SROWS + r >= SCAP) continue;
+      SCELL[b][c * SROWS + r] = el('rect', { class: 'cell0', x: r2(cx - CELL / 2 + .2), y: r2(cy - CELL / 2 + .2), width: CELL - .4, height: CELL - .4, rx: .25 }, hub); SBCLS[b][c * SROWS + r] = 'cell0';
+    }
+    const x2 = sg * (R + 3.4);
+    el('line', { class: 'sarr', x1: r2(xin), y1: 0, x2: r2(x2 - sg * -0.1), y2: 0 }, hub);
+    el('polygon', { class: 'sarrh', points: r2(x2) + ',0 ' + r2(x2 + sg * 2.6) + ',-1.5 ' + r2(x2 + sg * 2.6) + ',1.5' }, hub);
+    el('circle', { class: 'junc s', cx: r2(jx), cy: 0, r: 2.3 }, hub);
+    const mx = (xin + xo) / 2;
+    el('text', { class: 'svgtxt', x: r2(mx), y: r2(-BH / 2 - 2.4), 'text-anchor': 'middle' }, hub).textContent = 'MISSED-PARCEL STAGING · ' + (b === 0 ? 'WEST' : 'EAST') + ' BOX';
+    SBTXT[b] = el('text', { class: 'tl', x: r2(mx), y: r2(BH / 2 + 4.2), 'text-anchor': 'middle' }, hub);
+    SBSUB[b] = el('text', { class: 'tl dim', x: r2(mx), y: r2(BH / 2 + 8.0), 'text-anchor': 'middle' }, hub);
+  }
+  { // HUB_140K_SORT: the frame follows the drawing (arms 92 m in, 140 m out, loop 300 m; was a fixed 264 x 188 frame for 48 / 75 m arms and a 200 m loop).
+    // The truck yard goes above the loop, between the two upper arms; the frame is the box round everything, with a small margin.
+    if (D.outBay && Math.max(...DOUT) > 80) yardG.setAttribute('transform', 'translate(' + r2(-YW / 2 + 2 - YX) + ',' + r2(-R - 24 - YH - YY) + ')');
+    floorR.style.display = 'none';
+    const lab = [...IBV, ...OBV].flatMap((v) => [[v.l1, 'T000-D00 · A › B › C'], [v.l2, 'loading 1,200/1,200']]);   // measure with labels as long as they get
+    for (const [e, txt] of lab) e.textContent = txt;
+    const bb = hub.getBBox(), pad = 3;
+    for (const [e] of lab) e.textContent = '';
+    floorR.style.display = '';
+    if (bb.width > 0) {
+      const vx = Math.min(-132, bb.x - pad), vy = Math.min(-94, bb.y - pad), vw = Math.max(132, bb.x + bb.width + pad) - vx, vh = Math.max(94, bb.y + bb.height + pad) - vy;
+      hub.setAttribute('viewBox', [vx, vy, vw, vh].map(r2).join(' '));
+      for (const [k, v] of [['x', vx], ['y', vy], ['width', vw], ['height', vh]]) floorR.setAttribute(k, r2(v));
+    }
+  }
+  const gDots = el('g', {}, hub);
+  const MAXD = 600, dotEls = [], dcls = new Array(MAXD).fill(''); let shown = 0;
+  for (let i = 0; i < MAXD; i++) { const c = el('circle', { class: 'dot c0', r: 1.1, cx: 0, cy: 0 }, gDots); c.style.display = 'none'; dotEls.push(c); }
+
+  // =============================================================================================
+  // 6. PARCELS IN FLIGHT (rebuilt from trailer start, U, belt lengths and speeds, extra laps)
+  // =============================================================================================
+  const DX = new Float32Array(MAXD), DY = new Float32Array(MAXD), DC = new Uint8Array(MAXD), DL = new Uint8Array(MAXD);
+  let nd = 0, fIn = 0, fLoop = 0, fOut = 0, fLap = 0;
+  function flyTrailer(i, t) {
+    const s0 = IST[i], L = ILOAD[i], ia = IA[i], dI = IDI[i], rt = IRATE[i], base = IOFF[i];
+    const kmax = ubr(EMIT, base, base + L, t + 1e-9) - base - 1, kmin = Math.max(0, ubr(EMIT, base, base + L, t - TMAX) - base - 1);
+    for (let k = kmin; k <= kmax; k++) {
+      const w = W[base + k], pc = w & 16383, ps = (w >>> 14) & 255, mw = MWA[base + k], kt = PK[pc], ob = OBAY[kt], oa = ob >= BPO ? 1 : 0;
+      const emit = EMIT[base + k], tA = emit + dI / vArm + mw, path = PATH[ia][oa], ex = tA + path / vLoop + ps * LAP, tB = ex + DOUT[ob % BPO] / vArm;
+      if (tB <= t) continue;
+      let p, lap = 0;
+      if (t < tA) { if (ia > 1) continue; fIn++; p = armPt('i', ia, Math.max(0, dI - vArm * (t - emit))); }
+      else if (t < ex) { fLoop++; const trav = vLoop * (t - tA); if (trav > path + 1e-6) { fLap++; lap = 1; } p = loopPt(SIN[ia] + trav); }
+      else { fOut++; p = armPt('o', oa, vArm * (t - ex)); }
+      if (nd < MAXD) { DX[nd] = p[0]; DY[nd] = p[1]; DC[nd] = PC[pc]; DL[nd] = lap; nd++; }
+    }
+  }
+  function flight(t) {
+    nd = 0; fIn = fLoop = fOut = fLap = 0;
+    const hi = ubr(ISTS, 0, NIR, t) - 1;
+    for (let q = hi; q >= 0 && PEND[q] + TMAX >= t; q--) { const i = ORD[q]; if (IEN[i] + TMAX < t) continue; flyTrailer(i, t); }
+    for (let i = NIR; i < NI; i++) if (IST[i] <= t && IEN[i] + TMAX >= t) flyTrailer(i, t);        // parcels coming out of the staging boxes
+  }
+  // crews: one unloading crew per inbound bay, one loader per outbound bay; they only ever help the other bays of their own arm (agentic I3 / D4)
+  const CRI = (AGX && AGX.crewIn) || [], CRO = (AGX && AGX.crewOut) || [];
+  function crewNow(t) {
+    const inb = new Array(N_IB).fill(-1), outb = new Array(N_OB).fill(-1), inbU = new Array(N_IB).fill(0), outbU = new Array(N_OB).fill(0);
+    for (const c of CRI) if (t >= c[0] && t < c[1]) { inb[c[2]] = c[3]; inbU[c[2]] = c[1]; }
+    for (const c of CRO) if (t >= c[0] && t < c[1]) { outb[c[2]] = c[3]; outbU[c[2]] = c[1]; }
+    return { inb, outb, inbU, outbU, helperAt: (arr, b) => arr.indexOf(b) };
+  }
+  function paintCrews(V, arr, kind) {
+    for (let b = 0; b < V.length; b++) {
+      const v = V[b], away = arr[b] >= 0, h = arr.indexOf(b);
+      v.crew.style.display = away ? 'none' : '';
+      v.help.style.display = h >= 0 ? '' : 'none';
+      if (h >= 0) v.helpT.textContent = (kind === 'i' ? 'crew of bay ' : 'loader of bay ') + (h + 1) + ' helping here (1.8 × speed)';
+    }
+  }
+  function paintDots() {
+    for (let i = 0; i < nd; i++) {
+      const c = dotEls[i]; c.setAttribute('cx', DX[i].toFixed(2)); c.setAttribute('cy', DY[i].toFixed(2));
+      const cl = 'dot c' + DC[i] + (DL[i] ? ' lap' : ''); if (dcls[i] !== cl) { c.setAttribute('class', cl); dcls[i] = cl; }
+      if (i >= shown) c.style.display = '';
+    }
+    for (let i = nd; i < shown; i++) dotEls[i].style.display = 'none';
+    shown = nd;
+  }
+
+  // =============================================================================================
+  // 7. PANELS THAT CHANGE WITH TIME
+  // =============================================================================================
+  const OBLAB = (b) => 'Outbound bay ' + (b + 1);
+  const fullHtml = { ob: new Array(N_OB).fill(''), ib: new Array(N_IB).fill(''), board: '' };
+  let nowK = new Array(N_OB).fill(-1);                                                  // trailer shown at each outbound bay
+
+  const hideSegs = (v) => v.segs.forEach((e) => { e.style.display = 'none'; });
+  function paintSegs(v, k, s) {                                                         // trailer fill: one segment per stop, first-loaded (last stop) at the far end
+    if (!multi(k)) { hideSegs(v); v.fill.style.display = ''; return; }
+    v.fill.style.display = 'none';
+    const full = TLEN - .8, plan = Math.max(1, OPLAN[k]); let cum = 0;
+    for (let q = 0; q < MS; q++) {
+      const e = v.segs[q];
+      if (q >= NSTG(k)) { e.style.display = 'none'; continue; }
+      const w = full * s.ld[q] / plan;
+      e.setAttribute('class', 'tseg c' + TY.indexOf(stageLetter(k, q))); e.setAttribute('x', r2(TX0 + .4 + full - cum - w)); e.setAttribute('width', r2(w));
+      e.style.display = w > 0 ? '' : 'none'; cum += w;
+    }
+  }
+  const loadingTxt = (k, s) => (multi(k) ? 'loading ' + stageLetter(k, s.cs) + ' ' + s.ld[s.cs] + '/' + SC[k * MS + s.cs] : 'loading ' + s.loaded + '/' + OPLAN[k]);
+  function loadRow(k, s) {
+    if (!multi(k)) return '';
+    let h = '<div class="lord"><span class="sub">Load order</span>';
+    for (let q = 0; q < NSTG(k); q++) {
+      const L = stageLetter(k, q), done = SOK[k * MS + q] > 0 && s.ld[q] >= SOK[k * MS + q], cls = done ? 'done' : q === s.cs && s.ph >= 1 && s.ph <= 2 ? 'cur' : '';
+      h += (q ? '<span class="arrow">›</span>' : '') + '<span class="lchip ' + cls + '"><i class="b' + TY.indexOf(L) + '"></i>' + L + ' ' + s.ld[q] + '/' + SC[k * MS + q] + (done ? ' ✓' : '') + '</span>';
+    }
+    return h + '<span class="sub">last stop first</span></div>';
+  }
+  function progBar(k, s) {
+    const cls = s.ph === 2 ? 'warn' : s.ph === 3 ? (s.lateFinal > 1e-6 ? 'warn' : 'good') : '', plan = Math.max(1, OPLAN[k]);
+    if (!multi(k)) return '<div class="prog"><div class="' + cls + '" style="width:' + (100 * s.loaded / plan).toFixed(1) + '%"></div></div>';
+    let h = '<div class="prog seg">';
+    for (let q = 0; q < NSTG(k); q++) h += '<div style="width:' + (100 * s.ld[q] / plan).toFixed(2) + '%;background:var(--t' + TY.indexOf(stageLetter(k, q)) + ')"></div>';
+    return h + '</div>';
+  }
+
+  let stgNow = [0, 0], stgByShift = [[0, 0, 0], [0, 0, 0]];
+  function updateStaging(t) {
+    if (!SON) return;
+    const lists = [[], []];
+    for (const e of D.staged) { if (e[1] > t) break; if (t < e[2]) lists[e[0]].push(e); }
+    for (let b = 0; b < 2; b++) {
+      const l = lists[b].sort((x, y) => x[3] - y[3] || x[2] - y[2]), n = l.length, sh = [0, 0, 0];
+      for (const e of l) sh[e[3] - 1]++;
+      for (let c = 0; c < SCELL[b].length; c++) {
+        const cl = c < n ? 'cell c' + l[c][4] + ' sb' + l[c][3] : 'cell0';
+        if (SBCLS[b][c] !== cl) { SBCLS[b][c] = cl; SCELL[b][c].setAttribute('class', cl); }
+      }
+      stgNow[b] = n; stgByShift[b] = sh;
+      SBTXT[b].textContent = n + ' / ' + SCAP + ' parcels' + (n > SCAP ? ' · +' + (n - SCAP) + ' overflow' : ''); SBTXT[b].setAttribute('class', 'tl' + (n >= SCAP ? ' bad' : ''));
+      SBSUB[b].textContent = 'shift 1: ' + sh[0] + ' · shift 2: ' + sh[1] + ' · shift 3: ' + sh[2];
+    }
+  }
+  let CRW = crewNow(0);
+  function updateInbound(t) {
+    let busy = 0, nCo = 0, h = '';
+    CRW = crewNow(t); paintCrews(IBV, CRW.inb, 'i'); paintCrews(OBV, CRW.outb, 'o');
+    for (let b = 0; b < N_IB; b++) {
+      const l = IBYB[b], j = ubr(ISTB[b], 0, l.length, t) - 1, v = IBV[b], arm = Math.floor(b / BPI);
+      let card, inCo = false;
+      if (j >= 0 && t < IEN[l[j]]) {
+        const i = l[j], unl = ubr(EMIT, IOFF[i], IOFF[i + 1], t + 1e-9) - IOFF[i], rem = ILOAD[i] - unl;
+        busy++;
+        const pz = pausedAt(arm, t);
+        v.door.classList.add('on'); v.door.classList.remove('co'); v.door.classList.remove('cl'); v.ghost.style.display = 'none'; v.shell.style.display = ''; v.fill.style.display = '';
+        v.door.classList.toggle('pa', !!pz); if (pz) v.door.classList.remove('on');
+        const frac = rem / ILOAD[i]; v.fill.setAttribute('class', 'tfill in'); v.fill.setAttribute('x', r2(TX0 + .4 + (TLEN - .8) * (1 - frac))); v.fill.setAttribute('width', r2(Math.max(0, (TLEN - .8) * frac)));
+        v.l1.textContent = IID[i]; v.l2.textContent = pz ? 'paused · loop full' : unl + ' / ' + ILOAD[i] + ' unloaded';
+        const hb = CRW.inb.indexOf(b);
+        card = '<div class="bayh"><div class="nm">Bay ' + (b + 1) + '<span>' + ARM_I[arm] + ' arm</span></div><div class="pills">' + (hb >= 0 && !pz ? pill('good', '2 crews · ' + fmt(U * 1.8) + '/min') : '') + (pz ? pill('warn', 'Paused · loop full') : pill('good', 'Unloading')) + '</div></div>' +
+          '<div class="route"><span class="id">' + IID[i] + '</span>' + (ILATE[i] > 0 ? '<span class="sub">' + fmt(Math.round(ILATE[i])) + ' min late</span>' : '') + (MIX[IID[i]] ? '<span class="sub mixtag" title="destination mix differs from the plan">mix ' + MIX[IID[i]] + '</span>' : '') + (pz ? '<span class="sub">resumes ' + hhmmD(pz, t) + '</span>' : '') + '</div><div class="cum">' + fmt(unl) + '<small> / ' + fmt(ILOAD[i]) + '</small></div>' +
+          '<div class="prog"><div class="in" style="width:' + (100 * unl / ILOAD[i]).toFixed(1) + '%"></div></div>' +
+          (hb >= 0 ? '<div class="note">Crew of bay ' + (hb + 1) + ' helping until ' + hhmmD(CRW.inbU[hb], t) + ' (I3)</div>' : '');
+      } else if (j >= 0 && CO > 0 && t < IEN[l[j]] + CO) {
+        // the trailer has unloaded everything and left: the bay is blocked until the changeover is over
+        const i = l[j], left = IEN[i] + CO - t;
+        inCo = true; nCo++;
+        v.door.classList.remove('on'); v.door.classList.remove('pa'); v.door.classList.remove('cl'); v.door.classList.add('co'); v.shell.style.display = 'none'; v.fill.style.display = 'none'; v.ghost.style.display = '';
+        v.l1.textContent = 'Bay ' + (b + 1); v.l2.textContent = 'changeover · ' + Math.ceil(left - 1e-9) + ' min';
+        card = '<div class="bayh"><div class="nm">Bay ' + (b + 1) + '<span>' + ARM_I[arm] + ' arm</span></div>' + pill('co', 'Changeover') + '</div>' +
+          '<div class="route"><span class="id">' + IID[i] + '</span><span class="sub">left ' + hhmmD(IEN[i], t) + '</span></div><div class="cum">' + Math.ceil(left - 1e-9) + '<small> min until the bay is free</small></div>' +
+          '<div class="prog"><div style="width:' + (100 * (1 - left / CO)).toFixed(1) + '%;background:var(--warn)"></div></div>';
+      } else {
+        const cz = closedAt(b, t);
+        v.door.classList.remove('on'); v.door.classList.remove('co'); v.door.classList.remove('pa'); v.door.classList.toggle('cl', !!cz); v.shell.style.display = 'none'; v.fill.style.display = 'none'; v.ghost.style.display = '';
+        v.l1.textContent = 'Bay ' + (b + 1); v.l2.textContent = cz ? 'closed' : 'idle';
+        if (cz) card = '<div class="bayh"><div class="nm">Bay ' + (b + 1) + '<span>' + ARM_I[arm] + ' arm</span></div>' + pill('bad', 'Closed') + '</div><div class="route"><span class="sub">bay unavailable · reopens ' + hhmmD(cz[2], t) + '</span></div><div class="cum">0<small> / 0</small></div><div class="prog"><div style="width:0"></div></div>';
+        else card = '<div class="bayh"><div class="nm">Bay ' + (b + 1) + '<span>' + ARM_I[arm] + ' arm</span></div>' + pill('sch', 'Idle') + '</div><div class="route"><span class="sub">' + (CRW.inb[b] >= 0 ? 'no trailer · its crew helps bay ' + (CRW.inb[b] + 1) : 'no trailer at this bay') + '</span></div><div class="cum">0<small> / 0</small></div><div class="prog"><div style="width:0"></div></div>';
+      }
+      $('ibays').children[b].classList.toggle('co', inCo);
+      if (fullHtml.ib[b] !== card) { fullHtml.ib[b] = card; $('ibays').children[b].innerHTML = card; }
+    }
+    updateYard(t);
+    const q = ubr(IARR, 0, NIR, t) - ubr(ISTS, 0, NIR, t);
+    $('inq').textContent = q + ' trailer' + (q === 1 ? '' : 's') + ' waiting in the yard · ' + busy + ' / ' + N_IB + ' bays unloading' + (CO > 0 ? ' · ' + nCo + ' in ' + CO + '-min changeover' : '');
+  }
+
+  // what is on a bay floor, by destination: parcels of docked-later trailers that are already there, plus parcels of the docked trailer not yet loaded
+  function floorMix(k, t, cnt, present) {
+    const a0 = OOFF[k], lim = OU[k] - CLOSE;
+    if (!present) { const n = arrivedBy(k, t); for (let x = 0; x < n; x++) cnt[TK[a0 + x] & 15]++; return; }
+    const s = ostate(k, t), n = s.arrOk;
+    if (s.ph < 1 || s.ph > 2) return;
+    if (LIFO) { const tmp = new Array(NT).fill(0); for (let x = 0; x < n; x++) tmp[TK[a0 + x] & 15]++; for (let q = 0; q < NSTG(k); q++) tmp[TY.indexOf(stageLetter(k, q))] -= s.ld[q]; for (let i = 0; i < NT; i++) cnt[i] += Math.max(0, tmp[i]); }
+    else for (let x = s.loaded; x < n; x++) cnt[TK[a0 + x] & 15]++;
+  }
+  function updateOutbound(t) {
+    let atBays = 0, waiting = 0, heldAll = 0;
+    for (let b = 0; b < N_OB; b++) {
+      const list = TRB[b], dk = DOCKB[b], j = ubr(dk, 0, list.length, t) - 1, v = OBV[b], arm = Math.floor(b / BPO);
+      const cur = j >= 0 ? list[j] : -1, nxtI = j + 1, nxt = nxtI < list.length ? list[nxtI] : -1;
+      let floorN = 0; const fmix = new Array(NT).fill(0);
+      for (let q = nxtI; q < list.length && dk[q] <= t + 360; q++) { floorN += arrivedBy(list[q], t); floorMix(list[q], t, fmix, false); }
+      const present = cur >= 0 && t < ODEP[cur] + 1.5;
+      const s = cur >= 0 ? ostate(cur, t) : null;
+      if (present && s.ph >= 1 && s.ph <= 2) { atBays++; if (s.ph === 2) waiting++; }
+      if (present) { floorN += s.held + s.cutWait; heldAll += s.held; floorMix(cur, t, fmix, true); }
+      nowK[b] = present ? cur : -1;
+      // drawing
+      if (present) {
+        const k = cur, frac = Math.min(1, s.loaded / Math.max(1, OPLAN[k]));
+        const cls = s.ph === 2 || (s.ph === 3 && s.lateFinal > 1e-6) ? 'warn' : s.ph === 3 ? 'good' : '';
+        v.door.classList.add('on'); v.door.classList.remove('cl'); v.ghost.style.display = 'none'; v.shell.style.display = ''; v.fill.style.display = '';
+        v.shell.setAttribute('class', 'shell ' + (s.left > 0 ? 'bad' : cls)); v.fill.setAttribute('class', 'tfill ' + cls);
+        v.fill.setAttribute('x', r2(TX0 + .4)); v.fill.setAttribute('width', r2((TLEN - .8) * frac));
+        paintSegs(v, k, s);
+        v.l1.textContent = OID[k] + ' · ' + routeTxt(OROUTE[k]);
+        v.l1.setAttribute('class', 'tl' + (s.left > 0 ? ' bad' : s.ph === 2 ? ' warn' : ''));
+        v.l2.textContent = s.ph === 1 ? loadingTxt(k, s) : s.ph === 2 ? 'LATE +' + lateText(s.lateNow) : (s.lateFinal > 1e-6 ? 'left ' + lateText(s.lateFinal) + ' late' : s.lateFinal < -1e-6 ? 'left ' + lateText(-s.lateFinal) + ' early (full)' : 'left on time');
+        v.l2.setAttribute('class', 'tl dim' + (s.ph === 2 ? ' warn' : s.ph === 3 && s.lateFinal <= 1e-6 ? ' good' : s.ph === 3 ? ' warn' : ''));
+      } else {
+        const oz = outShut(b, t);
+        v.door.classList.remove('on'); v.door.classList.toggle('cl', oz != null); v.shell.style.display = 'none'; v.fill.style.display = 'none'; v.ghost.style.display = '';
+        v.l1.setAttribute('class', 'tl'); v.l2.setAttribute('class', 'tl dim'); hideSegs(v);
+        v.l1.textContent = OBLAB(b); v.l2.textContent = oz != null ? 'closed · reopens ' + hhmmD(oz, t) : nxt >= 0 ? 'next ' + routeTxt(OROUTE[nxt]) + ' · docks ' + hhmmD(ODOCK[nxt], t) : 'no more trailers';
+      }
+      const over = floorN > D.floorCap;
+      { let x0 = TX0, left = TLEN; const sc = TLEN / D.floorCap;
+        for (let q = 0; q < NT; q++) { const e = v.fsegs[q], w = Math.min(left, fmix[q] * sc); e.style.display = w > 0 ? '' : 'none'; if (w > 0) { e.setAttribute('x', r2(x0)); e.setAttribute('width', r2(w)); x0 += w; left -= w; } }
+        v.ftrack.setAttribute('class', 'ftrack' + (over ? ' bad' : '')); }
+      v.ftxt.textContent = floorN > 0 ? 'floor ' + floorN : ''; v.ftxt.setAttribute('class', 'tl' + (over ? ' bad' : ' dim'));
+      // card
+      let h = '<div class="bayh"><div class="nm">' + OBLAB(b) + '<span>' + ARM_O[arm] + ' arm · ' + DOUT[b % BPO] + ' m from the loop</span></div>';
+      if (present) {
+        {
+          const k = cur;
+          h += '<div class="pills">' + (outShut(b, t) != null ? pill('bad', 'Bay closed') : '') + pillsFor(s) + '</div></div>';
+          h += '<div class="route"><span class="id">' + OID[k] + '</span>' + chips(OROUTE[k]) + '<span class="sub">' + OROUTE[k].length + ' stop' + (OROUTE[k].length > 1 ? 's' : '') + '</span></div>';
+          h += loadRow(k, s);
+          h += '<div class="baymain"><div class="cum">' + fmt(s.loaded) + '<small> / ' + fmt(OPLAN[k]) + ' parcels</small></div>' +
+            '<div class="cur">planned dep <b>' + hhmmD(OP[k], t) + '</b><br>latest out <b>' + hhmmD(OU[k], t) + '</b><br>' + (s.ph === 3 ? 'left <b>' + hhmmD(ODEP[k], t) + '</b>' : 'docked <b>' + hhmmD(ODOCK[k], t) + '</b>') + '</div></div>';
+          h += progBar(k, s);
+          if (RCUT[OID[k]]) { const c = RCUT[OID[k]]; h += '<div class="note warn"><b>Road ' + c[1] + ' closed</b>: stop ' + c[0] + ' cut from this trailer · ' + fmt(c[2]) + ' parcels wait on the floor for the staging box (next day)' + (c[3] ? ' · ' + fmt(c[3]) + ' moved to an alternate trip' : '') + '</div>'; }
+          if (PLANLOAD[OID[k]]) h += '<div class="note mixtag">Assigned at arrival: plan <b>' + fmt(PLANLOAD[OID[k]][1]) + '</b> → now <b>' + fmt(PLANLOAD[OID[k]][0]) + '</b> parcels (demand differs from the plan)</div>';
+          if (AGX) {
+            const early = ODOCKP[k] - ODOCK[k], hb = CRW.outb.indexOf(b), sw = SWAPS.has(OID[k]);
+            if (early > 1e-6 || sw || hb >= 0) h += '<div class="note">' + [early > 1e-6 ? '<b>Docked ' + Math.round(early) + ' min early</b> (SDR3 → D1)' : '', '',
+              hb >= 0 ? '<b>Loader of bay ' + (hb + 1) + ' helping</b> until ' + hhmmD(CRW.outbU[hb], t) + ' (D4, 1.8 × ' + RATE + '/min)' : ''].filter(Boolean).join(' · ') + '</div>';
+          }
+          if (s.ph === 2) h += '<div class="note warn"><b>Late +' + lateText(s.lateNow) + '</b> · ' + whyLate(s) + '</div>';
+          else h += '<div class="note">Stops: ' + stopsText(k, s, t) + '</div>';
+          if (s.held > 0 && s.ph <= 2) h += '<div class="note"><b>' + fmt(s.held) + '</b> parcel' + (s.held > 1 ? 's' : '') + ' at the bay waiting ' + (multi(k) ? 'for their stop’s turn or the loader' : 'for the loader') + '</div>';
+        }
+      }
+      if (!present) {
+        h += '<div class="pills">' + (outShut(b, t) != null ? pill('bad', 'Closed') : cur >= 0 ? pill('sch', 'Dock free') : pill('sch', 'Idle')) + '</div></div>';
+        if (CRW.outb[b] >= 0) h += '<div class="note">Its loader helps bay ' + (CRW.outb[b] + 1) + ' until ' + hhmmD(CRW.outbU[b], t) + ' (D4)</div>';
+        h += '<div class="route"><span class="sub">' + (cur >= 0 ? 'last: ' + OID[cur] + ' · ' + routeTxt(OROUTE[cur]) + ' left ' + hhmmD(ODEP[cur], t) + (ODEP[cur] - OP[cur] > 1e-6 ? ' (' + lateText(ODEP[cur] - OP[cur]) + ' late)' : ODEP[cur] - OP[cur] < -1e-6 ? ' (' + lateText(OP[cur] - ODEP[cur]) + ' early, full)' : ' on time') : 'no trailer yet') + '</span></div>';
+        h += '<div class="baymain"><div class="cum">0<small> / 0 parcels</small></div><div class="cur">&nbsp;</div></div><div class="prog"><div style="width:0"></div></div>';
+      }
+      {
+        { const oz2 = outShut(b, t); if (oz2 != null) h += '<div class="note bad"><b>Bay closed</b> until ' + hhmmD(oz2, t) + (present ? ' · the trailer at the bay keeps loading' : '') + '</div>'; }
+        if (nxt >= 0 && ODOCK[nxt] > ODOCKP[nxt] + 1e-6) h += '<div class="note warn">' + OID[nxt] + ' ' + (t >= ODOCKP[nxt] ? '<b>waits in the yard</b> since ' + hhmmD(ODOCKP[nxt], t) : 'is due to dock ' + hhmmD(ODOCKP[nxt], t) + ' but the bay is closed') + (ONODOCK[nxt] ? ' · bay reopens too late: it will load nothing' : ' · docks ' + hhmmD(ODOCK[nxt], t)) + '</div>';
+        h += '<div class="note">' + (nxt >= 0 ? 'Next <b>' + OID[nxt] + '</b> · ' + routeTxt(OROUTE[nxt]) + ' · docks <b>' + hhmmD(ODOCK[nxt], t) + '</b>' : 'No further trailers') +
+          ' · floor <b class="' + (over ? 'bad' : '') + '">' + fmt(floorN) + '</b>/' + D.floorCap + (over ? ' ⚠ over' : '') + '</div>';
+        const fm = fmix.reduce((a, c) => a + c, 0);
+        if (fm > 0) h += '<div class="prog seg" title="parcels on the floor by destination">' + fmix.map((c, q) => c ? '<div style="width:' + (100 * c / Math.max(fm, D.floorCap)).toFixed(2) + '%;background:var(--t' + q + ')"></div>' : '').join('') + '</div><div class="lord" style="margin-top:4px"><span class="sub">On the floor</span>' + fmix.map((c, q) => c ? '<span class="lchip"><i class="b' + q + '"></i>' + TY[q] + ' ' + c + '</span>' : '').join('') + '</div>';
+      }
+      if (fullHtml.ob[b] !== h) { fullHtml.ob[b] = h; $('obays').children[b].innerHTML = h; }
+    }
+    return { atBays, waiting, held: heldAll };
+  }
+
+  function updateBoard(t) {
+    const ks = new Set();
+    for (let b = 0; b < N_OB; b++) {
+      const list = TRB[b], j = ubr(DOCKB[b], 0, list.length, t) - 1;
+      for (let q = Math.max(0, j - 4); q <= Math.min(list.length - 1, j + 2); q++) { const k = list[q]; if (t >= ODOCK[k] - 45 && t <= ODEP[k] + 120) ks.add(k); }
+    }
+    const rows = [...ks].sort((a, b) => OP[a] - OP[b] || OBAY[a] - OBAY[b]);
+    let h = '<thead><tr><th>Bay</th><th>Trailer</th><th>Route</th>' + (LIFO ? '<th>Load order</th>' : '') + '<th class="r">Planned dep</th><th class="r">In trailer</th><th class="r">Left at</th><th>Late or not?</th><th class="r">Due slack</th><th>Arrives at stops</th></tr></thead><tbody>';
+    if (!rows.length) h += '<tr><td colspan="' + (LIFO ? 10 : 9) + '" class="empty">No outbound trailer is near its bay at this time.</td></tr>';
+    for (const k of rows) {
+      const s = ostate(k, t), slack = OL[k] - ODEP[k];
+      h += '<tr class="' + (s.ph === 0 ? 'sch' : s.ph === 2 ? 'late' : '') + '"><td class="num">' + (OBAY[k] + 1) + '</td><td class="num">' + OID[k] + '</td><td>' + chips(OROUTE[k]) + '</td>' + (LIFO ? '<td>' + loadOrderChips(k) + '</td>' : '') +
+        '<td class="r num">' + hhmmD(OP[k], t) + '</td><td class="r num">' + fmt(s.loaded) + ' / ' + fmt(OPLAN[k]) + (s.left > 0 ? ' <span style="color:var(--bad)">(+' + s.left + ' missed)</span>' : '') + '</td>' +
+        '<td class="r num">' + (s.ph === 3 ? hhmmD(ODEP[k], t) : '—') + '</td><td>' + pillsFor(s) + '</td>' +
+        '<td class="r num' + (s.ph === 3 && slack < 0 ? ' over' : '') + '">' + (s.ph === 3 ? (slack >= 0 ? '+' : '−') + Math.abs(slack).toFixed(0) + ' min' : '—') + '</td><td class="num stops">' + stopsText(k, s, t) + '</td></tr>';
+    }
+    h += '</tbody>';
+    if (fullHtml.board !== h) { fullHtml.board = h; $('board').innerHTML = h; }
+  }
+
+  function updateKpis(t, ob) {
+    const n = cum(CN, bN, t), dly = cum(CD, bD, t) + n * MW, lap = cum(CL, bL, t);
+    $('k_loop').innerHTML = fLoop + ' <small>/ ' + D.loop.capacity + '</small>';
+    $('k_loopu').textContent = fIn + ' on inbound arms · ' + fOut + ' on outbound arms';
+    $('loopN').textContent = fLoop;
+    let ywS = 0, ywN = 0; for (let i = 0; i < NIR; i++) { if (IST[i] <= t) { ywS += IST[i] - IARR[i]; ywN++; } }
+    $('k_yard').innerHTML = (ywN ? ywS / ywN : 0).toFixed(1) + ' <small>min</small>';
+    $('k_yardu').textContent = 'mean wait of the ' + fmt(ywN) + (ywN === 1 ? ' truck' : ' trucks') + ' started so far';
+    const dep = ubr(ALL_DEP, 0, NO, t), lateDep = ubr(LATE_DEP, 0, LATE.length, t);
+    $('k_late').innerHTML = lateDep + ' <small>/ ' + fmt(dep) + ' gone</small>';      // HUB_140K_SORT: shorter, fits 3-digit counts (was 'of N departed')
+    $('k_lateu').textContent = ob.waiting ? ob.waiting + ' late right now · left after planned departure P' : 'left after planned departure P';
+    $('kc_late').className = 'panel kpi' + (ob.waiting || lateDep ? ' warn' : '');
+    let lb = 0; for (const k of LBK) lb += ostate(k, t).left;
+    if (SON) { $('k_stg').innerHTML = (stgNow[0] + stgNow[1]) + ' <small>/ ' + (2 * SCAP) + '</small>'; $('k_stgu').textContent = 'west ' + stgNow[0] + ' · east ' + stgNow[1] + ' · ' + fmt((D.stageTot || {}).placed || 0) + ' staged in the whole run'; $('kc_stg').className = 'panel kpi' + (stgNow[0] + stgNow[1] ? ' warn' : ''); }
+    if (SON) {
+      let miss = 0, dn = 0; for (const e of D.stageEv) { if (e[0] <= t) { miss++; if (e[1] >= 0 && e[1] <= t) dn++; } }
+      const out = miss - dn;
+      $('k_left').textContent = fmt(out); $('kc_left').className = 'panel kpi' + (out ? ' bad' : '');
+      $('k_leftu').textContent = fmt(miss) + ' missed so far · ' + fmt(dn) + ' loaded on a later trailer · ' + fmt(D.stageEv.length) + ' misses in the whole run';
+    } else { $('k_left').textContent = fmt(lb); $('kc_left').className = 'panel kpi' + (lb ? ' bad' : ''); }
+  }
+
+
+  // =============================================================================================
+  // 7b. AGENTS PANEL (agentic run only): who is talking now, and the latest messages, requests and decisions
+  // =============================================================================================
+  const AGP = (() => {
+    if (!AGX) return null;
+    const AGS = ['I', 'S', 'L', 'D'], CODES = AGX.codes, META = AGX.meta, DEC = AGX.dec;
+    const from = (code, kind) => (kind === 'D' ? DEC[code][0] : META[code][0]), to = (code) => (META[code] ? META[code][1] : '');
+    const ans = {}; for (const x of AGX.items) if (x[2] === 'A' || x[2] === 'X') ans[x[5]] = x;
+    const R = []; for (const x of AGX.items) { if (x[2] === 'A' || x[2] === 'X') continue; const c = CODES[x[1]]; R.push({ t: x[0], c, k: x[2], ref: x[3], tx: x[4], f: from(c, x[2]), to: to(c), a: x[2] === 'R' ? ans[x[5]] || null : null }); }
+    R.sort((a, b) => a.t - b.t);
+    const T = Float64Array.from(R, (r) => r.t);
+    const VIEW = { rd: R.map((r, i) => (r.k !== 'M' ? i : -1)).filter((i) => i >= 0), all: R.map((_, i) => i), m: R.map((r, i) => (r.k === 'M' ? i : -1)).filter((i) => i >= 0) };
+    const VT = {}; for (const v in VIEW) VT[v] = Float64Array.from(VIEW[v], (i) => R[i].t);
+    const LT = {}; for (const r of R) { if (r.k === 'D') continue; (LT[r.f + r.to] = LT[r.f + r.to] || []).push(r.t); if (r.a) (LT[r.to + r.f] = LT[r.to + r.f] || []).push(r.a[0]); }
+    for (const k in LT) LT[k] = Float64Array.from(LT[k]).sort();
+    const CK = { M: [], R: [], D: [], A: [], X: [] };                                    // times of every kind, for the running totals
+    for (const r of R) { CK[r.k].push(r.t); if (r.a) CK[r.a[2]].push(r.a[0]); }
+    for (const k in CK) CK[k] = Float64Array.from(CK[k]).sort();
+    const POS = { I: [52, 26], S: [248, 26], L: [52, 104], D: [248, 104] };
+    let view = 'rd';
+    let svg = '<svg class="agnet" viewBox="0 0 300 130" role="img" aria-label="The four agents; an arrow is lit when its sender sent something in the last 30 minutes"><defs>' + AGS.map((a) => '<marker id="am' + a + '" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="var(--a' + a + ')"/></marker>').join('') + '</defs>';
+    const LINKS = [];
+    for (const a of AGS) for (const b of AGS) { if (a === b || !LT[a + b]) continue;
+      const [x1, y1] = POS[a], [x2, y2] = POS[b], dx = x2 - x1, dy = y2 - y1, L = Math.hypot(dx, dy), ux = dx / L, uy = dy / L, ox = -uy * 5, oy = ux * 5;
+      const tx = Math.min(Math.abs(ux) > 1e-6 ? 44 / Math.abs(ux) : 1e9, Math.abs(uy) > 1e-6 ? 17 / Math.abs(uy) : 1e9);
+      svg += '<line id="agl' + a + b + '" x1="' + (x1 + ux * tx + ox).toFixed(1) + '" y1="' + (y1 + uy * tx + oy).toFixed(1) + '" x2="' + (x2 - ux * tx + ox).toFixed(1) + '" y2="' + (y2 - uy * tx + oy).toFixed(1) + '" stroke="var(--a' + a + ')" stroke-width="1.5" marker-end="url(#am' + a + ')" opacity=".15"><title>' + AGX.agents[a] + ' → ' + AGX.agents[b] + '</title></line>';
+      LINKS.push(a + b); }
+    for (const a of AGS) { const [x, y] = POS[a]; svg += '<g class="nd"><rect x="' + (x - 40) + '" y="' + (y - 13) + '" width="80" height="26" rx="7" style="fill:var(--a' + a + '-bg);stroke:var(--a' + a + ')"/><text x="' + x + '" y="' + (y + 4) + '" text-anchor="middle">' + AGX.agents[a] + '</text></g>'; }
+    svg += '</svg>';
+    $('agpanel').innerHTML = '<div class="panel agp"><div class="hd"><h2>Agents</h2>' + '<span style="font-size:12px;color:var(--ink3)">decided live · full log on the run page</span>' + '</div>' + svg +
+      '<div class="agsum" id="agsum"></div><div class="fchips" role="group" aria-label="Show"><button type="button" data-v="rd" class="on">Requests and decisions</button><button type="button" data-v="all">All</button><button type="button" data-v="m">Messages</button></div><div class="feed" id="agfeed" aria-live="off"></div></div>';
+    $('agpanel').querySelectorAll('.fchips button').forEach((b) => b.addEventListener('click', () => { view = b.dataset.v; $('agpanel').querySelectorAll('.fchips button').forEach((x) => x.classList.toggle('on', x === b)); last = ''; upd(curT); }));
+    const tag = (r) => '<span class="aid ' + r.f + (r.k === 'R' ? ' R' : r.k === 'D' ? ' dec' : '') + '" title="' + (r.k === 'D' ? 'decision: ' + DEC[r.c][1] : (r.k === 'R' ? 'request: ' : 'message: ') + META[r.c][2] + ' (' + AGX.agents[META[r.c][0]] + ' → ' + AGX.agents[META[r.c][1]] + ')') + '">' + r.c + '</span>';
+    const cnt = (k, t) => ubr(CK[k], 0, CK[k].length, t);
+    let last = '', curT = 0;
+    function upd(t) {
+      curT = t;
+      for (const l of LINKS) { const a = LT[l], n = ubr(a, 0, a.length, t) - ubr(a, 0, a.length, t - 30), e = $('agl' + l);
+        e.setAttribute('opacity', n ? (0.35 + 0.65 * Math.min(1, n / 6)).toFixed(2) : '0.12'); e.setAttribute('stroke-width', n ? (1.5 + Math.min(3, n / 3)).toFixed(1) : '1.2'); }
+      $('agsum').innerHTML = 'so far: <span><b>' + fmt(cnt('M', t)) + '</b> messages</span><span><b>' + fmt(cnt('R', t)) + '</b> requests (<b style="color:var(--good)">' + fmt(cnt('A', t)) + '</b> ✓ · <b style="color:var(--bad)">' + fmt(cnt('X', t)) + '</b> ✕)</span><span><b>' + fmt(cnt('D', t)) + '</b> decisions</span>';
+      const V = VIEW[view], hi = ubr(VT[view], 0, V.length, t), lo = Math.max(0, hi - 12);
+      const key = view + ':' + lo + ':' + hi + ':' + Math.floor(t);
+      if (key === last) return; last = key;
+      let h = '';
+      for (let q = hi - 1; q >= lo; q--) { const r = R[V[q]];
+        h += '<div class="fi"><span class="tm">' + hhmm(r.t) + '</span>' + tag(r) + '<span class="tx">' + esc(r.tx) + '</span>' +
+          (r.k === 'R' ? (r.a && r.a[0] <= t ? '<span class="an ' + r.a[2] + '">' + (r.a[2] === 'A' ? '✓ ' : '✕ ') + esc(r.a[4]) + '</span>' : '<span class="an P">… waiting for the answer</span>') : '') + '</div>'; }
+      $('agfeed').innerHTML = h || '<div class="sub">Nothing yet at this time.</div>';
+    }
+    return { upd };
+  })();
+
+  // =============================================================================================
+  // 8. TIME, CONTROLS, ANIMATION LOOP
+  // =============================================================================================
+  $('obays').classList.toggle('many', N_OB > 8);
+  $('obays').innerHTML = Array.from({ length: N_OB }, () => '<div class="panel bay"></div>').join('');
+  $('ibays').style.setProperty('--bpi', BPI);                                         // HUB_140K_SORT: one row of cards per inbound arm
+  $('ibays').innerHTML = Array.from({ length: N_IB }, () => '<div class="ib"></div>').join('');
+  let t = 0, playing = true, speed = 60, lastFull = -1e9, lastTs = performance.now();
+  const scrub = $('scrub');
+
+  function render(full) {
+    const day = dayOf(t), mid = t - (day - 1) * DAY;
+    $('clk').textContent = 'Day ' + day + ' · ' + hhmm(t);
+    $('clksub').textContent = 'Shift ' + (Math.floor(mid / D.shiftMinutes) + 1) + ' · Period ' + (Math.floor((mid % D.shiftMinutes) / D.periodMinutes) + 1) + ' · minute ' + fmt(t) +
+      RCL.filter((c) => t >= c[1] && t < c[2]).map((c) => ' · road ' + c[0] + ' closed until ' + hhmm(c[2])).join('');
+    flight(t); paintDots();
+    if (full) {
+      updateInbound(t);
+      updateStaging(t);
+      const ob = updateOutbound(t);
+      updateKpis(t, ob);
+      updateBoard(t);
+      if (AGP) AGP.upd(t);
+      scrub.value = Math.floor(t);
+      $('day').value = String(Math.min(D.nDays - 1, day - 1));
+    }
+  }
+  function frame(ts) {
+    if (myGen !== GEN) return;                                                         // the page was switched to the other workflow
+    const dt = Math.min(0.25, (ts - lastTs) / 1000); lastTs = ts;
+    if (playing) { t += dt * speed / 60; if (t >= HZ) { t = HZ; setPlaying(false); } }
+    const now = ts, full = now - lastFull > 120;
+    if (full) lastFull = now;
+    render(full);
+    requestAnimationFrame(frame);
+  }
+  function setPlaying(p) { playing = p; $('play').textContent = p ? 'Pause' : 'Play'; app.classList.toggle('running', p); }
+  function goto(x) { t = Math.max(0, Math.min(HZ, x)); lastFull = -1e9; render(true); }
+  $('play').onclick = () => { if (!playing && t >= HZ) t = 0; setPlaying(!playing); };
+  $('speed').onchange = (e) => { speed = +e.target.value; };
+  $('day').onchange = (e) => goto(+e.target.value * DAY);
+  $('restart').onclick = () => { goto(0); setPlaying(true); };
+  scrub.oninput = () => goto(+scrub.value);
+  $('nextlate').onclick = () => {
+    for (const k of LATE) { const tt = OP[k] - 25; if (tt > t + 1) { goto(tt); return; } }
+    goto(LATE.length ? OP[LATE[0]] - 25 : 0);
+  };
+  window.hubDash = { goto, play: () => setPlaying(true), pause: () => setPlaying(false), state: () => ({ t, nd, fIn, fLoop, fOut, fLap, HZ, N, NO, late: LATE.length }),
+    ostate: (k, tt) => ostate(k, tt), totals: () => ({ parcels: N, sorted: cum(CN, bN, HZ), meanDelay: cum(CD, bD, HZ) / cum(CN, bN, HZ) + MW, extraLapPct: 100 * cum(CL, bL, HZ) / cum(CN, bN, HZ), late: LATE.length, left: LBK.reduce((a, k) => a + OLEFT[k], 0) }),
+    check: () => { let bad = 0, badLeft = 0, badLoaded = 0, order = 0; for (let k = 0; k < NO; k++) { const s = ostate(k, HZ); if (s.arrived !== OPLAN[k]) bad++; if (s.left !== OLEFT[k]) badLeft++; if (s.loaded !== OPLAN[k] - OLEFT[k]) badLoaded++;
+        for (let q = 0; q + 1 < NSTG(k); q++) { const j0 = k * MS + q; if (SOK[j0] > 0 && SOK[j0 + 1] > 0 && CMP[SOFF[j0] + SOK[j0] - 1] > CMP[SOFF[j0 + 1]] + 1e-5) order++; } }
+      return { trucksWithWrongParcelCount: bad, trucksWithWrongLeftBehind: badLeft, trucksWithWrongLoadedCount: badLoaded, trucksLoadedOutOfOrder: order }; },
+    checkDetails: () => { const r = []; for (let k = 0; k < NO; k++) { const s = ostate(k, HZ); if (s.left !== OLEFT[k] || s.loaded !== OPLAN[k] - OLEFT[k])
+      r.push({ trailer: OID[k], planned: OPLAN[k], arrived: s.arrived, arrivedBeforeCutoff: s.arrOk, loadedOnPage: s.loaded, leftOnPage: s.left, leftInModel: OLEFT[k], U: OU[k], dep: ODEP[k] }); } return r; },
+    late: LATE, id: OID, planned: OP, dep: ODEP, dock: ODOCK };
+  if (keep) { t = Math.max(0, Math.min(HZ, keep.t)); speed = keep.speed; $('speed').value = String(speed); setPlaying(keep.playing); } else setPlaying(true);
+  // the AGENT NETWORK switch: same case, same clock time, the other workflow
+  { const sw = $('agsw'), other = WF === 'ag' ? 'conv' : 'ag';
+    sw.onclick = () => { if (!HAS(CASE, other)) return;
+      if (SHELL) { KEEP = { t, speed, playing }; location.hash = '#' + CASE + (other === 'ag' ? '/agentic' : ''); return; }
+      try { history.replaceState(null, '', location.pathname + location.search + (other === 'ag' ? '#agentic' : '')); } catch (e) {}
+      boot(other, { t, speed, playing }); window.scrollTo({ top: 0 }); }; }
+  render(true);
+  requestAnimationFrame(frame);
+}
+if (!SHELL) { CASE = null; const wf = () => { const w = location.hash === '#agentic' ? 'ag' : 'conv'; return PAGE[w] ? w : (PAGE.conv ? 'conv' : 'ag'); };
+  window.addEventListener('hashchange', () => boot(wf(), null));
+  boot(wf(), null); }
+else {
+  window.HUBDATA = window.HUBDATA || {};
+  const want = () => { const h = decodeURIComponent(location.hash.replace(/^#/, '')) || (typeof HUBLAST === 'string' ? HUBLAST : ''); let [c, w] = h.split('/');
+    if (h === 'agentic') { c = 'BASE'; w = 'agentic'; }
+    if (!HUBRUNS[c]) c = HUBRUNS.BASE ? 'BASE' : Object.keys(HUBRUNS)[0];
+    let wf = w === 'agentic' ? 'ag' : 'conv'; if (!HAS(c, wf)) wf = HAS(c, 'conv') ? 'conv' : 'ag'; return [c, wf]; };
+  const key = (c, wf) => (wf === 'ag' ? 'agentic' : 'conventional') + '|' + c;
+  const load = (c, wf, done) => { const k = key(c, wf); if (window.HUBDATA[k]) return done();
+    GEN++;                                                                               // stop the clock of the run on screen before it is cleared
+    document.getElementById('app').innerHTML = '<div class="panel loading">Loading ' + c + ' (' + (wf === 'ag' ? 'agentic' : 'conventional') + ') ...</div>';
+    const s = document.createElement('script'); s.src = HUBRUNS[c][wf]; s.onload = done;
+    s.onerror = () => { document.getElementById('app').innerHTML = '<div class="panel err">The data file ' + HUBRUNS[c][wf] + ' is missing. Run <b>python code/hub.py --case ' + c + ' --preset ' + (wf === 'ag' ? 'agentic' : 'conventional') + '</b>.</div>'; };
+    document.head.appendChild(s); };
+  const go = () => { const [c, wf] = want(); load(c, wf, () => {
+      const [c2, wf2] = want(); if (c2 !== c || wf2 !== wf) return;                      // another case was picked while this one loaded
+      const d = window.HUBDATA[key(c, wf)];
+      if (d && d.scenario) { d.scenario.links = true; }
+      Object.keys(window.HUBDATA).forEach((k) => { if (k.split('|')[1] !== c) delete window.HUBDATA[k]; });   // keep only this case in memory (each run is large)
+      document.querySelectorAll('script[src$="hub_data.js"]').forEach((e) => { if (e.getAttribute('src').split('/')[1] !== c) e.remove(); });
+      CASE = c; PAGE.conv = window.HUBDATA[key(c, 'conv')] || null; PAGE.ag = window.HUBDATA[key(c, 'ag')] || null;
+      const keep = KEEP; KEEP = null; boot(wf, keep); if (!keep) window.scrollTo({ top: 0 }); }); };
+  window.addEventListener('hashchange', go);
+  go(); }
+</script>
+
+</html>

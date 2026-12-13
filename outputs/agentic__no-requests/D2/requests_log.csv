@@ -1,0 +1,24 @@
+time_min,time,request,from,to,subject,asks,answer,reason,numbers,answered_min
+6585.0,d5 19:45,LDR7_take,Load,Dispatch,T91-D05,take 945 missed L parcels,no,no trip with room stops there before the end of the run,945 parcels,6585.0
+6645.0,d5 20:45,LDR7_take,Load,Dispatch,T99-D05,take 1707 missed N parcels,no,no trip with room stops there before the end of the run,1707 parcels,6645.0
+6665.0,d5 21:05,LDR7_take,Load,Dispatch,T101-D05,take 310 missed N parcels,no,no trip with room stops there before the end of the run,310 parcels,6665.0
+6705.0,d5 21:45,LDR7_take,Load,Dispatch,T106-D05,take 1787 missed L parcels,no,no trip with room stops there before the end of the run,1787 parcels,6705.0
+6765.0,d5 22:45,LDR7_take,Load,Dispatch,T109-D05,take 145 missed G parcels,no,no trip with room stops there before the end of the run,145 parcels,6765.0
+6785.0,d5 23:05,LDR7_take,Load,Dispatch,T112-D05,take 766 missed L parcels,no,no trip with room stops there before the end of the run,766 parcels,6785.0
+6825.0,d5 23:45,LDR7_take,Load,Dispatch,T116-D05,take 2340 missed G parcels,no,no trip with room stops there before the end of the run,2340 parcels,6825.0
+6885.0,d5 00:45,LDR7_take,Load,Dispatch,T120-D05,take 1591 missed A parcels,no,no trip with room stops there before the end of the run,1591 parcels,6885.0
+6885.0,d5 00:45,LDR7_take,Load,Dispatch,T126-D05,take 425 missed N parcels,no,no trip with room stops there before the end of the run,425 parcels,6885.0
+6928.9,d5 01:28,LDR7_take,Load,Dispatch,T128-D05,take 1290 missed L parcels,no,no trip with room stops there before the end of the run,1290 parcels,6928.9
+6928.9,d5 01:28,LDR7_take,Load,Dispatch,T128-D05,take 564 missed N parcels,no,no trip with room stops there before the end of the run,564 parcels,6928.9
+6945.0,d5 01:45,LDR7_take,Load,Dispatch,T129-D05,take 1111 missed G parcels,no,no trip with room stops there before the end of the run,1111 parcels,6945.0
+7005.0,d5 02:45,LDR7_take,Load,Dispatch,T137-D05,take 1162 missed G parcels,no,no trip with room stops there before the end of the run,1162 parcels,7005.0
+7005.0,d5 02:45,LDR7_take,Load,Dispatch,T132-D05,take 903 missed A parcels,no,no trip with room stops there before the end of the run,903 parcels,7005.0
+7085.0,d5 04:05,LDR7_take,Load,Dispatch,T143-D05,take 351 missed A parcels,no,no trip with room stops there before the end of the run,351 parcels,7085.0
+7085.0,d5 04:05,LDR7_take,Load,Dispatch,T143-D05,take 913 missed N parcels,no,no trip with room stops there before the end of the run,913 parcels,7085.0
+7115.0,d5 04:35,LDR7_take,Load,Dispatch,T149-D05,take 335 missed G parcels,no,no trip with room stops there before the end of the run,335 parcels,7115.0
+7115.0,d5 04:35,LDR7_take,Load,Dispatch,T152-D05,take 248 missed M parcels,no,no trip with room stops there before the end of the run,248 parcels,7115.0
+7245.0,d6 06:45,LDR7_take,Load,Dispatch,T02-D06,take 289 missed A parcels,no,no trip with room stops there before the end of the run,289 parcels,7245.0
+7425.0,d6 09:45,LDR7_take,Load,Dispatch,T25-D06,take 467 missed G parcels,no,no trip with room stops there before the end of the run,467 parcels,7425.0
+7545.0,d6 11:45,LDR7_take,Load,Dispatch,T39-D06,take 149 missed L parcels,no,no trip with room stops there before the end of the run,149 parcels,7545.0
+7665.0,d6 13:45,LDR7_take,Load,Dispatch,T52-D06,take 330 missed L parcels,no,no trip with room stops there before the end of the run,330 parcels,7665.0
+10095.0,d8 06:15,LDR7_take,Load,Dispatch,T09-D08,take 400 missed M parcels,no,no trip with room stops there before the end of the run,400 parcels,10095.0

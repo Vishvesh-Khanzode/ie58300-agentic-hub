@@ -1,0 +1,32 @@
+check,passed
+Every parcel reaches an outbound bay,True
+No parcel reaches its bay earlier than the delay-free time,True
+Loop never holds more than its capacity,True
+Parcels per outbound trailer = planned load + re-routed in - re-routed out + parcels from staging,True
+No trailer holds more than its capacity (1200) after re-routing and staging: parcels actually loaded (left-behind and cut-stop parcels take no room),True
+"Every re-routed parcel went to a trip of its own freight group, or one Load gave it (SLR8), that serves its destination",True
+"Every trailer leaves by its limit in force (U, or the new limit of a D3 hold)",True
+Parcels in = parcels out (parcels staged and sent again are not counted twice),True
+No parcel is loaded before it is at the bay,True
+No parcel is on the bay floor before it reaches the bay,True
+The staging passes settled (the same parcels staged on the same trips twice in a row),True
+"Every missed parcel is placed, or counted as not placed (box full / no trip)",True
+Staging boxes: above the capacity (1000 each) only through counted overflow parcels,True
+A staged parcel leaves its box only after the trailer Dispatch gave it has docked,True
+D5: staged parcels go only to trips that stop at their destination and dock after the parcel is in the staging box (same day allowed),True
+"Staged parcels per trailer stay within the room Dispatch counts on (parcels the trip really carries + staged <= 1140, unless it already carries more)",True
+No outbound trailer docks at a bay while it is closed (a trailer already docked finishes),True
+One trailer per door: every trailer docks at least 10 min after the trailer before it at its door has left,True
+"Late only with a reason: 114 trailers left after their limit U, each with a D3 hold in the log",True
+Early only if full or handed over by D1: 563 trailers left before P,True
+"No trailer leaves after its limit in force (U, or the limit D3 set)",True
+"Helpers only from an empty door of the same arm, back 3 min before its next dock (17 help windows)",True
+"Loading order: last stop first on every trailer; the only exceptions are stations D6 passed, 6052 parcels",True
+"Every request answered once with yes, partly or no (1064 requests in the play)",True
+I3: crews help only on their own arm,True
+Yard order = the baseline rule (Prio; FCFS with --inbound-rule fcfs): every trailer started had the lowest key of the trailers in the yard at that moment,True
+"Assign at arrival: run on the PLANNED counts, the rules give exactly the plan's own assignment (sheet Replay_Groups)",True
+Assign at arrival: every parcel of the inbound trailers is on exactly one outbound trailer (per inbound trailer and destination),True
+Assign at arrival: every outbound trailer stops at the destination of every parcel it was given,True
+Assign at arrival: groups the plan has keep the plan's due time (the plan does not move),True
+Assign at arrival: no outbound trailer is given more than 1200 parcels,True

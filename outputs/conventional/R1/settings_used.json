@@ -1,0 +1,20 @@
+{
+  "preset": "conventional",
+  "engine": "conventional",
+  "rules": [
+    1,
+    2,
+    3,
+    6
+  ],
+  "text": "Conventional baseline: each function decides on its own, no messages between them; Dispatch uses its four own rules (same-day trips for missed parcels, limit U without the P + 30 cap, a full trailer leaves when full, the loader moves on)",
+  "folder": "conventional",
+  "seeds": {
+    "parcel_order": 1,
+    "delay": 583,
+    "closure": 583,
+    "demand": 583,
+    "road": 583
+  },
+  "t_start": 1797105198.5135138
+}

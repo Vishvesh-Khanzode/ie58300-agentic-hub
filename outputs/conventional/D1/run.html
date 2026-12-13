@@ -1,0 +1,329 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>D1 · Conventional baseline</title>
+<style>
+.viz-root {
+  color-scheme: light;
+  --surface-0: #f6f6f4; --surface-1: #ffffff; --line: #e2e2de; --grid: #ececea;
+  --text-primary: #191919; --text-secondary: #5f5f5f; --text-faint: #8a8a8a;
+  --series-1: #257de0; --series-2: #f47230; --series-3: #00b894; --series-7: #6a4ce2;
+  --good-bg: #e2f4e5; --good-ink: #0b6b1c; --bad-bg: #fbe4e4; --bad-ink: #a32222; --same-bg: #f1f1ef;
+  --warn: #fbb315; --link: #1d63b8;
+}
+@media (prefers-color-scheme: dark) {
+  .viz-root {
+    color-scheme: dark;
+    --surface-0: #121212; --surface-1: #191919; --line: #333; --grid: #2a2a2a;
+    --text-primary: #efefef; --text-secondary: #b0b0b0; --text-faint: #8a8a8a;
+    --series-1: #338ced; --series-2: #e76624; --series-3: #00a888; --series-7: #9887ef;
+    --good-bg: #133a1b; --good-ink: #8fe39d; --bad-bg: #4a1b1b; --bad-ink: #ffaaaa; --same-bg: #232323; --link: #6aa9f5;
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--surface-0); color: var(--text-primary); font: 14px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+a { color: var(--link); text-decoration: none; } a:hover { text-decoration: underline; }
+header.top { background: var(--surface-1); border-bottom: 1px solid var(--line); padding: 18px 28px 14px; }
+header.top h1 { margin: 0 0 4px; font-size: 22px; font-weight: 650; }
+header.top p { margin: 2px 0; color: var(--text-secondary); max-width: 1100px; }
+header.top p.pages { margin-top: 8px; color: var(--text-primary); }
+nav.tabs { display: flex; gap: 4px; padding: 0 28px; background: var(--surface-1); border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 5; flex-wrap: wrap; }
+nav.tabs a { padding: 10px 14px; color: var(--text-secondary); border-bottom: 2px solid transparent; font-weight: 550; }
+nav.tabs a.on, nav.tabs a:hover { color: var(--text-primary); border-bottom-color: var(--series-1); text-decoration: none; }
+main { padding: 18px 28px 60px; max-width: 1500px; }
+section { background: var(--surface-1); border: 1px solid var(--line); border-radius: 10px; padding: 16px 20px 18px; margin: 0 0 18px; }
+section h2 { margin: 0 0 4px; font-size: 17px; font-weight: 650; }
+section .lead { margin: 0 0 12px; color: var(--text-secondary); max-width: 1050px; }
+.row { display: flex; gap: 14px; flex-wrap: wrap; align-items: center; margin: 8px 0 12px; }
+.ctl label { color: var(--text-secondary); margin-right: 6px; font-size: 13px; }
+select, input[type=text] { font: inherit; padding: 5px 8px; border: 1px solid var(--line); border-radius: 6px; background: var(--surface-1); color: var(--text-primary); }
+button.pill { font: inherit; padding: 4px 10px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface-1); color: var(--text-secondary); cursor: pointer; }
+button.pill.on { background: var(--text-primary); color: var(--surface-1); border-color: var(--text-primary); }
+table.t { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
+table.t th, table.t td { padding: 6px 8px; border-bottom: 1px solid var(--grid); text-align: right; white-space: nowrap; }
+table.t th { color: var(--text-secondary); font-weight: 600; font-size: 12.5px; vertical-align: bottom; }
+table.t th.l, table.t td.l { text-align: left; }
+table.t td.sub { color: var(--text-secondary); font-size: 12.5px; white-space: normal; max-width: 330px; }
+table.t tr.grp td { background: var(--surface-0); color: var(--text-secondary); font-weight: 600; text-align: left; font-size: 12px; text-transform: uppercase; letter-spacing: .03em; }
+table.t tbody tr:hover td { background: rgba(127,127,127,.06); }
+td.good { background: var(--good-bg); color: var(--good-ink); font-weight: 600; }
+td.bad { background: var(--bad-bg); color: var(--bad-ink); font-weight: 600; }
+td.same { background: var(--same-bg); color: var(--text-secondary); }
+td.na, span.na { color: var(--text-faint); }
+.old { color: var(--text-secondary); font-style: italic; }
+th.old { font-style: italic; }
+.legend { display: flex; gap: 16px; color: var(--text-secondary); font-size: 12.5px; flex-wrap: wrap; margin-top: 8px; }
+.legend i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; vertical-align: -2px; margin-right: 5px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 14px; }
+.card { border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; background: var(--surface-1); }
+.card h3 { margin: 0 0 2px; font-size: 14px; font-weight: 650; }
+.card .note { color: var(--text-secondary); font-size: 12.5px; margin: 0 0 6px; }
+.tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 10px; }
+.tile { border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; }
+.tile .k { color: var(--text-secondary); font-size: 12.5px; }
+.tile .v { font-size: 24px; font-weight: 650; font-variant-numeric: tabular-nums; }
+.tile .c { font-size: 12.5px; }
+.ok { color: var(--good-ink); font-weight: 600; } .fail { color: var(--bad-ink); font-weight: 600; }
+.mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12.5px; }
+.tip { position: fixed; pointer-events: none; background: var(--surface-1); color: var(--text-primary); border: 1px solid var(--line); border-radius: 6px;
+       padding: 6px 9px; font-size: 12.5px; box-shadow: 0 4px 14px rgba(0,0,0,.12); display: none; z-index: 20; max-width: 360px; }
+svg text { fill: var(--text-secondary); font-size: 11.5px; }
+svg .axis line, svg .axis path { stroke: var(--line); }
+svg .gridl { stroke: var(--grid); }
+.scroll { overflow-x: auto; }
+details summary { cursor: pointer; color: var(--text-secondary); margin: 6px 0; }
+dl.defs { display: grid; grid-template-columns: 260px 1fr; gap: 6px 16px; margin: 0; }
+dl.defs dt { font-weight: 600; } dl.defs dd { margin: 0; color: var(--text-secondary); }
+.badge { display: inline-block; padding: 1px 7px; border-radius: 999px; font-size: 12px; border: 1px solid var(--line); color: var(--text-secondary); }
+.small { font-size: 12.5px; color: var(--text-secondary); }
+.howread { display: grid; gap: 4px; margin: 10px 0 4px; padding: 8px 12px; border-left: 4px solid var(--series-1); background: var(--surface-0); border-radius: 0 8px 8px 0; max-width: 1100px; color: var(--text-secondary); font-size: 13px; }
+.tag { display: inline-block; min-width: 54px; text-align: center; padding: 0 6px; margin-right: 6px; border-radius: 4px; font-size: 11.5px; font-weight: 650; letter-spacing: .02em; }
+.tag.live { background: var(--good-bg); color: var(--good-ink); }
+.tag.rule { background: var(--same-bg); color: var(--text-secondary); border: 1px solid var(--line); }
+.tag.play { background: var(--surface-1); color: var(--link); border: 1px solid var(--line); }
+.kl { display: inline-block; min-width: 17px; padding: 0 4px; border-radius: 4px; background: var(--surface-0); border: 1px solid var(--line); color: var(--text-primary); font-weight: 700; font-size: 11.5px; text-align: center; }
+.dot { color: var(--series-1); }
+
+</style></head>
+<body class="viz-root">
+<header class="top">
+  <p class="small"><a id="home" href="../../index.html">← all results</a> · <a id="kpiLink" href="../../kpi_dashboard.html">KPI page</a></p>
+  <h1 id="title"></h1>
+  <p id="sub"></p>
+  <div class="howread" id="howread"></div>
+  <p class="small" id="meta"></p>
+</header>
+<nav class="tabs">
+  <a href="#numbers" class="on">Numbers</a>
+  <a href="#network" id="tabReq">Requests between agents</a>
+  <a href="#decisions">Decisions</a>
+  <a href="#trailer">One trailer</a>
+  <a href="#checks">Checks and settings</a>
+</nav>
+<main>
+<section id="numbers">
+  <h2>Headline numbers</h2>
+  <p class="lead" id="numLead"></p>
+  <div class="tiles" id="tiles"></div>
+  <p class="small" id="files"></p>
+</section>
+<section id="network">
+  <h2>Requests between agents</h2>
+  <p class="lead">Each arrow is one kind of request, from the agent that asks to the agent that decides. Every request was answered live, at the minute shown, with yes, partly or no and the numbers behind the answer. The label counts how many were sent and how they were answered. Click an arrow, or a row of the table, to list every request with its time, reason and numbers.</p>
+  <div id="netWrap"></div>
+  <div class="scroll"><table class="t" id="reqSum"></table></div>
+  <h2 style="margin-top:16px" id="reqListTitle">Requests</h2>
+  <div class="row ctl"><label>Answer</label><select id="reqAns"><option value="">any</option><option>yes</option><option>partly</option><option>no</option></select>
+    <label>Trailer</label><input type="text" id="reqFind" placeholder="e.g. T11-D07" size="12"></div>
+  <div class="scroll" style="max-height:420px;overflow-y:auto"><table class="t" id="reqList"></table></div>
+</section>
+<section id="decisions">
+  <h2 id="decTitle">Decisions</h2>
+  <p class="lead" id="decLead">What the agents decided, each at the minute shown, and why each trailer left when it did.</p>
+  <div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(460px,1fr))">
+    <div class="card"><h3>Decisions taken</h3><table class="t" id="decSum"></table></div>
+    <div class="card"><h3>Why trailers left when they did</h3><table class="t" id="leaveSum"></table></div>
+  </div>
+</section>
+<section id="trailer">
+  <h2>One trailer, from dock to departure</h2>
+  <p class="lead">Pick a trailer (the list starts with the ones that left parcels behind). The chart counts its parcels reaching the door floor and its parcels loaded, minute by minute. The lines mark its planned and actual dock, P, the cut-off, the limit U and the departure. Below are the decisions and requests about it.</p>
+  <div class="row ctl"><label>Trailer</label><select id="trSel"></select><input type="text" id="trFind" placeholder="type an id" size="12"></div>
+  <div id="trFacts" class="small"></div>
+  <div id="trChart"></div>
+  <div class="scroll"><table class="t" id="trEvents"></table></div>
+</section>
+<section id="checks">
+  <h2>Checks and settings</h2>
+  <div class="grid">
+    <div class="card"><h3 id="ckTitle">Checks</h3><div class="scroll" style="max-height:520px;overflow-y:auto"><table class="t" id="ckList"></table></div></div>
+    <div class="card"><h3 id="swTitle">Switches</h3><p class="note" id="swNote">Off means that part follows the conventional rule.</p><table class="t" id="swList"></table>
+      <h3 style="margin-top:12px">Weights and seeds</h3><table class="t" id="wList"></table></div>
+  </div>
+</section>
+</main>
+<div class="tip" id="tip"></div>
+
+<script src="trailers.js"></script>
+<script>
+const DATA = {"run":{"folder":"conventional","case":"D1","label":"Conventional baseline","path":"conventional/D1","kpi":{"missed":0.0,"late1d":0.0,"outstanding":0.0,"late_trailers":3.0,"late_min":25.5,"yard_wait":3.91,"paused":2.0,"rerouted":4048.0,"box_overflow":0.0,"late_parcel_min":186257.6,"door_overflow":351675},"extra":{"late_parcel_min":186257.6,"late_parcels":6740,"late_parcel_min_by_day":[11619.0,30081.0,1974.0,95432.2,12582.6,19872.0,14696.8,0.0],"door_floor_overflow":351675,"extra_laps_floor_full":361329,"missed":0,"trailers_late_past_P":3,"minutes_late_past_P":25.5,"preset":"conventional","switches_off":[],"engine":"conventional"},"info":{"case":"D1","folder":"conventional","preset":"conventional","engine":"conventional","text":"Conventional baseline: each function decides on its own, no messages between them; Dispatch uses its four own rules (same-day trips for missed parcels, limit U without the P + 30 cap, a full trailer leaves when full, the loader moves on)","switches_off":[],"changed":[],"forced_off":[],"weights":{"overflow_weight":4.0,"help_factor":1.8,"walk_min":3.0,"help_min":10.0,"move_on_idle_min":5.0,"dock_trigger_share":0.4,"d4_check_min":5.0,"d3_recompute_min":1.0,"d3_window_min":60.0,"d3_search_min":240.0,"ride_min":3.2,"overdue_default_min":30.0,"loop_soft_cap_share":0.9},"seeds":{"parcel_order":1,"delay":583,"closure":583,"demand":583,"road":583},"code_version":"live-agentic hub 2.0 (two models, refusal rules, 2026-12-12) (git bb2a8ad)","finished":"2026-12-12 14:54:11","seconds":70.1,"checks_passed":28,"checks_total":28,"checks_failed":[]},"switches_off":[],"changed":[],"weights":{},"hub":true,"run_page":true},"kpis":[["missed","Missed parcels","Parcels left behind by their trailer: on the door floor after the cut-off, or not loaded before it left. All journeys of the week.","lower","M"],["outstanding","Missed, still waiting at the end","Missed parcels not yet on a later trailer when the week ends.","lower","M"],["late1d","More than a day late","Parcels that left the hub more than 24 hours after their first trailer's planned departure.","lower","D"],["late_trailers","Trailers leaving after P","Outbound trailers that left after their planned departure P.","lower","L"],["late_min","Minutes past P","Minutes after P, summed over the trailers that left late.","lower","L"],["late_parcel_min","Late parcel-minutes at stations","For every parcel: minutes past its due time at its station (missed parcels through their later trip).","lower","L"],["yard_wait","Yard hold per inbound truck (min)","Mean minutes an inbound truck waited in the yard before unloading.","lower","H"],["paused","Unloading paused (min)","Minutes unloading stood still because the inbound arm backed up (sorting loop full), summed over the bays.","lower","U"],["rerouted","Re-routed parcels","Parcels Sorting sent to another trip (a backup trip) because their planned trailer could not take them.","lower","R"],["door_overflow","Door-floor overflow","Parcels that found their door floor full and went to the overflow area (two extra laps).","lower","O"],["box_overflow","Staging-box overflow","Missed parcels that found the staging box full.","lower","O"]],"letters":{"L":"Late departures (K1), and the added late parcel-minutes","H":"Inbound hold time (K2)","U":"Unloading time delay (K3)","R":"Re-routed parcels (K4)","M":"Missed parcels (K5)","D":"More than a day late (K5)","O":"Overflow: staging box (K6), and the added door-floor overflow"},"decmap":[["I1","Inbound","Yard release order (Prio)","rule","rule","HM"],["I3","Inbound","Crew help: an idle crew helps a busy bay of its arm","-","live","HM"],["SIR1","Sorting \u2192 Inbound","Request: slow the unloading when the loop is at its soft cap; Inbound may keep a helper (refusal)","-","live","OMHU"],["S1","Sorting","Backup trip for a parcel at the junction","rule","live","MDR"],["DSR4","Dispatch \u2192 Sorting","Request: send late parcels of a passed station to a backup trip; Sorting keeps those that make their own trailer at no cost (refusal)","-","live","RML"],["S2","Sorting","Extra laps when a door floor is full","rule","rule","O"],["S3","Sorting","Loop admission (sends SIR1 in the agentic run)","rule","live","OHU"],["S4","Sorting","Missed parcels let back onto the loop from the staging box","rule","rule","MO"],["SLR8","Sorting \u2192 Load","Request: another trip when a parcel has no backup; Load says no when the parcel's fallback trip is no worse (refusal)","-","live","RMD"],["L3","Load","Pick-up order of missed parcels","rule","rule","MD"],["SDR3","Sorting \u2192 Dispatch","Request: dock early, answered by D1","-","live","OM"],["D1","Dispatch","Dock early, or hand the door over from a complete trailer","-","live","OM"],["LDR7 hold","Load \u2192 Dispatch","Request: hold the trailer past its limit, answered by D3","-","live","MLD"],["D3","Dispatch","Hold past the limit when the parcels caught are worth more than the lateness caused","-","live","MLD"],["D4","Dispatch","Loader help from an empty door of the same arm","-","live","ML"],["LDR7 take","Load \u2192 Dispatch","Request: take missed parcels on a later trip, answered by D5","-","live","MDO"],["D5","Dispatch","Earliest same-day trip with room for a missed parcel","rule","live","MDO"],["D6","Dispatch","The loader moves on after 5 idle minutes (sends DSR4 in the agentic run)","rule","live","MLR"],["U","Dispatch","Limit U = min(L, next dock \u2212 10), no P + 30 cap","rule","rule","ML"],["Full","Dispatch","A full trailer leaves when full","rule","rule","L"]],"caseText":"Demand: mild volume spike","trailers":[],"decisions":[],"requests":[],"reqCounts":{},"reqTotal":0,"checks":[["check","passed"],["Every parcel reaches an outbound bay","True"],["No parcel reaches its bay earlier than the delay-free time","True"],["Loop never holds more than its capacity","True"],["Parcels per outbound trailer = planned load + re-routed in - re-routed out + parcels from staging","True"],["No trailer holds more than its capacity (1200) after re-routing and staging: parcels actually loaded (left-behind and cut-stop parcels take no room)","True"],["Every re-routed parcel went to a trip of its own freight group that serves its destination","True"],["Every trailer leaves between P and U (a full trailer may leave before P: Dispatch's rule 3)","True"],["Sorting never makes a trailer leave earlier than without it (unless it leaves more parcels behind; 5 min allowed for the shared floor worker)","True"],["Parcels in = parcels out (parcels staged and sent again are not counted twice)","True"],["No parcel is loaded before it is at the bay","True"],["No parcel is on the bay floor before it reaches the bay","True"],["The staging passes settled (the same parcels staged on the same trips twice in a row)","True"],["Every missed parcel is placed, or counted as not placed (box full / no trip)","True"],["Staging boxes: above the capacity (1000 each) only through counted overflow parcels","True"],["A staged parcel leaves its box only after the trailer Dispatch gave it has docked","True"],["D5: staged parcels go only to trips that stop at their destination and dock after the parcel is in the staging box (same day allowed)","True"],["Staged parcels per trailer stay within the room Dispatch counts on (parcels the trip really carries + staged <= 1140, unless it already carries more)","True"],["No outbound trailer docks at a bay while it is closed (a trailer already docked finishes)","True"],["No outbound trailer docks before its planned dock time; plan values (P, L, U) are unchanged (U follows Dispatch's rule 2)","True"],["The inbound bay model (with the unloading pauses) gives the same starts, ends and bays as the bays run inside the sorting loop","True"],["Rule 2: every holding limit U = min(L, next dock at the door - 10 min), never below P (no 30-min cap)","True"],["No messages between functions (no trip asked from Load, no late parcels re-routed at Dispatch's request)","True"],["Rule 6: last stop loaded first on every trailer, except where the loader moved on after 5 idle min (0 parcels)","True"],["Assign at arrival: run on the PLANNED counts, the rules give exactly the plan's own assignment (sheet Replay_Groups)","True"],["Assign at arrival: every parcel of the inbound trailers is on exactly one outbound trailer (per inbound trailer and destination)","True"],["Assign at arrival: every outbound trailer stops at the destination of every parcel it was given","True"],["Assign at arrival: groups the plan has keep the plan's due time (the plan does not move)","True"],["Assign at arrival: no outbound trailer is given more than 1200 parcels","True"]],"files":["kpi.json","kpi_extra.json","hub_results.xlsx","settings_used.json","checks.csv","bay_assignment.xlsx"],"settings":{"preset":"conventional","engine":"conventional","rules":[1,2,3,6],"text":"Conventional baseline: each function decides on its own, no messages between them; Dispatch uses its four own rules (same-day trips for missed parcels, limit U without the P + 30 cap, a full trailer leaves when full, the loader moves on)","folder":"conventional","seeds":{"parcel_order":1,"delay":583,"closure":583,"demand":583,"road":583},"t_start":1797105181.644518},"depth":2};
+const D = DATA, run = D.run, K = D.kpis, LET = D.letters || {};
+const KMAP = {}; (D.decmap || []).forEach(r => KMAP[r[0]] = r[5]);
+const chip = l => l ? `<span class="kl" title="${LET[l] || ""}">${l}</span>` : "";
+const chips = ks => (ks || "").split("").map(chip).join("");
+const fmt = (v, d) => v === null || v === undefined || Number.isNaN(+v) ? "—" : Number(v).toLocaleString("en-US", {maximumFractionDigits: d === undefined ? (Math.abs(v) < 10 && v % 1 ? 1 : 0) : d});
+const tip = document.getElementById("tip");
+function showTip(e, html) { tip.innerHTML = html; tip.style.display = "block"; tip.style.left = Math.min(e.clientX + 14, innerWidth - 380) + "px"; tip.style.top = (e.clientY + 14) + "px"; }
+function hoverable(el, html) { el.addEventListener("mousemove", e => showTip(e, html)); el.addEventListener("mouseleave", () => tip.style.display = "none"); }
+function clk(m) { m = +m; const d = Math.floor(m / 1440) + 1, r = ((m % 1440) + 1440) % 1440 + 360; const h = Math.floor(r / 60) % 24, mi = Math.floor(r % 60); return `d${d} ${String(h).padStart(2, "0")}:${String(mi).padStart(2, "0")}`; }
+const esc = s => String(s === undefined || s === null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;");
+document.getElementById("home").href = "../".repeat(D.depth) + "index.html";
+{ const kl = document.getElementById("kpiLink"), mode = run.folder === "conventional" ? "conv" : run.folder === "agentic" ? "cmp" : "part/" + run.folder;
+  if (kl) kl.href = "../".repeat(D.depth) + "kpi_dashboard.html#" + run.case + "/" + mode; }
+document.querySelectorAll("nav.tabs a").forEach(a => a.addEventListener("click", () => { document.querySelectorAll("nav.tabs a").forEach(b => b.classList.remove("on")); a.classList.add("on"); }));
+
+const REQ = {SIR1: ["Slow the unloading", "Sorting", "Inbound"], SDR3: ["Dock early", "Sorting", "Dispatch"], DSR4: ["Send late parcels to a backup trip", "Dispatch", "Sorting"],
+  LDR7_hold: ["Hold the trailer past its limit", "Load", "Dispatch"], LDR7_take: ["Take missed parcels on a later trip", "Load", "Dispatch"], SLR8: ["Give a parcel another trip", "Sorting", "Load"]};
+const DEC = {D1: "Dock early (D1)", D3: "Hold past the limit (D3)", D4: "Loader help (D4)", D6: "Loader moves on to the next station (D6)", leave: "Trailer leaves"};
+const RQK = {SIR1: "SIR1", SDR3: "SDR3", DSR4: "DSR4", LDR7_hold: "LDR7 hold", LDR7_take: "LDR7 take", SLR8: "SLR8"};
+const live = run.folder !== "conventional" && run.info && run.info.engine === "live";
+const CONV_RULES = [["Prio", "Yard release order: the truck whose parcels are needed first goes next (I1)", "HM"],
+  ["Backup trips", "A parcel that cannot make its trailer goes to another trip of its freight group (S1)", "MD"],
+  ["Extra laps", "When a door floor is full, parcels ride up to 2 more laps, then the overflow area (S2)", "O"],
+  ["Rule 1", "A missed parcel goes on the earliest same-day trip with room that the staging box can feed 10 min before its cut-off (D5's rule)", "MDO"],
+  ["Rule 2", "Limit U = min(L, next dock at the door − 10), no P + 30 cap", "ML"],
+  ["Rule 3", "A full trailer leaves as soon as it is full", "L"],
+  ["Rule 6", "The loader moves on after 5 idle minutes; late parcels are loaded when they arrive (D6's rule)", "ML"],
+  ["Departure", "A trailer leaves when it is ready (its last parcel loaded), never after U", "L"]];
+document.getElementById("howread").innerHTML = live
+  ? '<div><span class="tag live">live</span> Every decision and request below was taken <b>during the run</b>, at the minute shown, from what the agents knew at that minute (no look-ahead; the week is played once).</div><div><span class="tag play">playback</span> This page and the hub playback show the finished run.</div>'
+  : '<div><span class="tag rule">rule</span> The Conventional baseline decides by fixed rules, each function on its own, with no messages between them.</div><div><span class="tag play">playback</span> This page and the hub playback show the finished run.</div>';
+if (!live) { document.getElementById("tabReq").style.display = "none"; document.getElementById("network").style.display = "none"; }
+
+// ---------------- header and numbers
+document.getElementById("title").textContent = `${run.case} · ${run.label}`;
+document.getElementById("sub").textContent = D.caseText;
+const i = run.info || {};
+document.getElementById("meta").textContent = `Code version ${i.code_version || "unknown"} · run finished ${i.finished || "?"} · run time ${i.seconds ? fmt(i.seconds / 60, 1) + " min" : "?"} · checks ${i.checks_passed}/${i.checks_total} passed`;
+document.getElementById("numLead").textContent = live ? "The agentic workflow: one play of the week, every decision taken live from what the agents could see at that minute." : "The Conventional baseline: fixed rules, no messages between the functions.";
+const x = run.extra || {}, dd = x.decisions || {};
+const tiles = [[chip("M") + " Missed parcels", run.kpi.missed, fmt(run.kpi.outstanding) + " still waiting at the end"], [chip("D") + " More than a day late", run.kpi.late1d, "parcels"],
+  [chip("L") + " Trailers leaving after P", run.kpi.late_trailers, fmt(run.kpi.late_min) + " minutes in total"], [chip("L") + " Late parcel-minutes", run.kpi.late_parcel_min, "past due at stations"],
+  [chip("H") + " Yard hold per truck", run.kpi.yard_wait, "minutes"], [chip("U") + " Unloading paused", run.kpi.paused, "minutes, all bays (sorting loop full)"],
+  [chip("R") + " Re-routed parcels", run.kpi.rerouted, "sent to a backup trip"], [chip("O") + " Door-floor overflow", run.kpi.door_overflow, fmt(run.kpi.box_overflow) + " staging-box overflow"]];
+if (live) tiles.push(["Held past the limit U", dd.held_past_U, fmt(dd.minutes_held_past_U) + " min · " + fmt(dd.parcels_caught_by_holding) + " parcels caught"], ["Loader help windows", dd.help_windows, fmt(dd.help_minutes) + " minutes"],
+  ["Docked early", dd.early_docks, fmt(dd.handovers) + " hand-overs"]);
+document.getElementById("tiles").innerHTML = tiles.map(t => `<div class="tile"><div class="k">${t[0]}</div><div class="v">${fmt(t[1])}</div><div class="c small">${t[2]}</div></div>`).join("");
+document.getElementById("files").innerHTML = "Files in this folder: " + (D.files || []).map(f => `<a href="${f}">${f}</a>`).join(" · ") + (run.hub ? ` · <a href="../../hub_dashboard.html#${run.case}${run.folder === "agentic" ? "/agentic" : ""}">hub playback</a> <span class="small">(the one dashboard for every run; the data of this run is hub_data.js)</span>` : "");
+
+// ---------------- requests
+const RQ = (D.requests || []).slice(1).map(r => ({t: +r[0], time: r[1], code: r[2], from: r[3], to: r[4], subj: r[5], ask: r[6], ans: r[7], why: r[8], nums: r[9], at: r[10] === undefined || r[10] === "" ? null : +r[10]}));
+const sum = D.reqCounts || {}; if (!D.reqCounts) RQ.forEach(r => { const s = sum[r.code] = sum[r.code] || {sent: 0, yes: 0, partly: 0, no: 0}; s.sent++; if (s[r.ans] !== undefined) s[r.ans]++; });
+const CUT = (D.reqTotal || 0) > RQ.length;
+let reqFilter = "";
+function network() {
+  const wrap = document.getElementById("netWrap");
+  if (!RQ.length && !Object.keys(sum).length) { wrap.innerHTML = "<p class='small'>No requests in this run" + (live ? "." : " (the Conventional baseline has no agents).") + "</p>"; document.getElementById("reqSum").innerHTML = ""; return; }
+  const W = 900, H = 370, pos = {Inbound: [160, 70], Sorting: [620, 70], Load: [160, 302], Dispatch: [620, 302]};
+  // a fixed drawing: each kind of request has its own arrow and label place, so nothing overlaps
+  const GEO = {SIR1: [[562, 70, 218, 70], [390, 52, "middle"]], SDR3: [[605, 92, 605, 280], [595, 178, "end"]], DSR4: [[635, 280, 635, 92], [645, 178, "start"]],
+               SLR8: [[570, 92, 212, 280], [300, 196, "end"]], LDR7_hold: [[218, 290, 562, 290], [390, 270, "middle"]], LDR7_take: [[218, 316, 562, 316], [390, 336, "middle"]]};
+  let s = `<svg viewBox="0 0 ${W} ${H}" width="100%" style="max-width:980px" role="img" aria-label="Requests between the four agents"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="var(--text-secondary)"/></marker></defs>`;
+  const codes = Object.keys(REQ).filter(c => sum[c]);
+  Object.keys(REQ).forEach(c => {
+    const [txt] = REQ[c]; const [[x1, y1, x2, y2], [lx, ly, anc]] = GEO[c]; const sm = sum[c];
+    if (!sm) { s += `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="var(--line)" stroke-width="1.5" stroke-dasharray="4 4"/><text x="${lx}" y="${ly + 7}" text-anchor="${anc}">${txt}: none</text>`; return; }
+    const w = 1.5 + 4 * Math.min(1, Math.log10(1 + sm.sent) / 3.5);
+    s += `<g class="arrow" data-c="${c}" style="cursor:pointer"><line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="transparent" stroke-width="16"/><line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="var(--series-1)" stroke-width="${w}" marker-end="url(#ah)"/>` +
+         `<text x="${lx}" y="${ly}" text-anchor="${anc}" style="fill:var(--text-primary);font-weight:600">${txt}</text><text x="${lx}" y="${ly + 14}" text-anchor="${anc}">${fmt(sm.sent)} sent · ${fmt(sm.yes)} yes · ${fmt(sm.partly)} partly · ${fmt(sm.no)} no</text></g>`;
+  });
+  Object.entries(pos).forEach(([n, p]) => { s += `<rect x="${p[0] - 58}" y="${p[1] - 22}" width="116" height="44" rx="10" fill="var(--surface-0)" stroke="var(--line)"/><text x="${p[0]}" y="${p[1] + 5}" text-anchor="middle" style="fill:var(--text-primary);font-size:14px;font-weight:650">${n}</text>`; });
+  wrap.innerHTML = s + "</svg>";
+  wrap.querySelectorAll("g.arrow").forEach(g => g.addEventListener("click", () => { reqFilter = g.dataset.c; reqList(); document.getElementById("reqListTitle").scrollIntoView({behavior: "smooth"}); }));
+  let h = "<thead><tr><th class='l'>Request</th><th class='l'>From → to</th><th class='l'>KPIs</th><th>Sent</th><th>Yes</th><th>Partly</th><th>No</th></tr></thead><tbody>";
+  codes.forEach(c => { const sm = sum[c]; h += `<tr data-c="${c}" style="cursor:pointer"><td class="l">${REQ[c][0]} <span class="small mono">${c}</span></td><td class="l">${REQ[c][1]} → ${REQ[c][2]}</td><td class="l">${chips(KMAP[RQK[c]])}</td><td>${fmt(sm.sent)}</td><td>${fmt(sm.yes)}</td><td>${fmt(sm.partly)}</td><td>${fmt(sm.no)}</td></tr>`; });
+  const t = document.getElementById("reqSum"); t.innerHTML = h + "</tbody>";
+  t.querySelectorAll("tr[data-c]").forEach(tr => tr.addEventListener("click", () => { reqFilter = tr.dataset.c; reqList(); }));
+}
+function reqList() {
+  const ans = document.getElementById("reqAns").value, find = document.getElementById("reqFind").value.trim().toUpperCase();
+  const rows = RQ.filter(r => (!reqFilter || r.code === reqFilter) && (!ans || r.ans === ans) && (!find || String(r.subj).toUpperCase().includes(find)));
+  document.getElementById("reqListTitle").innerHTML = (reqFilter ? REQ[reqFilter][0] : "All requests") + ` <span class="small">(${fmt(rows.length)} shown${reqFilter ? ` · <a href="#reqListTitle" id="clr">show all kinds</a>` : ""})</span>`;
+  const c = document.getElementById("clr"); if (c) c.onclick = () => { reqFilter = ""; reqList(); };
+  let h = "<thead><tr><th class='l'>Asked</th><th class='l'>Answered</th><th class='l'>Request</th><th class='l'>About</th><th class='l'>Asks</th><th class='l'>Answer</th><th class='l'>Why</th><th class='l'>Numbers</th></tr></thead><tbody>";
+  rows.slice(0, 1500).forEach(r => h += `<tr><td class="l">${esc(r.time)}</td><td class="l"><span class="tag live">live</span>${r.at === null || Number.isNaN(r.at) ? "" : clk(r.at).slice(3)}</td><td class="l">${esc((REQ[r.code] || [r.code])[0])}</td><td class="l">${esc(r.subj)}</td><td class="l sub">${esc(r.ask)}</td><td class="l"><b>${esc(r.ans)}</b></td><td class="l sub">${esc(r.why)}</td><td class="l sub">${esc(r.nums)}</td></tr>`);
+  if (rows.length > 1500) h += `<tr><td class="l" colspan="8"><span class="small">first 1,500 of ${fmt(rows.length)}; the full list is in requests_log.csv</span></td></tr>`;
+  if (CUT) h += `<tr><td class="l" colspan="8"><span class="small">This page holds the first ${fmt(RQ.length)} of ${fmt(D.reqTotal)} requests (the counts above use all of them); the full list is in <a href="requests_log.csv">requests_log.csv</a>.</span></td></tr>`;
+  document.getElementById("reqList").innerHTML = h + "</tbody>";
+}
+document.getElementById("reqAns").onchange = reqList; document.getElementById("reqFind").oninput = reqList;
+
+// ---------------- decisions
+const DL = (D.decisions || []).slice(1).map(r => ({t: +r[0], time: r[1], agent: r[2], code: r[3], subj: r[4], choice: r[5], nums: r[6]}));
+function decisions() {
+  if (!live) {
+    document.getElementById("decTitle").textContent = "Decisions: the fixed rules of the Conventional baseline";
+    document.getElementById("decLead").textContent = "Every function applies its own rule; nobody asks another function for anything. Why each trailer left when it did is on the right.";
+    let h = "<thead><tr><th class='l'>Rule</th><th class='l'>What it does</th><th class='l'>KPIs</th></tr></thead><tbody>";
+    CONV_RULES.forEach(r => h += `<tr><td class="l"><span class="tag rule">rule</span>${esc(r[0])}</td><td class="l sub">${esc(r[1])}</td><td class="l">${chips(r[2])}</td></tr>`);
+    document.getElementById("decSum").innerHTML = h + "</tbody>";
+  } else {
+    const c = {}; DL.forEach(d => { if (d.code !== "leave") c[d.code] = (c[d.code] || 0) + 1; });
+    let h = "<thead><tr><th class='l'>Decision</th><th class='l'>KPIs</th><th>Log lines</th><th>Trailers</th></tr></thead><tbody>";
+    Object.keys(c).forEach(k => { const tr = new Set(DL.filter(d => d.code === k).map(d => d.subj)).size; h += `<tr><td class="l"><span class="tag live">live</span>${DEC[k] || k}</td><td class="l">${chips(KMAP[k])}</td><td>${fmt(c[k])}</td><td>${fmt(tr)}</td></tr>`; });
+    if (!Object.keys(c).length) h += `<tr><td class="l" colspan="4"><span class="small">none</span></td></tr>`;
+    document.getElementById("decSum").innerHTML = h + "</tbody><tfoot><tr><td class='l small' colspan='4' style='white-space:normal'>A hold (D3) is re-valued every minute while new reports arrive, so one trailer can have many lines.</td></tr></tfoot>";
+  }
+  const w = {}; TR.forEach(t => w[t.why] = (w[t.why] || 0) + 1);
+  let g = "<thead><tr><th class='l'>Reason</th><th>Trailers</th></tr></thead><tbody>";
+  Object.entries(w).sort((a, b) => b[1] - a[1]).forEach(([k, v]) => g += `<tr><td class="l">${esc(k)}</td><td>${fmt(v)}</td></tr>`);
+  document.getElementById("leaveSum").innerHTML = g + "</tbody>";
+}
+
+// ---------------- one trailer
+const TR = (window.TRAILERS && window.TRAILERS.length) ? window.TRAILERS : (D.trailers || []);
+const trOrder = TR.map((t, j) => j).sort((a, b) => (TR[b].missed - TR[a].missed) || (TR[a].P - TR[b].P));
+function trFill(filter) {
+  const s = document.getElementById("trSel"); const f = (filter || "").toUpperCase();
+  const list = trOrder.filter(j => !f || TR[j].id.toUpperCase().includes(f)).slice(0, 400);
+  s.innerHTML = list.map(j => `<option value="${j}">${TR[j].id} · door ${TR[j].door}${TR[j].missed ? " · " + TR[j].missed + " missed" : ""}</option>`).join("");
+  if (list.length) trailer(list[0]);
+}
+function trailer(j) {
+  const t = TR[j]; if (!t) return;
+  document.getElementById("trSel").value = j;
+  const loaded = t.load.reduce((a, b) => a + b, 0);
+  document.getElementById("trFacts").innerHTML = `<b>${t.id}</b> · door ${t.door} · route ${esc(t.route)} · ${fmt(t.n)} parcels sorted to it, ${fmt(loaded)} loaded, <b>${fmt(t.missed)}</b> left behind · left ${clk(t.dep)} (${esc(t.why)}) · ` +
+    `held ${fmt(t.dep - t.P, 1)} min against P${t.U > t.U0 + 1e-6 ? ` · limit moved by a hold from ${clk(t.U0)} to ${clk(t.U)}` : ""}${t.dock < t.dock0 - 1e-6 ? ` · docked ${fmt(t.dock0 - t.dock)} min early` : ""}`;
+  const n = t.arr.length, t0 = t.t0; const ca = [], cl = []; let a = 0, l = 0;
+  for (let q = 0; q < n; q++) { a += t.arr[q]; l += t.load[q] || 0; ca.push(a); cl.push(l); }
+  const W = 900, H = 320, Lp = 54, Rp = 16, T = 52, B = 40; const tmin = t0, tmax = t0 + n; const ymax = Math.max(10, a) * 1.08;
+  const X = v => Lp + (W - Lp - Rp) * (v - tmin) / (tmax - tmin), Y = v => H - B - (H - B - T) * v / ymax;
+  let s = `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="Parcels of ${t.id} at the door and loaded">`;
+  for (let f = 0; f <= 4; f++) { const yv = ymax / 1.08 * f / 4; s += `<line class="gridl" x1="${Lp}" x2="${W - Rp}" y1="${Y(yv)}" y2="${Y(yv)}"/><text x="${Lp - 6}" y="${Y(yv) + 4}" text-anchor="end">${fmt(yv, 0)}</text>`; }
+  const step = (tmax - tmin) > 400 ? 120 : ((tmax - tmin) > 160 ? 60 : 30);
+  for (let m = Math.ceil(tmin / step) * step; m <= tmax; m += step) s += `<text x="${X(m)}" y="${H - B + 15}" text-anchor="middle">${clk(m).slice(3)}</text>`;
+  const marks = [["planned dock", t.dock0], ["dock", t.dock], ["P", t.P], ["cut-off", t.U - 15], ["U", t.U], ["left", t.dep]];
+  if (t.U > t.U0 + 1e-6) marks.push(["U before hold", t.U0]);
+  const used = [];
+  marks.sort((p, q) => p[1] - q[1]).forEach(([lbl, v]) => { if (v < tmin || v > tmax) return; const xx = X(v); const wd = lbl.length * 6.6 + 8; let row = 0;
+    while (used.some(u => u[2] === row && xx < u[1] && xx + wd > u[0])) row++; used.push([xx, xx + wd, row]);
+    const right = xx + wd > W - Rp; const tx = right ? xx - 3 : xx + 3;
+    s += `<line x1="${xx}" x2="${xx}" y1="${T - 2 - row * 13}" y2="${H - B}" stroke="var(--text-faint)" stroke-dasharray="${lbl === "left" ? "0" : "3 3"}"/><text x="${tx}" y="${T - 6 - row * 13}" text-anchor="${right ? "end" : "start"}" style="fill:var(--text-primary)">${lbl}</text>`; });
+  const path = arr => arr.map((v, q) => `${q ? "L" : "M"}${X(t0 + q + 1).toFixed(1)},${Y(v).toFixed(1)}`).join("");
+  s += `<path d="${path(ca)}" fill="none" stroke="var(--series-1)" stroke-width="2"/><path d="${path(cl)}" fill="none" stroke="var(--series-2)" stroke-width="2"/>`;
+  s += `<rect x="${Lp}" y="${T}" width="${W - Lp - Rp}" height="${H - B - T}" fill="transparent" id="trHit"/></svg>`;
+  s += `<div class="legend"><span><i style="background:var(--series-1)"></i>parcels at the door floor (cumulative): ${fmt(ca[n - 1])}</span><span><i style="background:var(--series-2)"></i>parcels loaded (cumulative): ${fmt(cl[n - 1])}</span><span>dashed lines: plan and limits · solid line: departure</span></div>`;
+  const box = document.getElementById("trChart"); box.innerHTML = s;
+  const hit = document.getElementById("trHit");
+  hit.addEventListener("mousemove", e => { const r = hit.getBoundingClientRect(); const v = tmin + (e.clientX - r.left) / r.width * (tmax - tmin); const q = Math.max(0, Math.min(n - 1, Math.floor(v - t0)));
+    showTip(e, `<b>${clk(t0 + q)}</b><br>at the door floor: ${fmt(ca[q])}<br>loaded: ${fmt(cl[q])}`); });
+  hit.addEventListener("mouseleave", () => tip.style.display = "none");
+  const ev = DL.filter(d => d.subj === t.id).map(d => [d.t, d.time, DEC[d.code] || d.code, d.choice, d.nums]).concat(RQ.filter(r => r.subj === t.id).map(r => [r.t, r.time, "Request: " + ((REQ[r.code] || [r.code])[0]), r.ask + " → " + r.ans + (r.why ? " (" + r.why + ")" : ""), r.nums])).sort((p, q) => p[0] - q[0]);
+  let h = "<thead><tr><th class='l'>Time</th><th class='l'>What</th><th class='l'>Choice</th><th class='l'>Numbers</th></tr></thead><tbody>";
+  ev.forEach(e => h += `<tr><td class="l">${esc(e[1])}</td><td class="l">${esc(e[2])}</td><td class="l sub">${esc(e[3])}</td><td class="l sub">${esc(e[4])}</td></tr>`);
+  if (!ev.length) h += `<tr><td class="l" colspan="4"><span class="small">${live ? "no decision or request about this trailer" : "the Conventional baseline logs no decisions: it follows fixed rules"}</span></td></tr>`;
+  document.getElementById("trEvents").innerHTML = h + "</tbody>";
+}
+document.getElementById("trSel").onchange = e => trailer(+e.target.value);
+document.getElementById("trFind").oninput = e => trFill(e.target.value);
+
+// ---------------- checks and settings
+function checks() {
+  const C = (D.checks || []).slice(1);
+  const ok = C.filter(c => c[1] === "True").length;
+  document.getElementById("ckTitle").innerHTML = `Checks: <span class="${ok === C.length ? "ok" : "fail"}">${ok} of ${C.length} passed</span>`;
+  document.getElementById("ckList").innerHTML = "<tbody>" + C.map(c => `<tr><td class="l sub" style="max-width:none">${esc(c[0])}</td><td class="${c[1] === "True" ? "ok" : "fail"}">${c[1] === "True" ? "✓ passed" : "✗ failed"}</td></tr>`).join("") + "</tbody>";
+  const st = D.settings || {}; const sw = st.switches || {}, mean = st.switch_meaning_when_off || {};
+  let h = "";
+  if (st.engine !== "live") { document.getElementById("swTitle").textContent = "Rules"; document.getElementById("swNote").textContent = "The Conventional baseline has no switches.";
+    h = `<tr><td class="l sub" colspan="2">${esc(st.text || "Conventional baseline")}</td></tr>`; }
+  else Object.keys(sw).forEach(k => h += `<tr><td class="l sub" style="max-width:none"><span class="mono">${k}</span><br><span class="small">off: ${esc(mean[k] || "")}</span></td><td class="${sw[k] ? "ok" : "fail"}">${sw[k] ? "on" : "off"}</td></tr>`);
+  document.getElementById("swList").innerHTML = "<tbody>" + h + "</tbody>";
+  const w = st.weights || {}, sd = st.seeds || {};
+  document.getElementById("wList").innerHTML = "<tbody>" + Object.entries(w).map(([k, v]) => `<tr><td class="l mono">${k}</td><td>${fmt(v, 2)}</td></tr>`).join("") + Object.entries(sd).map(([k, v]) => `<tr><td class="l mono">seed: ${k}</td><td>${v}</td></tr>`).join("") + "</tbody>";
+}
+
+network(); reqList(); decisions(); trFill(""); checks();
+
+</script>
+</body></html>

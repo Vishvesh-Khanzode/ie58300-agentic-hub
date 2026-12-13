@@ -1,0 +1,9 @@
+case,what happens,workflow,Missed parcels,"Missed, still waiting at the end",More than a day late,Trailers leaving after P,Minutes past P,Late parcel-minutes at stations,Yard hold per inbound truck (min),Unloading paused (min),Re-routed parcels,Door-floor overflow,Staging-box overflow
+BASE,"Base week, nothing goes wrong",Conventional baseline,0.0,0.0,0.0,4.0,31.7,80970.1,3.3,1.0,4059.0,336676,0.0
+BASE,"Base week, nothing goes wrong",Agentic,0.0,0.0,0.0,3.0,27.1,39416.0,4.4,0.0,1461.0,4452,0.0
+D1,Demand: mild volume spike,Conventional baseline,0.0,0.0,0.0,3.0,25.5,186257.6,3.91,2.0,4048.0,351675,0.0
+D1,Demand: mild volume spike,Agentic,0.0,0.0,0.0,2.0,14.0,50498.6,4.91,0.0,1170.0,5148,0.0
+D2,Demand: routine volume spike,Conventional baseline,61096.0,41612.0,16197.0,151.0,3604.5,96959913.3,74.83,0.0,25767.0,362830,15721.0
+D2,Demand: routine volume spike,Agentic,26657.0,12780.0,13749.0,159.0,8140.4,78110106.1,74.51,0.0,19351.0,77406,11758.0
+D3,Demand: severe volume spike,Conventional baseline,53120.0,46046.0,5739.0,276.0,6238.6,36957601.1,91.93,0.0,13870.0,268973,4448.0
+D3,Demand: severe volume spike,Agentic,22754.0,16171.0,4917.0,225.0,7915.8,26120967.9,91.47,0.0,9170.0,28700,3099.0
