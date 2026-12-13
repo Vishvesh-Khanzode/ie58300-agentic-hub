@@ -20,9 +20,18 @@ outputs/           every run, the results pages, the paper tables + README
 docs/              the refusal rules, the checks, design links, earlier notes + README
 ```
 
+## Get a copy
+
+On this page, click the green **Code** button, then **Download ZIP**, and unzip it. Or, with git installed:
+
+```
+git clone https://github.com/Vishvesh-Khanzode/ie58300-agentic-hub.git
+cd ie58300-agentic-hub
+```
+
 ## Setup
 
-Python 3.10 or newer (tested with 3.13). From the top of this folder:
+Python 3.10 or newer (tested with 3.13). Open a terminal (on Windows, Command Prompt) in the top of this folder and type:
 
 ```
 python -m venv .venv
@@ -44,6 +53,8 @@ python run_all.py --pages                              # only rebuild the pages 
 ```
 
 Each run writes `outputs/<preset>/<case>/` and rebuilds the pages. Open **`outputs/index.html`** for the results, **`outputs/kpi_dashboard.html`** for the team's six KPIs per case and per day, and **`outputs/hub_dashboard.html`** to play the runs back (double-click; no server, no internet). Add `--no-open` to stop the browser from opening after a run.
+
+**Playback page on a fresh copy.** The playback data of each run (`hub_data.js`, 6 to 25 MB per run) is too large for this repository, so `outputs/hub_dashboard.html` shows a run only after that run is made on your computer with `python code/hub.py ...` as above (or all 20 with `python run_all.py --only main`). All other pages and every number are already in `outputs/`. How to read the playback page: `docs/Hub_dashboard_guide.pdf`.
 
 **Operating cases** (`--case`):
 
@@ -99,6 +110,44 @@ Measured on a cloud machine with two cores, two runs at a time; a laptop is simi
 | D2 or D3, either model | about 3 to 7 min, about 1 GB of memory |
 | `python run_all.py` (44 runs, two at a time) | about 1 to 1.5 hours |
 | `python run_all.py --pages` | a few seconds |
+
+## Every run in the paper
+
+`python run_all.py` makes the main comparison (both models, all ten cases) and the one-off runs on C1, C2, BC1 and D2. The commands below make the other runs reported in the paper. Each writes `outputs/<name>/<case>/` with the run's numbers (`kpi.json`, `run.html`, logs). Runs with `--name` print "No dashboard was written": this only means they are not added to the playback page; the run is complete. On Windows, type the loops in **Command Prompt** (not PowerShell).
+
+**1. One part switched off, on the other six cases** (36 runs, about 1 to 1.5 hours):
+
+```
+Windows:
+for %c in (BASE D1 D3 R1 R2 R3) do @for %p in (no-hold no-help no-early-dock no-requests no-reports no-refusals) do python code/hub.py --case %c --preset agentic__%p --name agentic__%p --no-open
+
+macOS or Linux:
+for c in BASE D1 D3 R1 R2 R3; do for p in no-hold no-help no-early-dock no-requests no-reports no-refusals; do python code/hub.py --case $c --preset agentic__$p --name agentic__$p --no-open; done; done
+```
+
+**2. Nine further single switches on C1, C2 and BC1** (paper Table C5; 27 runs, about 30 to 45 minutes):
+
+```
+Windows:
+for %c in (C1 C2 BC1) do @for %s in (D6_move_on I3_crews DSR4 SLR8 D5_same_day U_no_cap full_leaves_early D4_reports ALL) do python code/hub.py --case %c --preset agentic --switch %s=off --name off_%s --no-open
+
+macOS or Linux:
+for c in C1 C2 BC1; do for s in D6_move_on I3_crews DSR4 SLR8 D5_same_day U_no_cap full_leaves_early D4_reports ALL; do python code/hub.py --case $c --preset agentic --switch $s=off --name off_$s --no-open; done; done
+```
+
+**3. Three more scenario seeds (101, 202, 303) on C1, C2 and BC1, both models** (18 runs, about 25 minutes):
+
+```
+Windows:
+for %c in (C1 C2) do @for %s in (101 202 303) do @for %p in (conventional agentic) do python code/hub.py --case %c --preset %p --delay-seed %s --name seed%s_%p --no-open
+for %s in (101 202 303) do @for %p in (conventional agentic) do python code/hub.py --case BC1 --preset %p --closure-seed %s --name seed%s_%p --no-open
+
+macOS or Linux:
+for c in C1 C2; do for s in 101 202 303; do for p in conventional agentic; do python code/hub.py --case $c --preset $p --delay-seed $s --name seed${s}_$p --no-open; done; done; done
+for s in 101 202 303; do for p in conventional agentic; do python code/hub.py --case BC1 --preset $p --closure-seed $s --name seed${s}_$p --no-open; done; done
+```
+
+Afterwards, `python run_all.py --pages` rebuilds the results pages from every run folder.
 
 ## Where the results are
 
