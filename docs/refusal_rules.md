@@ -79,4 +79,4 @@ The rule does what it promises for the parcels it keeps: 480 to 1,380 fewer re-r
 
 *KPIs.* U (keeps the loop below the level at which unloading pauses, K3), M, H, O.
 
-*What it does in the ten cases.* SIR1 is never sent: in the agentic runs the loop peaks at about 290 to 410 of 500 parcels and never reaches its soft cap of 450. A test run with the cap lowered (`loop_soft_cap_share` 0.4, C2) sent SIR1 15 times; every helper's valuation showed no parcel would miss, so every crew went home. The setting `loop_soft_cap_share` in `code/settings.py` makes this test repeatable.
+*What it does in the ten cases.* SIR1 is never sent: in the agentic runs the loop peaks at 275 to 413 of 500 parcels (kpi.json, K3) and never reaches its soft cap of 450. A test run with the cap lowered (`loop_soft_cap_share` 0.4, C2) sent SIR1 15 times; every helper's valuation showed no parcel would miss, so every crew went home. The setting `loop_soft_cap_share` in `code/settings.py` makes this test repeatable.

@@ -1,54 +1,103 @@
 <!DOCTYPE html>
 <html lang="en"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Request network (final model)</title>
-
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Request network of the final model</title>
+<meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600&family=STIX+Two+Text:ital@0;1&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1217);--ink:light-dark(#10131a,#e6e8ee);--mute:light-dark(#5a6070,#9aa1b0);--line:light-dark(#d9dce3,#2a2f3a);--card:light-dark(#f6f7f9,#161a22);--red:light-dark(#c1121f,#ff5a63);--blue:light-dark(#0b4f8a,#6fb1ff);--ok:light-dark(#1d6b3a,#5fd18c);--amb:light-dark(#8a5a00,#f0b44c);--kL:light-dark(#0b4f8a,#6fb1ff);--kH:light-dark(#0f7173,#4fd1c5);--kM:light-dark(#6a3fb5,#b79cff);--kD:light-dark(#c1121f,#ff5a63);--kO:light-dark(#8a5a00,#f0b44c)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{--bg:#ffffff;--ink:#10131a;--mute:#5a6070;--line:#d9dce3;--card:#f6f7f9;--red:#c1121f;--blue:#0b4f8a;--ok:#1d6b3a;--amb:#8a5a00;
+ --kL:#0b4f8a;--kH:#0f7173;--kU:#5b6b00;--kR:#a3367a;--kM:#6a3fb5;--kD:#c1121f;--kO:#8a5a00;--chipink:#ffffff;--rjbg:#fdecee;--acbg:#e8f4ec;--pabg:#fdf3df}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#0f1217;--ink:#e6e8ee;--mute:#9aa1b0;--line:#2a2f3a;--card:#161a22;--red:#ff5a63;--blue:#6fb1ff;--ok:#5fd18c;--amb:#f0b44c;
+ --kL:#6fb1ff;--kH:#4fd1c5;--kU:#c3d65a;--kR:#f08cc8;--kM:#b79cff;--kD:#ff5a63;--kO:#f0b44c;--chipink:#0f1217;--rjbg:#2a1316;--acbg:#10261a;--pabg:#2a2110;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f1217;--ink:#e6e8ee;--mute:#9aa1b0;--line:#2a2f3a;--card:#161a22;--red:#ff5a63;--blue:#6fb1ff;--ok:#5fd18c;--amb:#f0b44c;
+ --kL:#6fb1ff;--kH:#4fd1c5;--kU:#c3d65a;--kR:#f08cc8;--kM:#b79cff;--kD:#ff5a63;--kO:#f0b44c;--chipink:#0f1217;--rjbg:#2a1316;--acbg:#10261a;--pabg:#2a2110;color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Literata,Georgia,serif;overflow-x:clip}
-h1,h2,h3{font-weight:600;line-height:1.1;text-wrap:balance}h1{font-size:clamp(32px,5vw,48px);margin:.2em 0 .3em}h2{font-size:28px;margin:0 0 .5em}h3{font-size:20px;margin:0}
-.w{max-width:1240px;margin:0 auto;padding-inline:max(16px,env(safe-area-inset-left,0px)) max(16px,env(safe-area-inset-right,0px))}
-pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}html{scroll-padding-top:72px}
-.m{font-family:"STIX Two Text","Cambria Math",serif;font-size:17px}.m i{font-style:italic}
-.k{display:inline-block;font:500 12px/1 "IBM Plex Mono",monospace;padding:4px 6px;border-radius:4px;color:#fff;margin:1px 2px;white-space:nowrap}
-.kL{background:var(--kL)}.kH{background:var(--kH)}.kM{background:var(--kM)}.kD{background:var(--kD)}.kO{background:var(--kO)}
-:root[data-theme=dark] .k,:root:not([data-theme=light]) .k{color:light-dark(#fff,#0f1217)}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-</style>
-<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
-</head><body>
-<style>.band{padding-block:28px}.eq{}table{border-collapse:collapse;width:100%;font-size:15px}
-th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}th{font-weight:600;font-size:14px;color:var(--mute)}</style><style>
-.fig{margin:0}.fig svg{width:100%;height:auto;max-width:900px;display:block;color:var(--ink)}
-.fig figcaption{font-size:14px;color:var(--mute);max-width:70ch;margin-top:8px}
-.fig text{font-family:Literata,Georgia,serif;fill:currentColor}
-.sh{fill:var(--card);stroke:currentColor;stroke-width:1.2}
-.rj{fill:light-dark(#fdecee,#2a1316);stroke:var(--red);stroke-width:1.4}
-.ac{fill:light-dark(#e8f4ec,#10261a);stroke:var(--ok);stroke-width:1.4}
-.pa{fill:light-dark(#fdf3df,#2a2110);stroke:var(--amb);stroke-width:1.4}
-.ln{stroke:currentColor;stroke-width:1.3;fill:none}
-.lb{font-size:12px;font-style:italic}
-.t1{font-size:14px;font-weight:600}.t2{font-size:12px}
-</style><style>
-.net{overflow-x:auto}.net svg{min-width:900px;max-width:none;width:100%;height:auto;display:block;color:var(--ink)}
-.net text{font-family:Literata,Georgia,serif;fill:currentColor}
-.ag{fill:var(--blue);stroke:none}.agt{fill:#fff!important;font-size:18px;font-weight:600}
+h1,h2,h3{font-weight:600;line-height:1.15;text-wrap:balance}h1{font-size:clamp(30px,5vw,46px);margin:.2em 0 .3em}h2{font-size:27px;margin:0 0 .5em}h3{font-size:20px;margin:0}
+.w{max-width:1240px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.scroll{overflow-x:auto}html{scroll-padding-top:24px}
+.m{font-family:"STIX Two Text","Cambria Math",serif;font-size:17px}.m i,.eqc i{font-style:italic}
+.k{display:inline-block;font:500 12px/1 "IBM Plex Mono",monospace;padding:4px 6px;border-radius:4px;color:var(--chipink);margin:1px 2px;white-space:nowrap}
+.kL{background:var(--kL)}.kH{background:var(--kH)}.kU{background:var(--kU)}.kR{background:var(--kR)}.kM{background:var(--kM)}.kD{background:var(--kD)}.kO{background:var(--kO)}
+header{padding-block:28px 8px}.lede{max-width:72ch;color:var(--mute);margin:0}
+.status{font-size:14px;color:var(--mute);margin:.7em 0 0}
+.nav{display:flex;gap:18px;flex-wrap:wrap;padding-block:12px;border-bottom:1px solid var(--line);font-size:15px}.nav a{color:var(--blue);text-decoration:none}
+.band{padding-block:32px;border-bottom:1px solid var(--line)}
+.grid2{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:32px}@media(max-width:860px){.grid2{grid-template-columns:minmax(0,1fr)}}
+.eq{background:var(--card);border-left:3px solid var(--blue);padding:14px 16px;margin:10px 0;border-radius:0 6px 6px 0;line-height:1.75}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}th{font-weight:600;font-size:14px;color:var(--mute)}
+td.eqc{font-family:"STIX Two Text","Cambria Math",serif;font-size:16px;line-height:1.6}
+.fig{margin:0}.fig figcaption{font-size:14px;color:var(--mute);max-width:72ch;margin-top:8px}
+.net svg{min-width:900px;max-width:none;width:100%;height:auto;display:block;color:var(--ink)}
+.flow svg{width:100%;max-width:820px;height:auto;display:block;color:var(--ink)}
+svg text{font-family:Literata,Georgia,serif;fill:currentColor}
+.ag{fill:var(--blue)}.agt{fill:var(--bg)!important;font-size:18px;font-weight:600}
 .bx{fill:var(--bg);stroke:var(--line);stroke-width:1.2}
 .rt{fill:var(--red)!important;font-size:11.5px}.bt{font-size:13px;font-weight:600}.st2{font-size:11px;fill:var(--mute)!important}
-.ch rect{rx:3}.ch text{fill:#fff!important;font:500 10.5px "IBM Plex Mono",monospace}
-.cL{fill:var(--kL)}.cH{fill:var(--kH)}.cM{fill:var(--kM)}.cD{fill:var(--kD)}.cO{fill:var(--kO)}
+.ch text{fill:var(--chipink)!important;font:500 10.5px "IBM Plex Mono",monospace}
+.cL{fill:var(--kL)}.cH{fill:var(--kH)}.cU{fill:var(--kU)}.cR{fill:var(--kR)}.cM{fill:var(--kM)}.cD{fill:var(--kD)}.cO{fill:var(--kO)}
 .nl{stroke:currentColor;stroke-width:1.4;fill:none;opacity:.55}
-td.eqc{font-family:"STIX Two Text","Cambria Math",serif;font-size:16px;line-height:1.6}
+.sh{fill:var(--card);stroke:currentColor;stroke-width:1.2}.rj{fill:var(--rjbg);stroke:var(--red);stroke-width:1.4}
+.ac{fill:var(--acbg);stroke:var(--ok);stroke-width:1.4}.pa{fill:var(--pabg);stroke:var(--amb);stroke-width:1.4}
+.ln{stroke:currentColor;stroke-width:1.3;fill:none}.lb{font-size:12px;font-style:italic}.t1{font-size:14px;font-weight:600}.t2{font-size:12px}
+.cards{display:grid;gap:20px}
+.card{border:1px solid var(--line);border-radius:10px;padding:20px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:24px}
+@media(max-width:860px){.card{grid-template-columns:minmax(0,1fr)}}
+.card h3 span{font-family:"IBM Plex Mono",monospace;font-size:15px;color:var(--blue);margin-right:6px}
+.who{font-size:14px;color:var(--mute);margin:4px 0 10px}.card p{margin:0 0 10px;font-size:15px}
+.card dl{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:4px 12px;margin:0 0 10px;font-size:15px}.card dt{font-weight:600}.card dd{margin:0}
+.ans{font-size:15px;margin:0 0 10px;padding-left:18px}.ans li{margin:2px 0}
+.yes{color:var(--ok);font-weight:600}.partly{color:var(--amb);font-weight:600}.no{color:var(--red);font-weight:600}
+.runs{font-size:14px;background:var(--card);border-radius:6px;padding:10px 12px;margin-top:10px}
+.mx td,.mx th{text-align:center}.mx td:first-child,.mx th:first-child,.mx td:nth-child(2),.mx th:nth-child(2){text-align:left}
+.dn{color:var(--ok);font-weight:600}.pr{color:var(--red);font-weight:600}
+.cp{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+button{font:500 15px Literata,serif;min-height:44px;padding:0 18px;border-radius:8px;border:1.5px solid var(--blue);background:var(--bg);color:var(--blue);cursor:pointer}
+button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+pre#tex{background:var(--card);padding:16px;border-radius:8px;font:13px/1.6 "IBM Plex Mono",monospace;white-space:pre;overflow-x:auto}
+footer{padding-block:24px;font-size:14px;color:var(--mute)}
 </style>
+</head><body>
+<header class="w">
+<h1>When an agent answers partly or no</h1>
+<p class="lede">In the agentic workflow every request between the Inbound, Sorting, Load and Dispatch agents is answered live, at the minute it is asked, from what the agents know at that minute: <b>yes</b>, <b>partly</b> or <b>no</b>, with the reason and the numbers behind it. Every answer is priced in one unit, the one Dispatch already uses: <b>parcel-minutes</b>. A parcel that misses its trailer costs the delay to its fallback trip; a parcel sent to the door-floor overflow costs 4.</p>
+<p class="status">The final model as built (live-agentic hub 2.0, 12 December 2026). Formulas: <code>docs/refusal_rules.md</code> and the team's Dispatch formula document. Counts: the ten agentic runs, one week each.</p>
+<nav class="nav"><a href="#pricing">Pricing</a><a href="#network">Request network</a><a href="#flow">How an answer is made</a><a href="#requests">Each request</a><a href="#matrix">KPIs moved</a><a href="#latex">LaTeX</a></nav>
+</header>
+
+<section class="band" id="pricing"><div class="w">
+<h2>One unit for every answer: parcel-minutes</h2>
+<div class="grid2">
+<div>
+<p style="margin-top:0">One parcel delayed by one minute counts 1. Three prices cover every answer:</p>
+<div class="eq m">
+missed parcel <i>i</i>: &nbsp; <i>F<sub>i</sub></i> − <i>T<sub>i</sub></i><br>
+parcel sent to the door-floor overflow: &nbsp; <i>W</i><sub>OV</sub> = 4 &nbsp; (two extra laps of 2 min)<br>
+parcel already on board, made later: &nbsp; (τ + <i>o<sub>k,i</sub></i> − <i>D<sub>i</sub></i>)<sup>+</sup> − (τ<sub>0</sub> + <i>o<sub>k,i</sub></i> − <i>D<sub>i</sub></i>)<sup>+</sup>
+</div>
+<p style="font-size:15px;color:var(--mute)"><i>F<sub>i</sub></i>: when parcel <i>i</i> reaches its stop on its fallback trip, D5's rule (the first trip to its stop that docks after the miss). <i>T<sub>i</sub></i>: when it reaches its stop on its own trailer. <i>o<sub>k,i</sub></i>: drive time from the hub to <i>i</i>'s stop on trailer <i>k</i>. <i>D<sub>i</sub></i>: its due time. Waiting before the due time costs nothing. There are no other weights, no margins and no budgets.</p>
+</div>
+<div>
+<table><thead><tr><th>Tag</th><th>Team KPI</th><th>What it counts</th></tr></thead><tbody>
+<tr><td><span class="k kL">L</span></td><td>K1 Late departures</td><td>Trailers leaving after P, and minutes late; with the added late parcel-minutes at stations</td></tr>
+<tr><td><span class="k kH">H</span></td><td>K2 Inbound hold time</td><td>Minutes an inbound truck waits in the yard</td></tr>
+<tr><td><span class="k kU">U</span></td><td>K3 Unloading time delay</td><td>Minutes unloading stands still because the loop is full</td></tr>
+<tr><td><span class="k kR">R</span></td><td>K4 Re-routed parcels</td><td>Parcels sent to a backup trip</td></tr>
+<tr><td><span class="k kM">M</span></td><td>K5 Missed parcels</td><td>Parcels left behind, and those still waiting</td></tr>
+<tr><td><span class="k kD">D</span></td><td>K5 More than a day late</td><td>Parcels leaving more than 24 h after their first P</td></tr>
+<tr><td><span class="k kO">O</span></td><td>K6 Overflow</td><td>Staging-box overflow; with the added door-floor overflow</td></tr>
+</tbody></table>
+</div>
+</div>
+</div></section>
+
 <section class="band" id="network"><div class="w">
-<h2>Request network of the final model: who asks whom, when the answer is partly or no, and which KPI each side serves</h2>
-<p style="max-width:70ch;color:var(--mute);margin-top:0">Each box sits on its arrow. The red lines say when the receiving agent answers partly or no. <b>Accept helps</b> lists the KPIs the request improves when it is accepted; <b>Reject protects</b> lists the KPIs the rejection keeps from getting worse.</p>
-<figure class="fig net">
-<svg id="netsvg" viewBox="0 0 1200 900" role="img" aria-label="Network of the four agents, Inbound, Sorting, Load and Dispatch, with each request on its arrow, the condition for rejecting it, the KPIs it helps when accepted and the KPIs a rejection protects.">
+<h2>Request network: who asks whom, when the answer is partly or no, and which KPI each side serves</h2>
+<p style="max-width:72ch;color:var(--mute);margin-top:0">Each box sits on its arrow and names the decision that answers. The red lines say when the answer is partly or no. <b>Accept helps</b>: the KPIs the request improves when it is granted. <b>Reject protects</b>: the KPIs a partly or no answer keeps from getting worse.</p>
+<figure class="fig net scroll">
+<svg id="netsvg" viewBox="0 0 1200 900" role="img" aria-label="The four agents, Inbound, Sorting, Load and Dispatch, with the five requests of the final model on their arrows (SIR1, SDR3, DSR4, SLR8, and LDR7 as a hold or a take), the condition for a partly or no answer, the KPIs a granted request helps and the KPIs a refusal protects.">
 <defs><marker id="ar2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
 <path class="nl" d="M930 110 H272" marker-end="url(#ar2)"/>
 <path class="nl" d="M270 790 H928" marker-end="url(#ar2)"/>
@@ -57,28 +106,100 @@ td.eqc{font-family:"STIX Two Text","Cambria Math",serif;font-size:16px;line-heig
 <path class="nl" d="M960 142 L242 756" marker-end="url(#ar2)"/>
 <g id="agents"></g><g id="boxes"></g>
 </svg>
-<figcaption>All times and prices in parcel-minutes, as Dispatch prices its own decisions: a missed parcel costs the delay to its fallback trip F (D5's rule), an overflow parcel 4. L late departure · H yard hold · M missed parcels · D more than a day late · O overflow.</figcaption>
+<figcaption>Every price in parcel-minutes. L K1 late departures · H K2 inbound hold · U K3 unloading paused · R K4 re-routed parcels · M K5 missed · D K5 more than a day late · O K6 overflow.</figcaption>
 </figure>
-
-<h3 style="margin-top:28px">The equation behind each rejection</h3>
-<p style="max-width:70ch;color:var(--mute);margin:6px 0 12px">The receiving agent answers partly or no when this holds (formulas in docs/refusal_rules.md and the final design).</p>
-<div class="scroll"><table class="stack"><thead><tr><th>Request</th><th>Partly or no when</th><th>Reject protects</th></tr></thead><tbody id="rejeq"></tbody></table></div>
+<h3 style="margin-top:28px">The condition behind each partly or no</h3>
+<div class="scroll"><table><thead><tr><th>Request</th><th>Partly or no when</th><th>Reject protects</th></tr></thead><tbody id="rejeq"></tbody></table></div>
 </div></section>
+
+<section class="band" id="flow"><div class="w">
+<h2>How an answer is made</h2>
+<figure class="fig flow">
+<svg viewBox="0 0 820 560" role="img" aria-label="A request arrives at minute t. If the receiver cannot do it now, the answer is no with the reason. If it can, the receiver prices the request in parcel-minutes; it grants all, part or none of it: yes, partly or no. Every answer is logged at minute t with its reason and numbers. With the rule switched off the receiver says yes whenever it can.">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+<rect class="sh" x="150" y="16" width="300" height="56" rx="8"/>
+<text x="300" y="40" text-anchor="middle" class="t1">Request arrives at minute t</text>
+<text x="300" y="59" text-anchor="middle" class="t2">code, trailer or truck, what is asked</text>
+<line class="ln" x1="300" y1="72" x2="300" y2="96" marker-end="url(#ar)"/>
+<polygon class="sh" points="300,98 440,146 300,194 160,146"/>
+<text x="300" y="142" text-anchor="middle" class="t1">Can the receiver do it now?</text>
+<text x="300" y="160" text-anchor="middle" class="t2">door free, trip with room, helper active</text>
+<line class="ln" x1="440" y1="146" x2="558" y2="146" marker-end="url(#ar)"/><text x="478" y="138" class="lb">no</text>
+<rect class="rj" x="560" y="118" width="240" height="56" rx="6"/>
+<text x="680" y="141" text-anchor="middle" class="t1">No · can't</text>
+<text x="680" y="160" text-anchor="middle" class="t2">e.g. no other trip stops there with room</text>
+<line class="ln" x1="300" y1="194" x2="300" y2="226" marker-end="url(#ar)"/><text x="308" y="214" class="lb">yes</text>
+<rect class="sh" x="130" y="228" width="340" height="72" rx="8"/>
+<text x="300" y="253" text-anchor="middle" class="t1">Price it in parcel-minutes</text>
+<text x="300" y="272" text-anchor="middle" class="t2">the receiver's rule: D1, D3, D5 (Dispatch);</text>
+<text x="300" y="289" text-anchor="middle" class="t2">SIR1, DSR4, SLR8 refusal rules (Inbound, Sorting, Load)</text>
+<line class="ln" x1="300" y1="300" x2="300" y2="332" marker-end="url(#ar)"/>
+<polygon class="sh" points="300,334 440,382 300,430 160,382"/>
+<text x="300" y="378" text-anchor="middle" class="t1">How much of it is worth it?</text>
+<text x="300" y="396" text-anchor="middle" class="t2">per parcel, helper or minute of wait</text>
+<path class="ln" d="M160 382 H60 V470" marker-end="url(#ar)"/><text x="80" y="374" class="lb">all</text>
+<line class="ln" x1="300" y1="430" x2="300" y2="470" marker-end="url(#ar)"/><text x="308" y="452" class="lb">some</text>
+<path class="ln" d="M440 382 H540 V470" marker-end="url(#ar)"/><text x="478" y="374" class="lb">none</text>
+<rect class="ac" x="10" y="472" width="170" height="56" rx="6"/><text x="95" y="496" text-anchor="middle" class="t1">Yes</text><text x="95" y="515" text-anchor="middle" class="t2">granted in full</text>
+<rect class="pa" x="215" y="472" width="170" height="56" rx="6"/><text x="300" y="496" text-anchor="middle" class="t1">Partly</text><text x="300" y="515" text-anchor="middle" class="t2">a shorter wait, some parcels</text>
+<rect class="rj" x="455" y="472" width="170" height="56" rx="6"/><text x="540" y="496" text-anchor="middle" class="t1">No · not worth it</text><text x="540" y="515" text-anchor="middle" class="t2">the price says keep it</text>
+<rect x="650" y="300" width="160" height="150" rx="8" fill="none" stroke="currentColor" stroke-dasharray="5 4"/>
+<text x="730" y="326" text-anchor="middle" class="t1">Every answer</text>
+<text x="730" y="346" text-anchor="middle" class="t2">is logged at minute t</text>
+<text x="730" y="364" text-anchor="middle" class="t2">with its reason and</text>
+<text x="730" y="382" text-anchor="middle" class="t2">numbers in</text>
+<text x="730" y="400" text-anchor="middle" class="t2">requests_log.csv;</text>
+<text x="730" y="418" text-anchor="middle" class="t2">nothing looks ahead</text>
+</svg>
+<figcaption>With a refusal rule switched off (<code>SIR1_refuse</code>, <code>DSR4_refuse</code>, <code>SLR8_refuse</code>), the receiver says yes whenever it physically can: the conventional answer. The one-off run <code>agentic__no-refusals</code> switches all three off.</figcaption>
+</figure>
+</div></section>
+
+<section class="band" id="requests"><div class="w">
+<h2>Each request: trigger, rule, answers and what it did</h2>
+<p style="max-width:72ch;color:var(--mute);margin-top:0">Notation: <i>t</i> now · <i>k</i> an outbound trailer with planned departure <i>P<sub>k</sub></i>, limit <i>U<sub>k</sub></i> and cut-off <i>c<sub>k</sub></i> = <i>U<sub>k</sub></i> − 15 · <i>k</i><sup>−</sup> the trailer before at the same door, <i>k</i><sup>+</sup> the one after · <i>j</i> an inbound truck · <i>F<sub>i</sub></i>, <i>T<sub>i</sub></i>, <i>o<sub>k,i</sub></i>, <i>D<sub>i</sub></i> as in Pricing. "In the runs" sums the ten agentic runs.</p>
+<div class="cards" id="cards"></div>
+</div></section>
+
+<section class="band" id="matrix"><div class="w">
+<h2>Which KPIs each request moves</h2>
+<p style="max-width:72ch;color:var(--mute);margin-top:0"><span class="dn">▼</span> granting the request improves this KPI · <span class="pr">●</span> a partly or no answer protects it.</p>
+<div class="scroll"><table class="mx" style="min-width:680px"><thead><tr><th>Request</th><th>Answered by</th><th><span class="k kL">L</span></th><th><span class="k kH">H</span></th><th><span class="k kU">U</span></th><th><span class="k kR">R</span></th><th><span class="k kM">M</span></th><th><span class="k kD">D</span></th><th><span class="k kO">O</span></th></tr></thead><tbody id="mx"></tbody></table></div>
+</div></section>
+
+<section class="band" id="latex"><div class="w">
+<div class="cp"><h2 style="margin:0">Equations in LaTeX, for the paper</h2><button id="cpb" type="button">Copy LaTeX</button></div>
+<pre id="tex">\begin{align}
+&\text{missed parcel: } F_i - T_i, \qquad \text{overflow parcel: } W_{OV} = 4, \qquad
+ \text{on board: } (\tau + o_{k,i} - D_i)^+ - (\tau_0 + o_{k,i} - D_i)^+\\[4pt]
+&\textbf{SIR1 (I3): } \text{keep helper } h \iff \textstyle\sum_{i \in \mathrm{miss}} (F_i - T_i) \;>\; W_{OV}\, n_j \,(1 - 1/1.8)\\
+&\textbf{SDR3 (D1): } d^{+}_{\mathrm{new}} = \begin{cases} \max(t,\ \mathrm{dep}^{-} + 10) & k^{-} \text{ has left (D1a)}\\ t + 10,\ k^{-} \text{ leaves at } t & k^{-} \text{ complete and } Q^{-}(t) = \emptyset \text{ confirmed (D1b)}\\ \mathrm{dep}^{-} + 10 \ (\text{partly}) & \text{otherwise} \end{cases} \quad d^{+}_{\mathrm{new}} \le d^{+}_{\mathrm{plan}}\\
+&\textbf{DSR4 (S1): } \text{keep parcel} \iff t_f \le c_k \ \wedge\ \mathit{fin} \le P_k \ \wedge\ \mathit{fin} \le \mathrm{ready}_k(\text{without it})\\
+&\textbf{SLR8 (L1): } \text{refuse } k' \iff T_{k'} + W_{OV}\,\mathbb{1}[\text{floor of } k' \text{ full}] \ge F_i \ \vee\ P_{k'} - P^{\mathrm{orig}}_i > 1440\\
+&\textbf{LDR7 hold (D3): } V(\tau) = G(\tau) - \Lambda(\tau) - K(\tau), \quad \tau^* = \arg\max_{\tau \ge \tau_0} V(\tau), \quad \text{no if } \max V \le 0\\
+&\quad G(\tau) = \textstyle\sum_{i \in C(\tau)} \big(F_i - (\tau + o_{k,i})\big), \quad
+ \Lambda(\tau) = \textstyle\sum_{i \in B} \big[(\tau + o_{k,i} - D_i)^+ - (\tau_0 + o_{k,i} - D_i)^+\big]\\
+&\quad K(\tau) = W_{OV}\, \Delta O^{+}(\tau) + \textstyle\sum_{i \in M^{+}(\tau)} \big(F_i - (U^{+} + o_{k^{+},i})\big)\\
+&\textbf{LDR7 take (D5): } k'(i) = \text{earliest-docking trip after the miss with a stop for } i,\ \mathrm{room}_{k'} > 0,\ r_i + 10 \le c_{k'};\ \text{no if none}
+\end{align}</pre>
+</div></section>
+
+<footer class="w">Built on the hub model: 140,000 parcels a day, 10 inbound bays, a 500-parcel sorting loop, 22 outbound doors, staging boxes releasing 12 parcels a minute. All counts are from the ten agentic runs of the final build; formulas and code: <code>docs/refusal_rules.md</code>, <code>code/sorting.py</code>, <code>code/agents/</code>.</footer>
 
 <script>
 {
 const T=(x)=>`<span class="k k${x}">${x}</span>`;
-const NS="http://www.w3.org/2000/svg";
 const AG=[["Inbound",50,78],["Sorting",930,78],["Load",50,758],["Dispatch",930,758]];
 document.getElementById("agents").innerHTML=AG.map(a=>`<rect class="ag" x="${a[1]}" y="${a[2]}" width="220" height="64" rx="10"/><text class="agt" x="${a[1]+110}" y="${a[2]+39}" text-anchor="middle">${a[0]} agent</text>`).join("");
+// x, y, title, who, two red lines, accept helps, reject protects
 const BX=[
- [600,110,"SIR1 · slow the unloading","Sorting → Inbound · I3 answers",["partly/no: keep a helper when sending it home makes","parcels miss (priced with fallback) > its extra laps"],"O","MH"],
+ [600,110,"SIR1 · slow the unloading","Sorting → Inbound · I3 answers",["partly/no: keep a helper when sending it home makes","parcels miss (F − T) > its extra laps (4 each)"],"UO","MH"],
  [1040,300,"SDR3 · dock early","Sorting → Dispatch · D1 answers",["partly: dock when the trailer before leaves; hand-over","only if Inbound, Sorting and Load confirm nothing comes"],"OM","M"],
- [1040,600,"DSR4 · late parcels to a backup","Dispatch → Sorting · S1 answers",["no: keep a parcel that reaches its own trailer","before P and before it would be ready without it"],"L","M"],
- [600,400,"SLR8 · another trip","Sorting → Load · L1 answers",["no: its fallback trip delivers no later (overflow 4),","or the trip leaves > 1 day after its first P"],"MD","OD"],
- [455,790,"LDR7 hold · hold past the limit","Load → Dispatch · D3 answers",["no: no wait has value V(τ) > 0 (caught − lateness","− next trailer's loss); partly: a shorter wait"],"M","LD"],
- [775,790,"LDR7 take · missed parcels","Load → Dispatch · D5 answers",["no for parcels no same-day trip with room can take","(the box must feed it 10 min before cut-off)"],"MD","O"]];
-const chips=(x,y,ks)=>[...ks].map((k,i)=>`<g class="ch"><rect class="c${k}" x="${x+i*21}" y="${y-12}" width="18" height="16"/><text x="${x+i*21+9}" y="${y}" text-anchor="middle">${k}</text></g>`).join("");
+ [1040,600,"DSR4 · late parcels to a backup","Dispatch → Sorting · S1 answers",["no: keep a parcel that reaches its own trailer","before P and before it would be ready without it"],"L","RM"],
+ [600,400,"SLR8 · another trip","Sorting → Load · L1 answers",["no: its fallback trip delivers no later (overflow 4),","or the trip leaves > 1 day after its first P"],"MD","ROD"],
+ [455,790,"LDR7 hold · hold past the limit","Load → Dispatch · D3 answers",["no: no wait has value V(τ) > 0 (caught − lateness","− next trailer's loss); partly: a shorter wait"],"M","LMO"],
+ [775,790,"LDR7 take · missed parcels","Load → Dispatch · D5 answers",["no: no later trip to the stop has room and can","be fed from the box 10 min before its cut-off"],"MD","O"]];
+const chips=(x,y,ks)=>[...ks].map((k,i)=>`<g class="ch"><rect class="c${k}" x="${x+i*21}" y="${y-12}" width="18" height="16" rx="3"/><text x="${x+i*21+9}" y="${y}" text-anchor="middle">${k}</text></g>`).join("");
 document.getElementById("boxes").innerHTML=BX.map(b=>{const x=b[0]-150,y=b[1]-59;return `<rect class="bx" x="${x}" y="${y}" width="300" height="118" rx="8"/>
 <text class="bt" x="${x+12}" y="${y+19}">${b[2]}</text><text class="st2" x="${x+12}" y="${y+34}">${b[3]}</text>
 <text class="rt" x="${x+12}" y="${y+51}">✕ ${b[4][0]}</text><text class="rt" x="${x+24}" y="${y+66}">${b[4][1]}</text>
@@ -86,13 +207,71 @@ document.getElementById("boxes").innerHTML=BX.map(b=>{const x=b[0]-150,y=b[1]-59
 <text class="st2" x="${x+12}" y="${y+108}">Reject protects</text>${chips(x+104,y+108,b[6])}`}).join("");
 
 const RE=[
- ["SIR1","keep helper h ⇔ Σ<sub><i>i</i>∈miss</sub> (<i>F<sub>i</sub></i> − <i>T<sub>i</sub></i>) &gt; 4 · <i>n<sub>j</sub></i> · (1 − 1/1.8)","MH"],
- ["SDR3","dock now if the door is free; partly: dock at τ<sub><i>k</i>−</sub> + 10; hand-over only if <i>Q</i><sup>−</sup>(<i>t</i>) = ∅ confirmed by Inbound, Sorting and Load","M"],
- ["DSR4","keep parcel ⇔ <i>t<sub>f</sub></i> ≤ <i>c<sub>k</sub></i> ∧ <i>fin</i> ≤ <i>P<sub>k</sub></i> ∧ <i>fin</i> ≤ ready<sub><i>k</i></sub>(without it)","M"],
- ["SLR8","refuse ⇔ <i>T<sub>k′</sub></i> + 4 · 1[floor of <i>k′</i> full] ≥ <i>F<sub>i</sub></i> &nbsp; or &nbsp; <i>P<sub>k′</sub></i> − <i>P</i><sup>orig</sup><sub><i>i</i></sub> &gt; 1440","OD"],
- ["LDR7 hold","refuse ⇔ max<sub>τ ≥ τ₀</sub> <i>V</i>(τ) ≤ 0, &nbsp; <i>V</i>(τ) = <i>G</i>(τ) − Λ(τ) − <i>K</i>(τ)","LD"],
- ["LDR7 take","refuse parcel <i>i</i> ⇔ no trip <i>k′</i>: stop for <i>i</i>, booked<sub><i>k′</i></sub>(<i>t</i>) &lt; capacity, box release ≤ <i>c<sub>k′</sub></i> − 10","O"]];
+ ["SIR1","keep helper <i>h</i> ⇔ Σ<sub><i>i</i>∈miss</sub> (<i>F<sub>i</sub></i> − <i>T<sub>i</sub></i>) &gt; 4 · <i>n<sub>j</sub></i> · (1 − 1/1.8)","MH"],
+ ["SDR3","door free: dock at max(<i>t</i>, dep<sup>−</sup> + 10); <i>k</i><sup>−</sup> complete and <i>Q</i><sup>−</sup>(<i>t</i>) = ∅ confirmed: release it, dock 10 min later; otherwise partly: dock when <i>k</i><sup>−</sup> leaves","M"],
+ ["DSR4","keep parcel ⇔ <i>t<sub>f</sub></i> ≤ <i>c<sub>k</sub></i> ∧ <i>fin</i> ≤ <i>P<sub>k</sub></i> ∧ <i>fin</i> ≤ ready<sub><i>k</i></sub>(without it)","RM"],
+ ["SLR8","refuse ⇔ <i>T<sub>k′</sub></i> + 4 · 1[floor of <i>k′</i> full] ≥ <i>F<sub>i</sub></i> &nbsp; or &nbsp; <i>P<sub>k′</sub></i> − <i>P</i><sup>orig</sup><sub><i>i</i></sub> &gt; 1,440","ROD"],
+ ["LDR7 hold","no ⇔ max<sub>τ ≥ τ₀</sub> <i>V</i>(τ) ≤ 0, &nbsp; <i>V</i>(τ) = <i>G</i>(τ) − Λ(τ) − <i>K</i>(τ); &nbsp; partly: τ* earlier than the time Load asked for","LMO"],
+ ["LDR7 take","no for parcel <i>i</i> ⇔ no trip <i>k′</i> docking after the miss stops for <i>i</i>, has room and lets the box release <i>i</i> by <i>c<sub>k′</sub></i> − 10","O"]];
 document.getElementById("rejeq").innerHTML=RE.map(r=>`<tr><td style="white-space:nowrap;font-family:'IBM Plex Mono',monospace;font-size:14px;color:var(--blue)">${r[0]}</td><td class="eqc">${r[1]}</td><td>${[...r[2]].map(T).join("")}</td></tr>`).join("");
+
+const R=[
+{c:"SIR1",n:"Slow the unloading",who:"Sorting → Inbound · Inbound's crew decision (I3) answers · switch <code>SIR1_refuse</code>",
+ trig:"The loop reaches its soft cap, 90% of 500 parcels. The only way Inbound can slow the unloading is to send helper crews back to their own bays.",
+ off:"Every helper crew goes home.",
+ rule:`For each helper crew <i>h</i> at the bay of truck <i>j</i>, with <i>n<sub>j</sub></i> parcels still in the truck (15 a minute alone, 1.8 × 15 with the helper), Inbound keeps the helper if<br><b>Σ<sub><i>i</i>∈miss</sub> (<i>F<sub>i</sub></i> − <i>T<sub>i</sub></i>) &gt; 4 · <i>n<sub>j</sub></i> · (1 − 1/1.8)</b><br>miss: the parcels in <i>j</i> for a trailer <i>k</i> whose cut-off they reach only with the helper. Right side: the helper's extra parcels on the full loop, two extra laps each.`,
+ ans:[["yes","all helpers go home"],["partly","some are kept"],["no","all are kept, or no helper is active"]],
+ runs:"Never sent: the loop peaks at 275 to 413 of 500 parcels and never reaches 450. A test with the cap at 40% (C2) sent it 15 times: 9 no (no helper active), 6 yes; each helper's valuation showed 0 parcels would miss against 295 to 1,028 parcel-minutes of extra laps.",
+ acc:"UO",rej:"MH"},
+{c:"SDR3",n:"Dock a trailer early",who:"Sorting → Dispatch · Dispatch's D1 answers",
+ trig:"40% of the next trailer <i>k</i><sup>+</sup>'s parcels are sorted, before its planned dock. D1 asks again whenever the door changes.",
+ off:"(Dispatch's own decision; there is no refusal switch.)",
+ rule:`<b><i>d</i><sup>+</sup><sub>new</sub></b> = max(<i>t</i>, dep<sup>−</sup> + 10) if <i>k</i><sup>−</sup> has left (D1a);<br><i>t</i> + 10 with <i>k</i><sup>−</sup> released at <i>t</i> if <i>k</i><sup>−</sup> is complete and Inbound, Sorting and Load confirm nothing more is coming for it, <i>Q</i><sup>−</sup>(<i>t</i>) = ∅ (D1b);<br>dep<sup>−</sup> + 10 otherwise (partly). Never later than the plan, never inside a bay closure; a trailer D3 is holding is never released.`,
+ ans:[["yes","dock now (door free), or hand-over from a complete trailer"],["partly","dock the moment the trailer before leaves"],["no","its dock time came first, or the door's loader is helping another door"]],
+ runs:"10,603 requests: 9,948 yes (6,202 door free, 3,746 hand-overs), 624 partly, 31 no.",
+ acc:"OM",rej:"M"},
+{c:"DSR4",n:"Send late parcels to a backup trip",who:"Dispatch → Sorting · Sorting's trip decision (S1) answers · switch <code>DSR4_refuse</code>",
+ trig:"The loader has stood idle 5 minutes because its station still waits for parcels, so it moves on (D6) and asks Sorting to send that station's late parcels to a backup trip.",
+ off:"Every late parcel that has a backup trip (on time, with room) goes to it.",
+ rule:`When a late parcel reaches the junction, Sorting keeps it on its own trailer <i>k</i> if<br><b><i>t<sub>f</sub></i> ≤ <i>c<sub>k</sub></i> &nbsp;and&nbsp; <i>fin</i> ≤ <i>P<sub>k</sub></i> &nbsp;and&nbsp; <i>fin</i> ≤ ready<sub><i>k</i></sub>(without it)</b><br><i>t<sub>f</sub></i>: when the door worker puts it on the floor; <i>fin</i>: when the loader can load it; ready: when <i>k</i> would be ready to leave without it. The trailer then leaves exactly when it would have.`,
+ ans:[["yes","all late parcels sent to a backup"],["partly","some sent, some kept or without a backup"],["no","none sent: kept, or no backup trip"]],
+ runs:"219 requests: 6 yes (no late parcel had reached the junction), 19 partly, 194 no. Against the run without refusal rules: 480 to 1,380 fewer re-routed parcels a week (K4), 3 fewer missed in C2 and 16 more in D2 (K5), one or two more trailers after P in C1, C2 and D2 (K1). Kept on.",
+ acc:"L",rej:"RM"},
+{c:"SLR8",n:"Assign another trip",who:"Sorting → Load · Load's route decision (L1) answers · switch <code>SLR8_refuse</code>",
+ trig:"A parcel cannot make its trailer and no backup trip of its freight group can take it.",
+ off:"Any trip that stops at its station on time, has room and can still load it by its limit.",
+ rule:`Load takes the trip <i>k′</i> unless<br><b><i>T<sub>k′</sub></i> + 4 · 1[floor of <i>k′</i> full] ≥ <i>F<sub>i</sub></i> &nbsp;or&nbsp; <i>P<sub>k′</sub></i> − <i>P</i><sup>orig</sup><sub><i>i</i></sub> &gt; 1,440 min</b><br><i>T<sub>k′</sub></i>: when <i>k′</i> delivers the parcel; <i>P</i><sup>orig</sup>: the planned departure of its first trip.`,
+ ans:[["yes","all parcels get a trip"],["partly","some do"],["no","none: no trip, or not worth it"]],
+ runs:"35,000 requests: 971 yes, 121 partly, 33,908 no. Every no was physical: no other trip stops there on time with room. The rule itself refused no parcel, because every trip offered already beats the fallback.",
+ acc:"MD",rej:"ROD"},
+{c:"LDR7 hold",n:"Hold a trailer past its limit",who:"Load → Dispatch · Dispatch's D3 answers",
+ trig:"Parcels for trailer <i>k</i> are reported as coming after its cut-off. D3 recomputes whenever a report for <i>k</i> or the next trailer changes.",
+ off:"(Dispatch's own decision; there is no refusal switch.)",
+ rule:`<b><i>V</i>(τ) = <i>G</i>(τ) − Λ(τ) − <i>K</i>(τ), &nbsp; τ* = argmax <i>V</i>(τ)</b><br><i>G</i>: the parcels caught by waiting until τ, each worth <i>F<sub>i</sub></i> − (τ + <i>o<sub>k,i</sub></i>); Λ: on-board parcels made late past their due time; <i>K</i>: the next trailer's loss, 4 per extra overflow parcel at its door plus the parcels it no longer loads by its limit. Only physical limits: a full trailer leaves; the next trailer docks 10 min after and is told.`,
+ ans:[["yes","hold at least until the time Load asked for"],["partly","a shorter hold"],["no","no wait has V &gt; 0; the trailer leaves at its limit"]],
+ runs:"307 requests: 112 yes, 160 partly, 35 no.",
+ acc:"M",rej:"LMO"},
+{c:"LDR7 take",n:"Take missed parcels on a later trip",who:"Load → Dispatch · Dispatch's D5 answers",
+ trig:"Missed parcels wait in a staging box beside the arm where they were missed.",
+ off:"(Dispatch's own decision; there is no refusal switch.)",
+ rule:`Each parcel goes on the <b>earliest-docking trip after the miss</b> that stops at its station, has room (its room limit minus the parcels it really carries and those already given) and that the box can feed in time: the box releases 12 parcels a minute once the trip has docked, and the parcel must leave the box by the trip's cut-off − 10 min.`,
+ ans:[["yes","a trip for every parcel asked"],["no","no such trip before the end of the run"]],
+ runs:"382 requests: 212 yes, 170 no.",
+ acc:"MD",rej:"O"}];
+document.getElementById("cards").innerHTML=R.map(r=>`<article class="card"><div>
+<h3><span>${r.c}</span>${r.n}</h3><p class="who">${r.who}</p>
+<dl><dt>Trigger</dt><dd>${r.trig}</dd><dt>Switch off</dt><dd>${r.off}</dd></dl>
+<ul class="ans">${r.ans.map(a=>`<li><span class="${a[0]}">${a[0]}</span>: ${a[1]}</li>`).join("")}</ul>
+<p>Accept helps ${[...r.acc].map(T).join("")} · Reject protects ${[...r.rej].map(T).join("")}</p>
+</div><div><div class="eq m">${r.rule}</div><div class="runs"><b>In the runs.</b> ${r.runs}</div></div></article>`).join("");
+
+const L="LHURMDO";
+document.getElementById("mx").innerHTML=R.map(r=>`<tr><td style="font-family:'IBM Plex Mono',monospace;font-size:14px;color:var(--blue)">${r.c}</td><td style="text-align:left">${r.who.split(" · ")[1].replace(/ answers.*$/,"")}</td>${[...L].map(l=>`<td>${r.acc.includes(l)?'<span class="dn">▼</span>':''}${r.acc.includes(l)&&r.rej.includes(l)?' ':''}${r.rej.includes(l)?'<span class="pr">●</span>':''}</td>`).join("")}</tr>`).join("");
+
+const b=document.getElementById("cpb");
+b.addEventListener("click",async()=>{const t=document.getElementById("tex").textContent;
+ try{await navigator.clipboard.writeText(t);b.textContent="Copied"}catch(e){const rg=document.createRange();rg.selectNodeContents(document.getElementById("tex"));const s=getSelection();s.removeAllRanges();s.addRange(rg);b.textContent="Selected, press Ctrl+C"}
+ setTimeout(()=>b.textContent="Copy LaTeX",2500)});
 }
 </script>
 </body></html>

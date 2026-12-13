@@ -18,6 +18,7 @@ The repository now has **two models**: the **Conventional baseline** and the **A
 7. **Repository tidied for the professor's instructions**: top-level README with setup, commands and settings to rerun both models for every case; a README in each folder; `run_all.py` runs the 20 main runs and the 24 one-off runs; obsolete helper scripts removed; `check_dashboards.py` checks that the playback and the run pages show what the model computed.
 8. **The playback uses the model's exact loading times for both models.** Before, the page rebuilt the baseline's loading itself with one loader per stop. Under Dispatch's rule 6 that over-counted the parcels loaded on one D3 trailer. `compare_runs.py` gained `--ignore workflow`, so the baseline can be compared with run B. All checks and their results: `docs/checks.md`.
 9. **The KPI page is back**, with the team's six KPIs (K1 to K6) as before: Conventional baseline, Agentic, the two compared, and agentic with one part off. K3 (unloading paused) and K4 (re-routed parcels) are also on the results home and the run pages, tagged U and R. `check_dashboards.py` checks every view of the KPI page against kpi.json.
+10. **The request-network figure** (`docs/figures/request_network.*`) shows the final model: the five requests and who answers each, the condition for partly or no, the KPIs on both sides with the U and R tags, the formulas, and what each request did in the ten runs.
 
 ## Version 1.0: the live agentic build
 
