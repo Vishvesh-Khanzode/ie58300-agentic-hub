@@ -2,6 +2,7 @@
 
 | File or folder | What it is |
 |---|---|
+| `Hub_dashboard_guide.pdf` | A 3-page guide to the results pages and the hub playback: what each page shows and how to read it |
 | `refusal_rules.md` | The refusal rules of Inbound (SIR1), Sorting (DSR4) and Load (SLR8): when they answer partly or no, the formula each uses, and what they did in the ten cases |
 | `figures/` | The request network of the final model (who asks whom, when the answer is partly or no, which KPI each side serves), as a picture for the paper and as a page |
 | `checks.md` | Every check of the final runs and how to re-run it |
